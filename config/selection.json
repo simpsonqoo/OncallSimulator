@@ -3,8 +3,8 @@
  "allowed_status": ["draft", "ready"],
  "self_select": {
   "default_show": "number_only",
-  "reveal_diagnosis_toggle": true,
-  "reveal_diagnosis_default": false,
+  "chief_complaint_toggle": true,
+  "chief_complaint_default": false,
   "show_difficulty_default": false,
   "show_est_minutes_default": false,
   "remember_toggle": true

@@ -17,7 +17,7 @@
 | 區塊 | 內容 | 必填 |
 |---|---|---|
 | schema_version | 格式版本 | ✓ |
-| meta | id、**number**（對外編號）、標題、**chief_complaint**（列表顯示的主訴）、**reveal_label**（顯示診斷時用）、**status**（draft／ready）、類別、難度、預估時間、原始文件、學習目標。見 docs/case_selection.md | ✓ |
+| meta | id、**number**（對外編號）、標題、**chief_complaint**（打開「顯示主訴」時列表顯示）、**reveal_label**（回饋顯示的診斷）、**status**（draft／ready）、類別、難度、預估時間、原始文件、學習目標。見 docs/case_selection.md | ✓ |
 | patient | 床號、年齡、性別、體重、身高、過敏、病房、入院原因。體重用來換算 mg/kg 劑量 | ✓ |
 | setting | 班別、敘事用的開始時間、護理師名字 | ✓ |
 | opening | `nurse`：護理師打來的第一句話。`hidden_from_student`：作者備註，不會顯示 | ✓ |

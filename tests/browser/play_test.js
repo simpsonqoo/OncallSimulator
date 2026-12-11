@@ -280,7 +280,7 @@ async function main() {
   if (screen === "drawer") click(document.querySelector(".chart-toggle"), "已知資料");
   if (screen === "start") {
     const [catalog, selection] = await Promise.all([loadCatalog(), loadSelection()]);
-    store.savePrefs({ reveal: q.has("reveal") });
+    store.savePrefs({ show_cc: q.has("cc") });
     mountStart({ root, shared, catalog, selection, store, onStart() {}, onResume() {}, onDiscard() {} });
   }
   finish(true);

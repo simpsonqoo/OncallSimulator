@@ -46,8 +46,8 @@ def main():
     out = {
         "_meta": {"generated_on": date.today().isoformat(),
                   "note": "由 tools/build_catalog.py 產生，請改病例的 meta 後重跑，不要手動編輯",
-                  "spoiler_fields": ["reveal_label", "category"],
-                  "說明": "spoiler_fields 只有在使用者打開「顯示診斷」時才能顯示"},
+                  "spoiler_fields": ["chief_complaint", "reveal_label", "category"],
+                  "說明": "spoiler_fields 預設不顯示：chief_complaint 打開「顯示主訴」才顯示，reveal_label 和 category 只在回饋顯示"},
         "cases": entries,
     }
     (CASES / "catalog.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")

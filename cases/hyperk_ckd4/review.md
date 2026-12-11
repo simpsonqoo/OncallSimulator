@@ -214,7 +214,8 @@
 ### 選病例
 
 - 編號：**01**
-- 打開「顯示診斷」時顯示：Severe hyperkalemia（CKD stage 4）
+- 打開「顯示主訴」時顯示：K 7.1 危急值（取自 opening）
+- 回饋顯示的診斷：Severe hyperkalemia（CKD stage 4）
 - 狀態：draft（審核完改成 ready）
 
 ### 對照指引後新發現的問題

@@ -1,5 +1,5 @@
 // 開始畫面：層級、選題方式（自己選／隨機抽）、練習模式；有還沒結束的練習時可以繼續。
-// 規格見 docs/levels.md 第五節、docs/case_selection.md。列表顯示主訴（chief_complaint），診斷（reveal_label）只有打開「顯示診斷」才顯示。
+// 規格見 docs/levels.md 第五節、docs/case_selection.md。列表預設只顯示編號；打開「顯示主訴」才顯示 chief_complaint。診斷（reveal_label）只在回饋顯示。
 import { h } from "./render.js";
 import { doctorFigure } from "./figure.js";
 
@@ -54,7 +54,7 @@ export function mountStart({ root, shared, catalog, selection, store, onStart, o
       parts.push(h("section", { class: "panel" },
         h("h2", { class: "panel-title" }, h("span", { class: "step" }, "2"), "選病例", h("span", { class: "panel-count" }, `${cases.length} 題`)),
         h("div", { class: "toggles" },
-          sel.reveal_diagnosis_toggle !== false ? toggle("顯示診斷", p.reveal, (v) => set({ reveal: v })) : null,
+          sel.chief_complaint_toggle !== false ? toggle("顯示主訴", p.show_cc, (v) => set({ show_cc: v })) : null,
           toggle("顯示難度", p.show_difficulty, (v) => set({ show_difficulty: v })),
           toggle("顯示預估時間", p.show_est, (v) => set({ show_est: v }))),
         cases.length ? h("div", { class: "case-grid" }, cases.map((c) => h("button", {
@@ -62,8 +62,7 @@ export function mountStart({ root, shared, catalog, selection, store, onStart, o
           onclick: () => onStart({ caseId: c.case_id, number: c.number, pick: "self" }),
         },
           h("span", { class: "case-num" }, h("span", { class: "case-kicker" }, "病例"), h("strong", {}, c.number)),
-          c.chief_complaint ? h("span", { class: "case-cc" }, c.chief_complaint) : null,
-          p.reveal ? h("span", { class: "case-label" }, c.reveal_label) : null,
+          p.show_cc && c.chief_complaint ? h("span", { class: "case-cc" }, c.chief_complaint) : null,
           p.show_difficulty && c.difficulty ? h("span", { class: "muted small" }, `難度 ${c.difficulty}`) : null,
           p.show_est && c.est_minutes ? h("span", { class: "muted small" }, `約 ${c.est_minutes} 分鐘`) : null,
         ))) : h("p", { class: "muted" }, "目前沒有可以玩的病例。")));
