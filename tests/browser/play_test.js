@@ -260,7 +260,7 @@ async function main() {
       mount(restored, { finding: f, at: f.fix.keep, turn: fixed.turns.at(-1), ...previewOpts });
     };
     const onShowDemo = () => mount(createSession(ctx, null, demo), { demo: true, ...previewOpts });
-    const onReopen = () => { reopened = true; restored.undoTo(restored.reopenKeep(), { reopen: true }); mount(restored); };
+    const onReopen = () => { reopened = true; restored.reopen(); mount(restored); };
     showDebrief();
     if (screen === "demo" || screen === "result") {
       // 示範參考：回饋最後面有按鈕；畫面是病例的標準問答（每筆輸入都畫出來）、唯讀、不改原本的紀錄；「回到檢討」回到回饋
@@ -325,11 +325,12 @@ async function main() {
       const keep = restored.reopenKeep();
       click(byText(".row-actions button", /^回到醫囑$/)[0], "回到醫囑");
       const st2 = restored.state;
-      if (!reopened || restored.record.inputs.length !== keep) errors.push(`回到醫囑：輸入應該剩 ${keep} 筆，實際 ${restored.record.inputs.length}`);
+      const carried = restored.record.inputs.at(-1)?.t === "carry_diagnosis"; // 結束時寫的診斷沿用：多一筆
+      if (!reopened || restored.record.inputs.length !== keep + (carried ? 1 : 0)) errors.push(`回到醫囑：輸入應該剩 ${keep} 筆，實際 ${restored.record.inputs.length}`);
       if (st2.ended || st2.pending || st2.decision) errors.push(`回到醫囑：還在結束流程裡（ended ${!!st2.ended}、pending ${st2.pending?.asking || "無"}、提問 ${!!st2.decision}）`);
       else {
         typeAndEnter("vital signs");
-        if (restored.record.inputs.length !== keep + 1) errors.push("回到醫囑：沒辦法繼續送出");
+        if (restored.record.inputs.length !== keep + (carried ? 2 : 1)) errors.push("回到醫囑：沒辦法繼續送出");
         if (restored.debrief().counts.reopened !== 1) errors.push("回到醫囑：回饋沒有記到「回到醫囑」");
         log.push(`回到醫囑：保留前 ${keep} 筆，可以繼續送出`);
       }

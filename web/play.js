@@ -70,7 +70,7 @@ export function mountPlay({ root, ctx, orders, quickOrders = null, session, meta
   const doseBtn = h("button", { type: "button", class: "btn", onclick: () => openDose() }, "查劑量");
   const labBtn = h("button", { type: "button", class: "btn", onclick: () => openWorkup("lab") }, "檢驗");
   const studyBtn = h("button", { type: "button", class: "btn", onclick: () => openWorkup("study") }, "檢查");
-  const endBtn = h("button", { type: "button", class: "btn ghost", onclick: () => confirmEnd() }, "結束");
+  const endBtn = h("button", { type: "button", class: "btn ghost", onclick: () => endNow() }, "結束");
   const debriefBtn = h("button", { type: "button", class: "btn primary big", onclick: () => onDebrief() }, "看回饋");
   const tools = h("div", { class: "tools" }, hintBtn, undoBtn, labBtn, studyBtn, doseBtn, h("span", { class: "spacer" }), endBtn);
   const acList = h("div", { class: "ac-list", role: "listbox", hidden: true });
@@ -365,8 +365,8 @@ export function mountPlay({ root, ctx, orders, quickOrders = null, session, meta
     closeDecision();
     act(() => session.send({ t: "button", id: "end" }));
   }
-  function confirmEnd() {
-    if (!window.confirm("確定要結束這次練習嗎？結束之後就不能再下醫囑。")) return;
+  /** 「結束」按鈕：不再跳確認（看過回饋後還可以「回到醫囑」） */
+  function endNow() {
     act(() => session.send({ t: "button", id: "end" }));
   }
 

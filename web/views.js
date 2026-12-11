@@ -223,6 +223,7 @@ function inputView(input, acc, env) {
       : `問病史：${refLabel(env.ctx, `history:${it.id}`)}`));
     return acc.push({ kind: "bubble", side: "user", who: "正確做法", tone: "fix", text: parts.join("\n") });
   }
+  if (input.t === "carry_diagnosis") return acc.push({ kind: "note", tone: "system", text: `（沿用結束時寫的診斷：${input.text}）` });
   if (input.t === "button") {
     if (input.id === "dose_lookup") return acc.push({ kind: "note", tone: "user", text: `查劑量：${env.orderName(input.target)}` });
     if (input.id === "order") return acc.push({ kind: "bubble", side: "user", who: "你", tone: "user", text: `開立：${(input.targets || []).map((id) => env.ctx.lex.orderInfo.get(id)?.spoken || env.orderName(id)).join("、")}` });

@@ -179,6 +179,21 @@ export function createSession(ctx, opts, saved = null) {
       }
       return 0;
     },
+    /**
+     * 回饋畫面「回到醫囑」：退回到結束流程開始之前（reopenKeep）。結束時寫的診斷如果跟著被拿掉，
+     * 補一筆 {t:"carry_diagnosis"} 沿用，再說「結束」就不會再問診斷（要改可以再寫一次「診斷：…」，評分看第一次）
+     */
+    reopen() {
+      const dx = r.state.diagnosis[0];
+      this.undoTo(this.reopenKeep(), { reopen: true });
+      if (dx && !r.state.diagnosis.length) {
+        const input = { t: "carry_diagnosis", text: dx.text };
+        record.inputs.push(input);
+        const t = step(ctx, r.state, input);
+        r = { ...r, state: t.state, turns: [...r.turns, { input, events: t.events, trace: t.trace }] };
+      }
+      return r;
+    },
     undo(n = 1) {
       return this.undoTo(Math.max(0, record.inputs.length - n));
     },

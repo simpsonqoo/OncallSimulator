@@ -72,6 +72,28 @@ t("已經寫過診斷：說「結束」直接結束", () => {
   a.send({ t: "text", text: "結束" });
   return eq([a.state.ended?.reason, a.state.diagnosis.length], ["user_end", 1]);
 });
+t("回到醫囑：結束時寫的診斷沿用，再結束不再問；重播一樣", () => {
+  const a = createSession(ctx, { caseId: "hyperk_ckd4", mode: "formal", level: "pgy", seed: 3 });
+  a.send({ t: "text", text: "EKG" });
+  a.send({ t: "button", id: "end" });
+  a.send({ t: "text", text: "高血鉀" });
+  const ended = a.state.ended?.reason;
+  a.reopen();
+  const back = [!!a.state.ended, a.state.pending, a.state.decision, a.state.diagnosis.map((d) => d.text), a.record.inputs.at(-1)];
+  const view = toViews(buildTranscript(a), { ctx, state: a.state }).views.filter((v) => v.kind === "note" && /沿用/.test(v.text)).length;
+  a.send({ t: "button", id: "end" });
+  const b = createSession(ctx, null, a.record);
+  return eq([ended, ...back, view, a.state.ended?.reason, a.state.pending, JSON.stringify(b.state) === JSON.stringify(a.state), a.debrief().diagnosis.answer],
+    ["user_end", false, null, null, ["高血鉀"], { t: "carry_diagnosis", text: "高血鉀" }, 1, "user_end", null, true, "高血鉀"]);
+});
+t("回到醫囑：之前寫過的診斷還在就不補", () => {
+  const a = createSession(ctx, { caseId: "hyperk_ckd4", mode: "formal", level: "pgy", seed: 3 });
+  a.send({ t: "text", text: "診斷是高血鉀" });
+  a.send({ t: "text", text: "結束" });
+  const n = a.reopenKeep();
+  a.reopen();
+  return eq([a.record.inputs.length, a.state.diagnosis.length, !!a.state.ended], [n, 1, false]);
+});
 t("「為什麼」護理師回一句", () => {
   const a = createSession(ctx, { caseId: "hyperk_ckd4", mode: "formal", level: "pgy", seed: 3 });
   const r = a.send({ t: "text", text: "為什麼" });

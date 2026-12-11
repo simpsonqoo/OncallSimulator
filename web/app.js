@@ -100,7 +100,7 @@ async function main() {
     const e = entryOf(session.record.case);
     // 回到醫囑：退回到結束流程開始之前，回練習畫面繼續下醫囑（記在 meta_log，回饋註明，不列入正式成績）
     const reopen = () => {
-      session.undoTo(session.reopenKeep(), { reopen: true });
+      session.reopen();
       const next = { ...cur, record: session.record };
       store.saveCurrent(next);
       play(ctx, session, next);

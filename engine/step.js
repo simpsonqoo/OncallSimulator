@@ -33,6 +33,9 @@ export function step(ctx, state, input) {
   };
   if (st.ended) {
     say(st, out, pick(ctx, st, "case_ended"), "system");
+  } else if (input.t === "carry_diagnosis") {
+    // 看過回饋後「回到醫囑」：結束時寫的診斷跟著退回被拿掉了，沿用下來（session.reopen 補的，不是使用者這時候打的）。不回話、不觸發提問
+    st.diagnosis.push({ turn: st.turn, text: input.text, carried: true });
   } else if (input.t === "fix") {
     handleItems(ctx, st, out, input.items || []); // 示範用的正確醫囑：一律當醫囑執行（暫停中、總醫師的提問還在等也一樣，提問留著）
   } else if (st.paused && !(input.t === "button" && input.id === "continue")) {
@@ -55,7 +58,7 @@ export function step(ctx, state, input) {
     throw new Error(`不認得的輸入：${JSON.stringify(input)}`);
   }
   autoVitals(ctx, st, out); // 病情變了：護理師主動報 vital signs（已經在 handleItems 報過就不重複）
-  maybeAsk(ctx, st, out); // 教學模式：這個階段做錯了（扣額度、被標錯）就問；暫停後選繼續也在這裡問
+  if (input.t !== "carry_diagnosis") maybeAsk(ctx, st, out); // 教學模式：這個階段做錯了（扣額度、被標錯）就問；暫停後選繼續也在這裡問
   out.trace.n_after = st.n_actions;
   out.trace.counted = st.n_actions - out.trace.n_before;
   out.trace.pending = st.pending ? { asking: st.pending.asking, id: st.pending.id, kind: st.pending.kind || null } : null;
