@@ -1,0 +1,98 @@
+{
+ "id": "hk_sc_order_cps",
+ "title": "評分：Kalimate 先於 calcium → 順序錯誤 major，其餘做完 → 待加強（PGY 正式）",
+ "mode": "formal",
+ "level": "pgy",
+ "steps": [
+  {
+   "input": "EKG、monitor、重抽 K"
+  },
+  {
+   "input": "Kalimate 1 包 PO",
+   "expect": {
+    "executed": [
+     "med_cps"
+    ],
+    "findings_new": [
+     {
+      "key": "order:o_ca_before_cps",
+      "severity": "major",
+      "points": -10
+     }
+    ],
+    "delays_applied": [
+     {
+      "id": "med_cps",
+      "relevance": "relevant",
+      "cost": 1
+     }
+    ]
+   }
+  },
+  {
+   "input": "Ca glu 30 mL",
+   "expect": {
+    "executed": [
+     "med_calcium_gluconate"
+    ],
+    "findings_new": [],
+    "state": {
+     "$.phase": "p3_stabilized"
+    }
+   }
+  },
+  {
+   "input": "RI 10 U IV、D50W 50 mL"
+  },
+  {
+   "input": "會診腎臟科"
+  },
+  {
+   "input": "DTx"
+  },
+  {
+   "input": "有沒有吃會讓鉀升高的藥"
+  },
+  {
+   "input": "停 losartan 和 ibuprofen"
+  },
+  {
+   "input": "有沒有腎臟病"
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "say_includes": [
+     "目前的診斷是什麼"
+    ]
+   }
+  },
+  {
+   "input": "severe hyperkalemia"
+  },
+  {
+   "input": "結束"
+  }
+ ],
+ "case": "hyperk_ckd4",
+ "seed": 1,
+ "note": "PLAN「先給 Kalimate 才給 calcium → 順序 major」。Kalimate 在 p2 算 relevant 扣 1（額度還剩 1），之後都做完：結果待加強。分數 = 120 − 順序 10 − 失去 p2 第一優先加分 10 + Kalimate 建議 2",
+ "expect_final": {
+  "result": "待加強",
+  "score": 102,
+  "max": 120,
+  "percent": 83,
+  "extra": 2,
+  "findings_exact": [
+   "order:o_ca_before_cps:major"
+  ],
+  "debrief": {
+   "diagnosis.correct": true,
+   "phases.1.bonus.got": false,
+   "phases.1.findings": [
+    "order:o_ca_before_cps"
+   ],
+   "success": true
+  }
+ }
+}

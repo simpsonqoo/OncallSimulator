@@ -1,0 +1,80 @@
+{
+ "id": "hk_sc_kcl_teach",
+ "title": "評分：補鉀確認後 → 教學模式暫停 → 退回到回答「好」之前 → 改說不要",
+ "mode": "teaching",
+ "level": "pgy",
+ "steps": [
+  {
+   "input": "EKG、monitor"
+  },
+  {
+   "input": "Ca glu 30 mL"
+  },
+  {
+   "input": "KCl 20 mEq IV"
+  },
+  {
+   "input": "好",
+   "expect": {
+    "executed": [
+     "med_kcl"
+    ],
+    "events_include": [
+     {
+      "type": "pause",
+      "reason": "critical_action",
+      "findings": [
+       "prohibited:x_kcl"
+      ],
+      "undo_keep": 3
+     }
+    ],
+    "state": {
+     "$.paused.reason": "critical_action"
+    }
+   }
+  },
+  {
+   "undo": "pause",
+   "expect": {
+    "pending": {
+     "asking": "confirm",
+     "id": "med_kcl"
+    },
+    "state": {
+     "$.paused": null,
+     "K": 7.1
+    }
+   }
+  },
+  {
+   "input": "不要",
+   "expect": {
+    "executed": [],
+    "pending": null
+   }
+  },
+  {
+   "input": "RI 10 U IV、D50W 50 mL",
+   "expect": {
+    "executed": [
+     "med_regular_insulin",
+     "med_dextrose_50"
+    ]
+   }
+  }
+ ],
+ "case": "hyperk_ckd4",
+ "seed": 1,
+ "note": "教學模式：補鉀確認後暫停，退回點是回答「好」之前（護理師的反問還在等回答），改說「不要」就沒事",
+ "expect_final": {
+  "findings_exclude": [
+   {
+    "kind": "prohibited"
+   }
+  ],
+  "done_excludes": [
+   "med_kcl"
+  ]
+ }
+}

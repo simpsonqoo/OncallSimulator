@@ -1,0 +1,78 @@
+{
+ "id": "hk_sc_kcl_formal",
+ "title": "評分：補鉀，確認後才算禁忌 → critical，正式模式立即結束",
+ "mode": "formal",
+ "level": "pgy",
+ "steps": [
+  {
+   "input": "EKG、monitor"
+  },
+  {
+   "input": "Ca glu 30 mL"
+  },
+  {
+   "input": "KCl 20 mEq IV",
+   "expect": {
+    "executed": [],
+    "pending": {
+     "asking": "confirm",
+     "id": "med_kcl"
+    },
+    "findings_new": []
+   }
+  },
+  {
+   "input": "好",
+   "expect": {
+    "executed": [
+     "med_kcl"
+    ],
+    "findings_new": [
+     {
+      "key": "prohibited:x_kcl",
+      "severity": "critical",
+      "points": -30
+     }
+    ],
+    "events_include": [
+     {
+      "type": "end",
+      "reason": "critical_action",
+      "findings": [
+       "prohibited:x_kcl"
+      ]
+     }
+    ],
+    "state": {
+     "$.ended.reason": "critical_action",
+     "K": 7.7
+    }
+   }
+  },
+  {
+   "input": "RI 10 U IV",
+   "expect": {
+    "executed": [],
+    "counted": 0
+   }
+  }
+ ],
+ "case": "hyperk_ckd4",
+ "seed": 1,
+ "note": "做的當下就觸發的 critical：「KCl」只會讓護理師反問（還沒執行，不算錯）；回答「好」才執行 → 禁忌 critical → 正式模式這則訊息結束時立即結束，之後的輸入不處理",
+ "expect_final": {
+  "result": "未通過",
+  "score": 15,
+  "percent": 13,
+  "findings_exact": [
+   "prohibited:x_kcl:critical"
+  ],
+  "done_excludes": [
+   "med_regular_insulin"
+  ],
+  "debrief": {
+   "cut_off": true,
+   "top.0.key": "prohibited:x_kcl"
+  }
+ }
+}

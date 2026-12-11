@@ -1,0 +1,1265 @@
+{
+ "_meta": {
+  "version": "0.1",
+  "updated": "2026-12-11",
+  "說明": "所有病例共用的病史主題。病例 JSON 的 history 只填答案，key 必須是這裡的 id。",
+  "規則": [
+   "ros.X 回答「有沒有」；hpi.X（X 為症狀名，例如 hpi.weakness）回答該症狀的細節，病例可以自行新增 hpi.X，不用先登記在這裡",
+   "病例沒有填的主題，依序往上找：ros.X 沒填就找 hpi.X（反過來也一樣）；子主題沒填就找父主題（例如 meds.otc → meds、social.smoking → social）；都沒有才回 history._default（通常是「病歷上沒有記載」）",
+   "questions：依教科書或指引的題目翻成台灣臨床用語，含標準英文術語；question_sources 是依據代號，見 refs/history_physical/README.md",
+   "questions_colloquial：台灣臨床口語、縮寫、試玩紀錄裡的寫法，沒有書面出處，待審核。比對器兩份都用",
+   "questions_whole：只有整句就是這個寫法時才算（例如單獨打「症狀」是問主訴；「胸痛症狀」不算）。太短、放進句子裡會誤判的寫法放這裡",
+   "同一個寫法只能屬於一個主題（填寫工具會檢查）；比對時長的寫法優先"
+  ],
+  "status": "主題清單初版；hyperk_ckd4 用到的主題已填問法（待審核），其他主題的 questions 尚未填"
+ },
+ "groups": [
+  {
+   "id": "cc_hpi",
+   "label": "主訴與現病史",
+   "topics": [
+    {
+     "id": "cc",
+     "label": "主訴",
+     "answers": "病人主要哪裡不舒服",
+     "questions": [
+      "主訴",
+      "chief complaint",
+      "哪裡不舒服",
+      "病人哪裡不舒服",
+      "有什麼不舒服",
+      "主要的不舒服是什麼",
+      "今天怎麼了",
+      "病人主要的問題是什麼",
+      "目前有什麼症狀",
+      "現在有什麼症狀",
+      "what brought you in",
+      "main concern"
+     ],
+     "questions_colloquial": [
+      "CC",
+      "病人怎麼了",
+      "怎麼了",
+      "發生什麼事",
+      "什麼事",
+      "現在症狀",
+      "目前症狀",
+      "病人說什麼",
+      "叫我什麼事",
+      "病人症狀",
+      "什麼症狀",
+      "問症狀",
+      "詢問症狀"
+     ],
+     "questions_whole": [
+      "症狀"
+     ],
+     "question_sources": [
+      "openrn 2.5"
+     ]
+    },
+    {
+     "id": "hpi.onset",
+     "label": "發作時間",
+     "answers": "什麼時候開始、怎麼開始的（突然或漸進）",
+     "questions": [
+      "什麼時候開始",
+      "什麼時候開始的",
+      "從什麼時候開始",
+      "何時開始",
+      "幾點開始",
+      "怎麼開始的",
+      "突然還是慢慢開始",
+      "是突然發生的嗎",
+      "是慢慢變嚴重的嗎",
+      "這樣多久了",
+      "持續多久了",
+      "onset",
+      "when did it start",
+      "how long has this been going on"
+     ],
+     "questions_colloquial": [
+      "甚麼時候開始",
+      "多久了",
+      "發作時間",
+      "開始時間",
+      "幾天了"
+     ],
+     "question_sources": [
+      "openrn 2.5",
+      "openrn 9.3"
+     ]
+    },
+    {
+     "id": "hpi.location",
+     "label": "部位",
+     "answers": "哪裡不舒服、哪裡痛",
+     "questions": []
+    },
+    {
+     "id": "hpi.quality",
+     "label": "性質",
+     "answers": "悶、刺、絞、燒灼、壓迫等",
+     "questions": []
+    },
+    {
+     "id": "hpi.radiation",
+     "label": "放射",
+     "answers": "有沒有傳到別的地方、傳到哪一側",
+     "questions": []
+    },
+    {
+     "id": "hpi.severity",
+     "label": "嚴重度",
+     "answers": "0–10 分、能不能忍受",
+     "questions": []
+    },
+    {
+     "id": "hpi.duration",
+     "label": "每次持續多久",
+     "answers": "每次發作持續多久（例如每次胸痛多久）。「到現在多久了」歸 hpi.onset；病例沒填時不往 hpi.onset 找",
+     "questions": []
+    },
+    {
+     "id": "hpi.pattern",
+     "label": "型態",
+     "answers": "持續還是一陣一陣、多久發作一次",
+     "questions": []
+    },
+    {
+     "id": "hpi.provoking",
+     "label": "誘發與加重",
+     "answers": "什麼情況會更嚴重",
+     "questions": []
+    },
+    {
+     "id": "hpi.relieving",
+     "label": "緩解因素",
+     "answers": "什麼會比較好",
+     "questions": []
+    },
+    {
+     "id": "hpi.progression",
+     "label": "變化趨勢",
+     "answers": "越來越嚴重、改善還是差不多",
+     "questions": []
+    },
+    {
+     "id": "hpi.prior_episodes",
+     "label": "過去發作",
+     "answers": "以前有沒有發生過類似情況",
+     "questions": []
+    }
+   ]
+  },
+  {
+   "id": "events",
+   "label": "這次住院與近期事件",
+   "topics": [
+    {
+     "id": "events.admission",
+     "label": "住院原因與經過",
+     "answers": "這次為什麼住院、住院到現在的經過",
+     "questions": []
+    },
+    {
+     "id": "events.recent_procedure",
+     "label": "近期處置",
+     "answers": "今天或最近做過的處置或檢查（例如放 CVP、洗腎、內視鏡）",
+     "questions": []
+    },
+    {
+     "id": "events.recent_meds",
+     "label": "近期新給的藥",
+     "answers": "住院後或最近新給的藥（例如剛打的抗生素）",
+     "questions": []
+    },
+    {
+     "id": "events.last_seen_well",
+     "label": "最後正常時間",
+     "answers": "最後一次看到病人正常是什麼時候",
+     "questions": []
+    }
+   ]
+  },
+  {
+   "id": "ros",
+   "label": "症狀有無（ROS）",
+   "topics": [
+    {
+     "id": "ros.fever",
+     "label": "發燒",
+     "answers": "有沒有發燒、畏寒",
+     "questions": [
+      "發燒",
+      "有沒有發燒",
+      "會不會發燒",
+      "有發燒嗎",
+      "畏寒",
+      "有沒有畏寒",
+      "發冷",
+      "冷顫",
+      "寒顫",
+      "fever",
+      "chills",
+      "febrile"
+     ],
+     "questions_colloquial": [
+      "有燒嗎",
+      "有沒有燒起來",
+      "會不會冷"
+     ],
+     "question_sources": [
+      "openrn 10.3"
+     ]
+    },
+    {
+     "id": "ros.chest_pain",
+     "label": "胸痛",
+     "answers": "有沒有胸痛、胸悶",
+     "questions": [
+      "胸痛",
+      "胸悶",
+      "有沒有胸痛",
+      "有沒有胸悶",
+      "會不會胸悶",
+      "胸口痛",
+      "胸口悶",
+      "胸口有壓迫感",
+      "胸部不適",
+      "chest pain",
+      "chest tightness",
+      "chest discomfort",
+      "chest pressure"
+     ],
+     "questions_colloquial": [
+      "胸口不舒服",
+      "胸口緊緊的",
+      "心口痛",
+      "胸口有沒有痛",
+      "悶痛"
+     ],
+     "question_sources": [
+      "openrn 9.3"
+     ]
+    },
+    {
+     "id": "ros.dyspnea",
+     "label": "喘",
+     "answers": "有沒有喘、呼吸困難",
+     "questions": [
+      "喘",
+      "會喘",
+      "會不會喘",
+      "有沒有喘",
+      "是否會喘",
+      "呼吸困難",
+      "呼吸急促",
+      "現在會喘嗎",
+      "躺平會喘嗎",
+      "晚上會喘醒嗎",
+      "端坐呼吸",
+      "dyspnea",
+      "shortness of breath",
+      "breathlessness",
+      "orthopnea",
+      "PND"
+     ],
+     "questions_colloquial": [
+      "SOB",
+      "呼吸不順",
+      "吸不到氣",
+      "氣不夠",
+      "喘不過氣"
+     ],
+     "question_sources": [
+      "openrn 10.3",
+      "openrn 9.3"
+     ]
+    },
+    {
+     "id": "ros.cough",
+     "label": "咳嗽與痰",
+     "answers": "有沒有咳嗽、痰的顏色、有沒有咳血",
+     "questions": []
+    },
+    {
+     "id": "ros.palpitation",
+     "label": "心悸",
+     "answers": "有沒有心悸、心跳很快",
+     "questions": [
+      "心悸",
+      "有沒有心悸",
+      "會不會心悸",
+      "會不會覺得心跳很快",
+      "覺得心跳很快",
+      "心跳不規則",
+      "心臟漏跳",
+      "漏一拍",
+      "palpitation",
+      "palpitations",
+      "heart racing",
+      "skipped beat"
+     ],
+     "questions_colloquial": [
+      "心臟怦怦跳",
+      "胸口怦怦跳",
+      "心跳亂跳",
+      "心慌",
+      "心跳感覺怪怪的"
+     ],
+     "question_sources": [
+      "openrn 9.3"
+     ]
+    },
+    {
+     "id": "ros.syncope",
+     "label": "暈厥",
+     "answers": "有沒有昏倒、眼前發黑",
+     "questions": []
+    },
+    {
+     "id": "ros.dizziness",
+     "label": "頭暈",
+     "answers": "有沒有頭暈、天旋地轉",
+     "questions": []
+    },
+    {
+     "id": "ros.headache",
+     "label": "頭痛",
+     "answers": "有沒有頭痛",
+     "questions": []
+    },
+    {
+     "id": "ros.neck_stiffness",
+     "label": "脖子僵硬",
+     "answers": "脖子會不會硬、轉頭會不會痛",
+     "questions": []
+    },
+    {
+     "id": "ros.consciousness_change",
+     "label": "意識改變",
+     "answers": "有沒有變得嗜睡、混亂、講話奇怪",
+     "questions": []
+    },
+    {
+     "id": "ros.seizure",
+     "label": "抽搐",
+     "answers": "有沒有抽搐",
+     "questions": []
+    },
+    {
+     "id": "ros.vision",
+     "label": "視力",
+     "answers": "有沒有視力模糊、複視",
+     "questions": []
+    },
+    {
+     "id": "ros.weakness",
+     "label": "無力",
+     "answers": "有沒有哪裡沒力",
+     "questions": [
+      "無力",
+      "有沒有無力",
+      "會不會沒力",
+      "手腳無力",
+      "四肢無力",
+      "全身無力",
+      "哪裡沒力",
+      "肌肉無力",
+      "沒有力氣",
+      "weakness",
+      "muscle weakness",
+      "力氣有沒有變差"
+     ],
+     "questions_colloquial": [
+      "沒力",
+      "腳沒力",
+      "腿沒力",
+      "腳軟",
+      "腿軟",
+      "站不起來",
+      "手舉得起來嗎",
+      "會不會軟腳"
+     ],
+     "question_sources": [
+      "openrn 6.10",
+      "ukka 13.1"
+     ]
+    },
+    {
+     "id": "ros.numbness",
+     "label": "麻",
+     "answers": "有沒有哪裡麻",
+     "questions": [
+      "發麻",
+      "有沒有麻",
+      "會不會麻",
+      "麻木",
+      "哪裡麻",
+      "手麻",
+      "腳麻",
+      "嘴唇麻",
+      "手指麻",
+      "感覺異常",
+      "numbness",
+      "tingling",
+      "paresthesia",
+      "paraesthesia"
+     ],
+     "questions_colloquial": [
+      "嘴巴麻",
+      "口唇麻",
+      "麻麻的",
+      "刺刺的",
+      "有沒有刺麻感"
+     ],
+     "question_sources": [
+      "openrn 6.10",
+      "ukka 13.1"
+     ]
+    },
+    {
+     "id": "ros.nausea_vomiting",
+     "label": "噁心嘔吐",
+     "answers": "有沒有噁心、吐",
+     "questions": [
+      "噁心",
+      "惡心",
+      "想吐",
+      "嘔吐",
+      "有沒有吐",
+      "有沒有噁心",
+      "有沒有噁心嘔吐",
+      "會不會想吐",
+      "吐幾次",
+      "nausea",
+      "vomiting",
+      "nausea and vomiting"
+     ],
+     "questions_colloquial": [
+      "N/V",
+      "反胃",
+      "吐了嗎",
+      "有吐嗎"
+     ],
+     "question_sources": [
+      "openrn 12.3",
+      "ukka 13.1"
+     ]
+    },
+    {
+     "id": "ros.hematemesis",
+     "label": "吐血",
+     "answers": "有沒有吐血、咖啡色嘔吐物",
+     "questions": []
+    },
+    {
+     "id": "ros.melena_hematochezia",
+     "label": "黑便血便",
+     "answers": "有沒有解黑便、血便",
+     "questions": []
+    },
+    {
+     "id": "ros.abdominal_pain",
+     "label": "腹痛",
+     "answers": "有沒有肚子痛",
+     "questions": []
+    },
+    {
+     "id": "ros.diarrhea",
+     "label": "腹瀉",
+     "answers": "有沒有拉肚子",
+     "questions": [
+      "腹瀉",
+      "有沒有腹瀉",
+      "拉肚子",
+      "有沒有拉肚子",
+      "會不會拉肚子",
+      "一天拉幾次",
+      "大便有沒有變稀",
+      "排便有沒有改變",
+      "diarrhea",
+      "diarrhoea",
+      "loose stool",
+      "watery stool"
+     ],
+     "questions_colloquial": [
+      "水便",
+      "大便稀稀的",
+      "解稀便"
+     ],
+     "question_sources": [
+      "openrn 12.3",
+      "ukka 13.1"
+     ]
+    },
+    {
+     "id": "ros.urine_output",
+     "label": "尿量",
+     "answers": "尿量多少、有沒有變少",
+     "questions": [
+      "尿量多少",
+      "尿量有沒有變少",
+      "小便量有沒有變少",
+      "今天尿多少",
+      "有沒有少尿",
+      "有沒有尿",
+      "少尿",
+      "無尿",
+      "urine output",
+      "oliguria",
+      "anuria"
+     ],
+     "questions_colloquial": [
+      "尿量",
+      "尿多少",
+      "尿尿有沒有變少",
+      "有在尿嗎",
+      "UO",
+      "尿得少嗎"
+     ],
+     "question_sources": [
+      "openrn 12.3",
+      "ukka 13.1"
+     ]
+    },
+    {
+     "id": "ros.urinary",
+     "label": "排尿症狀",
+     "answers": "有沒有解尿困難、血尿、下腹脹",
+     "questions": []
+    },
+    {
+     "id": "ros.rash_itch",
+     "label": "皮疹搔癢",
+     "answers": "有沒有起疹子、癢",
+     "questions": []
+    },
+    {
+     "id": "ros.angioedema",
+     "label": "臉部或喉嚨腫",
+     "answers": "有沒有嘴唇、眼睛腫，喉嚨緊",
+     "questions": []
+    },
+    {
+     "id": "ros.edema",
+     "label": "水腫",
+     "answers": "有沒有腳腫、體重增加",
+     "questions": []
+    },
+    {
+     "id": "ros.bleeding",
+     "label": "出血傾向",
+     "answers": "有沒有其他地方出血、瘀青",
+     "questions": []
+    },
+    {
+     "id": "ros.cold_sweat",
+     "label": "冒冷汗",
+     "answers": "有沒有冒冷汗",
+     "questions": []
+    },
+    {
+     "id": "ros.appetite",
+     "label": "食慾",
+     "answers": "胃口好不好、吃得下嗎",
+     "questions": [
+      "胃口",
+      "胃口好嗎",
+      "胃口怎麼樣",
+      "食慾",
+      "食慾好不好",
+      "有沒有食慾不振",
+      "胃口有沒有變差",
+      "appetite",
+      "loss of appetite",
+      "poor appetite",
+      "anorexia"
+     ],
+     "questions_colloquial": [
+      "胃口差嗎",
+      "吃不下嗎"
+     ],
+     "question_sources": [
+      "openrn 12.3"
+     ]
+    },
+    {
+     "id": "ros.weight_change",
+     "label": "體重變化",
+     "answers": "最近體重有沒有變",
+     "questions": []
+    }
+   ]
+  },
+  {
+   "id": "pmh",
+   "label": "過去病史",
+   "topics": [
+    {
+     "id": "pmh",
+     "label": "過去病史總覽",
+     "answers": "有哪些慢性病",
+     "questions": [
+      "過去病史",
+      "病史",
+      "有什麼慢性病",
+      "慢性病",
+      "本身有什麼疾病",
+      "以前有什麼病",
+      "有沒有住院過",
+      "past medical history",
+      "past history",
+      "medical history",
+      "chronic illness",
+      "underlying disease"
+     ],
+     "questions_colloquial": [
+      "PMH",
+      "Hx",
+      "underlying",
+      "有沒有三高",
+      "三高",
+      "平常有在看什麼科"
+     ],
+     "question_sources": [
+      "openrn 2.6"
+     ]
+    },
+    {
+     "id": "pmh.cardiac",
+     "label": "心臟病史",
+     "answers": "冠心病、心衰竭、心律不整",
+     "questions": [
+      "心臟病史",
+      "有沒有心臟病",
+      "心臟病",
+      "心臟有沒有問題",
+      "冠心病",
+      "冠狀動脈疾病",
+      "以前心肌梗塞過嗎",
+      "有沒有心衰竭",
+      "心衰竭",
+      "有沒有心律不整",
+      "cardiac history",
+      "coronary artery disease",
+      "heart failure",
+      "arrhythmia",
+      "heart attack"
+     ],
+     "questions_colloquial": [
+      "CAD",
+      "CHF",
+      "HF",
+      "有沒有放過支架"
+     ],
+     "question_sources": [
+      "openrn 9.3"
+     ]
+    },
+    {
+     "id": "pmh.hypertension",
+     "label": "高血壓",
+     "answers": "有沒有高血壓、控制情況",
+     "questions": []
+    },
+    {
+     "id": "pmh.diabetes",
+     "label": "糖尿病",
+     "answers": "有沒有糖尿病、怎麼控制",
+     "questions": []
+    },
+    {
+     "id": "pmh.renal",
+     "label": "腎臟病史",
+     "answers": "CKD 分期、baseline Cr、有沒有透析",
+     "questions": [
+      "腎臟病史",
+      "有沒有腎臟病",
+      "腎臟病",
+      "腎臟病第幾期",
+      "腎功能平常多少",
+      "平常的肌酸酐多少",
+      "有沒有在洗腎",
+      "有沒有透析",
+      "有沒有洗腎管路",
+      "chronic kidney disease",
+      "CKD",
+      "CKD stage",
+      "baseline creatinine",
+      "baseline Cr",
+      "baseline renal function",
+      "eGFR",
+      "kidney disease"
+     ],
+     "questions_colloquial": [
+      "腎臟不好嗎",
+      "CKD 第幾期",
+      "平常 Cr 多少",
+      "有在洗腎嗎",
+      "有洗腎嗎"
+     ],
+     "question_sources": [
+      "ukka 13.1",
+      "openrn 2.6"
+     ]
+    },
+    {
+     "id": "pmh.liver",
+     "label": "肝病史",
+     "answers": "肝硬化、肝炎、靜脈曲張",
+     "questions": []
+    },
+    {
+     "id": "pmh.pulmonary",
+     "label": "肺部病史",
+     "answers": "COPD、氣喘",
+     "questions": []
+    },
+    {
+     "id": "pmh.neuro",
+     "label": "神經病史",
+     "answers": "中風、癲癇",
+     "questions": []
+    },
+    {
+     "id": "pmh.immune",
+     "label": "免疫狀態",
+     "answers": "HIV、使用類固醇或免疫抑制劑、移植",
+     "questions": []
+    },
+    {
+     "id": "pmh.cancer",
+     "label": "癌症史",
+     "answers": "有沒有癌症、治療情況",
+     "questions": []
+    },
+    {
+     "id": "pmh.bleeding_disorder",
+     "label": "凝血問題",
+     "answers": "有沒有凝血異常",
+     "questions": []
+    },
+    {
+     "id": "pmh.surgery",
+     "label": "手術史",
+     "answers": "開過什麼刀",
+     "questions": [
+      "手術史",
+      "開刀史",
+      "有沒有開過刀",
+      "開過什麼刀",
+      "以前開過刀嗎",
+      "做過什麼手術",
+      "有沒有動過手術",
+      "past surgical history",
+      "surgical history",
+      "previous surgery"
+     ],
+     "questions_colloquial": [
+      "PSH",
+      "OP history",
+      "op hx",
+      "動過刀嗎"
+     ],
+     "question_sources": [
+      "openrn 2.6"
+     ]
+    },
+    {
+     "id": "pmh.hospitalization",
+     "label": "過去住院",
+     "answers": "以前因為什麼住過院",
+     "questions": []
+    }
+   ]
+  },
+  {
+   "id": "meds",
+   "label": "用藥與過敏",
+   "topics": [
+    {
+     "id": "meds",
+     "label": "用藥總覽",
+     "answers": "平常吃哪些藥、劑量",
+     "questions": [
+      "用藥",
+      "用藥史",
+      "平常吃什麼藥",
+      "有在吃什麼藥",
+      "吃哪些藥",
+      "目前用藥",
+      "現在吃什麼藥",
+      "平常用藥",
+      "有沒有規則吃藥",
+      "medication",
+      "medications",
+      "current medications",
+      "drug history",
+      "medication history"
+     ],
+     "questions_colloquial": [
+      "meds",
+      "med list",
+      "藥單",
+      "home med",
+      "home medication",
+      "吃什麼藥"
+     ],
+     "question_sources": [
+      "openrn 2.6",
+      "ukka 13.1"
+     ]
+    },
+    {
+     "id": "meds.recent_change",
+     "label": "最近改藥",
+     "answers": "最近有沒有新增、停用或改劑量",
+     "questions": [
+      "最近有沒有換藥",
+      "最近有新的藥嗎",
+      "最近有加藥嗎",
+      "最近藥有沒有調整",
+      "最近有沒有停藥",
+      "最近有沒有改劑量",
+      "最近有吃新的藥嗎",
+      "recent medication change",
+      "recent changes in medication",
+      "new medication"
+     ],
+     "questions_colloquial": [
+      "藥有改嗎",
+      "最近換過藥嗎",
+      "新開的藥"
+     ],
+     "question_sources": [
+      "ukka 13.1"
+     ]
+    },
+    {
+     "id": "meds.otc",
+     "label": "自行購買的藥",
+     "answers": "有沒有自己買藥、吃中藥或保健食品",
+     "questions": [
+      "有沒有吃成藥",
+      "成藥",
+      "有沒有自己買藥吃",
+      "自己買的藥",
+      "藥局買的藥",
+      "有沒有吃中藥",
+      "有沒有吃草藥",
+      "有沒有吃保健食品",
+      "有沒有吃營養品",
+      "over the counter",
+      "over-the-counter medication",
+      "herbal medicine",
+      "supplements"
+     ],
+     "questions_colloquial": [
+      "OTC",
+      "電台藥",
+      "偏方",
+      "有沒有吃什麼偏方"
+     ],
+     "question_sources": [
+      "ukka 13.1",
+      "ukka p.129",
+      "openrn 2.6"
+     ]
+    },
+    {
+     "id": "meds.adherence",
+     "label": "服藥順從性",
+     "answers": "有沒有照時間吃藥",
+     "questions": []
+    },
+    {
+     "id": "meds.anticoagulant",
+     "label": "抗凝血或抗血小板藥",
+     "answers": "有沒有吃 warfarin、DOAC、aspirin、clopidogrel",
+     "questions": []
+    },
+    {
+     "id": "meds.potassium_raising",
+     "label": "升鉀藥物",
+     "answers": "ACEI/ARB、spironolactone、NSAID、trimethoprim、鉀片",
+     "questions": [
+      "有沒有吃會讓鉀升高的藥",
+      "有沒有吃升鉀的藥",
+      "有沒有吃 ACEI",
+      "有沒有吃 ARB",
+      "有沒有吃 ACEI 或 ARB",
+      "有沒有吃保鉀利尿劑",
+      "有沒有吃 spironolactone",
+      "有沒有吃 NSAID",
+      "有沒有吃消炎止痛藥",
+      "有沒有吃止痛藥",
+      "有沒有吃 trimethoprim",
+      "有沒有吃鉀片",
+      "有沒有在補鉀",
+      "有沒有吃 β 阻斷劑",
+      "drugs that raise potassium",
+      "potassium-sparing diuretic",
+      "potassium supplements"
+     ],
+     "questions_colloquial": [
+      "有吃 ACEI/ARB 嗎",
+      "有沒有吃 Baktar",
+      "有吃 Aldactone 嗎",
+      "升鉀藥物",
+      "會升鉀的藥"
+     ],
+     "question_sources": [
+      "ukka p.36",
+      "ukka p.129",
+      "ukka 13.1",
+      "tw_fda"
+     ]
+    },
+    {
+     "id": "meds.digoxin",
+     "label": "digoxin",
+     "answers": "有沒有吃 digoxin",
+     "questions": [
+      "有沒有吃 digoxin",
+      "有在吃 digoxin 嗎",
+      "有沒有吃毛地黃",
+      "有沒有在吃強心藥",
+      "digoxin use"
+     ],
+     "questions_colloquial": [
+      "有吃 Lanoxin 嗎",
+      "有吃 dig 嗎"
+     ],
+     "question_sources": [
+      "ukka p.36"
+     ]
+    },
+    {
+     "id": "allergy",
+     "label": "過敏史",
+     "answers": "藥物、食物過敏，過敏時的反應",
+     "questions": [
+      "過敏",
+      "過敏史",
+      "有沒有過敏",
+      "對什麼過敏",
+      "藥物過敏",
+      "有沒有藥物過敏",
+      "有沒有對藥過敏",
+      "食物過敏",
+      "過敏會怎樣",
+      "過敏反應是什麼",
+      "allergy",
+      "allergies",
+      "drug allergy",
+      "allergy history"
+     ],
+     "questions_colloquial": [
+      "NKDA",
+      "有過敏嗎",
+      "過敏體質"
+     ],
+     "question_sources": [
+      "openrn 2.6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dialysis",
+   "label": "透析",
+   "topics": [
+    {
+     "id": "hd.schedule",
+     "label": "透析時間",
+     "answers": "一週洗幾次、上次什麼時候洗",
+     "questions": []
+    },
+    {
+     "id": "hd.missed",
+     "label": "漏洗",
+     "answers": "有沒有漏洗或提早下機",
+     "questions": []
+    },
+    {
+     "id": "hd.dry_weight",
+     "label": "乾體重",
+     "answers": "乾體重、目前體重",
+     "questions": []
+    },
+    {
+     "id": "hd.access",
+     "label": "透析管路",
+     "answers": "廔管或導管在哪裡",
+     "questions": []
+    }
+   ]
+  },
+  {
+   "id": "social_family",
+   "label": "社會史與家族史",
+   "topics": [
+    {
+     "id": "social",
+     "label": "社會史總覽",
+     "answers": "抽菸、喝酒、職業、居住情況",
+     "questions": [
+      "社會史",
+      "生活習慣",
+      "菸酒",
+      "有沒有抽菸喝酒",
+      "做什麼工作",
+      "職業",
+      "跟誰住",
+      "居住情況",
+      "social history"
+     ],
+     "questions_colloquial": [
+      "SHx",
+      "social",
+      "菸酒檳榔",
+      "有沒有吃檳榔",
+      "檳榔"
+     ],
+     "question_sources": [
+      "openrn 2.8"
+     ]
+    },
+    {
+     "id": "social.smoking",
+     "label": "抽菸",
+     "answers": "有沒有抽菸、幾包幾年",
+     "questions": [
+      "抽菸",
+      "有沒有抽菸",
+      "會抽菸嗎",
+      "吸菸",
+      "一天抽幾包",
+      "抽多久了",
+      "smoking",
+      "smoker",
+      "tobacco"
+     ],
+     "questions_colloquial": [
+      "抽煙",
+      "有沒有抽煙",
+      "電子煙"
+     ],
+     "question_sources": [
+      "openrn 2.8"
+     ]
+    },
+    {
+     "id": "social.alcohol",
+     "label": "喝酒",
+     "answers": "有沒有喝酒、量多少",
+     "questions": [
+      "喝酒",
+      "有沒有喝酒",
+      "會喝酒嗎",
+      "飲酒",
+      "一天喝多少酒",
+      "alcohol",
+      "alcohol use",
+      "drinking"
+     ],
+     "questions_colloquial": [
+      "EtOH",
+      "ETOH",
+      "酗酒"
+     ],
+     "question_sources": [
+      "openrn 2.8"
+     ]
+    },
+    {
+     "id": "social.substance",
+     "label": "藥物使用",
+     "answers": "有沒有使用其他物質",
+     "questions": []
+    },
+    {
+     "id": "family",
+     "label": "家族史",
+     "answers": "家族有沒有相關疾病",
+     "questions": [
+      "家族史",
+      "家族病史",
+      "有沒有家族病史",
+      "家人有什麼病",
+      "家人健康狀況",
+      "家裡有人有類似的病嗎",
+      "父母有什麼疾病",
+      "兄弟姊妹有什麼病",
+      "家族有沒有心臟病",
+      "家人有沒有猝死",
+      "family history"
+     ],
+     "questions_colloquial": [
+      "FHx",
+      "FH",
+      "家族遺傳",
+      "爸媽有什麼病"
+     ],
+     "question_sources": [
+      "openrn 2.7"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "diet",
+   "label": "飲食與進食",
+   "topics": [
+    {
+     "id": "diet.potassium",
+     "label": "高鉀飲食",
+     "answers": "有沒有吃很多水果、低鈉鹽",
+     "questions": [
+      "有沒有用低鈉鹽",
+      "低鈉鹽",
+      "有沒有用薄鹽醬油",
+      "薄鹽醬油",
+      "有沒有用美味鹽",
+      "美味鹽",
+      "有沒有用代鹽",
+      "有沒有吃很多水果",
+      "水果吃很多嗎",
+      "有沒有吃高鉀的食物",
+      "高鉀食物",
+      "高鉀飲食",
+      "salt substitute",
+      "potassium-rich food",
+      "dietary potassium"
+     ],
+     "questions_colloquial": [
+      "有沒有吃香蕉",
+      "有沒有喝很多湯",
+      "有沒有喝果汁",
+      "有沒有吃很多菜湯"
+     ],
+     "question_sources": [
+      "tw_fda",
+      "tw_ntuh_na",
+      "ukka p.36",
+      "ukka p.129",
+      "openrn 9.3"
+     ]
+    },
+    {
+     "id": "diet.intake",
+     "label": "進食量",
+     "answers": "這幾天吃多少、喝多少",
+     "questions": [
+      "飲食",
+      "最近飲食怎麼樣",
+      "最近吃得怎樣",
+      "這幾天吃多少",
+      "這幾天喝多少",
+      "平常都吃什麼",
+      "一天吃幾餐",
+      "水喝多少",
+      "diet",
+      "dietary intake",
+      "oral intake",
+      "fluid intake"
+     ],
+     "questions_colloquial": [
+      "吃東西正常嗎",
+      "最近吃什麼",
+      "PO intake",
+      "吃喝狀況"
+     ],
+     "question_sources": [
+      "openrn 9.3",
+      "openrn 2.8"
+     ]
+    },
+    {
+     "id": "last_meal",
+     "label": "最後進食",
+     "answers": "最後一次吃東西是什麼時候、吃什麼",
+     "questions": [
+      "最後一次吃東西",
+      "最後進食",
+      "最後一餐",
+      "上一餐什麼時候",
+      "最後一餐吃什麼",
+      "今天吃了什麼",
+      "有沒有吃東西",
+      "last meal",
+      "last oral intake"
+     ],
+     "questions_colloquial": [
+      "晚餐吃了嗎",
+      "晚餐吃什麼",
+      "吃過飯了嗎",
+      "有吃飯嗎",
+      "幾點吃飯",
+      "多久沒吃",
+      "空腹多久"
+     ],
+     "question_sources": [
+      "openrn 2.8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "status",
+   "label": "目前狀況與醫療決定",
+   "topics": [
+    {
+     "id": "status.lines",
+     "label": "目前管路",
+     "answers": "有幾條 IV、有沒有 CVP、Foley、NG",
+     "questions": []
+    },
+    {
+     "id": "status.io",
+     "label": "輸入輸出",
+     "answers": "今天的輸入輸出、水分平衡",
+     "questions": []
+    },
+    {
+     "id": "status.o2",
+     "label": "目前給氧",
+     "answers": "有沒有用氧氣、用什麼",
+     "questions": []
+    },
+    {
+     "id": "status.npo",
+     "label": "禁食狀態",
+     "answers": "有沒有 NPO",
+     "questions": []
+    },
+    {
+     "id": "code_status",
+     "label": "急救意願",
+     "answers": "有沒有簽 DNR",
+     "questions": []
+    },
+    {
+     "id": "baseline.function",
+     "label": "平常活動能力",
+     "answers": "平常能不能自己走、自己照顧",
+     "questions": []
+    },
+    {
+     "id": "baseline.mental",
+     "label": "平常意識",
+     "answers": "平常意識、認知狀況",
+     "questions": []
+    },
+    {
+     "id": "status.family_present",
+     "label": "家屬",
+     "answers": "家屬在不在、聯絡得到嗎",
+     "questions": []
+    }
+   ]
+  }
+ ]
+}

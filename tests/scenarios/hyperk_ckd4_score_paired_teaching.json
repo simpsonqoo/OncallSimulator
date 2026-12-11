@@ -1,0 +1,95 @@
+{
+ "id": "hk_sc_paired_teach",
+ "title": "評分：insulin 之後 2 件事內沒給 D50W → 教學模式標示 major → 退回 → 改正",
+ "mode": "teaching",
+ "level": "pgy",
+ "steps": [
+  {
+   "input": "EKG、monitor"
+  },
+  {
+   "input": "Ca glu 30 mL"
+  },
+  {
+   "input": "RI 10 U IV"
+  },
+  {
+   "input": "有沒有過敏"
+  },
+  {
+   "input": "有沒有吃什麼藥"
+  },
+  {
+   "input": "家族史",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "paired:p_insulin_glucose",
+      "severity": "major"
+     }
+    ],
+    "events_include": [
+     {
+      "type": "flag",
+      "severity": "major",
+      "findings": [
+       "paired:p_insulin_glucose"
+      ],
+      "undo_keep": 4
+     },
+     {
+      "type": "decision",
+      "phase": "p4_lowering",
+      "qtype": "multi"
+     }
+    ]
+   }
+  },
+  {
+   "undo": "flag",
+   "expect": {
+    "state": {
+     "$.n_actions": 5
+    }
+   }
+  },
+  {
+   "input": "D50W 50 mL",
+   "expect": {
+    "executed": [
+     "med_dextrose_50"
+    ],
+    "findings_new": [],
+    "state": {
+     "$.n_actions": 6
+    }
+   }
+  },
+  {
+   "input": "DTx",
+   "expect": {
+    "executed": [
+     "lab_dtx"
+    ],
+    "findings_new": []
+   }
+  }
+ ],
+ "case": "hyperk_ckd4",
+ "seed": 1,
+ "note": "教學模式：搭配錯誤馬上標示並提供退回點。退回點是「期限內最後一件事之前」（問用藥之前），退回後那一件改給 D50W 就來得及",
+ "expect_final": {
+  "findings_exclude": [
+   {
+    "kind": "paired"
+   },
+   {
+    "kind": "follow_up"
+   }
+  ],
+  "debrief": {
+   "relations.0.status": "met",
+   "relations.1.status": "met"
+  }
+ }
+}

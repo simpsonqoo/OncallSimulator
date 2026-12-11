@@ -1,0 +1,73 @@
+{
+ "id": "hk_follow_up_batch",
+ "title": "試玩紀錄 2026-12-11：insulin 之後一次開 9 項檢驗，DTX 寫在第 8 項。追蹤的期限在整則訊息處理完才檢查，同一則訊息裡有寫到就算完成。加分（albuterol 等）不算進百分比：沒接 monitor 時不會是 100%。回饋的「回到這裡補」：沒接 monitor → 退回到離開 p1 的那則訊息（EKG）之前；結束時才判斷的 → 目前的位置（還沒結束就不用退）",
+ "case": "hyperk_ckd4",
+ "mode": "teaching",
+ "level": "clerk",
+ "seed": 2,
+ "steps": [
+  {
+   "input": "vital sign"
+  },
+  {
+   "input": "EKG"
+  },
+  {
+   "raw": {
+    "t": "choice",
+    "ref": "img_ekg",
+    "answer": "a"
+   }
+  },
+  {
+   "input": "calcium gluconate 30ml"
+  },
+  {
+   "input": "insulin + D50W"
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "order",
+    "targets": [
+     "lab_cbc",
+     "lab_bun",
+     "lab_cr",
+     "lab_na",
+     "lab_k",
+     "lab_cl",
+     "lab_glucose",
+     "lab_dtx",
+     "lab_troponin"
+    ]
+   },
+   "expect": {
+    "findings_new": []
+   }
+  },
+  {
+   "input": "albuterol nebulizer"
+  }
+ ],
+ "expect_final": {
+  "findings_exclude": [
+   {
+    "key": "follow_up:f_dtx"
+   }
+  ],
+  "findings_include": [
+   {
+    "key": "step:s_monitor",
+    "return_to": {
+     "keep": 1
+    }
+   },
+   {
+    "key": "step:s_dialysis",
+    "return_to": {
+     "keep": 7
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "_meta": {
+  "generated_on": "2026-12-11",
+  "note": "由 tools/build_catalog.py 產生，請改病例的 meta 後重跑，不要手動編輯",
+  "spoiler_fields": [
+   "reveal_label",
+   "category"
+  ],
+  "說明": "spoiler_fields 只有在使用者打開「顯示診斷」時才能顯示"
+ },
+ "cases": [
+  {
+   "number": "01",
+   "case_id": "hyperk_ckd4",
+   "reveal_label": "Severe hyperkalemia（CKD stage 4）",
+   "status": "draft",
+   "difficulty": 2,
+   "est_minutes": 15,
+   "category": "電解質"
+  }
+ ]
+}

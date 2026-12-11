@@ -1,0 +1,4691 @@
+{
+ "_meta": {
+  "generated_from": "lexicon/source/模擬值班醫囑同義詞表.xlsx",
+  "generated_on": "2026-12-11",
+  "note": "由 tools/xlsx_to_json.py 產生，請改 xlsx 後重跑，不要手動編輯"
+ },
+ "orders": [
+  {
+   "id": "med_epinephrine",
+   "category": "藥物",
+   "name": "epinephrine",
+   "synonyms": [
+    "epinephrine",
+    "epi",
+    "adrenaline",
+    "Bosmin"
+   ],
+   "ambiguous": [],
+   "note": "途徑決定意義：IM（anaphylaxis）、IV push（cardiac arrest）、drip、neb 要分開解析",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_norepinephrine",
+   "category": "藥物",
+   "name": "norepinephrine",
+   "synonyms": [
+    "norepinephrine",
+    "norepi",
+    "NE",
+    "Levophed",
+    "levo"
+   ],
+   "ambiguous": [
+    "levo → levofloxacin"
+   ],
+   "note": "通常是 drip，需要劑量 mcg/kg/min 或 mcg/min；levo 也可能指 levofloxacin",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_vasopressin",
+   "category": "藥物",
+   "name": "vasopressin",
+   "synonyms": [
+    "vasopressin",
+    "Pitressin",
+    "AVP"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_dopamine",
+   "category": "藥物",
+   "name": "dopamine",
+   "synonyms": [
+    "dopamine",
+    "dopa"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_dobutamine",
+   "category": "藥物",
+   "name": "dobutamine",
+   "synonyms": [
+    "dobutamine",
+    "dobu",
+    "Dobutrex"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_amiodarone",
+   "category": "藥物",
+   "name": "amiodarone",
+   "synonyms": [
+    "amiodarone",
+    "amio",
+    "Cordarone"
+   ],
+   "ambiguous": [],
+   "note": "VF/pVT 300 mg 再 150 mg",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_lidocaine",
+   "category": "藥物",
+   "name": "lidocaine",
+   "synonyms": [
+    "lidocaine",
+    "lido",
+    "Xylocaine",
+    "xylo"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_atropine",
+   "category": "藥物",
+   "name": "atropine",
+   "synonyms": [
+    "atropine"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_adenosine",
+   "category": "藥物",
+   "name": "adenosine",
+   "synonyms": [
+    "adenosine",
+    "Adenocor"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_diltiazem",
+   "category": "藥物",
+   "name": "diltiazem",
+   "synonyms": [
+    "diltiazem",
+    "Herbesser"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_digoxin",
+   "category": "藥物",
+   "name": "digoxin",
+   "synonyms": [
+    "digoxin",
+    "Lanoxin"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_magnesium_sulfate",
+   "category": "藥物",
+   "name": "magnesium sulfate",
+   "synonyms": [
+    "magnesium sulfate",
+    "MgSO4",
+    "Mg sulfate",
+    "Mg"
+   ],
+   "ambiguous": [
+    "Mg → magnesium"
+   ],
+   "note": "Mg 也可能是驗血鎂，看動詞；「補鎂、補 Mg」是藥物種類，只在 Clerk 層級算數（drug_classes.json 的 cls_electrolyte_mg）",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_ntg_iv",
+   "category": "藥物",
+   "name": "nitroglycerin IV",
+   "synonyms": [
+    "NTG drip",
+    "NTG IV",
+    "nitroglycerin IV",
+    "nitroglycerin drip",
+    "Millisrol",
+    "NTG",
+    "TNG"
+   ],
+   "ambiguous": [
+    "NTG → nitroglycerin SL\nTNG → nitroglycerin SL"
+   ],
+   "note": "NTG 沒寫途徑時要反問 SL 還是 IV",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_ntg_sl",
+   "category": "藥物",
+   "name": "nitroglycerin SL",
+   "synonyms": [
+    "NTG SL",
+    "nitroglycerin SL",
+    "Nitrostat",
+    "舌下 NTG",
+    "NTG",
+    "TNG"
+   ],
+   "ambiguous": [
+    "NTG → nitroglycerin IV\nTNG → nitroglycerin IV"
+   ],
+   "note": "NTG 沒寫途徑時要反問 SL 還是 IV",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_labetalol",
+   "category": "藥物",
+   "name": "labetalol",
+   "synonyms": [
+    "labetalol",
+    "Trandate"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_nicardipine",
+   "category": "藥物",
+   "name": "nicardipine",
+   "synonyms": [
+    "nicardipine",
+    "Perdipine"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_amlodipine",
+   "category": "藥物",
+   "name": "amlodipine",
+   "synonyms": [
+    "amlodipine",
+    "Norvasc"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_propranolol",
+   "category": "藥物",
+   "name": "propranolol",
+   "synonyms": [
+    "propranolol",
+    "Inderal"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_carvedilol",
+   "category": "藥物",
+   "name": "carvedilol",
+   "synonyms": [
+    "carvedilol",
+    "Dilatrend"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_glucagon",
+   "category": "藥物",
+   "name": "glucagon",
+   "synonyms": [
+    "glucagon"
+   ],
+   "ambiguous": [],
+   "note": "beta-blocker 病人 anaphylaxis 對 epinephrine 反應差時使用",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_calcium_gluconate",
+   "category": "藥物",
+   "name": "calcium gluconate",
+   "synonyms": [
+    "calcium gluconate",
+    "Ca gluconate",
+    "Ca glu",
+    "Cal glu",
+    "Ca",
+    "葡萄糖酸鈣"
+   ],
+   "ambiguous": [
+    "Ca → calcium"
+   ],
+   "note": "Ca 也可能是驗血鈣，看動詞；「補鈣、補 Ca」是藥物種類，只在 Clerk 層級算數（drug_classes.json 的 cls_calcium）",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_calcium_chloride",
+   "category": "藥物",
+   "name": "calcium chloride",
+   "synonyms": [
+    "calcium chloride",
+    "CaCl2",
+    "CaCl"
+   ],
+   "ambiguous": [],
+   "note": "建議走 central line",
+   "spoken": "CaCl2",
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_regular_insulin",
+   "category": "藥物",
+   "name": "regular insulin",
+   "synonyms": [
+    "regular insulin",
+    "RI",
+    "insulin R",
+    "Actrapid",
+    "Humulin R",
+    "insulin"
+   ],
+   "ambiguous": [],
+   "note": "insulin 沒寫種類時預設 RI，但最好反問",
+   "spoken": "RI",
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_dextrose_50",
+   "category": "藥物",
+   "name": "D50W",
+   "synonyms": [
+    "D50W",
+    "D50",
+    "50% G/W",
+    "G/W 50%",
+    "GW50",
+    "50% dextrose",
+    "50% glucose",
+    "50%葡萄糖",
+    "50% 葡萄糖",
+    "50% GW"
+   ],
+   "ambiguous": [],
+   "note": "常與 RI 一起開",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_albuterol",
+   "category": "藥物",
+   "name": "albuterol (salbutamol)",
+   "synonyms": [
+    "albuterol",
+    "salbutamol",
+    "Ventolin"
+   ],
+   "ambiguous": [],
+   "note": "高血鉀用 10–20 mg neb，氣喘用一般劑量",
+   "spoken": "Ventolin",
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_ipratropium",
+   "category": "藥物",
+   "name": "ipratropium",
+   "synonyms": [
+    "ipratropium",
+    "Atrovent"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_ipratropium_fenoterol",
+   "category": "藥物",
+   "name": "ipratropium + fenoterol",
+   "synonyms": [
+    "Berodual",
+    "ipratropium fenoterol"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_ipratropium_salbutamol",
+   "category": "藥物",
+   "name": "ipratropium + salbutamol",
+   "synonyms": [
+    "Combivent"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_sodium_bicarbonate",
+   "category": "藥物",
+   "name": "sodium bicarbonate",
+   "synonyms": [
+    "sodium bicarbonate",
+    "NaHCO3",
+    "bicarbonate",
+    "bicarb",
+    "7% NaHCO3",
+    "Jusomin"
+   ],
+   "ambiguous": [],
+   "note": "Jusomin 是口服錠，急性處置用 IV",
+   "spoken": "NaHCO3",
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_kcl",
+   "category": "藥物",
+   "name": "potassium chloride",
+   "synonyms": [
+    "KCl",
+    "potassium chloride",
+    "K"
+   ],
+   "ambiguous": [
+    "K → potassium"
+   ],
+   "note": "K 也可能是驗血鉀，看動詞；「補鉀、補 K」是藥物種類，只在 Clerk 層級算數（drug_classes.json 的 cls_potassium_supplement）",
+   "spoken": "KCl",
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_potassium_phosphate",
+   "category": "藥物",
+   "name": "potassium phosphate",
+   "synonyms": [
+    "potassium phosphate",
+    "K phosphate",
+    "KPO4",
+    "補磷"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_furosemide",
+   "category": "藥物",
+   "name": "furosemide",
+   "synonyms": [
+    "furosemide",
+    "Lasix",
+    "furo",
+    "Busix",
+    "來適泄",
+    "必得寧"
+   ],
+   "ambiguous": [],
+   "note": "「利尿劑」是藥物種類，只在 Clerk 層級算數（lexicon/drug_classes.json 的 cls_diuretic）",
+   "spoken": "Lasix",
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_spironolactone",
+   "category": "藥物",
+   "name": "spironolactone",
+   "synonyms": [
+    "spironolactone",
+    "Aldactone"
+   ],
+   "ambiguous": [],
+   "note": "通常是要停用的藥",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_cps",
+   "category": "藥物",
+   "name": "calcium polystyrene sulfonate",
+   "synonyms": [
+    "calcium polystyrene sulfonate",
+    "Kalimate",
+    "CPS",
+    "加利美粉",
+    "加利美",
+    "卡利美"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": "Kalimate",
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_sps",
+   "category": "藥物",
+   "name": "sodium polystyrene sulfonate",
+   "synonyms": [
+    "sodium polystyrene sulfonate",
+    "Kayexalate",
+    "SPS"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_szc",
+   "category": "藥物",
+   "name": "sodium zirconium cyclosilicate",
+   "synonyms": [
+    "sodium zirconium cyclosilicate",
+    "Lokelma",
+    "SZC",
+    "利控鉀"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": "Lokelma",
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_patiromer",
+   "category": "藥物",
+   "name": "patiromer",
+   "synonyms": [
+    "patiromer",
+    "Veltassa"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_diphenhydramine",
+   "category": "藥物",
+   "name": "diphenhydramine",
+   "synonyms": [
+    "diphenhydramine",
+    "Vena",
+    "Benadryl"
+   ],
+   "ambiguous": [],
+   "note": "anaphylaxis 只是輔助，不能取代 epinephrine",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_chlorpheniramine",
+   "category": "藥物",
+   "name": "chlorpheniramine",
+   "synonyms": [
+    "chlorpheniramine",
+    "CPM"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_cetirizine",
+   "category": "藥物",
+   "name": "cetirizine",
+   "synonyms": [
+    "cetirizine",
+    "Zyrtec"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_famotidine",
+   "category": "藥物",
+   "name": "famotidine",
+   "synonyms": [
+    "famotidine",
+    "Gaster"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_hydrocortisone",
+   "category": "藥物",
+   "name": "hydrocortisone",
+   "synonyms": [
+    "hydrocortisone",
+    "Solu-Cortef",
+    "HC"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_methylprednisolone",
+   "category": "藥物",
+   "name": "methylprednisolone",
+   "synonyms": [
+    "methylprednisolone",
+    "Solu-Medrol",
+    "mPSL"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_dexamethasone",
+   "category": "藥物",
+   "name": "dexamethasone",
+   "synonyms": [
+    "dexamethasone",
+    "dexa",
+    "Decadron"
+   ],
+   "ambiguous": [],
+   "note": "細菌性腦膜炎在抗生素前或同時給",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_metoclopramide",
+   "category": "藥物",
+   "name": "metoclopramide",
+   "synonyms": [
+    "metoclopramide",
+    "Primperan"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_ondansetron",
+   "category": "藥物",
+   "name": "ondansetron",
+   "synonyms": [
+    "ondansetron",
+    "Zofran"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_ceftriaxone",
+   "category": "藥物",
+   "name": "ceftriaxone",
+   "synonyms": [
+    "ceftriaxone",
+    "Rocephin",
+    "ceftri",
+    "CTRX"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_vancomycin",
+   "category": "藥物",
+   "name": "vancomycin",
+   "synonyms": [
+    "vancomycin",
+    "vanco",
+    "VCM"
+   ],
+   "ambiguous": [],
+   "note": "依體重與腎功能調整",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_ampicillin",
+   "category": "藥物",
+   "name": "ampicillin",
+   "synonyms": [
+    "ampicillin",
+    "ampi"
+   ],
+   "ambiguous": [],
+   "note": "腦膜炎 >50 歲或免疫低下加上，涵蓋 Listeria",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_pip_tazo",
+   "category": "藥物",
+   "name": "piperacillin-tazobactam",
+   "synonyms": [
+    "piperacillin-tazobactam",
+    "pip-tazo",
+    "pip/tazo",
+    "Tazocin",
+    "tazo",
+    "PTZ"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_meropenem",
+   "category": "藥物",
+   "name": "meropenem",
+   "synonyms": [
+    "meropenem",
+    "Mepem",
+    "Merrem",
+    "mero"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_cefazolin",
+   "category": "藥物",
+   "name": "cefazolin",
+   "synonyms": [
+    "cefazolin",
+    "Cefa"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_cefepime",
+   "category": "藥物",
+   "name": "cefepime",
+   "synonyms": [
+    "cefepime",
+    "Maxipime"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_aztreonam",
+   "category": "藥物",
+   "name": "aztreonam",
+   "synonyms": [
+    "aztreonam",
+    "Azactam"
+   ],
+   "ambiguous": [],
+   "note": "penicillin 過敏的替代選擇",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_levofloxacin",
+   "category": "藥物",
+   "name": "levofloxacin",
+   "synonyms": [
+    "levofloxacin",
+    "Cravit",
+    "levo flox",
+    "levo"
+   ],
+   "ambiguous": [
+    "levo → norepinephrine"
+   ],
+   "note": "levo 也可能指 norepinephrine（Levophed）",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_metronidazole",
+   "category": "藥物",
+   "name": "metronidazole",
+   "synonyms": [
+    "metronidazole",
+    "Flagyl"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_acyclovir",
+   "category": "藥物",
+   "name": "acyclovir",
+   "synonyms": [
+    "acyclovir",
+    "Zovirax",
+    "ACV"
+   ],
+   "ambiguous": [],
+   "note": "懷疑 HSV encephalitis",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_liposomal_amphob",
+   "category": "藥物",
+   "name": "liposomal amphotericin B",
+   "synonyms": [
+    "liposomal amphotericin B",
+    "AmBisome",
+    "L-AmB",
+    "Ampho B lipo",
+    "Ampho B",
+    "amphotericin"
+   ],
+   "ambiguous": [
+    "Ampho B → amphotericin B deoxycholate\namphotericin → amphotericin B deoxycholate"
+   ],
+   "note": "Ampho B 沒寫劑型時要反問",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_amphob_conventional",
+   "category": "藥物",
+   "name": "amphotericin B deoxycholate",
+   "synonyms": [
+    "amphotericin B deoxycholate",
+    "Fungizone",
+    "Ampho B",
+    "amphotericin"
+   ],
+   "ambiguous": [
+    "Ampho B → liposomal amphotericin B\namphotericin → liposomal amphotericin B"
+   ],
+   "note": "Ampho B 沒寫劑型時要反問",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_flucytosine",
+   "category": "藥物",
+   "name": "flucytosine",
+   "synonyms": [
+    "flucytosine",
+    "Ancotil",
+    "5-FC"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_fluconazole",
+   "category": "藥物",
+   "name": "fluconazole",
+   "synonyms": [
+    "fluconazole",
+    "Diflucan",
+    "fluco"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_octreotide",
+   "category": "藥物",
+   "name": "octreotide",
+   "synonyms": [
+    "octreotide",
+    "Sandostatin"
+   ],
+   "ambiguous": [],
+   "note": "50 µg bolus 後 50 µg/h",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_terlipressin",
+   "category": "藥物",
+   "name": "terlipressin",
+   "synonyms": [
+    "terlipressin",
+    "Glypressin"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_pantoprazole",
+   "category": "藥物",
+   "name": "pantoprazole",
+   "synonyms": [
+    "pantoprazole",
+    "Pantoloc"
+   ],
+   "ambiguous": [],
+   "note": "「PPI」是藥物種類，只在 Clerk 層級算數（drug_classes.json 的 cls_ppi）",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_esomeprazole",
+   "category": "藥物",
+   "name": "esomeprazole",
+   "synonyms": [
+    "esomeprazole",
+    "Nexium"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_omeprazole",
+   "category": "藥物",
+   "name": "omeprazole",
+   "synonyms": [
+    "omeprazole",
+    "Losec"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_erythromycin",
+   "category": "藥物",
+   "name": "erythromycin",
+   "synonyms": [
+    "erythromycin",
+    "Erythrocin",
+    "EM"
+   ],
+   "ambiguous": [],
+   "note": "內視鏡前促進胃排空",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_lactulose",
+   "category": "藥物",
+   "name": "lactulose",
+   "synonyms": [
+    "lactulose",
+    "Duphalac"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_tranexamic_acid",
+   "category": "藥物",
+   "name": "tranexamic acid",
+   "synonyms": [
+    "tranexamic acid",
+    "Transamin",
+    "TXA"
+   ],
+   "ambiguous": [],
+   "note": "陷阱藥：消化道出血不建議（HALT-IT）",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_vitamin_k",
+   "category": "藥物",
+   "name": "vitamin K",
+   "synonyms": [
+    "vitamin K",
+    "vit K",
+    "phytonadione",
+    "K1"
+   ],
+   "ambiguous": [],
+   "note": "肝硬化出血急救無效",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_loperamide",
+   "category": "藥物",
+   "name": "loperamide",
+   "synonyms": [
+    "loperamide",
+    "Imodium"
+   ],
+   "ambiguous": [],
+   "note": "陷阱藥：黑便不可開止瀉藥；「止瀉藥」是藥物種類，只在 Clerk 層級算數（drug_classes.json 的 cls_antidiarrheal）",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_heparin",
+   "category": "藥物",
+   "name": "heparin",
+   "synonyms": [
+    "heparin",
+    "UFH"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_enoxaparin",
+   "category": "藥物",
+   "name": "enoxaparin",
+   "synonyms": [
+    "enoxaparin",
+    "Clexane",
+    "LMWH"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_aspirin",
+   "category": "藥物",
+   "name": "aspirin",
+   "synonyms": [
+    "aspirin",
+    "ASA",
+    "Bokey"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_clopidogrel",
+   "category": "藥物",
+   "name": "clopidogrel",
+   "synonyms": [
+    "clopidogrel",
+    "Plavix"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_atorvastatin",
+   "category": "藥物",
+   "name": "atorvastatin",
+   "synonyms": [
+    "atorvastatin",
+    "Lipitor",
+    "立普妥"
+   ],
+   "ambiguous": [],
+   "note": "statin",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_ticagrelor",
+   "category": "藥物",
+   "name": "ticagrelor",
+   "synonyms": [
+    "ticagrelor",
+    "Brilinta"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_alteplase",
+   "category": "藥物",
+   "name": "alteplase",
+   "synonyms": [
+    "alteplase",
+    "Actilyse",
+    "tPA",
+    "rtPA"
+   ],
+   "ambiguous": [],
+   "note": "「血栓溶解劑」是藥物種類，只在 Clerk 層級算數（drug_classes.json 的 cls_thrombolytic）",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_morphine",
+   "category": "藥物",
+   "name": "morphine",
+   "synonyms": [
+    "morphine",
+    "MO"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_fentanyl",
+   "category": "藥物",
+   "name": "fentanyl",
+   "synonyms": [
+    "fentanyl"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_acetaminophen",
+   "category": "藥物",
+   "name": "acetaminophen",
+   "synonyms": [
+    "acetaminophen",
+    "paracetamol",
+    "Panadol",
+    "Scanol",
+    "APAP"
+   ],
+   "ambiguous": [],
+   "note": "肝硬化每日 ≤ 2 g",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_ketorolac",
+   "category": "藥物",
+   "name": "ketorolac",
+   "synonyms": [
+    "ketorolac"
+   ],
+   "ambiguous": [],
+   "note": "NSAID，腎病、出血病人避免",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_tramadol",
+   "category": "藥物",
+   "name": "tramadol",
+   "synonyms": [
+    "tramadol",
+    "Tramal"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_midazolam",
+   "category": "藥物",
+   "name": "midazolam",
+   "synonyms": [
+    "midazolam",
+    "Dormicum"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_lorazepam",
+   "category": "藥物",
+   "name": "lorazepam",
+   "synonyms": [
+    "lorazepam",
+    "Ativan"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_diazepam",
+   "category": "藥物",
+   "name": "diazepam",
+   "synonyms": [
+    "diazepam",
+    "Valium"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_haloperidol",
+   "category": "藥物",
+   "name": "haloperidol",
+   "synonyms": [
+    "haloperidol",
+    "Haldol"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_propofol",
+   "category": "藥物",
+   "name": "propofol",
+   "synonyms": [
+    "propofol",
+    "Diprivan",
+    "Fresofol"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_etomidate",
+   "category": "藥物",
+   "name": "etomidate",
+   "synonyms": [
+    "etomidate"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_ketamine",
+   "category": "藥物",
+   "name": "ketamine",
+   "synonyms": [
+    "ketamine"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_succinylcholine",
+   "category": "藥物",
+   "name": "succinylcholine",
+   "synonyms": [
+    "succinylcholine",
+    "succi",
+    "Sch"
+   ],
+   "ambiguous": [],
+   "note": "高血鉀病人禁用",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_rocuronium",
+   "category": "藥物",
+   "name": "rocuronium",
+   "synonyms": [
+    "rocuronium",
+    "Esmeron",
+    "roc"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_levetiracetam",
+   "category": "藥物",
+   "name": "levetiracetam",
+   "synonyms": [
+    "levetiracetam",
+    "Keppra"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_phenytoin",
+   "category": "藥物",
+   "name": "phenytoin",
+   "synonyms": [
+    "phenytoin",
+    "Dilantin"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_valproate",
+   "category": "藥物",
+   "name": "valproate",
+   "synonyms": [
+    "valproate",
+    "valproic acid",
+    "Depakine"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_mannitol",
+   "category": "藥物",
+   "name": "mannitol",
+   "synonyms": [
+    "mannitol"
+   ],
+   "ambiguous": [],
+   "note": "cryptococcal meningitis 不用 mannitol 降顱壓",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_acetazolamide",
+   "category": "藥物",
+   "name": "acetazolamide",
+   "synonyms": [
+    "acetazolamide",
+    "Diamox"
+   ],
+   "ambiguous": [],
+   "note": "cryptococcal meningitis 不用",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_naloxone",
+   "category": "藥物",
+   "name": "naloxone",
+   "synonyms": [
+    "naloxone",
+    "Narcan"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_flumazenil",
+   "category": "藥物",
+   "name": "flumazenil",
+   "synonyms": [
+    "flumazenil",
+    "Anexate"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_thiamine",
+   "category": "藥物",
+   "name": "thiamine",
+   "synonyms": [
+    "thiamine",
+    "vitamin B1",
+    "vit B1",
+    "B1"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_activated_charcoal",
+   "category": "藥物",
+   "name": "activated charcoal",
+   "synonyms": [
+    "activated charcoal",
+    "charcoal",
+    "活性碳"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "fluid_normal_saline",
+   "category": "輸液",
+   "name": "normal saline",
+   "synonyms": [
+    "normal saline",
+    "NS",
+    "N/S",
+    "0.9% NaCl",
+    "0.9% saline",
+    "saline",
+    "生理食鹽水"
+   ],
+   "ambiguous": [
+    "NS → consult neurosurgery"
+   ],
+   "note": "NS 也可能是會診神經外科，看動詞",
+   "spoken": "N/S",
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "fluid_lactated_ringers",
+   "category": "輸液",
+   "name": "lactated Ringer's",
+   "synonyms": [
+    "lactated Ringer's",
+    "lactated Ringer",
+    "LR",
+    "L/R",
+    "Ringer",
+    "林格氏液"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "fluid_plasmalyte",
+   "category": "輸液",
+   "name": "Plasma-Lyte",
+   "synonyms": [
+    "Plasma-Lyte",
+    "balanced crystalloid"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "fluid_crystalloid_generic",
+   "category": "輸液",
+   "name": "crystalloid（未指定）",
+   "synonyms": [
+    "crystalloid",
+    "IV fluid",
+    "fluid challenge",
+    "fluid bolus",
+    "輸液",
+    "打水",
+    "補水"
+   ],
+   "ambiguous": [],
+   "note": "沒指定種類，可依病例預設 NS 或反問；肺水腫病例給輸液是錯誤處置",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "fluid_d5w",
+   "category": "輸液",
+   "name": "D5W",
+   "synonyms": [
+    "D5W",
+    "5% G/W",
+    "G/W 5%",
+    "5% dextrose"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "fluid_d10w",
+   "category": "輸液",
+   "name": "D10W",
+   "synonyms": [
+    "D10W",
+    "10% G/W",
+    "G/W 10%",
+    "10% dextrose"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "fluid_hypertonic_saline",
+   "category": "輸液",
+   "name": "3% saline",
+   "synonyms": [
+    "3% saline",
+    "3% NaCl",
+    "hypertonic saline",
+    "高張食鹽水"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "fluid_albumin",
+   "category": "輸液",
+   "name": "albumin infusion",
+   "synonyms": [
+    "albumin infusion",
+    "20% albumin",
+    "albumin 20%",
+    "5% albumin",
+    "Alb",
+    "albumin",
+    "補白蛋白",
+    "打白蛋白"
+   ],
+   "ambiguous": [
+    "Alb → albumin (serum)\nalbumin → albumin (serum)"
+   ],
+   "note": "Alb 也可能是驗白蛋白，看動詞",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "blood_prbc",
+   "category": "輸血",
+   "name": "packed RBC",
+   "synonyms": [
+    "pRBC",
+    "packed RBC",
+    "RBC",
+    "LPR",
+    "紅血球",
+    "輸血",
+    "備紅血球"
+   ],
+   "ambiguous": [],
+   "note": "輸血泛稱預設對應 pRBC，可反問",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "blood_ffp",
+   "category": "輸血",
+   "name": "fresh frozen plasma",
+   "synonyms": [
+    "FFP",
+    "fresh frozen plasma",
+    "plasma",
+    "新鮮冷凍血漿",
+    "血漿"
+   ],
+   "ambiguous": [],
+   "note": "肝硬化不用 FFP 矯正 INR",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "blood_platelet",
+   "category": "輸血",
+   "name": "platelet transfusion",
+   "synonyms": [
+    "platelet transfusion",
+    "PLT",
+    "platelet",
+    "血小板",
+    "輸血小板",
+    "apheresis platelet"
+   ],
+   "ambiguous": [
+    "PLT → platelet count\nplatelet → platelet count\n血小板 → platelet count"
+   ],
+   "note": "PLT 也可能是驗血小板，看動詞",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "blood_cryo",
+   "category": "輸血",
+   "name": "cryoprecipitate",
+   "synonyms": [
+    "cryoprecipitate",
+    "cryo",
+    "冷凍沉澱品"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "blood_mtp",
+   "category": "輸血",
+   "name": "massive transfusion protocol",
+   "synonyms": [
+    "massive transfusion protocol",
+    "massive transfusion",
+    "MTP",
+    "大量輸血"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_cbc",
+   "category": "檢驗",
+   "name": "CBC with DC",
+   "synonyms": [
+    "CBC",
+    "CBC/DC",
+    "CBC with DC",
+    "CBC + DC",
+    "complete blood count",
+    "血球",
+    "血液常規",
+    "DC"
+   ],
+   "ambiguous": [
+    "DC → defibrillation"
+   ],
+   "note": "DC 也可能是 DC shock，看動詞",
+   "spoken": "CBC",
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_hb",
+   "category": "檢驗",
+   "name": "hemoglobin",
+   "synonyms": [
+    "Hb",
+    "Hgb",
+    "hemoglobin",
+    "血色素",
+    "Hct",
+    "hematocrit"
+   ],
+   "ambiguous": [],
+   "note": "通常回傳 CBC 的一部分",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_plt",
+   "category": "檢驗",
+   "name": "platelet count",
+   "synonyms": [
+    "platelet count",
+    "Plt",
+    "platelet",
+    "血小板"
+   ],
+   "ambiguous": [
+    "Plt → platelet transfusion\nplatelet → platelet transfusion\n血小板 → platelet transfusion"
+   ],
+   "note": "PLT 也可能是輸血小板，看動詞",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_bun",
+   "category": "檢驗",
+   "name": "BUN",
+   "synonyms": [
+    "BUN",
+    "尿素氮"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_cr",
+   "category": "檢驗",
+   "name": "creatinine",
+   "synonyms": [
+    "Cr",
+    "creatinine",
+    "Crea",
+    "肌酸酐",
+    "腎功能"
+   ],
+   "ambiguous": [],
+   "note": "腎功能泛稱回傳 BUN/Cr",
+   "spoken": "Cr",
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_electrolytes",
+   "category": "檢驗",
+   "name": "electrolytes (Na/K/Cl)",
+   "synonyms": [
+    "electrolytes",
+    "electrolyte",
+    "lytes",
+    "電解質",
+    "Na/K",
+    "Na/K/Cl"
+   ],
+   "ambiguous": [],
+   "note": "回傳 Na、K、Cl",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_na",
+   "category": "檢驗",
+   "name": "sodium",
+   "synonyms": [
+    "Na",
+    "sodium",
+    "鈉",
+    "血鈉"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": "Na",
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_k",
+   "category": "檢驗",
+   "name": "potassium",
+   "synonyms": [
+    "K",
+    "potassium",
+    "鉀",
+    "血鉀",
+    "重抽 K",
+    "repeat K"
+   ],
+   "ambiguous": [
+    "K → potassium chloride"
+   ],
+   "note": "K 也可能是補 KCl，看動詞",
+   "spoken": "K",
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_cl",
+   "category": "檢驗",
+   "name": "chloride",
+   "synonyms": [
+    "Cl",
+    "chloride",
+    "氯"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": "Cl",
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_ca",
+   "category": "檢驗",
+   "name": "calcium",
+   "synonyms": [
+    "Ca",
+    "calcium",
+    "鈣",
+    "血鈣"
+   ],
+   "ambiguous": [
+    "Ca → calcium gluconate"
+   ],
+   "note": "Ca 也可能是給 calcium gluconate，看動詞",
+   "spoken": "Ca",
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_ica",
+   "category": "檢驗",
+   "name": "ionized calcium",
+   "synonyms": [
+    "ionized calcium",
+    "ionized Ca",
+    "iCa",
+    "free Ca",
+    "游離鈣"
+   ],
+   "ambiguous": [],
+   "note": "大量輸血時追蹤",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_mg",
+   "category": "檢驗",
+   "name": "magnesium",
+   "synonyms": [
+    "Mg",
+    "magnesium",
+    "鎂",
+    "血鎂"
+   ],
+   "ambiguous": [
+    "Mg → magnesium sulfate"
+   ],
+   "note": "Mg 也可能是給 MgSO4，看動詞",
+   "spoken": "Mg",
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_p",
+   "category": "檢驗",
+   "name": "phosphate",
+   "synonyms": [
+    "P",
+    "phosphate",
+    "phosphorus",
+    "磷",
+    "血磷",
+    "Pi"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": "P",
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_glucose",
+   "category": "檢驗",
+   "name": "serum glucose",
+   "synonyms": [
+    "serum glucose",
+    "glucose",
+    "血糖",
+    "sugar",
+    "AC sugar"
+   ],
+   "ambiguous": [
+    "血糖 → fingerstick glucose (DTX)"
+   ],
+   "note": "床邊快速血糖請見 DTX",
+   "spoken": "血糖",
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_dtx",
+   "category": "檢驗",
+   "name": "fingerstick glucose (DTX)",
+   "synonyms": [
+    "DTX",
+    "fingerstick",
+    "finger sugar",
+    "one touch",
+    "手指血糖",
+    "快速血糖",
+    "血糖",
+    "BS",
+    "指尖血糖"
+   ],
+   "ambiguous": [
+    "血糖 → serum glucose"
+   ],
+   "note": "BS 也可能是 breath sound 或 bowel sound",
+   "spoken": "指尖血糖",
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_lactate",
+   "category": "檢驗",
+   "name": "lactate",
+   "synonyms": [
+    "lactate",
+    "lactic acid",
+    "乳酸"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_abg",
+   "category": "檢驗",
+   "name": "ABG",
+   "synonyms": [
+    "ABG",
+    "arterial blood gas",
+    "動脈血液氣體",
+    "動脈血",
+    "blood gas",
+    "血液氣體"
+   ],
+   "ambiguous": [
+    "blood gas → VBG\n血液氣體 → VBG"
+   ],
+   "note": "blood gas 沒寫動脈或靜脈時要反問",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_vbg",
+   "category": "檢驗",
+   "name": "VBG",
+   "synonyms": [
+    "VBG",
+    "venous blood gas",
+    "靜脈血液氣體",
+    "blood gas",
+    "血液氣體"
+   ],
+   "ambiguous": [
+    "blood gas → ABG\n血液氣體 → ABG"
+   ],
+   "note": "blood gas 沒寫動脈或靜脈時要反問",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_troponin",
+   "category": "檢驗",
+   "name": "troponin",
+   "synonyms": [
+    "troponin",
+    "troponin-I",
+    "TnI",
+    "Trop-I",
+    "hs-TnI",
+    "TnT",
+    "hs-TnT",
+    "心肌酵素",
+    "cardiac enzyme"
+   ],
+   "ambiguous": [],
+   "note": "心肌酵素泛稱回傳 troponin（可加 CK-MB）",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_ck",
+   "category": "檢驗",
+   "name": "CK",
+   "synonyms": [
+    "CK",
+    "CPK",
+    "creatine kinase"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_ckmb",
+   "category": "檢驗",
+   "name": "CK-MB",
+   "synonyms": [
+    "CK-MB"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_bnp",
+   "category": "檢驗",
+   "name": "BNP / NT-proBNP",
+   "synonyms": [
+    "BNP",
+    "NT-proBNP",
+    "proBNP"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_crp",
+   "category": "檢驗",
+   "name": "CRP",
+   "synonyms": [
+    "CRP",
+    "C-reactive protein"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_pct",
+   "category": "檢驗",
+   "name": "procalcitonin",
+   "synonyms": [
+    "procalcitonin",
+    "PCT"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_esr",
+   "category": "檢驗",
+   "name": "ESR",
+   "synonyms": [
+    "ESR",
+    "血沉"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_liver_panel",
+   "category": "檢驗",
+   "name": "liver function panel",
+   "synonyms": [
+    "liver function",
+    "LFT",
+    "肝功能"
+   ],
+   "ambiguous": [],
+   "note": "回傳 AST、ALT、bilirubin、albumin、ALP",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_ast",
+   "category": "檢驗",
+   "name": "AST",
+   "synonyms": [
+    "AST",
+    "GOT",
+    "SGOT"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_alt",
+   "category": "檢驗",
+   "name": "ALT",
+   "synonyms": [
+    "ALT",
+    "GPT",
+    "SGPT"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_bilirubin",
+   "category": "檢驗",
+   "name": "bilirubin (total/direct)",
+   "synonyms": [
+    "bilirubin",
+    "T-bil",
+    "D-bil",
+    "T/D bil",
+    "bil",
+    "膽紅素"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_albumin",
+   "category": "檢驗",
+   "name": "albumin (serum)",
+   "synonyms": [
+    "serum albumin",
+    "Alb",
+    "albumin",
+    "白蛋白"
+   ],
+   "ambiguous": [
+    "Alb → albumin infusion\nalbumin → albumin infusion"
+   ],
+   "note": "Alb 也可能是輸白蛋白，看動詞",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_alp",
+   "category": "檢驗",
+   "name": "ALP",
+   "synonyms": [
+    "ALP",
+    "alkaline phosphatase",
+    "Alk-P"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_ggt",
+   "category": "檢驗",
+   "name": "GGT",
+   "synonyms": [
+    "GGT",
+    "rGT",
+    "γ-GT"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_amylase",
+   "category": "檢驗",
+   "name": "amylase",
+   "synonyms": [
+    "amylase"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_lipase",
+   "category": "檢驗",
+   "name": "lipase",
+   "synonyms": [
+    "lipase"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_ammonia",
+   "category": "檢驗",
+   "name": "ammonia",
+   "synonyms": [
+    "ammonia",
+    "NH3",
+    "血氨"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_pt_inr",
+   "category": "檢驗",
+   "name": "PT/INR",
+   "synonyms": [
+    "PT/INR",
+    "PT",
+    "INR",
+    "prothrombin time"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_aptt",
+   "category": "檢驗",
+   "name": "aPTT",
+   "synonyms": [
+    "aPTT",
+    "PTT"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_coag_panel",
+   "category": "檢驗",
+   "name": "coagulation panel",
+   "synonyms": [
+    "凝血功能",
+    "coagulation profile",
+    "coag",
+    "coag panel"
+   ],
+   "ambiguous": [],
+   "note": "回傳 PT/INR、aPTT、fibrinogen",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_fibrinogen",
+   "category": "檢驗",
+   "name": "fibrinogen",
+   "synonyms": [
+    "fibrinogen",
+    "Fbg"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_d_dimer",
+   "category": "檢驗",
+   "name": "D-dimer",
+   "synonyms": [
+    "D-dimer"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_type_cross",
+   "category": "檢驗",
+   "name": "type and crossmatch",
+   "synonyms": [
+    "type and crossmatch",
+    "type and cross",
+    "crossmatch",
+    "T&C",
+    "type and screen",
+    "T&S",
+    "備血",
+    "驗血型",
+    "blood type"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_osmolality",
+   "category": "檢驗",
+   "name": "serum osmolality",
+   "synonyms": [
+    "serum osmolality",
+    "osmolality",
+    "serum osm",
+    "Osm",
+    "滲透壓"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_ketone",
+   "category": "檢驗",
+   "name": "serum ketone",
+   "synonyms": [
+    "ketone",
+    "serum ketone",
+    "β-hydroxybutyrate",
+    "beta-hydroxybutyrate",
+    "BHB",
+    "酮體"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_uric_acid",
+   "category": "檢驗",
+   "name": "uric acid",
+   "synonyms": [
+    "uric acid",
+    "UA level",
+    "尿酸"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_ldh",
+   "category": "檢驗",
+   "name": "LDH",
+   "synonyms": [
+    "LDH"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_tsh",
+   "category": "檢驗",
+   "name": "TSH / free T4",
+   "synonyms": [
+    "TSH",
+    "free T4",
+    "fT4",
+    "thyroid function",
+    "甲狀腺功能"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_cortisol",
+   "category": "檢驗",
+   "name": "cortisol",
+   "synonyms": [
+    "cortisol"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_tryptase",
+   "category": "檢驗",
+   "name": "serum tryptase",
+   "synonyms": [
+    "tryptase",
+    "serum tryptase"
+   ],
+   "ambiguous": [],
+   "note": "anaphylaxis 發作後 1–2 小時內抽",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_hiv",
+   "category": "檢驗",
+   "name": "HIV Ag/Ab",
+   "synonyms": [
+    "HIV",
+    "HIV Ag/Ab",
+    "HIV combo",
+    "anti-HIV"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_cd4",
+   "category": "檢驗",
+   "name": "CD4 count",
+   "synonyms": [
+    "CD4",
+    "CD4 count"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_viral_load",
+   "category": "檢驗",
+   "name": "HIV viral load",
+   "synonyms": [
+    "viral load",
+    "HIV RNA",
+    "HIV viral load"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_serum_crag",
+   "category": "檢驗",
+   "name": "serum cryptococcal antigen",
+   "synonyms": [
+    "serum CrAg",
+    "serum cryptococcal antigen",
+    "CrAg",
+    "cryptococcal antigen"
+   ],
+   "ambiguous": [
+    "CrAg → CSF cryptococcal antigen\ncryptococcal antigen → CSF cryptococcal antigen"
+   ],
+   "note": "CrAg 沒寫檢體時要反問 serum 還是 CSF",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_digoxin_level",
+   "category": "檢驗",
+   "name": "digoxin level",
+   "synonyms": [
+    "digoxin level",
+    "digoxin concentration"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": "digoxin 濃度",
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_vanco_trough",
+   "category": "檢驗",
+   "name": "vancomycin trough",
+   "synonyms": [
+    "vancomycin trough",
+    "vanco trough",
+    "vanco level"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_ethanol",
+   "category": "檢驗",
+   "name": "ethanol level",
+   "synonyms": [
+    "ethanol level",
+    "alcohol level",
+    "EtOH level",
+    "酒精濃度"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_tox_screen",
+   "category": "檢驗",
+   "name": "toxicology screen",
+   "synonyms": [
+    "toxicology screen",
+    "tox screen",
+    "drug screen",
+    "毒物篩檢"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_blood_culture",
+   "category": "檢驗",
+   "name": "blood culture",
+   "synonyms": [
+    "blood culture",
+    "B/C",
+    "H/C",
+    "hemoculture",
+    "血液培養",
+    "血培養"
+   ],
+   "ambiguous": [],
+   "note": "要在第一劑抗生素前送",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_fungal_blood_culture",
+   "category": "檢驗",
+   "name": "fungal blood culture",
+   "synonyms": [
+    "fungal blood culture",
+    "fungal culture blood",
+    "黴菌血液培養"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_urine_culture",
+   "category": "檢驗",
+   "name": "urine culture",
+   "synonyms": [
+    "urine culture",
+    "U/C",
+    "尿液培養",
+    "尿培養"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_sputum_culture",
+   "category": "檢驗",
+   "name": "sputum culture",
+   "synonyms": [
+    "sputum culture",
+    "痰培養",
+    "sputum Gram stain"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_ua",
+   "category": "檢驗",
+   "name": "urinalysis",
+   "synonyms": [
+    "urinalysis",
+    "UA",
+    "U/A",
+    "urine routine",
+    "尿液常規",
+    "尿檢",
+    "驗尿"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_urine_lytes",
+   "category": "檢驗",
+   "name": "urine electrolytes / FENa",
+   "synonyms": [
+    "urine Na",
+    "urine electrolytes",
+    "FENa",
+    "urine Cr",
+    "urine osm"
+   ],
+   "ambiguous": [],
+   "note": "用過利尿劑後 FENa 會失準",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_stool_ob",
+   "category": "檢驗",
+   "name": "stool occult blood",
+   "synonyms": [
+    "stool OB",
+    "stool occult blood",
+    "occult blood",
+    "OB",
+    "糞便潛血"
+   ],
+   "ambiguous": [
+    "OB → consult obstetrics and gynecology"
+   ],
+   "note": "OB 也可能是會診婦產科，看動詞",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_csf_routine",
+   "category": "檢驗",
+   "name": "CSF routine (cell count, protein, glucose)",
+   "synonyms": [
+    "CSF routine",
+    "CSF cell count",
+    "CSF analysis",
+    "CSF protein",
+    "CSF glucose",
+    "腦脊髓液常規",
+    "CSF"
+   ],
+   "ambiguous": [],
+   "note": "要同時抽 serum glucose 算比值",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_csf_gram_culture",
+   "category": "檢驗",
+   "name": "CSF Gram stain and culture",
+   "synonyms": [
+    "CSF Gram stain",
+    "CSF culture",
+    "CSF bacterial culture"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_csf_india_ink",
+   "category": "檢驗",
+   "name": "CSF India ink",
+   "synonyms": [
+    "India ink",
+    "CSF India ink",
+    "墨汁染色"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_csf_crag",
+   "category": "檢驗",
+   "name": "CSF cryptococcal antigen",
+   "synonyms": [
+    "CSF CrAg",
+    "CSF cryptococcal antigen",
+    "CrAg",
+    "cryptococcal antigen"
+   ],
+   "ambiguous": [
+    "CrAg → serum cryptococcal antigen\ncryptococcal antigen → serum cryptococcal antigen"
+   ],
+   "note": "CrAg 沒寫檢體時要反問 serum 還是 CSF",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_csf_fungal_culture",
+   "category": "檢驗",
+   "name": "CSF fungal culture",
+   "synonyms": [
+    "CSF fungal culture",
+    "fungal culture"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_csf_hsv_pcr",
+   "category": "檢驗",
+   "name": "CSF HSV PCR",
+   "synonyms": [
+    "HSV PCR",
+    "CSF HSV PCR",
+    "HSV"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_csf_tb",
+   "category": "檢驗",
+   "name": "CSF TB studies",
+   "synonyms": [
+    "CSF TB PCR",
+    "CSF acid-fast stain",
+    "TB PCR",
+    "AFS",
+    "acid-fast stain",
+    "抗酸染色"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_pleural_fluid",
+   "category": "檢驗",
+   "name": "pleural fluid analysis",
+   "synonyms": [
+    "pleural fluid analysis",
+    "pleural fluid",
+    "胸水檢查",
+    "胸水分析"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "lab_ascites_fluid",
+   "category": "檢驗",
+   "name": "ascites fluid analysis",
+   "synonyms": [
+    "ascites analysis",
+    "ascites fluid",
+    "ascites cell count",
+    "腹水檢查",
+    "腹水分析"
+   ],
+   "ambiguous": [],
+   "note": "肝硬化腹水排除 SBP",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "img_ekg",
+   "category": "影像與檢查",
+   "name": "12-lead EKG",
+   "synonyms": [
+    "12-lead EKG",
+    "12-lead ECG",
+    "12 lead",
+    "EKG",
+    "ECG",
+    "心電圖",
+    "12 導程",
+    "on EKG",
+    "看 EKG"
+   ],
+   "ambiguous": [
+    "on EKG → cardiac monitor\n看 EKG → cardiac monitor"
+   ],
+   "note": "與心電監視器（monitor）不同",
+   "spoken": "EKG",
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "img_cxr",
+   "category": "影像與檢查",
+   "name": "chest X-ray",
+   "synonyms": [
+    "CXR",
+    "chest X-ray",
+    "chest film",
+    "chest PA",
+    "portable CXR",
+    "CXR AP",
+    "胸部X光",
+    "胸片",
+    "X光"
+   ],
+   "ambiguous": [
+    "X光 → KUB"
+   ],
+   "note": "X光沒寫部位時預設 CXR，可反問",
+   "spoken": "CXR",
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "img_kub",
+   "category": "影像與檢查",
+   "name": "KUB",
+   "synonyms": [
+    "KUB",
+    "abdominal X-ray",
+    "abdomen X-ray",
+    "腹部X光",
+    "X光"
+   ],
+   "ambiguous": [
+    "X光 → chest X-ray"
+   ],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "img_brain_ct",
+   "category": "影像與檢查",
+   "name": "brain CT (non-contrast)",
+   "synonyms": [
+    "brain CT",
+    "head CT",
+    "CT brain",
+    "CT head",
+    "brain CT w/o",
+    "non-contrast brain CT",
+    "NCCT",
+    "腦部電腦斷層",
+    "腦部 CT",
+    "CT",
+    "電腦斷層"
+   ],
+   "ambiguous": [
+    "CT → chest CT、abdomen CT\n電腦斷層 → chest CT、abdomen CT"
+   ],
+   "note": "CT 沒寫部位時要反問",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "img_chest_ct",
+   "category": "影像與檢查",
+   "name": "chest CT",
+   "synonyms": [
+    "chest CT",
+    "CT chest",
+    "胸部電腦斷層",
+    "胸部 CT",
+    "CT",
+    "電腦斷層"
+   ],
+   "ambiguous": [
+    "CT → brain CT (non-contrast)、abdomen CT\n電腦斷層 → brain CT (non-contrast)、abdomen CT"
+   ],
+   "note": "CT 沒寫部位時要反問",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "img_ctpa",
+   "category": "影像與檢查",
+   "name": "CT pulmonary angiography",
+   "synonyms": [
+    "CTPA",
+    "CT pulmonary angiography",
+    "CT angiography chest",
+    "PE protocol CT",
+    "肺動脈 CT",
+    "肺動脈血管攝影"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "img_abd_ct",
+   "category": "影像與檢查",
+   "name": "abdomen CT",
+   "synonyms": [
+    "abdomen CT",
+    "abd CT",
+    "abdominal CT",
+    "CT abdomen",
+    "腹部電腦斷層",
+    "腹部 CT",
+    "CT",
+    "電腦斷層"
+   ],
+   "ambiguous": [
+    "CT → brain CT (non-contrast)、chest CT\n電腦斷層 → brain CT (non-contrast)、chest CT"
+   ],
+   "note": "CT 沒寫部位時要反問",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "img_echo",
+   "category": "影像與檢查",
+   "name": "echocardiography",
+   "synonyms": [
+    "echocardiography",
+    "cardiac echo",
+    "heart echo",
+    "echo",
+    "TTE",
+    "UCG",
+    "心臟超音波",
+    "心超",
+    "超音波"
+   ],
+   "ambiguous": [
+    "超音波 → POCUS、bladder scan、abdominal sonography"
+   ],
+   "note": "超音波沒寫部位時要反問",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "img_pocus",
+   "category": "影像與檢查",
+   "name": "POCUS",
+   "synonyms": [
+    "POCUS",
+    "bedside echo",
+    "bedside sono",
+    "point-of-care ultrasound",
+    "床邊超音波",
+    "RUSH",
+    "FAST",
+    "超音波",
+    "床邊心臟超音波"
+   ],
+   "ambiguous": [
+    "超音波 → echocardiography、bladder scan、abdominal sonography"
+   ],
+   "note": "心跳停止時看 tamponade、RV dilatation",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "img_bladder_scan",
+   "category": "影像與檢查",
+   "name": "bladder scan",
+   "synonyms": [
+    "bladder scan",
+    "bladder sono",
+    "膀胱掃描",
+    "膀胱超音波",
+    "超音波"
+   ],
+   "ambiguous": [
+    "超音波 → echocardiography、POCUS、abdominal sonography"
+   ],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "img_abd_sono",
+   "category": "影像與檢查",
+   "name": "abdominal sonography",
+   "synonyms": [
+    "abdominal sono",
+    "abd sono",
+    "abd echo",
+    "abdominal ultrasound",
+    "腹部超音波",
+    "sono",
+    "超音波"
+   ],
+   "ambiguous": [
+    "超音波 → echocardiography、POCUS、bladder scan"
+   ],
+   "note": "超音波沒寫部位時要反問",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "img_renal_sono",
+   "category": "影像與檢查",
+   "name": "renal sonography",
+   "synonyms": [
+    "renal sono",
+    "renal echo",
+    "kidney sono",
+    "腎臟超音波"
+   ],
+   "ambiguous": [],
+   "note": "看 hydronephrosis",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "img_dvt_sono",
+   "category": "影像與檢查",
+   "name": "lower extremity venous duplex",
+   "synonyms": [
+    "lower extremity venous duplex",
+    "lower limb venous duplex",
+    "LE venous duplex",
+    "LE venous echo",
+    "DVT sono",
+    "DVT echo",
+    "下肢靜脈超音波",
+    "小腿超音波",
+    "DVT 超音波"
+   ],
+   "ambiguous": [],
+   "note": "評估深部靜脈栓塞（DVT）",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "img_eeg",
+   "category": "影像與檢查",
+   "name": "EEG",
+   "synonyms": [
+    "EEG",
+    "腦波"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "img_brain_mri",
+   "category": "影像與檢查",
+   "name": "brain MRI",
+   "synonyms": [
+    "brain MRI",
+    "MRI",
+    "核磁共振"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "img_egd",
+   "category": "影像與檢查",
+   "name": "EGD",
+   "synonyms": [
+    "EGD",
+    "PES",
+    "panendoscopy",
+    "upper endoscopy",
+    "胃鏡",
+    "上消化道內視鏡",
+    "內視鏡"
+   ],
+   "ambiguous": [
+    "內視鏡 → colonoscopy"
+   ],
+   "note": "內視鏡沒寫上下時要反問；通常要會診 GI",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "img_colonoscopy",
+   "category": "影像與檢查",
+   "name": "colonoscopy",
+   "synonyms": [
+    "colonoscopy",
+    "CFS",
+    "大腸鏡",
+    "內視鏡"
+   ],
+   "ambiguous": [
+    "內視鏡 → EGD"
+   ],
+   "note": "內視鏡沒寫上下時要反問",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_cpr",
+   "category": "處置",
+   "name": "CPR",
+   "synonyms": [
+    "CPR",
+    "chest compression",
+    "壓胸",
+    "心肺復甦",
+    "開始壓",
+    "急救"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_defibrillation",
+   "category": "處置",
+   "name": "defibrillation",
+   "synonyms": [
+    "defibrillation",
+    "defib",
+    "shock",
+    "DC shock",
+    "電擊",
+    "除顫",
+    "DC"
+   ],
+   "ambiguous": [
+    "DC → CBC with DC"
+   ],
+   "note": "只用於 VF/pVT，PEA/asystole 不電擊",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_cardioversion",
+   "category": "處置",
+   "name": "synchronized cardioversion",
+   "synonyms": [
+    "synchronized cardioversion",
+    "cardioversion",
+    "sync shock",
+    "同步電擊",
+    "同步整流"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_pacing",
+   "category": "處置",
+   "name": "transcutaneous pacing",
+   "synonyms": [
+    "transcutaneous pacing",
+    "TCP",
+    "pacing",
+    "體外心律調節"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_code_blue",
+   "category": "處置",
+   "name": "activate code team",
+   "synonyms": [
+    "code blue",
+    "999",
+    "call code",
+    "啟動急救",
+    "急救小組",
+    "rapid response"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_intubation",
+   "category": "處置",
+   "name": "endotracheal intubation",
+   "synonyms": [
+    "endotracheal intubation",
+    "intubation",
+    "intubate",
+    "ETT",
+    "endo",
+    "on endo",
+    "插管",
+    "氣管內管",
+    "RSI"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_sga",
+   "category": "處置",
+   "name": "supraglottic airway",
+   "synonyms": [
+    "supraglottic airway",
+    "LMA",
+    "i-gel",
+    "SGA",
+    "聲門上呼吸道"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_bvm",
+   "category": "處置",
+   "name": "bag-valve-mask ventilation",
+   "synonyms": [
+    "bag-valve-mask",
+    "BVM",
+    "Ambu",
+    "Ambu bag",
+    "bagging",
+    "壓甦醒球",
+    "甦醒球"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_needle_decompression",
+   "category": "處置",
+   "name": "needle decompression",
+   "synonyms": [
+    "needle decompression",
+    "needle thoracostomy",
+    "針刺減壓",
+    "針減壓"
+   ],
+   "ambiguous": [],
+   "note": "張力性氣胸不等影像",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_chest_tube",
+   "category": "處置",
+   "name": "chest tube",
+   "synonyms": [
+    "chest tube",
+    "tube thoracostomy",
+    "胸管",
+    "放胸管",
+    "on chest tube",
+    "pigtail"
+   ],
+   "ambiguous": [],
+   "note": "pigtail 是小口徑引流管，可視為同一項或另外判斷",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_pericardiocentesis",
+   "category": "處置",
+   "name": "pericardiocentesis",
+   "synonyms": [
+    "pericardiocentesis",
+    "心包膜穿刺"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_thoracentesis",
+   "category": "處置",
+   "name": "thoracentesis",
+   "synonyms": [
+    "thoracentesis",
+    "pleural tapping",
+    "肋膜穿刺",
+    "胸水穿刺",
+    "tapping"
+   ],
+   "ambiguous": [
+    "tapping → paracentesis"
+   ],
+   "note": "tapping 沒寫部位時要反問",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_paracentesis",
+   "category": "處置",
+   "name": "paracentesis",
+   "synonyms": [
+    "paracentesis",
+    "abdominal tapping",
+    "腹水穿刺",
+    "抽腹水",
+    "tapping"
+   ],
+   "ambiguous": [
+    "tapping → thoracentesis"
+   ],
+   "note": "tapping 沒寫部位時要反問",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_lp",
+   "category": "處置",
+   "name": "lumbar puncture",
+   "synonyms": [
+    "lumbar puncture",
+    "LP",
+    "spinal tap",
+    "腰椎穿刺",
+    "腰穿"
+   ],
+   "ambiguous": [],
+   "note": "診斷性 LP 要量 opening pressure",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_therapeutic_lp",
+   "category": "處置",
+   "name": "therapeutic lumbar puncture",
+   "synonyms": [
+    "therapeutic LP",
+    "therapeutic lumbar puncture",
+    "治療性腰椎穿刺"
+   ],
+   "ambiguous": [],
+   "note": "引流至 closing pressure < 20 cmH₂O",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_tracheostomy",
+   "category": "處置",
+   "name": "surgical airway",
+   "synonyms": [
+    "cricothyrotomy",
+    "surgical airway",
+    "環甲膜切開"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_peripheral_iv",
+   "category": "處置",
+   "name": "peripheral IV access",
+   "synonyms": [
+    "IV access",
+    "IV line",
+    "on IV",
+    "建立 IV",
+    "打 IV",
+    "large bore IV",
+    "大口徑 IV",
+    "打點滴",
+    "周邊靜脈",
+    "18G"
+   ],
+   "ambiguous": [],
+   "note": "不要把 IV 單獨當同義詞，它也是給藥途徑",
+   "spoken": "IV",
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_io",
+   "category": "處置",
+   "name": "intraosseous access",
+   "synonyms": [
+    "intraosseous",
+    "IO access",
+    "on IO",
+    "建立 IO",
+    "骨針",
+    "骨內注射"
+   ],
+   "ambiguous": [],
+   "note": "不要把 IO 單獨當同義詞，它也是給藥途徑",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_cvc",
+   "category": "處置",
+   "name": "central venous catheter",
+   "synonyms": [
+    "central venous catheter",
+    "central line",
+    "CVC",
+    "CVP",
+    "on CVP",
+    "中心靜脈導管",
+    "double lumen"
+   ],
+   "ambiguous": [],
+   "note": "double lumen 也可能指洗腎導管",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_arterial_line",
+   "category": "處置",
+   "name": "arterial line",
+   "synonyms": [
+    "arterial line",
+    "A-line",
+    "動脈導管"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_foley_insert",
+   "category": "處置",
+   "name": "Foley insertion",
+   "synonyms": [
+    "Foley",
+    "on Foley",
+    "Foley catheter",
+    "導尿管",
+    "尿管",
+    "留置導尿",
+    "放尿管"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_foley_flush",
+   "category": "處置",
+   "name": "Foley flush",
+   "synonyms": [
+    "Foley flush",
+    "flush Foley",
+    "沖尿管",
+    "沖洗導尿管",
+    "irrigation",
+    "bladder irrigation"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_foley_change",
+   "category": "處置",
+   "name": "Foley change",
+   "synonyms": [
+    "change Foley",
+    "Foley change",
+    "re-Foley",
+    "換 Foley",
+    "更換導尿管",
+    "換尿管"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_single_cath",
+   "category": "處置",
+   "name": "single catheterization",
+   "synonyms": [
+    "single catheterization",
+    "single cath",
+    "單導",
+    "單次導尿"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_ng_tube",
+   "category": "處置",
+   "name": "NG tube",
+   "synonyms": [
+    "NG tube",
+    "NGT",
+    "NG",
+    "on NG",
+    "鼻胃管",
+    "放鼻胃管"
+   ],
+   "ambiguous": [],
+   "note": "上消化道出血不常規放",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_sb_tube",
+   "category": "處置",
+   "name": "Sengstaken-Blakemore tube",
+   "synonyms": [
+    "Sengstaken-Blakemore tube",
+    "SB tube",
+    "Minnesota tube",
+    "氣球填塞"
+   ],
+   "ambiguous": [],
+   "note": "最長 24 小時，作為 TIPS 前的過渡",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_emergent_hd",
+   "category": "處置",
+   "name": "emergent hemodialysis",
+   "synonyms": [
+    "emergent hemodialysis",
+    "emergent HD",
+    "urgent HD",
+    "hemodialysis",
+    "HD",
+    "洗腎",
+    "緊急洗腎",
+    "透析",
+    "緊急透析"
+   ],
+   "ambiguous": [],
+   "note": "通常要會診腎臟科",
+   "spoken": "緊急洗腎",
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_crrt",
+   "category": "處置",
+   "name": "CRRT",
+   "synonyms": [
+    "CRRT",
+    "CVVH",
+    "CVVHDF",
+    "連續性透析"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_ttm",
+   "category": "處置",
+   "name": "targeted temperature management",
+   "synonyms": [
+    "targeted temperature management",
+    "TTM",
+    "temperature control",
+    "低溫治療",
+    "體溫控制"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_cardiac_cath",
+   "category": "處置",
+   "name": "emergent coronary angiography",
+   "synonyms": [
+    "coronary angiography",
+    "cardiac cath",
+    "cath",
+    "CAG",
+    "PCI",
+    "primary PCI",
+    "心導管"
+   ],
+   "ambiguous": [],
+   "note": "要先 ROSC 才能送",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_tips",
+   "category": "處置",
+   "name": "TIPS",
+   "synonyms": [
+    "TIPS",
+    "transjugular intrahepatic portosystemic shunt"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_tae",
+   "category": "處置",
+   "name": "transcatheter arterial embolization",
+   "synonyms": [
+    "transcatheter arterial embolization",
+    "TAE",
+    "embolization",
+    "栓塞"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_ecmo",
+   "category": "處置",
+   "name": "ECMO",
+   "synonyms": [
+    "ECMO",
+    "葉克膜",
+    "ECPR"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "resp_oxygen_unspecified",
+   "category": "呼吸與給氧",
+   "name": "oxygen（未指定方式）",
+   "synonyms": [
+    "oxygen",
+    "O2",
+    "給氧",
+    "氧氣",
+    "on O2"
+   ],
+   "ambiguous": [],
+   "note": "沒寫給氧方式與流量時要反問",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "resp_nasal_cannula",
+   "category": "呼吸與給氧",
+   "name": "nasal cannula",
+   "synonyms": [
+    "nasal cannula",
+    "NC",
+    "O2 cannula",
+    "鼻導管"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "resp_simple_mask",
+   "category": "呼吸與給氧",
+   "name": "simple mask",
+   "synonyms": [
+    "simple mask",
+    "simple face mask",
+    "簡單面罩"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "resp_venturi",
+   "category": "呼吸與給氧",
+   "name": "Venturi mask",
+   "synonyms": [
+    "Venturi mask",
+    "venturi",
+    "VM"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "resp_nrm",
+   "category": "呼吸與給氧",
+   "name": "non-rebreathing mask",
+   "synonyms": [
+    "non-rebreathing mask",
+    "non-rebreather mask",
+    "non-rebreather",
+    "NRM",
+    "NRB",
+    "非再呼吸面罩"
+   ],
+   "ambiguous": [],
+   "note": "15 L/min",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "resp_hfnc",
+   "category": "呼吸與給氧",
+   "name": "high-flow nasal cannula",
+   "synonyms": [
+    "high-flow nasal cannula",
+    "HFNC",
+    "Optiflow",
+    "高流量鼻導管"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "resp_bipap",
+   "category": "呼吸與給氧",
+   "name": "BiPAP (NIPPV)",
+   "synonyms": [
+    "BiPAP",
+    "NIPPV",
+    "NIV",
+    "noninvasive ventilation",
+    "非侵襲性正壓呼吸器",
+    "非侵襲性呼吸器"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "resp_cpap",
+   "category": "呼吸與給氧",
+   "name": "CPAP",
+   "synonyms": [
+    "CPAP"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "resp_ventilator",
+   "category": "呼吸與給氧",
+   "name": "mechanical ventilation",
+   "synonyms": [
+    "mechanical ventilation",
+    "ventilator",
+    "on ventilator",
+    "呼吸器",
+    "上呼吸器"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "resp_suction",
+   "category": "呼吸與給氧",
+   "name": "suction",
+   "synonyms": [
+    "suction",
+    "抽痰",
+    "抽吸"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "resp_neb_generic",
+   "category": "呼吸與給氧",
+   "name": "nebulization（未指定藥物）",
+   "synonyms": [
+    "nebulization",
+    "neb",
+    "蒸氣",
+    "吸入治療"
+   ],
+   "ambiguous": [],
+   "note": "沒寫藥物時要反問",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "consult_senior",
+   "category": "會診與通報",
+   "name": "notify senior / attending",
+   "synonyms": [
+    "call 學長",
+    "通知學長",
+    "回報學長",
+    "call R",
+    "call senior",
+    "call VS",
+    "通知主治",
+    "call 主治",
+    "VS"
+   ],
+   "ambiguous": [
+    "VS → vital signs"
+   ],
+   "note": "VS 也可能是 vital signs，看動詞",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "consult_gi",
+   "category": "會診與通報",
+   "name": "consult gastroenterology",
+   "synonyms": [
+    "consult GI",
+    "GI",
+    "腸胃科",
+    "胃腸科",
+    "消化內科",
+    "會診腸胃科"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "consult_nephro",
+   "category": "會診與通報",
+   "name": "consult nephrology",
+   "synonyms": [
+    "consult nephrology",
+    "nephro",
+    "neph",
+    "腎臟科",
+    "會診腎臟科"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": "腎臟科會診",
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "consult_cv",
+   "category": "會診與通報",
+   "name": "consult cardiology",
+   "synonyms": [
+    "consult cardiology",
+    "cardiology",
+    "cardio",
+    "CV",
+    "心臟科",
+    "心臟內科"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "consult_cvs",
+   "category": "會診與通報",
+   "name": "consult cardiovascular surgery",
+   "synonyms": [
+    "cardiovascular surgery",
+    "CVS",
+    "CS",
+    "心臟外科",
+    "心臟血管外科"
+   ],
+   "ambiguous": [
+    "CS → consult thoracic surgery"
+   ],
+   "note": "CS 在不同醫院可能指心臟外科或胸腔外科",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "consult_thoracic",
+   "category": "會診與通報",
+   "name": "consult thoracic surgery",
+   "synonyms": [
+    "thoracic surgery",
+    "chest surgery",
+    "CS",
+    "胸腔外科"
+   ],
+   "ambiguous": [
+    "CS → consult cardiovascular surgery"
+   ],
+   "note": "CS 在不同醫院可能指心臟外科或胸腔外科",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "consult_chest",
+   "category": "會診與通報",
+   "name": "consult pulmonology",
+   "synonyms": [
+    "pulmonology",
+    "chest medicine",
+    "chest",
+    "胸腔內科"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "consult_neuro",
+   "category": "會診與通報",
+   "name": "consult neurology",
+   "synonyms": [
+    "neurology",
+    "neuro",
+    "神經內科"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "consult_ns",
+   "category": "會診與通報",
+   "name": "consult neurosurgery",
+   "synonyms": [
+    "neurosurgery",
+    "NS",
+    "神經外科"
+   ],
+   "ambiguous": [
+    "NS → normal saline"
+   ],
+   "note": "NS 也可能是 normal saline，看動詞",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "consult_id",
+   "category": "會診與通報",
+   "name": "consult infectious disease",
+   "synonyms": [
+    "infectious disease",
+    "ID",
+    "感染科"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "consult_gs",
+   "category": "會診與通報",
+   "name": "consult general surgery",
+   "synonyms": [
+    "general surgery",
+    "GS",
+    "一般外科"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "consult_uro",
+   "category": "會診與通報",
+   "name": "consult urology",
+   "synonyms": [
+    "urology",
+    "uro",
+    "GU",
+    "泌尿科"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "consult_obgyn",
+   "category": "會診與通報",
+   "name": "consult obstetrics and gynecology",
+   "synonyms": [
+    "OBGYN",
+    "OB/GYN",
+    "OB",
+    "婦產科"
+   ],
+   "ambiguous": [
+    "OB → stool occult blood"
+   ],
+   "note": "OB 也可能是糞便潛血，看動詞",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "consult_allergy",
+   "category": "會診與通報",
+   "name": "consult allergy and immunology",
+   "synonyms": [
+    "consult allergy",
+    "allergy consult",
+    "immunology",
+    "過敏免疫科",
+    "過敏科",
+    "免疫風濕科",
+    "會診過敏科"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "consult_anesthesia",
+   "category": "會診與通報",
+   "name": "consult anesthesiology",
+   "synonyms": [
+    "anesthesiology",
+    "anesthesia",
+    "麻醉科"
+   ],
+   "ambiguous": [],
+   "note": "困難氣道",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "consult_ir",
+   "category": "會診與通報",
+   "name": "consult interventional radiology",
+   "synonyms": [
+    "interventional radiology",
+    "IR",
+    "介入性放射科",
+    "放射科"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "consult_icu",
+   "category": "會診與通報",
+   "name": "transfer to ICU",
+   "synonyms": [
+    "transfer ICU",
+    "transfer to ICU",
+    "ICU",
+    "轉 ICU",
+    "轉加護病房",
+    "加護病房"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "consult_family",
+   "category": "會診與通報",
+   "name": "notify family",
+   "synonyms": [
+    "notify family",
+    "通知家屬",
+    "call 家屬",
+    "family meeting",
+    "家屬會議"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "consult_dnr",
+   "category": "會診與通報",
+   "name": "discuss DNR",
+   "synonyms": [
+    "DNR",
+    "DNR discussion",
+    "討論 DNR",
+    "不施行心肺復甦"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "consult_adr",
+   "category": "會診與通報",
+   "name": "report adverse drug reaction",
+   "synonyms": [
+    "ADR report",
+    "ADR",
+    "藥物不良反應通報",
+    "過敏通報"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "nurse_vital_signs",
+   "category": "護理醫囑",
+   "name": "vital signs",
+   "synonyms": [
+    "vital signs",
+    "vital sign",
+    "V/S",
+    "VS",
+    "量生命徵象",
+    "生命徵象",
+    "量血壓",
+    "測血壓",
+    "q15min V/S"
+   ],
+   "ambiguous": [
+    "VS → notify senior / attending"
+   ],
+   "note": "VS 也可能是主治醫師，看動詞",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "nurse_monitor",
+   "category": "護理醫囑",
+   "name": "cardiac monitor",
+   "synonyms": [
+    "cardiac monitor",
+    "EKG monitor",
+    "monitor",
+    "on monitor",
+    "心電監視器",
+    "接 monitor",
+    "接監視器",
+    "on EKG",
+    "看 EKG"
+   ],
+   "ambiguous": [
+    "on EKG → 12-lead EKG\n看 EKG → 12-lead EKG"
+   ],
+   "note": null,
+   "spoken": "monitor",
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "nurse_spo2_monitor",
+   "category": "護理醫囑",
+   "name": "pulse oximetry",
+   "synonyms": [
+    "pulse oximetry",
+    "pulse oximeter",
+    "SpO2 monitor",
+    "血氧機",
+    "血氧監測"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "nurse_io",
+   "category": "護理醫囑",
+   "name": "intake/output record",
+   "synonyms": [
+    "I/O",
+    "intake output",
+    "intake and output",
+    "記 I/O",
+    "輸入輸出",
+    "尿量",
+    "記尿量",
+    "每小時尿量",
+    "hourly urine output"
+   ],
+   "ambiguous": [
+    "尿量 → 問目前尿量（病史 ros.urine_output）"
+   ],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "nurse_npo",
+   "category": "護理醫囑",
+   "name": "NPO",
+   "synonyms": [
+    "NPO",
+    "禁食",
+    "nothing by mouth"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "nurse_leg_raise",
+   "category": "護理醫囑",
+   "name": "supine with legs raised",
+   "synonyms": [
+    "passive leg raise",
+    "leg raise",
+    "Trendelenburg",
+    "平躺抬腿",
+    "抬高下肢",
+    "抬腿",
+    "平躺"
+   ],
+   "ambiguous": [],
+   "note": "anaphylaxis、休克的擺位",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "nurse_fowler",
+   "category": "護理醫囑",
+   "name": "Fowler's position",
+   "synonyms": [
+    "Fowler",
+    "high Fowler",
+    "semi-Fowler",
+    "半坐臥",
+    "坐起",
+    "端坐",
+    "床頭抬高"
+   ],
+   "ambiguous": [],
+   "note": "肺水腫、呼吸困難的擺位",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "nurse_recovery_position",
+   "category": "護理醫囑",
+   "name": "recovery position",
+   "synonyms": [
+    "recovery position",
+    "側躺",
+    "側臥"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "nurse_hold_med",
+   "category": "護理醫囑",
+   "name": "hold / discontinue medication",
+   "synonyms": [
+    "hold",
+    "stop",
+    "D/C",
+    "discontinue",
+    "停藥",
+    "停止輸注",
+    "stop drip",
+    "暫停"
+   ],
+   "ambiguous": [],
+   "note": "要搭配藥名；D/C 也可能是 discharge",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "nurse_change_tubing",
+   "category": "護理醫囑",
+   "name": "change IV tubing",
+   "synonyms": [
+    "change IV tubing",
+    "換管路",
+    "更換輸液管路",
+    "換整條管路"
+   ],
+   "ambiguous": [],
+   "note": "anaphylaxis 停藥時一起做",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "nurse_warming",
+   "category": "護理醫囑",
+   "name": "warming",
+   "synonyms": [
+    "warming",
+    "warming blanket",
+    "保暖",
+    "加溫毯",
+    "fluid warmer",
+    "加溫輸液"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "nurse_seizure_precaution",
+   "category": "護理醫囑",
+   "name": "seizure precaution",
+   "synonyms": [
+    "seizure precaution",
+    "癲癇預防措施",
+    "防跌防撞"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "nurse_aspiration_precaution",
+   "category": "護理醫囑",
+   "name": "aspiration precaution",
+   "synonyms": [
+    "aspiration precaution",
+    "預防吸入"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "nurse_body_weight",
+   "category": "護理醫囑",
+   "name": "body weight",
+   "synonyms": [
+    "body weight",
+    "BW",
+    "量體重",
+    "體重"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "nurse_body_temp",
+   "category": "護理醫囑",
+   "name": "body temperature",
+   "synonyms": [
+    "body temperature",
+    "BT",
+    "量體溫",
+    "體溫"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "nurse_gcs",
+   "category": "護理醫囑",
+   "name": "neuro check",
+   "synonyms": [
+    "neuro check",
+    "追蹤 GCS",
+    "監測 GCS",
+    "follow GCS",
+    "意識評估",
+    "瞳孔",
+    "pupil"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "nurse_allergy_label",
+   "category": "護理醫囑",
+   "name": "allergy label",
+   "synonyms": [
+    "allergy label",
+    "過敏手環",
+    "過敏標註",
+    "標註過敏"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "nurse_bed_rest",
+   "category": "護理醫囑",
+   "name": "bed rest",
+   "synonyms": [
+    "bed rest",
+    "臥床休息",
+    "絕對臥床"
+   ],
+   "ambiguous": [],
+   "note": null,
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  }
+ ]
+}

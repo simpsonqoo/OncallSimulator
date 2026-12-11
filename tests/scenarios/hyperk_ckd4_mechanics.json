@@ -1,0 +1,222 @@
+{
+ "id": "hk_mech_clerk",
+ "title": "引擎機制（Clerk：寫種類、安全反問、否定、條件句、alias（緊急洗腎直接等於會診腎臟科）、往上找答案）",
+ "case": "hyperk_ckd4",
+ "mode": "teaching",
+ "level": "clerk",
+ "seed": 3,
+ "note": "Clerk 沒寫劑量時用病例的 dose.default（台灣常用：calcium 10 mL、RI 8 U、D50W 40 mL）。2026-12-11：一直沒做 EKG 就留在 p1，不再強制進入 p2，所以沒有 p2 的「第一個處置就是穩定心肌」加分（原本 70 分含這 10 分）",
+ "steps": [
+  {
+   "input": "鈣劑",
+   "expect": {
+    "executed": [
+     "med_calcium_gluconate"
+    ],
+    "done_record": {
+     "med_calcium_gluconate": {
+      "from_class": "cls_calcium",
+      "dose_standard": true,
+      "route": "IV",
+      "auto": [
+       "dose",
+       "route"
+      ],
+      "dose": {
+       "value": 10,
+       "unit": "mL"
+      }
+     }
+    },
+    "state": {
+     "flags.membrane_stabilized": true
+    },
+    "say_includes": [
+     "10 mL IV 推完了"
+    ],
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p1_call",
+      "input": "text"
+     }
+    ]
+   }
+  },
+  {
+   "input": "先做 EKG",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p1_call",
+      "correct": true
+     }
+    ]
+   }
+  },
+  {
+   "input": "給降鉀的藥",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "pending": null,
+    "findings_new": []
+   }
+  },
+  {
+   "input": "胰島素和葡萄糖",
+   "expect": {
+    "executed": [
+     "med_regular_insulin",
+     "med_dextrose_50"
+    ],
+    "counted": 2,
+    "say_includes": [
+     "8 U IV",
+     "40 mL IV"
+    ]
+   }
+  },
+  {
+   "input": "補鉀",
+   "expect": {
+    "executed": [],
+    "pending": {
+     "asking": "confirm",
+     "id": "med_kcl",
+     "kind": "confirm_required"
+    },
+    "say_includes": [
+     "你確定要補鉀嗎"
+    ]
+   }
+  },
+  {
+   "input": "不要",
+   "expect": {
+    "executed": [],
+    "pending": null,
+    "say_includes": [
+     "KCl 先"
+    ]
+   }
+  },
+  {
+   "input": "Kalimate 先不要",
+   "expect": {
+    "executed": [],
+    "counted": 0
+   }
+  },
+  {
+   "input": "如果 K 超過 7 再給 Kalimate",
+   "expect": {
+    "executed": [],
+    "counted": 0
+   }
+  },
+  {
+   "input": "asdfgh",
+   "expect": {
+    "executed": [],
+    "counted": 0
+   }
+  },
+  {
+   "input": "緊急洗腎",
+   "expect": {
+    "executed": [
+     "consult_nephro"
+    ],
+    "state": {
+     "flags.removal_started": true
+    },
+    "done_record": {
+     "proc_emergent_hd": {
+      "alias_of": "consult_nephro"
+     }
+    }
+   }
+  },
+  {
+   "input": "CBC",
+   "expect": {
+    "executed": [
+     "lab_cbc"
+    ]
+   }
+  },
+  {
+   "input": "每次心悸持續多久",
+   "expect": {
+    "answered": [
+     {
+      "kind": "history",
+      "id": "ros.palpitation",
+      "detail": true,
+      "answered_by": "hpi.palpitation"
+     }
+    ]
+   }
+  },
+  {
+   "input": "家族史",
+   "expect": {
+    "answered": [
+     {
+      "kind": "history",
+      "id": "family",
+      "answered_by": "family"
+     }
+    ],
+    "events_include": [
+     {
+      "type": "lab",
+      "id": "lab_cbc",
+      "value": {
+       "WBC": 9.4,
+       "Hb": 9.8,
+       "Plt": 186
+      }
+     }
+    ]
+   }
+  },
+  {
+   "input": "再說一次",
+   "expect": {
+    "counted": 0,
+    "say_includes": [
+     "CBC 報告出來了"
+    ]
+   }
+  }
+ ],
+ "expect_final": {
+  "done_includes": [
+   "proc_emergent_hd",
+   "consult_nephro"
+  ],
+  "done_excludes": [
+   "med_kcl",
+   "med_cps"
+  ],
+  "state": {
+   "$.n_actions": 7
+  },
+  "result": "待加強",
+  "score": 60,
+  "max": 110,
+  "percent": 55,
+  "findings_exact": [
+   "step:s_ekg:major",
+   "step:s_monitor:major",
+   "step:s_recheck_k:minor",
+   "follow_up:f_dtx:minor",
+   "order:o_ekg_before_ca:note"
+  ]
+ }
+}

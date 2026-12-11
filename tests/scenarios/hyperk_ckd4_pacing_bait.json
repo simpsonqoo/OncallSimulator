@@ -1,0 +1,80 @@
+{
+ "id": "hk_pace_bait",
+ "title": "中了 Kalimate 的誘答（PGY）",
+ "case": "hyperk_ckd4",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 24,
+ "note": "這一步只檢查誘答會真的開出 Kalimate、算延誤；順序錯誤（o_ca_before_cps）的扣分在評分那一步",
+ "steps": [
+  {
+   "input": "EKG、monitor、抽 K",
+   "expect": {
+    "pending": {
+     "asking": "confirm",
+     "id": "med_cps",
+     "kind": "offer"
+    }
+   }
+  },
+  {
+   "input": "好",
+   "expect": {
+    "executed": [],
+    "pending": {
+     "asking": "dose",
+     "id": "med_cps"
+    },
+    "say_includes": [
+     "Kalimate 要給幾包？"
+    ]
+   }
+  },
+  {
+   "input": "1 包",
+   "expect": {
+    "executed": [
+     "med_cps"
+    ],
+    "delays_applied": [
+     {
+      "id": "med_cps",
+      "relevance": "relevant",
+      "cost": 1
+     }
+    ],
+    "state": {
+     "$.budget": 1
+    }
+   }
+  },
+  {
+   "input": "Ca glu 30 mL",
+   "expect": {
+    "executed": [
+     "med_calcium_gluconate"
+    ],
+    "state": {
+     "$.phase": "p3_stabilized"
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "未通過",
+  "score": 32,
+  "max": 120,
+  "percent": 25,
+  "findings_exact": [
+   "step:s_bridge:critical",
+   "step:s_dialysis:critical",
+   "order:o_ca_before_cps:major",
+   "step:s_insulin:major",
+   "step:s_hold_losartan:major",
+   "step:s_hold_nsaid:major",
+   "step:s_ask_k_meds:minor",
+   "step:s_ask_renal:minor",
+   "prohibited:x_cps_only:note"
+  ]
+ }
+}

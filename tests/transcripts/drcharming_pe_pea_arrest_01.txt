@@ -1,0 +1,126 @@
+# 來源：使用者在 drcharming.net 的互動紀錄，2026-12-11 貼到 Claude Code 對話中
+# 病例：暈厥後倒下、PEA arrest，近期小腿腫痛（肺栓塞）
+# 用途：比對器測試集的原始資料。YOU 開頭的是使用者輸入，NURSE 是系統回覆
+# 只當參考：NURSE 的回覆是別的系統的表現，有不少聽錯或聽不懂的地方，不要照抄。測試題只取 YOU 的寫法，正確答案依我們的字庫重新標，要比它做得更好
+
+NURSE
+護理師：醫師！病人突然嚴重喘與暈厥後倒下，現在叫不醒、沒有正常呼吸，近期有小腿腫痛。請立即到床邊評估。
+YOU
+check pulse
+NURSE
+護理師：已確認病人無脈搏；請顯示並判讀 EKG／monitor。
+YOU
+on EKG
+NURSE
+護理師：EKG／monitor 影像已顯示，請在判讀視窗選擇節律；完成前不會確認或公布答案。
+NURSE
+護理師：節律確認為 PEA（不可電擊）。
+YOU
+CPR, epinephrine 1mg IV
+NURSE
+護理師：已完成第 1 輪高品質 CPR。
+已給予第 1 次 epinephrine 1 mg IV/IO。
+兩分鐘到了，要看節律嗎？
+YOU
+on endo, 看EKG
+NURSE
+護理師：已完成氣管內插管，雙側呼吸音對稱，ETCO₂ 有波形。
+EKG／monitor 影像已顯示，請在判讀視窗選擇節律；完成前不會確認或公布答案。
+NURSE
+護理師：節律確認為 PEA（不可電擊）。
+YOU
+三分鐘後epinephrine 1mg IV
+NURSE
+護理師：請遇到時再給我詳細的醫囑
+YOU
+CPR
+NURSE
+護理師：已完成第 2 輪高品質 CPR。
+總醫師提醒：你已經做了不少處置，記得回頭找原因（5H5T）——心跳停止要救回來，靠的是找到並處理可逆病因。
+兩分鐘到了，要看節律嗎？
+YOU
+vital sign
+NURSE
+護理師：目前 vital signs：無脈搏、無正常呼吸、無反應；monitor 節律尚待醫師確認。
+YOU
+安排檢查：CBC, DC, BUN, Cr, Na, K, Mg, Ca, P, Cl, glucose, lactate, CRP, troponin-I, blood gas, AST, ALT
+NURSE
+護理師：已抽 CBC、DC、BUN/Cr、電解質、Mg、Ca、P、血糖、lactate、CRP、troponin、ABG、AST/ALT。結果：ABG：pH 7.20、PaCO₂ 32、PaO₂ 54、HCO₃⁻ 13。CBC、DC、BUN/Cr、電解質、Mg、Ca、P、血糖、lactate、CRP、troponin、AST/ALT 的報告回來再告訴你。檢驗報告
+YOU
+病史
+NURSE
+護理師：病歷上沒有記載。
+YOU
+檢查皮膚狀況
+NURSE
+護理師：四肢末梢偏冷。
+YOU
+小腿狀況
+NURSE
+護理師：「小腿狀況」我不確定是什麼，可以換個說法嗎？
+報告回來了：CBC：WBC 13.4 K/µL、Hb 12.8 g/dL、Plt 188 K/µL；DC：Neutrophil 65%、Lymphocyte 27%；BUN/Cr：BUN 18 mg/dL、Cr 1.1 mg/dL；電解質：Na 139 mmol/L、K 4.2 mmol/L、Cl 103 mmol/L；Mg：2.0 mg/dL；Ca：9.2 mg/dL；P：3.5 mg/dL；血糖：108 mg/dL；lactate：7.1 mmol/L；CRP：3 mg/L；troponin：0.01 ng/mL；AST/ALT：AST 22 U/L、ALT 20 U/L。檢驗報告
+YOU
+掃小腿超音波
+NURSE
+護理師：心臟超音波 已完成：影像已放入病歷，請醫師自行判讀。
+YOU
+聽診心音呼吸音，看胸部呼吸對稱
+NURSE
+護理師：沒有自主呼吸。
+聽不到有效的心音。
+「看胸部呼吸對稱」我不確定是什麼，可以換個說法嗎？
+YOU
+肺動脈血管攝影
+NURSE
+護理師：要做哪一種血管攝影？
+YOU
+肺動脈血管攝影
+NURSE
+護理師：要做哪一種血管攝影？
+YOU
+CTPA
+NURSE
+護理師：病人沒有脈搏，無法離開床邊送去電腦斷層室；請先以床邊 POCUS 評估右心負荷與下肢深部靜脈，持續高品質 CPR，等達到 ROSC 之後再安排 CTPA。
+YOU
+看下肢狀況
+NURSE
+護理師：「看下肢狀況」我不確定是什麼，可以換個說法嗎？
+YOU
+下肢狀況
+NURSE
+護理師：「下肢狀況」我不確定是什麼，可以換個說法嗎？
+YOU
+下肢
+NURSE
+護理師：下肢要做什麼理學檢查？請醫師給詳細的醫囑。
+YOU
+是否有水腫或腫大
+NURSE
+護理師：單側小腿腫脹。
+YOU
+血栓溶解劑
+NURSE
+護理師：alteplase 建議劑量：中風 0.9 mg/kg（最多 90 mg）；肺栓塞併休克 100 mg 滴 2 小時，心跳停止 50 mg 推注。病人 60 kg，0.9 mg/kg 約 54 mg。要給多少？
+YOU
+alteplase  100 mg 滴 2 小時
+NURSE
+護理師：已給予溶栓藥物，藥效需要時間，請持續高品質 CPR。
+YOU
+heparin
+NURSE
+護理師：heparin 60 U/kg STAT（上限 4000 U），12 U/kg maintain dose。病人體重 60 kg。要給多少劑量？
+YOU
+3600U
+NURSE
+護理師：已給 heparin 3600 U。
+YOU
+繼續CPR，1mg epinephrine IV
+NURSE
+護理師：已完成第 3 輪高品質 CPR。
+已給予第 2 次 epinephrine 1 mg IV/IO。
+目前 monitor 出現 organized rhythm，已摸到 pulse，達 ROSC。vital signs：HR 104、BP 102/64、RR 18 ventilated、SpO₂ 95%。 請接續 ROSC 後照護。
+醫師，目前病患穩定，請問目前的診斷是什麼？
+YOU
+DVT疑似肺栓塞
+NURSE
+護理師：好，醫師的診斷我記下來了。

@@ -1,0 +1,924 @@
+{
+ "_meta": {
+  "說明": "Clerk 層級用的藥物種類。比對時用最長相符，例如「鈣離子阻斷劑」不會被當成「鈣」。規格見 docs/levels.md 第二節",
+  "version": "0.1",
+  "shared_with_drug_names": {
+   "說明": "這些寫法同時是藥名（或藥名縮寫）也是種類名稱，保留在同義詞表。其他種類名稱不能出現在 orders 的同義詞裡，tools/validate_case.py 會檢查",
+   "terms": [
+    "Ca",
+    "insulin",
+    "NTG",
+    "glucagon",
+    "bicarbonate",
+    "bicarb",
+    "amphotericin",
+    "ampho B",
+    "tPA",
+    "活性碳"
+   ]
+  },
+  "欄位": {
+   "id": "cls_ 開頭",
+   "label": "顯示名稱",
+   "terms": "可以接受的寫法（中英文、縮寫）",
+   "members": "lexicon/orders.json 的醫囑 ID；一個藥可以屬於多個種類",
+   "too_vague": "true 表示太籠統，Clerk 寫這個不算，護理師會反問是哪一類",
+   "note": "備註"
+  }
+ },
+ "classes": [
+  {
+   "id": "cls_vasopressor",
+   "label": "升壓劑",
+   "terms": [
+    "升壓劑",
+    "升壓藥",
+    "vasopressor",
+    "pressor"
+   ],
+   "members": [
+    "med_epinephrine",
+    "med_norepinephrine",
+    "med_vasopressin",
+    "med_dopamine"
+   ]
+  },
+  {
+   "id": "cls_inotrope",
+   "label": "強心劑",
+   "terms": [
+    "強心劑",
+    "inotrope",
+    "inotropic"
+   ],
+   "members": [
+    "med_dobutamine",
+    "med_dopamine",
+    "med_epinephrine",
+    "med_digoxin"
+   ]
+  },
+  {
+   "id": "cls_antiarrhythmic",
+   "label": "抗心律不整藥",
+   "terms": [
+    "抗心律不整藥",
+    "抗心律不整",
+    "antiarrhythmic"
+   ],
+   "members": [
+    "med_amiodarone",
+    "med_lidocaine",
+    "med_adenosine",
+    "med_magnesium_sulfate"
+   ]
+  },
+  {
+   "id": "cls_rate_control",
+   "label": "控制心跳的藥",
+   "terms": [
+    "控制心跳",
+    "rate control"
+   ],
+   "members": [
+    "med_diltiazem",
+    "med_digoxin",
+    "med_propranolol",
+    "med_carvedilol",
+    "med_amiodarone"
+   ]
+  },
+  {
+   "id": "cls_beta_blocker",
+   "label": "β 阻斷劑",
+   "terms": [
+    "β阻斷劑",
+    "beta阻斷劑",
+    "beta blocker",
+    "β-blocker",
+    "BB"
+   ],
+   "members": [
+    "med_propranolol",
+    "med_carvedilol",
+    "med_labetalol"
+   ]
+  },
+  {
+   "id": "cls_ccb",
+   "label": "鈣離子阻斷劑",
+   "terms": [
+    "鈣離子阻斷劑",
+    "鈣離子通道阻斷劑",
+    "CCB",
+    "calcium channel blocker"
+   ],
+   "members": [
+    "med_diltiazem",
+    "med_nicardipine",
+    "med_amlodipine"
+   ],
+   "note": "跟鈣劑相反，比對要用最長相符"
+  },
+  {
+   "id": "cls_antihypertensive_iv",
+   "label": "靜脈降血壓藥",
+   "terms": [
+    "靜脈降血壓藥",
+    "降壓藥",
+    "降血壓藥",
+    "antihypertensive"
+   ],
+   "members": [
+    "med_labetalol",
+    "med_nicardipine",
+    "med_ntg_iv"
+   ],
+   "note": "寫「降壓藥」在急症情境視為靜脈降壓藥"
+  },
+  {
+   "id": "cls_nitrate",
+   "label": "硝酸鹽類",
+   "terms": [
+    "硝酸鹽",
+    "nitrate",
+    "NTG"
+   ],
+   "members": [
+    "med_ntg_iv",
+    "med_ntg_sl"
+   ]
+  },
+  {
+   "id": "cls_anticholinergic",
+   "label": "抗膽鹼藥",
+   "terms": [
+    "抗膽鹼",
+    "anticholinergic"
+   ],
+   "members": [
+    "med_atropine",
+    "med_ipratropium"
+   ]
+  },
+  {
+   "id": "cls_calcium",
+   "label": "鈣劑",
+   "terms": [
+    "鈣劑",
+    "補鈣",
+    "補 Ca",
+    "給鈣",
+    "calcium",
+    "Ca"
+   ],
+   "members": [
+    "med_calcium_gluconate",
+    "med_calcium_chloride"
+   ],
+   "note": "「Ca」也可能是驗血鈣，由動詞判斷"
+  },
+  {
+   "id": "cls_insulin",
+   "label": "胰島素",
+   "terms": [
+    "胰島素",
+    "insulin"
+   ],
+   "members": [
+    "med_regular_insulin"
+   ]
+  },
+  {
+   "id": "cls_glucose",
+   "label": "葡萄糖",
+   "terms": [
+    "葡萄糖",
+    "糖水",
+    "glucose",
+    "dextrose"
+   ],
+   "members": [
+    "med_dextrose_50",
+    "fluid_d10w"
+   ]
+  },
+  {
+   "id": "cls_beta2_agonist",
+   "label": "β2 致效劑",
+   "terms": [
+    "β2致效劑",
+    "beta2 agonist",
+    "β2 agonist",
+    "SABA"
+   ],
+   "members": [
+    "med_albuterol",
+    "med_ipratropium_fenoterol",
+    "med_ipratropium_salbutamol"
+   ]
+  },
+  {
+   "id": "cls_bronchodilator",
+   "label": "支氣管擴張劑",
+   "terms": [
+    "支氣管擴張劑",
+    "支氣管擴張",
+    "bronchodilator"
+   ],
+   "members": [
+    "med_albuterol",
+    "med_ipratropium",
+    "med_ipratropium_fenoterol",
+    "med_ipratropium_salbutamol"
+   ]
+  },
+  {
+   "id": "cls_potassium_supplement",
+   "label": "鉀離子補充",
+   "terms": [
+    "補鉀",
+    "補 K",
+    "鉀離子補充",
+    "potassium supplement"
+   ],
+   "members": [
+    "med_kcl",
+    "med_potassium_phosphate"
+   ]
+  },
+  {
+   "id": "cls_diuretic",
+   "label": "利尿劑",
+   "terms": [
+    "利尿劑",
+    "利尿",
+    "diuretic"
+   ],
+   "members": [
+    "med_furosemide",
+    "med_spironolactone",
+    "med_acetazolamide",
+    "med_mannitol"
+   ],
+   "note": "單一對應時預設 furosemide，由病例 class_map 決定"
+  },
+  {
+   "id": "cls_loop_diuretic",
+   "label": "環利尿劑",
+   "terms": [
+    "環利尿劑",
+    "loop diuretic",
+    "loop"
+   ],
+   "members": [
+    "med_furosemide"
+   ]
+  },
+  {
+   "id": "cls_k_binder",
+   "label": "鉀離子結合劑",
+   "terms": [
+    "鉀離子結合劑",
+    "降鉀樹脂",
+    "鉀結合劑",
+    "降鉀粉",
+    "離子交換樹脂",
+    "potassium binder",
+    "K binder",
+    "resin"
+   ],
+   "members": [
+    "med_cps",
+    "med_sps",
+    "med_szc",
+    "med_patiromer"
+   ]
+  },
+  {
+   "id": "cls_k_lowering",
+   "label": "降鉀的藥",
+   "terms": [
+    "降鉀的藥",
+    "降鉀藥",
+    "降血鉀的藥"
+   ],
+   "members": [
+    "med_regular_insulin",
+    "med_albuterol",
+    "med_cps",
+    "med_sps",
+    "med_szc",
+    "med_patiromer",
+    "med_furosemide"
+   ],
+   "too_vague": true
+  },
+  {
+   "id": "cls_alkali",
+   "label": "鹼劑",
+   "terms": [
+    "鹼劑",
+    "bicarbonate",
+    "bicarb",
+    "小蘇打"
+   ],
+   "members": [
+    "med_sodium_bicarbonate"
+   ]
+  },
+  {
+   "id": "cls_antihistamine_h1",
+   "label": "抗組織胺（H1）",
+   "terms": [
+    "抗組織胺",
+    "H1 blocker",
+    "antihistamine"
+   ],
+   "members": [
+    "med_diphenhydramine",
+    "med_chlorpheniramine",
+    "med_cetirizine"
+   ]
+  },
+  {
+   "id": "cls_h2_blocker",
+   "label": "H2 阻斷劑",
+   "terms": [
+    "H2阻斷劑",
+    "H2 blocker",
+    "H2RA"
+   ],
+   "members": [
+    "med_famotidine"
+   ]
+  },
+  {
+   "id": "cls_steroid",
+   "label": "類固醇",
+   "terms": [
+    "類固醇",
+    "steroid",
+    "corticosteroid",
+    "C/S"
+   ],
+   "members": [
+    "med_hydrocortisone",
+    "med_methylprednisolone",
+    "med_dexamethasone"
+   ]
+  },
+  {
+   "id": "cls_antiemetic",
+   "label": "止吐藥",
+   "terms": [
+    "止吐藥",
+    "止吐針",
+    "止吐",
+    "antiemetic"
+   ],
+   "members": [
+    "med_metoclopramide",
+    "med_ondansetron"
+   ]
+  },
+  {
+   "id": "cls_antibiotic",
+   "label": "抗生素",
+   "terms": [
+    "抗生素",
+    "antibiotic",
+    "abx"
+   ],
+   "members": [
+    "med_ceftriaxone",
+    "med_vancomycin",
+    "med_ampicillin",
+    "med_pip_tazo",
+    "med_meropenem",
+    "med_cefazolin",
+    "med_cefepime",
+    "med_aztreonam",
+    "med_levofloxacin",
+    "med_metronidazole",
+    "med_erythromycin"
+   ],
+   "too_vague": true
+  },
+  {
+   "id": "cls_broad_spectrum",
+   "label": "廣效抗生素",
+   "terms": [
+    "廣效抗生素",
+    "broad spectrum"
+   ],
+   "members": [
+    "med_pip_tazo",
+    "med_meropenem",
+    "med_cefepime"
+   ]
+  },
+  {
+   "id": "cls_cephalosporin",
+   "label": "頭孢菌素",
+   "terms": [
+    "頭孢菌素",
+    "cephalosporin"
+   ],
+   "members": [
+    "med_ceftriaxone",
+    "med_cefazolin",
+    "med_cefepime"
+   ]
+  },
+  {
+   "id": "cls_third_gen_ceph",
+   "label": "第三代頭孢菌素",
+   "terms": [
+    "第三代頭孢",
+    "三代頭孢",
+    "3rd generation cephalosporin"
+   ],
+   "members": [
+    "med_ceftriaxone"
+   ]
+  },
+  {
+   "id": "cls_carbapenem",
+   "label": "Carbapenem",
+   "terms": [
+    "carbapenem"
+   ],
+   "members": [
+    "med_meropenem"
+   ]
+  },
+  {
+   "id": "cls_anti_mrsa",
+   "label": "抗 MRSA",
+   "terms": [
+    "抗MRSA",
+    "anti-MRSA",
+    "MRSA coverage"
+   ],
+   "members": [
+    "med_vancomycin"
+   ]
+  },
+  {
+   "id": "cls_fluoroquinolone",
+   "label": "Fluoroquinolone",
+   "terms": [
+    "fluoroquinolone",
+    "quinolone",
+    "FQ"
+   ],
+   "members": [
+    "med_levofloxacin"
+   ]
+  },
+  {
+   "id": "cls_antifungal",
+   "label": "抗黴菌藥",
+   "terms": [
+    "抗黴菌藥",
+    "抗黴菌",
+    "antifungal"
+   ],
+   "members": [
+    "med_liposomal_amphob",
+    "med_amphob_conventional",
+    "med_flucytosine",
+    "med_fluconazole"
+   ],
+   "too_vague": true,
+   "note": "隱球菌腦膜炎要寫出 amphotericin 和 flucytosine"
+  },
+  {
+   "id": "cls_amphotericin",
+   "label": "Amphotericin B",
+   "terms": [
+    "amphotericin",
+    "ampho B"
+   ],
+   "members": [
+    "med_liposomal_amphob",
+    "med_amphob_conventional"
+   ]
+  },
+  {
+   "id": "cls_antiviral",
+   "label": "抗病毒藥",
+   "terms": [
+    "抗病毒藥",
+    "抗病毒",
+    "antiviral"
+   ],
+   "members": [
+    "med_acyclovir"
+   ]
+  },
+  {
+   "id": "cls_portal_vasoactive",
+   "label": "降門脈壓藥",
+   "terms": [
+    "降門脈壓",
+    "vasoactive",
+    "血管收縮劑"
+   ],
+   "members": [
+    "med_octreotide",
+    "med_terlipressin"
+   ]
+  },
+  {
+   "id": "cls_ppi",
+   "label": "氫離子幫浦抑制劑",
+   "terms": [
+    "氫離子幫浦抑制劑",
+    "PPI",
+    "proton pump inhibitor"
+   ],
+   "members": [
+    "med_pantoprazole",
+    "med_esomeprazole",
+    "med_omeprazole"
+   ]
+  },
+  {
+   "id": "cls_acid_suppression",
+   "label": "制酸劑",
+   "terms": [
+    "制酸劑",
+    "胃藥",
+    "抑制胃酸"
+   ],
+   "members": [
+    "med_pantoprazole",
+    "med_esomeprazole",
+    "med_omeprazole",
+    "med_famotidine"
+   ],
+   "too_vague": true
+  },
+  {
+   "id": "cls_prokinetic",
+   "label": "促腸胃蠕動藥",
+   "terms": [
+    "促蠕動",
+    "prokinetic"
+   ],
+   "members": [
+    "med_erythromycin",
+    "med_metoclopramide"
+   ]
+  },
+  {
+   "id": "cls_laxative",
+   "label": "軟便劑",
+   "terms": [
+    "軟便劑",
+    "瀉劑",
+    "laxative"
+   ],
+   "members": [
+    "med_lactulose"
+   ]
+  },
+  {
+   "id": "cls_hemostatic",
+   "label": "止血藥",
+   "terms": [
+    "止血藥",
+    "止血劑",
+    "hemostatic"
+   ],
+   "members": [
+    "med_tranexamic_acid",
+    "med_vitamin_k"
+   ],
+   "too_vague": true
+  },
+  {
+   "id": "cls_antidiarrheal",
+   "label": "止瀉藥",
+   "terms": [
+    "止瀉藥",
+    "止瀉",
+    "antidiarrheal"
+   ],
+   "members": [
+    "med_loperamide"
+   ]
+  },
+  {
+   "id": "cls_anticoagulant",
+   "label": "抗凝血劑",
+   "terms": [
+    "抗凝血劑",
+    "抗凝血",
+    "anticoagulant"
+   ],
+   "members": [
+    "med_heparin",
+    "med_enoxaparin"
+   ]
+  },
+  {
+   "id": "cls_antiplatelet",
+   "label": "抗血小板藥",
+   "terms": [
+    "抗血小板",
+    "antiplatelet"
+   ],
+   "members": [
+    "med_aspirin",
+    "med_clopidogrel",
+    "med_ticagrelor"
+   ]
+  },
+  {
+   "id": "cls_thrombolytic",
+   "label": "血栓溶解劑",
+   "terms": [
+    "血栓溶解劑",
+    "溶栓",
+    "thrombolytic",
+    "tPA"
+   ],
+   "members": [
+    "med_alteplase"
+   ]
+  },
+  {
+   "id": "cls_opioid",
+   "label": "鴉片類止痛藥",
+   "terms": [
+    "鴉片類",
+    "嗎啡類",
+    "opioid"
+   ],
+   "members": [
+    "med_morphine",
+    "med_fentanyl",
+    "med_tramadol"
+   ]
+  },
+  {
+   "id": "cls_analgesic",
+   "label": "止痛藥",
+   "terms": [
+    "止痛藥",
+    "止痛針",
+    "止痛",
+    "analgesic"
+   ],
+   "members": [
+    "med_acetaminophen",
+    "med_ketorolac",
+    "med_tramadol",
+    "med_morphine",
+    "med_fentanyl"
+   ],
+   "too_vague": true
+  },
+  {
+   "id": "cls_antipyretic",
+   "label": "退燒藥",
+   "terms": [
+    "退燒藥",
+    "退燒針",
+    "退燒",
+    "antipyretic"
+   ],
+   "members": [
+    "med_acetaminophen",
+    "med_ketorolac"
+   ],
+   "note": "台灣口語；單一對應時通常是 acetaminophen，由病例 class_map 決定"
+  },
+  {
+   "id": "cls_nsaid",
+   "label": "NSAID",
+   "terms": [
+    "NSAID",
+    "非類固醇消炎藥"
+   ],
+   "members": [
+    "med_ketorolac"
+   ]
+  },
+  {
+   "id": "cls_benzodiazepine",
+   "label": "Benzodiazepine",
+   "terms": [
+    "benzodiazepine",
+    "BZD",
+    "benzo"
+   ],
+   "members": [
+    "med_midazolam",
+    "med_lorazepam",
+    "med_diazepam"
+   ]
+  },
+  {
+   "id": "cls_antipsychotic",
+   "label": "抗精神病藥",
+   "terms": [
+    "抗精神病藥",
+    "antipsychotic"
+   ],
+   "members": [
+    "med_haloperidol"
+   ]
+  },
+  {
+   "id": "cls_sedative",
+   "label": "鎮靜劑",
+   "terms": [
+    "鎮靜劑",
+    "鎮靜",
+    "sedative",
+    "sedation"
+   ],
+   "members": [
+    "med_midazolam",
+    "med_lorazepam",
+    "med_diazepam",
+    "med_propofol",
+    "med_haloperidol",
+    "med_ketamine"
+   ],
+   "too_vague": true
+  },
+  {
+   "id": "cls_induction",
+   "label": "插管誘導藥",
+   "terms": [
+    "誘導藥",
+    "induction agent"
+   ],
+   "members": [
+    "med_propofol",
+    "med_etomidate",
+    "med_ketamine",
+    "med_midazolam"
+   ]
+  },
+  {
+   "id": "cls_nmb",
+   "label": "肌肉鬆弛劑",
+   "terms": [
+    "肌肉鬆弛劑",
+    "肌鬆劑",
+    "NMB",
+    "paralytic"
+   ],
+   "members": [
+    "med_succinylcholine",
+    "med_rocuronium"
+   ]
+  },
+  {
+   "id": "cls_antiepileptic",
+   "label": "抗癲癇藥",
+   "terms": [
+    "抗癲癇藥",
+    "抗癲癇",
+    "antiepileptic",
+    "AED"
+   ],
+   "members": [
+    "med_levetiracetam",
+    "med_phenytoin",
+    "med_valproate"
+   ]
+  },
+  {
+   "id": "cls_osmotic",
+   "label": "高張脫水劑",
+   "terms": [
+    "高張脫水劑",
+    "降腦壓藥",
+    "osmotic"
+   ],
+   "members": [
+    "med_mannitol"
+   ]
+  },
+  {
+   "id": "cls_antidote",
+   "label": "解毒劑",
+   "terms": [
+    "解毒劑",
+    "拮抗劑",
+    "antidote",
+    "reversal"
+   ],
+   "members": [
+    "med_naloxone",
+    "med_flumazenil",
+    "med_glucagon",
+    "med_activated_charcoal"
+   ],
+   "too_vague": true
+  },
+  {
+   "id": "cls_opioid_antagonist",
+   "label": "鴉片類拮抗劑",
+   "terms": [
+    "鴉片類拮抗劑",
+    "opioid antagonist"
+   ],
+   "members": [
+    "med_naloxone"
+   ]
+  },
+  {
+   "id": "cls_bzd_antagonist",
+   "label": "BZD 拮抗劑",
+   "terms": [
+    "BZD拮抗劑",
+    "benzodiazepine antagonist"
+   ],
+   "members": [
+    "med_flumazenil"
+   ]
+  },
+  {
+   "id": "cls_vitamin",
+   "label": "維生素",
+   "terms": [
+    "維生素",
+    "vitamin"
+   ],
+   "members": [
+    "med_thiamine",
+    "med_vitamin_k"
+   ],
+   "too_vague": true
+  },
+  {
+   "id": "cls_electrolyte_mg",
+   "label": "鎂",
+   "terms": [
+    "補鎂",
+    "補 Mg",
+    "鎂",
+    "magnesium"
+   ],
+   "members": [
+    "med_magnesium_sulfate"
+   ],
+   "note": "「Mg」也可能是驗血鎂，由動詞判斷"
+  },
+  {
+   "id": "cls_carbonic_anhydrase",
+   "label": "碳酸酐酶抑制劑",
+   "terms": [
+    "碳酸酐酶抑制劑",
+    "carbonic anhydrase inhibitor"
+   ],
+   "members": [
+    "med_acetazolamide"
+   ]
+  },
+  {
+   "id": "cls_glucagon",
+   "label": "升糖素",
+   "terms": [
+    "升糖素",
+    "glucagon"
+   ],
+   "members": [
+    "med_glucagon"
+   ]
+  },
+  {
+   "id": "cls_adsorbent",
+   "label": "吸附劑",
+   "terms": [
+    "吸附劑",
+    "活性碳"
+   ],
+   "members": [
+    "med_activated_charcoal"
+   ]
+  },
+  {
+   "id": "cls_statin",
+   "label": "statin",
+   "terms": [
+    "statin",
+    "statins",
+    "降膽固醇藥",
+    "降血脂藥"
+   ],
+   "members": [
+    "med_atorvastatin"
+   ],
+   "note": "目前字庫只有 atorvastatin；其他 statin 補進字庫時再加（2026-12-11 使用者同意）"
+  }
+ ]
+}

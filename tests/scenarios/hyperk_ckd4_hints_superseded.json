@@ -1,0 +1,21 @@
+{
+  "id": "hk_hints_superseded",
+  "title": "教學模式：沒問「升鉀藥物」就直接停了 losartan、ibuprofen：提示不再停在「問用藥」；「停用NSAID」是停 ibuprofen（別名），不是「不要給 NSAID」（試玩紀錄 2026-12-11）",
+  "case": "hyperk_ckd4",
+  "mode": "teaching",
+  "level": "pgy",
+  "seed": 2,
+  "steps": [
+    {"input": "EKG"},
+    {"input": "monitor"},
+    {"input": "calcium gluconate 10% 30ml IV 10分鐘"},
+    {"input": "重抽K"},
+    {"input": "regular insulin 8U IV + D50W 40ml IV"},
+    {"input": "指尖血糖"},
+    {"input": "會診腎臟科"},
+    {"input": "提示", "expect": {"events_include": [{"type": "hint", "step": "history:meds.potassium_raising", "level": 1}]}},
+    {"input": "停用losartan", "expect": {"executed": ["nurse_hold_med"]}},
+    {"input": "停用NSAID", "expect": {"executed": ["nurse_hold_med"], "state": {"$.done.nurse_hold_med.1.target": "ibuprofen"}}},
+    {"input": "提示", "expect": {"events_exclude": [{"type": "hint", "step": "history:meds.potassium_raising"}]}}
+  ]
+}

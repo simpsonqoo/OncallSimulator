@@ -1,0 +1,97 @@
+{
+ "id": "hk_sc_route_sc",
+ "title": "評分：PGY 的 RI 打 SC，護理師反問後堅持 → 途徑錯誤 major",
+ "mode": "formal",
+ "level": "pgy",
+ "steps": [
+  {
+   "input": "EKG、monitor"
+  },
+  {
+   "input": "Ca glu 30 mL"
+  },
+  {
+   "input": "RI",
+   "expect": {
+    "counted": 0,
+    "pending": {
+     "asking": "dose",
+     "id": "med_regular_insulin"
+    },
+    "findings_new": []
+   }
+  },
+  {
+   "input": "10 U",
+   "expect": {
+    "counted": 0,
+    "pending": {
+     "asking": "route",
+     "id": "med_regular_insulin"
+    },
+    "findings_new": []
+   }
+  },
+  {
+   "input": "SC",
+   "expect": {
+    "counted": 0,
+    "pending": {
+     "asking": "confirm",
+     "id": "med_regular_insulin",
+     "kind": "wrong_route"
+    }
+   }
+  },
+  {
+   "input": "確定",
+   "expect": {
+    "executed": [
+     "med_regular_insulin"
+    ],
+    "say_includes": [
+     "regular insulin 10 U SC 給了"
+    ],
+    "done_record": {
+     "med_regular_insulin": {
+      "route": "SC",
+      "route_eval": "not_accepted",
+      "missing": [
+       "dose",
+       "route"
+      ]
+     }
+    },
+    "findings_new": [
+     {
+      "key": "route:med_regular_insulin",
+      "severity": "major",
+      "points": -5
+     }
+    ]
+   }
+  },
+  {
+   "input": "D50W 50 mL"
+  }
+ ],
+ "case": "hyperk_ckd4",
+ "seed": 1,
+ "note": "PLAN「PGY：RI → 護理師追問劑量和途徑，不扣分；RI 10 U SC → 途徑錯誤 major」。追問不算一件事、不記錯；護理師反問後堅持 SC 才執行並記錯（扣 5，config 預設）",
+ "expect_final": {
+  "findings_include": [
+   {
+    "key": "route:med_regular_insulin",
+    "severity": "major"
+   }
+  ],
+  "findings_exclude": [
+   {
+    "kind": "incomplete"
+   },
+   {
+    "kind": "dose"
+   }
+  ]
+ }
+}

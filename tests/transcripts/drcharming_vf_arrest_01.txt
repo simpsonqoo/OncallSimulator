@@ -1,0 +1,139 @@
+# 來源：使用者在 drcharming.net 的互動紀錄，2026-12-11 貼到 Claude Code 對話中
+# 病例：倒下前說胸口不舒服、VF arrest（急性心肌梗塞）
+# 用途：比對器測試集的原始資料。YOU 開頭的是使用者輸入，NURSE 是系統回覆
+# 只當參考：NURSE 的回覆是別的系統的表現，有不少聽錯或聽不懂的地方，不要照抄。測試題只取 YOU 的寫法，正確答案依我們的字庫重新標，要比它做得更好
+
+NURSE
+護理師：病人突然倒下，沒有反應；旁人說他倒下前只說了一句「胸口很不舒服」。急救團隊已到床邊，請醫師接手。
+YOU
+vital sign
+NURSE
+護理師：目前 vital signs：SpO₂ 88%、無正常呼吸、無反應；請由值班醫師評估脈搏與循環。
+YOU
+check pulse
+NURSE
+護理師：已確認病人無脈搏；請顯示並判讀 EKG／monitor。
+YOU
+CPR, on EKG
+NURSE
+護理師：已完成第 1 輪高品質 CPR。
+EKG／monitor 影像已顯示，請在判讀視窗選擇節律；完成前不會確認或公布答案。
+NURSE
+護理師：節律確認為 Ventricular fibrillation（可電擊）。
+YOU
+去顫電擊200J
+NURSE
+護理師：已完成第 1 次除顫，立即恢復 CPR。
+YOU
+1mg epinephrine IV
+NURSE
+護理師：已給予第 1 次 epinephrine 1 mg IV/IO。
+YOU
+check pulse
+NURSE
+護理師：已重新確認，仍摸不到脈搏。
+YOU
+on endo, 兩分鐘後看EKG
+NURSE
+護理師：已完成氣管內插管，雙側呼吸音對稱，ETCO₂ 有波形。
+請遇到時再給我詳細的醫囑
+總醫師提醒：你已經做了不少處置，記得回頭找原因（5H5T）——心跳停止要救回來，靠的是找到並處理可逆病因。
+YOU
+安排檢查：CBC, DC, BUN, Cr, Na, K, Mg, Ca, P, Cl, glucose, lactate, CRP, troponin-I, blood gas, AST, ALT, Albumin, Total bilirubin, Direct bilirubin
+NURSE
+護理師：已抽 CBC、DC、BUN/Cr、電解質、Mg、Ca、P、血糖、lactate、CRP、troponin、ABG、AST/ALT、albumin、bilirubin。結果：ABG：pH 7.12、PaCO₂ 52、PaO₂ 60、HCO₃⁻ 16。CBC、DC、BUN/Cr、電解質、Mg、Ca、P、血糖、lactate、CRP、troponin、AST/ALT、albumin、bilirubin 的報告回來再告訴你。檢驗報告
+YOU
+病史
+NURSE
+護理師：有三高病史，規則服藥，已知 CAD，病歷沒有記載開刀史
+YOU
+用藥
+NURSE
+護理師：目前用藥：epinephrine 1 mg IV。用藥史：平常：有三高病史，規則服藥，已知 CAD，病歷沒有記載開刀史；住院中：高血壓藥物、糖尿病藥物，沒有其他特殊藥物。
+YOU
+胸痛症狀
+NURSE
+護理師：旁人說他倒下前只說了一句「胸口很不舒服」。
+突然倒下，無反應；旁人說他倒下前只說了一句「胸口很不舒服」。
+報告回來了：CBC：WBC 13.8 K/µL、Hb 13.2 g/dL、Plt 224 K/µL；DC：Neutrophil 65%、Lymphocyte 27%；BUN/Cr：BUN 24 mg/dL、Cr 1.2 mg/dL；電解質：Na 138 mmol/L、K 4.3 mmol/L、Cl 103 mmol/L；Mg：2.0 mg/dL；Ca：9.0 mg/dL；P：3.5 mg/dL；血糖：164 mg/dL；lactate：8.4 mmol/L；CRP：12 mg/L；troponin：4,860 ng/L；AST/ALT：AST 22 U/L、ALT 20 U/L；albumin：4.1 g/dL；bilirubin：Total 0.7 mg/dL、Direct 0.2 mg/dL。檢驗報告
+YOU
+EKG
+NURSE
+護理師：EKG／monitor 影像已顯示，請在判讀視窗選擇節律；完成前不會確認或公布答案。
+NURSE
+護理師：節律確認為 Ventricular fibrillation（可電擊）。
+YOU
+去顫電擊200J
+NURSE
+護理師：已完成第 2 次除顫，立即恢復 CPR。
+YOU
+1mg epinephrine IV
+NURSE
+護理師：已給予第 2 次 epinephrine 1 mg IV/IO。
+距離上一支 epinephrine 不到 1 分鐘。
+YOU
+給予aspirin, ticagrelor
+NURSE
+護理師：已依常規給 aspirin 300 mg STAT。
+ticagrelor 要給多少劑量？
+YOU
+Ticagrelor 180 mg loading dose STAT
+NURSE
+護理師：已給 ticagrelor 180 mg STAT。
+YOU
+繼續CPR, 看EKG
+NURSE
+護理師：已完成第 2 輪高品質 CPR。
+EKG／monitor 影像已顯示，請在判讀視窗選擇節律；完成前不會確認或公布答案。
+NURSE
+護理師：節律確認為 Ventricular fibrillation（可電擊）。
+YOU
+1mg epinephtine IV
+NURSE
+護理師：「epinephtine」是 epinephrine 嗎？
+YOU
+1mg epinephrine
+NURSE
+護理師：已給予第 3 次 epinephrine 1 mg IV/IO。
+距離上一支 epinephrine 2 分鐘。
+YOU
+準備緊急PCI
+NURSE
+護理師：心導管 已經備好，要現在做嗎？
+YOU
+check pulse
+NURSE
+護理師：已重新確認，仍摸不到脈搏。
+YOU
+繼續CPR
+NURSE
+護理師：已完成第 3 輪高品質 CPR。
+兩分鐘到了，要看節律嗎？
+YOU
+d04
+NURSE
+護理師：「d04」我不確定是什麼，可以換個說法嗎？
+YOU
+看
+NURSE
+護理師：我沒聽懂，可以換個說法嗎？
+YOU
+看EKG
+NURSE
+護理師：EKG／monitor 影像已顯示，請在判讀視窗選擇節律；完成前不會確認或公布答案。
+NURSE
+護理師：節律確認為 Ventricular fibrillation（可電擊）。
+YOU
+去顫電擊200J
+NURSE
+護理師：已完成第 3 次除顫，立即恢復 CPR。
+YOU
+Amiodarone 300 mg IV/
+NURSE
+護理師：已給予 amiodarone（第 1 劑）。
+目前 monitor 出現 organized rhythm，已摸到 pulse，達 ROSC。vital signs：HR 104、BP 96/60、RR 18 ventilated、SpO₂ 95%。 請接續 ROSC 後照護。
+醫師，目前病患穩定，請問目前的診斷是什麼？
+YOU
+急性心肌梗塞
+NURSE
+護理師：好，醫師的診斷我記下來了。

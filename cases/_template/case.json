@@ -1,0 +1,157 @@
+{
+  "schema_version": "0.1",
+
+  "meta": {
+    "id": "",
+    "number": "",
+    "title": "",
+    "reveal_label": "",
+    "status": "draft",
+    "category": "",
+    "difficulty": 2,
+    "est_minutes": 15,
+    "source": "原始文件名稱（日期）",
+    "version": "0.1",
+    "learning_objectives": []
+  },
+
+  "patient": {
+    "bed": "",
+    "age": null,
+    "sex": "",
+    "weight_kg": null,
+    "height_cm": null,
+    "allergy": "",
+    "ward": "",
+    "admission_reason": ""
+  },
+
+  "setting": {
+    "shift": "夜班",
+    "clock_start": "02:00",
+    "nurse_name": "",
+    "time_model": "不計時。用階段和延誤額度判斷時機（docs/pacing.md），clock_start 只用來顯示敘事時間"
+  },
+
+  "opening": {
+    "nurse": "護理師打來的第一句話",
+    "hidden_from_student": "學生要自己問或開單才看得到的重點"
+  },
+
+  "initial_state": {
+    "phase": "p1",
+    "vitals": { "HR": null, "SBP": null, "DBP": null, "RR": null, "SpO2": null, "BT": null, "o2": "room air" },
+    "consciousness": "",
+    "rhythm": "",
+    "symptoms": [],
+    "flags": {}
+  },
+
+  "phases": [
+    {
+      "id": "p1",
+      "label": "",
+      "urgency": "immediate",
+      "situation": "",
+      "first": [],
+      "within": [],
+      "focused": [],
+      "escalation": [],
+      "next": [],
+      "decision_question": { "type": "first", "speaker": "總醫師", "prompt": "現在最優先要做什麼？", "accept": [], "choices": [], "feedback_correct": "", "feedback_wrong": "" }
+    }
+  ],
+
+  "relevance": {
+    "relevant": []
+  },
+
+  "levels": {
+    "說明": "層級設定，規格見 docs/levels.md",
+    "allowed": ["clerk", "pgy", "r"],
+    "clerk": {
+      "must_name": [],
+      "class_map": {}
+    },
+    "pgy": {},
+    "r": {}
+  },
+
+  "history": {
+    "_default": "病歷上沒有記載。",
+    "cc": ""
+  },
+
+  "exam": {
+    "_default": "這一項沒有明顯異常。"
+  },
+
+  "labs": {
+    "_default": "use_global_normals",
+    "_turnaround": "use_config_pacing"
+  },
+
+  "studies": {},
+
+  "actions": {
+    "_example_med": {
+      "dose": {"unit": "", "accept_range": [], "standard": "", "missing_reply": ""},
+      "route": {"accept": ["IV"], "matters": false, "missing_reply": "", "wrong": {}},
+      "rate": {"standard": "", "required_for": ["r"], "missing_reply": "", "source": ""},
+      "reply": "",
+      "effects": []
+    }
+  },
+
+  "rules": [],
+
+  "endpoints": {
+    "success": { "when": {}, "nurse": "", "then": ["ask_diagnosis", "allow_continue_until_end"] },
+    "failure": { "from_phases": [] },
+    "user_end_words": "function_words.end_case",
+    "max_actions": 80
+  },
+
+  "diagnosis": {
+    "prompt": "醫師，目前病患穩定，請問目前的診斷是什麼？",
+    "accepted": [],
+    "full_answer": "",
+    "bonus_terms": {},
+    "points": 15
+  },
+
+  "evaluation": {
+    "steps": [
+      { "id": "s_", "class": "immediate", "label": "", "satisfied_by": { "any_done": [] }, "deadline": { "phase": "p1" }, "severity": "critical", "points": 0, "explanation": "" },
+      { "id": "s_", "class": "required", "label": "", "satisfied_by": { "any_done": [] }, "severity": "major", "points": 0, "explanation": "" },
+      { "id": "s_", "class": "recommended", "label": "", "satisfied_by": { "any_done": [] }, "points": 0 }
+    ],
+    "order": [],
+    "paired": [],
+    "follow_up": [],
+    "interval": [],
+    "prohibited": [],
+    "neutral": []
+  },
+
+  "scoring": { "max_score": "auto" },
+
+  "hints": {
+    "order": [],
+    "steps": {}
+  },
+
+  "modes": {},
+
+  "debrief": {
+    "summary": "",
+    "key_points": [],
+    "follow_up_orders": []
+  },
+
+  "authoring_notes": {
+    "changed_from_source": [],
+    "added_not_in_source": [],
+    "image_files_needed": []
+  }
+}

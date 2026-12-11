@@ -1,0 +1,1469 @@
+{
+ "_meta": {
+  "updated": "2026-12-11",
+  "格式": "見 tests/parser_cases/README.md",
+  "檢查": "python3 tools/check_parser_cases.py",
+  "說明": "drcharming 紀錄裡使用者的寫法（去掉重複）。只取寫法，答案依我們的字庫重新標，不照抄那個系統的回覆",
+  "source": "tests/transcripts/drcharming_*.txt"
+ },
+ "cases": [
+  {
+   "id": "tr001",
+   "input": "vital sign",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_vital_signs"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "nstemi、pe、vf、hypoglycemia"
+  },
+  {
+   "id": "tr002",
+   "input": "GCS",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "gcs"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "source": "hypoglycemia"
+  },
+  {
+   "id": "tr003",
+   "input": "現在症狀",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "cc"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "hypoglycemia"
+  },
+  {
+   "id": "tr004",
+   "input": "病史",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "四份都有"
+  },
+  {
+   "id": "tr005",
+   "input": "用藥",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "meds"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "hypoglycemia、vf"
+  },
+  {
+   "id": "tr006",
+   "input": "指尖血糖",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_dtx"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "hypoglycemia",
+   "note": "字庫是「手指血糖」，要加同義詞或靠模糊比對"
+  },
+  {
+   "id": "tr007",
+   "input": "D50W 50",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_dextrose_50",
+     "dose": {
+      "value": 50,
+      "unit": null
+     }
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "hypoglycemia",
+   "note": "沒寫單位；引擎依病例的單位（mL）補上或追問"
+  },
+  {
+   "id": "tr008",
+   "input": "D50W 50ml",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_dextrose_50",
+     "dose": {
+      "value": 50,
+      "unit": "mL"
+     }
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "hypoglycemia"
+  },
+  {
+   "id": "tr009",
+   "input": "低血糖",
+   "context": {
+    "nurse_last": "醫師，請問目前的診斷是什麼？",
+    "pending": {
+     "asking": "diagnosis"
+    }
+   },
+   "expect": [
+    {
+     "kind": "function",
+     "id": "diagnosis",
+     "text": "低血糖"
+    }
+   ],
+   "tags": [
+    "function"
+   ],
+   "source": "hypoglycemia",
+   "note": "回答護理師問診斷"
+  },
+  {
+   "id": "tr010",
+   "input": "聽診心音呼吸音",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "heart"
+    },
+    {
+     "kind": "exam",
+     "id": "lung"
+    }
+   ],
+   "tags": [
+    "exam",
+    "multi"
+   ],
+   "source": "hypoglycemia、pe",
+   "note": "沒有「和」也要拆成兩項"
+  },
+  {
+   "id": "tr011",
+   "input": "胸痛腹痛？",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.chest_pain"
+    },
+    {
+     "kind": "history",
+     "id": "ros.abdominal_pain"
+    }
+   ],
+   "tags": [
+    "history",
+    "multi"
+   ],
+   "source": "hypoglycemia"
+  },
+  {
+   "id": "tr012",
+   "input": "安排檢查：CBC, DC, BUN, Cr, Na, K, Cl, glucose",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_cbc"
+    },
+    {
+     "kind": "order",
+     "id": "lab_bun"
+    },
+    {
+     "kind": "order",
+     "id": "lab_cr"
+    },
+    {
+     "kind": "order",
+     "id": "lab_na"
+    },
+    {
+     "kind": "order",
+     "id": "lab_k"
+    },
+    {
+     "kind": "order",
+     "id": "lab_cl"
+    },
+    {
+     "kind": "order",
+     "id": "lab_glucose"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi",
+    "hard"
+   ],
+   "source": "hypoglycemia",
+   "note": "CBC 後面的 DC 是分類計數，不是電擊"
+  },
+  {
+   "id": "tr013",
+   "input": "normal saline 500",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "fluid_normal_saline",
+     "dose": {
+      "value": 500,
+      "unit": null
+     }
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "nstemi",
+   "note": "沒寫單位"
+  },
+  {
+   "id": "tr014",
+   "input": "悶痛位置",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.chest_pain",
+     "detail": true
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "source": "nstemi",
+   "note": "那個系統聽不懂；症狀詞「悶痛」要對到胸痛，「位置」是細節"
+  },
+  {
+   "id": "tr015",
+   "input": "胸口哪裡痛",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.chest_pain",
+     "detail": true
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "nstemi"
+  },
+  {
+   "id": "tr016",
+   "input": "放射到哪一側的手臂",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "hpi.radiation"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "nstemi",
+   "note": "hpi.radiation 的問法還沒填"
+  },
+  {
+   "id": "tr017",
+   "input": "放射到左手還是右手臂",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "hpi.radiation"
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "source": "nstemi",
+   "note": "那個系統聽不懂"
+  },
+  {
+   "id": "tr018",
+   "input": "是否有腹痛",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.abdominal_pain"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "nstemi"
+  },
+  {
+   "id": "tr019",
+   "input": "甚麼時候開始胸痛",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.chest_pain",
+     "detail": true
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "nstemi",
+   "note": "症狀＋發作時間 → 胸痛的細節"
+  },
+  {
+   "id": "tr020",
+   "input": "是否會喘",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.dyspnea"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "nstemi"
+  },
+  {
+   "id": "tr021",
+   "input": "喘",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.dyspnea"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "nstemi"
+  },
+  {
+   "id": "tr022",
+   "input": "意識狀況",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "consciousness"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "source": "nstemi",
+   "note": "consciousness 的問法還沒填"
+  },
+  {
+   "id": "tr023",
+   "input": "EKG",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "img_ekg"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "nstemi、vf"
+  },
+  {
+   "id": "tr024",
+   "input": "安排檢查：CBC, DC, BUN, Cr, Na, K, Cl, lactate, CRP, troponin-I, blood gas, AST, ALT, CXR",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_cbc"
+    },
+    {
+     "kind": "order",
+     "id": "lab_bun"
+    },
+    {
+     "kind": "order",
+     "id": "lab_cr"
+    },
+    {
+     "kind": "order",
+     "id": "lab_na"
+    },
+    {
+     "kind": "order",
+     "id": "lab_k"
+    },
+    {
+     "kind": "order",
+     "id": "lab_cl"
+    },
+    {
+     "kind": "order",
+     "id": "lab_lactate"
+    },
+    {
+     "kind": "order",
+     "id": "lab_crp"
+    },
+    {
+     "kind": "order",
+     "id": "lab_troponin"
+    },
+    {
+     "kind": "ambiguous",
+     "candidates": [
+      "lab_abg",
+      "lab_vbg"
+     ]
+    },
+    {
+     "kind": "order",
+     "id": "lab_ast"
+    },
+    {
+     "kind": "order",
+     "id": "lab_alt"
+    },
+    {
+     "kind": "order",
+     "id": "img_cxr"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi",
+    "hard"
+   ],
+   "source": "nstemi",
+   "note": "blood gas 要問 ABG 還是 VBG"
+  },
+  {
+   "id": "tr025",
+   "input": "建立 IV access",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "proc_peripheral_iv"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "nstemi"
+  },
+  {
+   "id": "tr026",
+   "input": "評估意識、末梢灌流、呼吸狀況",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "consciousness"
+    },
+    {
+     "kind": "exam",
+     "id": "extremities.perfusion"
+    },
+    {
+     "kind": "clarify_exam",
+     "part": "呼吸"
+    }
+   ],
+   "tags": [
+    "exam",
+    "multi",
+    "hard"
+   ],
+   "source": "nstemi",
+   "note": "「呼吸狀況」不夠具體：可能是 RR、呼吸音或喘，護理師反問"
+  },
+  {
+   "id": "tr027",
+   "input": "Aspirin 300 mg PO",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_aspirin",
+     "dose": {
+      "value": 300,
+      "unit": "mg"
+     },
+     "route": "PO"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "nstemi"
+  },
+  {
+   "id": "tr028",
+   "input": "Ticagrelor",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_ticagrelor"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "nstemi"
+  },
+  {
+   "id": "tr029",
+   "input": "Ticagrelor 180 mg PO STAT",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_ticagrelor",
+     "dose": {
+      "value": 180,
+      "unit": "mg"
+     },
+     "route": "PO"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "nstemi"
+  },
+  {
+   "id": "tr030",
+   "input": "Heparin 60 U/kg IV bolus（max 4,000 U）",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_heparin",
+     "dose": {
+      "value": 60,
+      "unit": "U/kg"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose",
+    "hard"
+   ],
+   "source": "nstemi",
+   "note": "括號裡的上限是修飾，不是新醫囑；4,000 的逗號是千分位"
+  },
+  {
+   "id": "tr031",
+   "input": "Atorvastatin 80 mg PO",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_atorvastatin",
+     "dose": {
+      "value": 80,
+      "unit": "mg"
+     },
+     "route": "PO"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "nstemi",
+   "note": "字庫還沒有 statin（規劃階段 1 待補）"
+  },
+  {
+   "id": "tr032",
+   "input": "床邊心臟超音波",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "img_pocus"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "nstemi",
+   "note": "長的寫法「床邊超音波」要贏過「心臟超音波」；待你確認"
+  },
+  {
+   "id": "tr033",
+   "input": "心臟超音波",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "img_echo"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "nstemi"
+  },
+  {
+   "id": "tr034",
+   "input": "緊急會診心臟內科，評估立即心導管及再灌流治療",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "consult_cv"
+    },
+    {
+     "kind": "order",
+     "id": "proc_cardiac_cath"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi",
+    "hard"
+   ],
+   "source": "nstemi",
+   "note": "「評估…」是會診目的，心導管要不要算醫囑待你決定"
+  },
+  {
+   "id": "tr035",
+   "input": "NSTEMI",
+   "context": {
+    "nurse_last": "醫師您目前的診斷是什麼？",
+    "pending": {
+     "asking": "diagnosis"
+    }
+   },
+   "expect": [
+    {
+     "kind": "function",
+     "id": "diagnosis",
+     "text": "NSTEMI"
+    }
+   ],
+   "tags": [
+    "function"
+   ],
+   "source": "nstemi"
+  },
+  {
+   "id": "tr036",
+   "input": "check pulse",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "extremities.pulse"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "source": "pe、vf",
+   "note": "急救時的摸脈搏；extremities.pulse 的問法還沒填，ACLS 模組可能另外處理"
+  },
+  {
+   "id": "tr037",
+   "input": "on EKG",
+   "expect": [
+    {
+     "kind": "ambiguous",
+     "candidates": [
+      "img_ekg",
+      "nurse_monitor"
+     ]
+    }
+   ],
+   "tags": [
+    "ambiguous"
+   ],
+   "source": "pe",
+   "note": "急救時通常指接 monitor"
+  },
+  {
+   "id": "tr038",
+   "input": "CPR, epinephrine 1mg IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "proc_cpr"
+    },
+    {
+     "kind": "order",
+     "id": "med_epinephrine",
+     "dose": {
+      "value": 1,
+      "unit": "mg"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi"
+   ],
+   "source": "pe"
+  },
+  {
+   "id": "tr039",
+   "input": "on endo, 看EKG",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "proc_intubation"
+    },
+    {
+     "kind": "ambiguous",
+     "candidates": [
+      "img_ekg",
+      "nurse_monitor"
+     ]
+    }
+   ],
+   "tags": [
+    "order",
+    "multi"
+   ],
+   "source": "pe"
+  },
+  {
+   "id": "tr040",
+   "input": "三分鐘後epinephrine 1mg IV",
+   "expect": [
+    {
+     "kind": "condition"
+    }
+   ],
+   "tags": [
+    "condition"
+   ],
+   "source": "pe",
+   "note": "排定之後的醫囑，第一版不執行，請到時再下"
+  },
+  {
+   "id": "tr041",
+   "input": "CPR",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "proc_cpr"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "pe"
+  },
+  {
+   "id": "tr042",
+   "input": "安排檢查：CBC, DC, BUN, Cr, Na, K, Mg, Ca, P, Cl, glucose, lactate, CRP, troponin-I, blood gas, AST, ALT",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_cbc"
+    },
+    {
+     "kind": "order",
+     "id": "lab_bun"
+    },
+    {
+     "kind": "order",
+     "id": "lab_cr"
+    },
+    {
+     "kind": "order",
+     "id": "lab_na"
+    },
+    {
+     "kind": "order",
+     "id": "lab_k"
+    },
+    {
+     "kind": "order",
+     "id": "lab_mg"
+    },
+    {
+     "kind": "order",
+     "id": "lab_ca"
+    },
+    {
+     "kind": "order",
+     "id": "lab_p"
+    },
+    {
+     "kind": "order",
+     "id": "lab_cl"
+    },
+    {
+     "kind": "order",
+     "id": "lab_glucose"
+    },
+    {
+     "kind": "order",
+     "id": "lab_lactate"
+    },
+    {
+     "kind": "order",
+     "id": "lab_crp"
+    },
+    {
+     "kind": "order",
+     "id": "lab_troponin"
+    },
+    {
+     "kind": "ambiguous",
+     "candidates": [
+      "lab_abg",
+      "lab_vbg"
+     ]
+    },
+    {
+     "kind": "order",
+     "id": "lab_ast"
+    },
+    {
+     "kind": "order",
+     "id": "lab_alt"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi",
+    "hard"
+   ],
+   "source": "pe、vf",
+   "note": "「安排檢查」裡的 Ca、Mg、K 都是檢驗，不是給藥"
+  },
+  {
+   "id": "tr043",
+   "input": "檢查皮膚狀況",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "skin"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "source": "pe"
+  },
+  {
+   "id": "tr044",
+   "input": "小腿狀況",
+   "expect": [
+    {
+     "kind": "clarify_exam",
+     "part": "小腿"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "source": "pe",
+   "note": "那個系統聽不懂；應該反問要檢查小腿的什麼"
+  },
+  {
+   "id": "tr045",
+   "input": "掃小腿超音波",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "img_dvt_sono"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "pe",
+   "note": "那個系統對成心臟超音波；字庫還沒有下肢靜脈超音波"
+  },
+  {
+   "id": "tr046",
+   "input": "聽診心音呼吸音，看胸部呼吸對稱",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "heart"
+    },
+    {
+     "kind": "exam",
+     "id": "lung"
+    },
+    {
+     "kind": "exam",
+     "id": "chest.inspection"
+    }
+   ],
+   "tags": [
+    "exam",
+    "multi"
+   ],
+   "source": "pe",
+   "note": "那個系統聽不懂第三段；chest.inspection 的問法還沒填"
+  },
+  {
+   "id": "tr047",
+   "input": "肺動脈血管攝影",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "img_ctpa"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "pe",
+   "note": "那個系統一直反問；字庫有「肺動脈 CT」，這個寫法要補"
+  },
+  {
+   "id": "tr048",
+   "input": "CTPA",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "img_ctpa"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "pe"
+  },
+  {
+   "id": "tr049",
+   "input": "看下肢狀況",
+   "expect": [
+    {
+     "kind": "clarify_exam",
+     "part": "下肢"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "source": "pe"
+  },
+  {
+   "id": "tr050",
+   "input": "下肢狀況",
+   "expect": [
+    {
+     "kind": "clarify_exam",
+     "part": "下肢"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "source": "pe"
+  },
+  {
+   "id": "tr051",
+   "input": "下肢",
+   "expect": [
+    {
+     "kind": "clarify_exam",
+     "part": "下肢"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "source": "pe"
+  },
+  {
+   "id": "tr052",
+   "input": "是否有水腫或腫大",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "extremities.edema"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "source": "pe"
+  },
+  {
+   "id": "tr053",
+   "input": "血栓溶解劑",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_thrombolytic"
+    }
+   ],
+   "tags": [
+    "class"
+   ],
+   "source": "pe",
+   "note": "PGY、R 寫種類時護理師追問是哪個藥"
+  },
+  {
+   "id": "tr054",
+   "input": "alteplase  100 mg 滴 2 小時",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_alteplase",
+     "dose": {
+      "value": 100,
+      "unit": "mg"
+     },
+     "route": "IV",
+     "rate": {
+      "hours": 2
+     }
+    }
+   ],
+   "tags": [
+    "order",
+    "dose",
+    "rate"
+   ],
+   "source": "pe",
+   "note": "兩個空格；「滴 2 小時」是速度，途徑是 IV"
+  },
+  {
+   "id": "tr055",
+   "input": "heparin",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_heparin"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "pe"
+  },
+  {
+   "id": "tr056",
+   "input": "3600U",
+   "context": {
+    "nurse_last": "heparin 要給多少劑量？",
+    "pending": {
+     "asking": "dose",
+     "id": "med_heparin",
+     "unit": "U"
+    }
+   },
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_heparin",
+     "dose": {
+      "value": 3600,
+      "unit": "U"
+     }
+    }
+   ],
+   "tags": [
+    "context"
+   ],
+   "source": "pe"
+  },
+  {
+   "id": "tr057",
+   "input": "繼續CPR，1mg epinephrine IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "proc_cpr"
+    },
+    {
+     "kind": "order",
+     "id": "med_epinephrine",
+     "dose": {
+      "value": 1,
+      "unit": "mg"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi"
+   ],
+   "source": "pe",
+   "note": "劑量寫在藥名前面"
+  },
+  {
+   "id": "tr058",
+   "input": "DVT疑似肺栓塞",
+   "context": {
+    "nurse_last": "醫師，目前病患穩定，請問目前的診斷是什麼？",
+    "pending": {
+     "asking": "diagnosis"
+    }
+   },
+   "expect": [
+    {
+     "kind": "function",
+     "id": "diagnosis",
+     "text": "DVT疑似肺栓塞"
+    }
+   ],
+   "tags": [
+    "function"
+   ],
+   "source": "pe"
+  },
+  {
+   "id": "tr059",
+   "input": "CPR, on EKG",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "proc_cpr"
+    },
+    {
+     "kind": "ambiguous",
+     "candidates": [
+      "img_ekg",
+      "nurse_monitor"
+     ]
+    }
+   ],
+   "tags": [
+    "order",
+    "multi"
+   ],
+   "source": "vf"
+  },
+  {
+   "id": "tr060",
+   "input": "去顫電擊200J",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "proc_defibrillation",
+     "dose": {
+      "value": 200,
+      "unit": "J"
+     }
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "vf"
+  },
+  {
+   "id": "tr061",
+   "input": "1mg epinephrine IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_epinephrine",
+     "dose": {
+      "value": 1,
+      "unit": "mg"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "vf"
+  },
+  {
+   "id": "tr062",
+   "input": "on endo, 兩分鐘後看EKG",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "proc_intubation"
+    },
+    {
+     "kind": "condition"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi",
+    "condition"
+   ],
+   "source": "vf",
+   "note": "第二段是排定之後的動作"
+  },
+  {
+   "id": "tr063",
+   "input": "胸痛症狀",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.chest_pain",
+     "detail": true
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "vf"
+  },
+  {
+   "id": "tr064",
+   "input": "給予aspirin, ticagrelor",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_aspirin"
+    },
+    {
+     "kind": "order",
+     "id": "med_ticagrelor"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi"
+   ],
+   "source": "vf",
+   "note": "那個系統自動補了 aspirin 劑量；我們依層級決定要不要追問"
+  },
+  {
+   "id": "tr065",
+   "input": "Ticagrelor 180 mg loading dose STAT",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_ticagrelor",
+     "dose": {
+      "value": 180,
+      "unit": "mg"
+     }
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "vf",
+   "note": "「loading dose」不是途徑"
+  },
+  {
+   "id": "tr066",
+   "input": "繼續CPR, 看EKG",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "proc_cpr"
+    },
+    {
+     "kind": "ambiguous",
+     "candidates": [
+      "img_ekg",
+      "nurse_monitor"
+     ]
+    }
+   ],
+   "tags": [
+    "order",
+    "multi"
+   ],
+   "source": "vf"
+  },
+  {
+   "id": "tr067",
+   "input": "1mg epinephtine IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_epinephrine",
+     "dose": {
+      "value": 1,
+      "unit": "mg"
+     },
+     "route": "IV",
+     "confirm": true
+    }
+   ],
+   "tags": [
+    "typo"
+   ],
+   "source": "vf"
+  },
+  {
+   "id": "tr068",
+   "input": "1mg epinephrine",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_epinephrine",
+     "dose": {
+      "value": 1,
+      "unit": "mg"
+     }
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "vf"
+  },
+  {
+   "id": "tr069",
+   "input": "準備緊急PCI",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "proc_cardiac_cath"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "vf"
+  },
+  {
+   "id": "tr070",
+   "input": "繼續CPR",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "proc_cpr"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "vf"
+  },
+  {
+   "id": "tr071",
+   "input": "d04",
+   "expect": [
+    {
+     "kind": "unknown"
+    }
+   ],
+   "tags": [
+    "unknown"
+   ],
+   "source": "vf"
+  },
+  {
+   "id": "tr072",
+   "input": "看",
+   "context": {
+    "nurse_last": "兩分鐘到了，要看節律嗎？",
+    "pending": {
+     "asking": "confirm"
+    }
+   },
+   "expect": [
+    {
+     "kind": "function",
+     "id": "confirm_yes"
+    }
+   ],
+   "tags": [
+    "context"
+   ],
+   "source": "vf",
+   "note": "護理師剛問「要看節律嗎？」"
+  },
+  {
+   "id": "tr073",
+   "input": "看EKG",
+   "expect": [
+    {
+     "kind": "ambiguous",
+     "candidates": [
+      "img_ekg",
+      "nurse_monitor"
+     ]
+    }
+   ],
+   "tags": [
+    "ambiguous"
+   ],
+   "source": "vf"
+  },
+  {
+   "id": "tr074",
+   "input": "Amiodarone 300 mg IV/",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_amiodarone",
+     "dose": {
+      "value": 300,
+      "unit": "mg"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "vf",
+   "note": "結尾多一個「/」"
+  },
+  {
+   "id": "tr075",
+   "input": "急性心肌梗塞",
+   "context": {
+    "nurse_last": "醫師，目前病患穩定，請問目前的診斷是什麼？",
+    "pending": {
+     "asking": "diagnosis"
+    }
+   },
+   "expect": [
+    {
+     "kind": "function",
+     "id": "diagnosis",
+     "text": "急性心肌梗塞"
+    }
+   ],
+   "tags": [
+    "function"
+   ],
+   "source": "vf"
+  }
+ ]
+}

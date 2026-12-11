@@ -1,0 +1,139 @@
+{
+ "id": "hk_formal_quiet",
+ "title": "正式模式：沒有提示、退回、決策點提問、即時講解；講解留到回饋（action_feedback）；神經學檢查合併子主題回答",
+ "case": "hyperk_ckd4",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 4,
+ "expect_opening": {
+  "events_exclude": [
+   {
+    "type": "decision"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "input": "提示",
+   "expect": {
+    "say_includes": [
+     "正式模式沒有提示"
+    ],
+    "events_exclude": [
+     {
+      "type": "hint"
+     }
+    ]
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "hint"
+   },
+   "expect": {
+    "say_includes": [
+     "正式模式沒有提示"
+    ]
+   }
+  },
+  {
+   "input": "退回",
+   "expect": {
+    "say_includes": [
+     "正式模式不能退回"
+    ]
+   }
+  },
+  {
+   "input": "神經學檢查",
+   "expect": {
+    "counted": 1,
+    "answered": [
+     {
+      "kind": "exam",
+      "id": "neuro",
+      "answered_by": "neuro",
+      "merged": [
+       "neuro.motor",
+       "neuro.sensory",
+       "neuro.reflex"
+      ]
+     }
+    ],
+    "say_includes": [
+     "雙下肢肌力 4/5，雙上肢 5/5。口唇與手指有麻感，感覺大致對稱。深部肌腱反射減弱。"
+    ],
+    "delays_applied": [
+     {
+      "id": "neuro",
+      "relevance": "relevant",
+      "cost": 1
+     }
+    ]
+   }
+  },
+  {
+   "input": "EKG、monitor",
+   "expect": {
+    "executed": [
+     "img_ekg",
+     "nurse_monitor"
+    ],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.decision": null
+    }
+   }
+  },
+  {
+   "input": "Ca glu 30 mL",
+   "expect": {
+    "executed": [
+     "med_calcium_gluconate"
+    ],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ]
+   }
+  },
+  {
+   "input": "RI 10 U IV、D50W 40 mL",
+   "expect": {
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ]
+   }
+  },
+  {
+   "input": "Kalimate 2 包",
+   "expect": {
+    "executed": [
+     "med_cps"
+    ],
+    "events_exclude": [
+     {
+      "type": "explain"
+     }
+    ]
+   }
+  }
+ ],
+ "expect_final": {
+  "debrief": {
+   "decisions.enabled": false,
+   "hints.used": 0,
+   "counts.hints": 0,
+   "action_feedback.0.id": "med_cps",
+   "action_feedback.0.text": "起效需要數小時，不能當作唯一處置。"
+  }
+ }
+}

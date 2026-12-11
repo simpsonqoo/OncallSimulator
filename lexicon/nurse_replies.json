@@ -1,0 +1,188 @@
+{
+ "_meta": {
+  "version": "0.1",
+  "updated": "2026-12-11",
+  "說明": "護理師（和系統）的通用回覆範本，所有病例共用。病例專屬的回覆寫在 case.json 的 actions，優先使用。引擎讀法見 engine/reply.js",
+  "規則": [
+   "每種回覆 2 到 3 種說法，引擎依隨機種子決定起點，之後輪流用（確定性）",
+   "{name} 醫囑或主題名稱；{class} 藥物種類名稱；{options} 歧義的候選；{part} 身體部位；{value} 數值；{report} 報告內容",
+   "只放通用句，不放任何病例的內容"
+  ],
+  "status": "初版，待審核"
+ },
+ "replies": {
+  "unknown": [
+   "醫師，不好意思，我沒聽懂，可以再說一次嗎？",
+   "醫師，你是要做什麼？我沒聽清楚，可以換個說法嗎？",
+   "抱歉醫師，我不太確定你的意思，可以講清楚一點嗎？"
+  ],
+  "offtopic": [
+   "醫師，我們先處理病人好嗎？",
+   "醫師，病人這邊還在等你。"
+  ],
+  "condition": [
+   "醫師，是要現在做嗎？如果是之後才要做，到時候再跟我說。",
+   "醫師，我先不執行，要做的時候請直接跟我說要做什麼。"
+  ],
+  "negated": [
+   "好，{name} 先不用。",
+   "了解，{name} 先不做。"
+  ],
+  "cancelled": [
+   "好，{name} 先不給。",
+   "了解，{name} 先取消。"
+  ],
+  "confirm_typo": [
+   "醫師，你是說 {name} 嗎？",
+   "醫師，是 {name} 對嗎？"
+  ],
+  "ask_dose": [
+   "醫師，{name} 要給多少？",
+   "{name} 劑量多少？"
+  ],
+  "ask_dose_unit": [
+   "醫師，{name} 的劑量請講單位，要給多少？",
+   "醫師，{value} 是什麼單位？{name} 要給多少？"
+  ],
+  "ask_route": [
+   "醫師，{name} 要走什麼途徑？",
+   "{name} 要怎麼給？"
+  ],
+  "ask_rate": [
+   "醫師，{name} 要多久給完？",
+   "{name} 速度多少？"
+  ],
+  "re_ask_prefix": [
+   "醫師，那剛剛的 {name}：",
+   "還有 {name}："
+  ],
+  "ask_target": [
+   "醫師，要停哪個藥？",
+   "要停哪一個藥？"
+  ],
+  "ask_which_drug": [
+   "醫師，{class}要開哪一個？",
+   "{class}要用哪一個藥？"
+  ],
+  "ask_which_class": [
+   "醫師，是哪一類的藥？",
+   "醫師，要開什麼藥？可以講清楚一點嗎？"
+  ],
+  "ambiguous": [
+   "醫師，你是要 {options}？",
+   "醫師，是 {options}？"
+  ],
+  "clarify_exam_part": [
+   "醫師，{part}要看什麼？",
+   "{part}要檢查哪一項？"
+  ],
+  "clarify_exam": [
+   "醫師，要檢查哪裡？",
+   "要看哪個部位？"
+  ],
+  "wrong_route_generic": [
+   "醫師，{name} 走 {value}？我們平常是 {options}，確定嗎？"
+  ],
+  "order_done": [
+   "好，{name} 處理好了。",
+   "{name} 好了。"
+  ],
+  "vitals_update": [
+   "目前 vital signs：{report}"
+  ],
+  "modify_done": [
+   "醫師，{name} 已經給了{given}，沒辦法改了。要追加的話，請直接開新的醫囑。"
+  ],
+  "ask_which_labs": [
+   "醫師，要抽哪些？可以直接講項目，或用「檢驗、檢查」點選。"
+  ],
+  "lab_sent": [
+   "好，{name} 抽了，送檢驗。",
+   "{name} 已經抽血送出去了。"
+  ],
+  "study_ordered": [
+   "好，{name} 安排了，報告出來再跟你說。",
+   "{name} 已經聯絡了，結果出來再通知你。"
+  ],
+  "lab_back": [
+   "醫師，{name} 報告出來了：{report}",
+   "{name} 的結果回來了：{report}"
+  ],
+  "study_back": [
+   "醫師，{name} 結果出來了。",
+   "{name} 報告回來了。"
+  ],
+  "lab_normal": [
+   "在正常範圍內"
+  ],
+  "study_normal": [
+   "沒有明顯異常。"
+  ],
+  "wait": [
+   "好，我們先觀察一下。",
+   "好，先等等看。"
+  ],
+  "nothing_to_repeat": [
+   "醫師，我剛剛還沒講什麼。"
+  ],
+  "end_case": [
+   "好，了解。"
+  ],
+  "ask_diagnosis_before_end": [
+   "醫師，結束之前，請問你的診斷是什麼？",
+   "好，醫師，那最後請問你的診斷是什麼？"
+  ],
+  "diagnosis_noted": [
+   "好，記下來了。"
+  ],
+  "dose_query_missing": [
+   "藥典裡還查不到 {name} 的資料。"
+  ],
+  "feature_later": [
+   "（這個功能還沒接上）"
+  ],
+  "why": [
+   "醫師，這要你判斷喔"
+  ],
+  "case_ended": [
+   "（這次練習已經結束）"
+  ],
+  "confirm_nothing": [
+   "醫師，你是說哪一項？"
+  ],
+  "paused": [
+   "（病例暫停中：請選擇「退回」到出錯之前，或「繼續」看病情怎麼發展）"
+  ],
+  "resumed": [
+   "（繼續：延誤額度補滿，病情照目前的樣子往下走）"
+  ],
+  "hint_off": [
+   "（正式模式沒有提示喔）"
+  ],
+  "hint_none": [
+   "（提示的步驟都做完了，可以回答診斷，或說「結束」）"
+  ],
+  "undo_off": [
+   "（正式模式不能退回喔）"
+  ],
+  "undo_done": [
+   "（已退回，保留前 {value} 筆輸入）"
+  ],
+  "decision_no_execute": [
+   "（回答總醫師的問題不會執行醫囑，要做的話請再下一次醫囑）"
+  ],
+  "decision_before_end": [
+   "（結束之前，總醫師想先問你一題）"
+  ],
+  "decision_choice_intro": [
+   "（換成選擇題：請從下面選一個）"
+  ],
+  "decision_choice_retry": [
+   "（請從選項裡選一個）"
+  ],
+  "confirm_repeat_consult": [
+   "醫師，{name}剛剛已經聯絡過了，要再聯絡一次嗎？",
+   "{name}剛剛已經聯絡過了喔，還要再聯絡一次嗎？"
+  ]
+ }
+}

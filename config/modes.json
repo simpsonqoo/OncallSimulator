@@ -1,0 +1,40 @@
+{
+ "_meta": {
+  "說明": "教學模式與正式模式的預設設定。個別病例可以在 case.json 的 modes 覆寫。規格見 docs/modes.md",
+  "version": "0.1"
+ },
+ "teaching": {
+  "label": "教學模式",
+  "hints": true,
+  "hint_levels": 3,
+  "undo": true,
+  "undo_limit": null,
+  "dose_lookup": true,
+  "immediate_feedback": true,
+  "rule_modes": [
+   "teaching",
+   "all"
+  ],
+  "on_critical": "pause",
+  "score_label": "教學模式（不列入正式成績）",
+  "decision_questions": true,
+  "on_budget_exhausted": "套用 escalation 並暫停，可以退回或繼續",
+  "dose_lookup_counts_as_delay": false
+ },
+ "formal": {
+  "label": "正式模式",
+  "hints": false,
+  "undo": false,
+  "dose_lookup": true,
+  "immediate_feedback": false,
+  "rule_modes": [
+   "formal",
+   "all"
+  ],
+  "on_critical": "end",
+  "score_label": "正式成績",
+  "decision_questions": false,
+  "on_budget_exhausted": "critical：顯示 escalation 第一段後結束；major：記錄後繼續",
+  "dose_lookup_counts_as_delay": false
+ }
+}

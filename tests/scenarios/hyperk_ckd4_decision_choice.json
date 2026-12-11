@@ -1,0 +1,303 @@
+{
+ "id": "hk_dq_choice",
+ "title": "教學模式：決策點提問比對不到 → 改選擇題（不帶答案）；歧義一半對一半錯也改選擇題；說結束時還有必要步驟沒做 → 先問；multi 沒有選擇題直接講解",
+ "case": "hyperk_ckd4",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 5,
+ "steps": [
+  {
+   "input": "有沒有吃什麼藥",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "meds",
+      "relevance": "relevant",
+      "cost": 1
+     }
+    ],
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p1_call",
+      "input": "text",
+      "speaker": "總醫師"
+     }
+    ],
+    "state": {
+     "$.decision.phase": "p1_call",
+     "$.budget": 1
+    }
+   }
+  },
+  {
+   "input": "不知道",
+   "expect": {
+    "counted": 0,
+    "say_includes": [
+     "選擇題"
+    ],
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p1_call",
+      "input": "choice"
+     }
+    ],
+    "state": {
+     "$.decision.input": "choice"
+    }
+   }
+  },
+  {
+   "input": "嗯",
+   "expect": {
+    "say_includes": [
+     "請從選項裡選一個"
+    ],
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p1_call",
+      "input": "choice"
+     }
+    ],
+    "state": {
+     "$.decision.phase": "p1_call"
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "choice",
+    "ref": "decision:p1_call",
+    "answer": "a"
+   },
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p1_call",
+      "correct": true,
+      "via": "choice",
+      "answer": "a"
+     }
+    ],
+    "state": {
+     "$.decision": null,
+     "$.n_actions": 1
+    }
+   }
+  },
+  {
+   "input": "EKG、monitor",
+   "expect": {
+    "executed": [
+     "img_ekg",
+     "nurse_monitor"
+    ],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ]
+   }
+  },
+  {
+   "input": "有沒有腎臟病",
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p2_ekg_changes",
+      "input": "text"
+     }
+    ]
+   }
+  },
+  {
+   "input": "給 calcium",
+   "expect": {
+    "executed": [],
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p2_ekg_changes",
+      "input": "choice"
+     }
+    ]
+   }
+  },
+  {
+   "raw": {
+    "t": "choice",
+    "ref": "decision:p2_ekg_changes",
+    "answer": "d"
+   },
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p2_ekg_changes",
+      "correct": false,
+      "via": "choice"
+     }
+    ],
+    "say_includes": [
+     "第一步是 calcium 穩定心肌膜"
+    ],
+    "state": {
+     "$.budget": 1
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "choice",
+    "ref": "decision:p2_ekg_changes",
+    "answer": "a"
+   },
+   "expect": {
+    "events_exclude": [
+     {
+      "type": "decision_result"
+     }
+    ],
+    "say_includes": [
+     "沒聽"
+    ]
+   }
+  },
+  {
+   "input": "Ca glu 30 mL",
+   "expect": {
+    "executed": [
+     "med_calcium_gluconate"
+    ],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ]
+   }
+  },
+  {
+   "input": "家族史",
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p3_stabilized"
+     }
+    ]
+   }
+  },
+  {
+   "input": "insulin",
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p3_stabilized",
+      "correct": true
+     }
+    ]
+   }
+  },
+  {
+   "input": "RI 10 U IV、D50W 40 mL",
+   "expect": {
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ]
+   }
+  },
+  {
+   "input": "結束",
+   "expect": {
+    "say_includes": [
+     "結束之前，總醫師想先問你一題"
+    ],
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p4_lowering",
+      "qtype": "multi"
+     }
+    ],
+    "state": {
+     "$.ended": null,
+     "$.decision.phase": "p4_lowering"
+    }
+   }
+  },
+  {
+   "input": "不知道",
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p4_lowering",
+      "correct": false,
+      "qtype": "multi",
+      "hits": []
+     }
+    ],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.decision": null
+    }
+   }
+  },
+  {
+   "input": "結束",
+   "expect": {
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.ended": null
+    },
+    "pending": {
+     "asking": "diagnosis",
+     "kind": "before_end"
+    },
+    "say_includes": [
+     "診斷"
+    ]
+   }
+  },
+  {
+   "input": "不知道",
+   "expect": {
+    "pending": null,
+    "state": {
+     "$.ended.reason": "user_end",
+     "$.diagnosis.0.text": "不知道"
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "debrief": {
+   "decisions.items.0.via": "choice",
+   "decisions.items.1.via": "choice",
+   "decisions.items.1.correct": false,
+   "decisions.items.0.texts": [
+    "不知道",
+    "嗯"
+   ],
+   "decisions.summary.rate": 67,
+   "decisions.items.3.missed.0.id": "med_dextrose_50",
+   "decisions.items.3.trigger": "before_end"
+  }
+ }
+}

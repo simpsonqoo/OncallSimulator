@@ -1,0 +1,204 @@
+{
+ "id": "hk_workup",
+ "title": "「抽血」沒講項目 → 護理師問要抽哪些；「檢驗、檢查」點選（和打字一樣算件數）；給藥後 vital signs 變了 → 護理師主動報；「改成」已經給過的醫囑 → 不再開一次；透析的效果附 narrative",
+ "case": "hyperk_ckd4",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 4,
+ "steps": [
+  {
+   "input": "vital sign",
+   "expect": {
+    "executed": [
+     "nurse_vital_signs"
+    ],
+    "events_include": [
+     {
+      "type": "vitals"
+     }
+    ]
+   }
+  },
+  {
+   "input": "抽血",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "say_includes": [
+     "要抽哪些"
+    ],
+    "state": {
+     "$.n_actions": 1
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "order",
+    "targets": [
+     "img_ekg"
+    ]
+   },
+   "expect": {
+    "executed": [
+     "img_ekg"
+    ],
+    "counted": 1,
+    "state": {
+     "$.phase": "p2_ekg_changes"
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "order",
+    "targets": [
+     "lab_k"
+    ]
+   },
+   "expect": {
+    "executed": [
+     "lab_k"
+    ],
+    "counted": 1
+   }
+  },
+  {
+   "input": "monitor",
+   "expect": {
+    "executed": [
+     "nurse_monitor"
+    ]
+   }
+  },
+  {
+   "raw": {
+    "t": "choice",
+    "ref": "img_ekg",
+    "answer": "a"
+   },
+   "expect": {
+    "events_include": [
+     {
+      "type": "choice_result",
+      "correct": true
+     }
+    ]
+   }
+  },
+  {
+   "input": "Ca glu 30 mL",
+   "expect": {
+    "executed": [
+     "med_calcium_gluconate"
+    ],
+    "say_includes": [
+     "目前 vital signs：HR 96"
+    ],
+    "events_include": [
+     {
+      "type": "vitals"
+     }
+    ]
+   }
+  },
+  {
+   "input": "vital sign",
+   "expect": {
+    "executed": [
+     "nurse_vital_signs"
+    ],
+    "say_excludes": [
+     "目前 vital signs"
+    ]
+   }
+  },
+  {
+   "input": "Ca glu 改成 20 mL",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "say_includes": [
+     "已經給了（30 mL IV）",
+     "沒辦法改"
+    ]
+   }
+  },
+  {
+   "input": "RI 10 U IV、D50W 40 mL、DTx",
+   "expect": {
+    "executed": [
+     "med_regular_insulin",
+     "med_dextrose_50",
+     "lab_dtx"
+    ],
+    "state": {
+     "$.phase": "p4_lowering"
+    }
+   }
+  },
+  {
+   "input": "會診腎臟科",
+   "expect": {
+    "executed": [
+     "consult_nephro"
+    ],
+    "say_includes": [
+     "目前 vital signs：HR 84"
+    ]
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "order",
+    "targets": [
+     "lab_k"
+    ]
+   },
+   "expect": {
+    "executed": [
+     "lab_k"
+    ]
+   }
+  },
+  {
+   "input": "等報告"
+  },
+  {
+   "input": "等報告"
+  },
+  {
+   "input": "等報告"
+  },
+  {
+   "input": "等報告"
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "say_includes": [
+     "透析開始約 1 小時後，目前 vital signs：HR 80"
+    ],
+    "events_include": [
+     {
+      "type": "vitals"
+     }
+    ]
+   }
+  }
+ ],
+ "expect_final": {
+  "done_includes": [
+   "lab_k",
+   "img_ekg",
+   "nurse_monitor",
+   "med_calcium_gluconate"
+  ],
+  "state": {
+   "$.vitals_reported": "{\"HR\":80,\"SBP\":124,\"DBP\":74,\"RR\":20,\"SpO2\":96,\"o2\":\"room air\",\"BT\":36.6}"
+  }
+ }
+}

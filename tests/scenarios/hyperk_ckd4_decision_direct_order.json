@@ -1,0 +1,176 @@
+{
+ "id": "hk_dq_direct",
+ "title": "教學模式：提問還沒回答就下醫囑 → 當成回答、不執行；再說一次、查劑量照常；做錯時護理師在追問就先不問，離開階段就不問；p3 做錯 → 提問等著回答",
+ "case": "hyperk_ckd4",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 11,
+ "expect_opening": {
+  "events_exclude": [
+   {
+    "type": "decision"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "input": "有沒有吃什麼藥",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "meds",
+      "relevance": "relevant",
+      "cost": 1
+     }
+    ],
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p1_call",
+      "input": "text",
+      "speaker": "總醫師"
+     }
+    ],
+    "state": {
+     "$.decision.phase": "p1_call",
+     "$.budget": 1
+    }
+   }
+  },
+  {
+   "input": "再說一次",
+   "expect": {
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p1_call",
+      "input": "text"
+     }
+    ],
+    "state": {
+     "$.decision.phase": "p1_call"
+    }
+   }
+  },
+  {
+   "input": "Ca glu 劑量",
+   "expect": {
+    "executed": [],
+    "events_include": [
+     {
+      "type": "drug_card",
+      "id": "med_calcium_gluconate"
+     }
+    ],
+    "state": {
+     "$.decision.phase": "p1_call"
+    }
+   }
+  },
+  {
+   "input": "EKG、monitor",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p1_call",
+      "correct": true
+     }
+    ],
+    "say_includes": [
+     "不會執行醫囑"
+    ],
+    "state": {
+     "$.n_actions": 1,
+     "$.decision": null
+    }
+   }
+  },
+  {
+   "input": "EKG、monitor",
+   "expect": {
+    "executed": [
+     "img_ekg",
+     "nurse_monitor"
+    ],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.phase": "p2_ekg_changes",
+     "$.decision": null
+    }
+   }
+  },
+  {
+   "input": "有沒有腎臟病、Ca glu",
+   "expect": {
+    "executed": [],
+    "pending": {
+     "asking": "dose",
+     "id": "med_calcium_gluconate"
+    },
+    "delays_applied": [
+     {
+      "id": "pmh.renal",
+      "relevance": "relevant",
+      "cost": 1
+     }
+    ],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.phase": "p2_ekg_changes",
+     "$.decision": null
+    }
+   }
+  },
+  {
+   "input": "30",
+   "expect": {
+    "executed": [
+     "med_calcium_gluconate"
+    ],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.phase": "p3_stabilized"
+    }
+   }
+  },
+  {
+   "input": "家族史",
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p3_stabilized"
+     }
+    ],
+    "state": {
+     "$.decision.phase": "p3_stabilized"
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "debrief": {
+   "decisions.items.0.status": "answered",
+   "decisions.items.1.status": "not_asked",
+   "decisions.items.2.status": "pending",
+   "decisions.items.2.trigger": "mistake",
+   "decisions.items.3.status": "not_reached"
+  }
+ }
+}

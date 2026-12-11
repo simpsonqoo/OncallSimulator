@@ -1,0 +1,59 @@
+# 來源：使用者在 drcharming.net 對話版（免金鑰模式）的互動紀錄，2026-12 貼到對話中
+# 病例：8A 床阿伯低血糖
+# 用途：比對器測試集的原始資料。YOU 開頭的是使用者輸入，NURSE 是系統回覆
+# 只當參考：NURSE 的回覆是別的系統的表現，有不少聽錯或聽不懂的地方，不要照抄。測試題只取 YOU 的寫法，正確答案依我們的字庫重新標，要比它做得更好
+
+NURSE
+護理師：醫師！8A 床阿伯叫不太醒，一直冒冷汗。
+YOU
+vital sign
+NURSE
+護理師：目前 vital signs：HR 108、BP 104/64、RR 18、SpO₂ 96% on room air。
+YOU
+GCS
+NURSE
+護理師：叫不太醒，GCS E2V2M4。
+YOU
+現在症狀
+NURSE
+護理師：叫不太醒，一直冒冷汗。
+YOU
+病史
+NURSE
+護理師：阿伯糖尿病十幾年。
+YOU
+指尖血糖
+NURSE
+護理師：指尖血糖 28 mg/dL。
+YOU
+用藥
+NURSE
+護理師：阿伯糖尿病十幾年，固定早晚打 NPH insulin（早 16 U、睡前 12 U），昨晚照常打完；沒有在吃口服降血糖藥。這兩天胃口差，晚餐只吃幾口就沒再進食，胰島素則沒減量。
+YOU
+D50W 50
+NURSE
+護理師：D50W 要給多少劑量？
+YOU
+D50W 50ml
+NURSE
+護理師：已給 D50W 50 mL IV。
+補充葡萄糖後血糖、意識與冒冷汗改善。
+目前 vital signs：HR 88、BP 118/70、RR 18、SpO₂ 97% on room air。
+醫師，目前病患穩定，請問目前的診斷是什麼？
+YOU
+胸痛腹痛？
+NURSE
+護理師：沒有胸痛。
+沒有腹痛。
+YOU
+低血糖
+NURSE
+護理師：好，醫師的診斷我記下來了。
+YOU
+安排檢查：CBC, DC, BUN, Cr, Na, K, Cl, glucose
+NURSE
+護理師：已抽 CBC、DC、BUN/Cr、電解質、血糖，報告回來再告訴你。
+YOU
+聽診心音呼吸音
+NURSE
+護理師：這一項沒有明顯異常。

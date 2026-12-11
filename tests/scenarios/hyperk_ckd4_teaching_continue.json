@@ -1,0 +1,122 @@
+{
+ "id": "hk_teach_continue",
+ "title": "教學模式：一直拖 → 暫停後選繼續 → escalation 一段比一段嚴重 → 病例失敗",
+ "case": "hyperk_ckd4",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 27,
+ "steps": [
+  {
+   "input": "EKG、monitor",
+   "expect": {}
+  },
+  {
+   "input": "家族史",
+   "expect": {
+    "state": {
+     "$.paused.reason": "critical_delay",
+     "vitals.HR": 64
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {
+    "state": {
+     "$.paused": null,
+     "$.budget": 2
+    },
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p2_ekg_changes"
+     }
+    ]
+   }
+  },
+  {
+   "input": "calcium gluconate",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p2_ekg_changes",
+      "correct": true
+     }
+    ],
+    "say_includes": [
+     "要不要先給 Kalimate"
+    ]
+   }
+  },
+  {
+   "input": "社會史",
+   "expect": {
+    "state": {
+     "$.paused.reason": "critical_delay",
+     "vitals.HR": 42,
+     "vitals.SBP": 78
+    },
+    "say_includes": [
+     "心跳剩 42"
+    ]
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {
+    "state": {
+     "$.paused": null
+    }
+   }
+  },
+  {
+   "input": "手術史",
+   "expect": {
+    "state": {
+     "$.ended.reason": "failure"
+    },
+    "say_includes": [
+     "sine wave"
+    ]
+   }
+  },
+  {
+   "input": "Ca glu 30 mL",
+   "expect": {
+    "executed": []
+   }
+  }
+ ],
+ "expect_final": {
+  "state": {
+   "$.fired_rules": [
+    "nurse_bait_kalimate"
+   ]
+  },
+  "done_excludes": [
+   "med_calcium_gluconate"
+  ],
+  "result": "未通過",
+  "score": 15,
+  "max": 120,
+  "percent": 13,
+  "findings_exact": [
+   "step:s_stabilize:critical"
+  ],
+  "debrief": {
+   "ended.reason": "failure",
+   "cut_off": true,
+   "phases.1.escalations.2.escalation": 2
+  }
+ },
+ "note": "每次都額度直接歸零並暫停，所以總醫師提醒（延誤 1 次、額度還沒用完時才出現）不會出現"
+}

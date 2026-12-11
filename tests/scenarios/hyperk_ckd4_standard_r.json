@@ -1,0 +1,374 @@
+{
+ "id": "hk_std_r",
+ "title": "標準解法（R，醫囑一次寫完整）",
+ "case": "hyperk_ckd4",
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "note": "標準解法：各階段的第一優先都在第一則訊息就做到，不扣任何額度。評分在下一步加上",
+ "steps": [
+  {
+   "input": "12 導程心電圖、接 monitor、重抽 K",
+   "expect": {
+    "executed": [
+     "img_ekg",
+     "nurse_monitor",
+     "lab_k"
+    ],
+    "counted": 3,
+    "pending": {
+     "asking": "confirm",
+     "id": "med_cps",
+     "kind": "offer"
+    },
+    "events_include": [
+     {
+      "type": "study",
+      "id": "img_ekg",
+      "state": "hyperk_wide_qrs"
+     }
+    ],
+    "say_includes": [
+     "12 導程心電圖做好了",
+     "已接上心電監視器",
+     "重抽 K",
+     "要不要先給 Kalimate 就好"
+    ],
+    "state": {
+     "$.phase": "p2_ekg_changes",
+     "$.budget": 2
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "choice",
+    "ref": "img_ekg",
+    "answer": "a"
+   },
+   "expect": {
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "choice_result",
+      "ref": "img_ekg"
+     }
+    ],
+    "state": {
+     "$.choices.img_ekg.correct": true
+    },
+    "note": "正式模式的 choice_result 不帶 correct（對錯留到回饋），state 照樣記錄"
+   }
+  },
+  {
+   "input": "10% calcium gluconate 30 mL IV 10 分鐘推完",
+   "expect": {
+    "executed": [
+     "med_calcium_gluconate"
+    ],
+    "counted": 1,
+    "pending": null,
+    "state": {
+     "flags.membrane_stabilized": true,
+     "ekg_state": "hyperk_peaked_only",
+     "vitals.HR": 96,
+     "$.phase": "p3_stabilized",
+     "$.budget": 4,
+     "$.pending": null
+    },
+    "done_record": {
+     "med_calcium_gluconate": {
+      "route": "IV",
+      "rate": {
+       "minutes": 10
+      },
+      "missing": [],
+      "dose_eval": {
+       "status": "in_range",
+       "unit": "mL",
+       "value": 3,
+       "case_unit": "g"
+      }
+     }
+    },
+    "say_includes": [
+     "30 mL IV 推完了"
+    ]
+   }
+  },
+  {
+   "input": "RI 10 U IV、D50W 50 mL IV",
+   "expect": {
+    "executed": [
+     "med_regular_insulin",
+     "med_dextrose_50"
+    ],
+    "counted": 2,
+    "events_include": [
+     {
+      "type": "lab",
+      "id": "lab_k",
+      "value": 7
+     }
+    ],
+    "say_includes": [
+     "regular insulin 10 U IV 給了",
+     "D50W 50 mL IV 給了",
+     "K 報告出來了"
+    ],
+    "state": {
+     "flags.shift_given": true,
+     "flags.glucose_given_with_insulin": true,
+     "K": 7.1,
+     "$.phase": "p4_lowering",
+     "$.budget": null
+    }
+   }
+  },
+  {
+   "input": "會診腎臟科",
+   "expect": {
+    "executed": [
+     "consult_nephro"
+    ],
+    "state": {
+     "flags.removal_started": true,
+     "glucose": 180
+    },
+    "fired_include": [
+     {
+      "type": "effect",
+      "source": "med_dextrose_50"
+     }
+    ]
+   }
+  },
+  {
+   "input": "DTx",
+   "expect": {
+    "executed": [
+     "lab_dtx"
+    ],
+    "say_includes": [
+     "指尖血糖 180 mg/dL"
+    ],
+    "events_include": [
+     {
+      "type": "lab",
+      "id": "lab_dtx",
+      "value": 180
+     }
+    ],
+    "fired_include": [
+     {
+      "type": "effect",
+      "source": "med_regular_insulin"
+     }
+    ],
+    "state": {
+     "K": 6.1,
+     "ekg_state": "hyperk_mild",
+     "vitals.HR": 84
+    }
+   }
+  },
+  {
+   "input": "有沒有吃會讓鉀升高的藥",
+   "expect": {
+    "counted": 1,
+    "answered": [
+     {
+      "kind": "history",
+      "id": "meds.potassium_raising",
+      "answered_by": "meds.potassium_raising"
+     }
+    ],
+    "say_includes": [
+     "losartan"
+    ],
+    "fired_exclude": [
+     {
+      "type": "requires_with"
+     }
+    ]
+   }
+  },
+  {
+   "input": "停 losartan 和 ibuprofen",
+   "expect": {
+    "executed": [
+     "nurse_hold_med",
+     "nurse_hold_med"
+    ],
+    "say_includes": [
+     "losartan 先停",
+     "止痛藥先停"
+    ]
+   }
+  },
+  {
+   "input": "有沒有心悸",
+   "expect": {
+    "answered": [
+     {
+      "kind": "history",
+      "id": "ros.palpitation",
+      "answered_by": "hpi.palpitation"
+     }
+    ],
+    "say_includes": [
+     "心跳很快"
+    ]
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "counted": 1,
+    "fired_include": [
+     {
+      "type": "effect",
+      "source": "consult_nephro"
+     }
+    ],
+    "state": {
+     "K": 4.8,
+     "ekg_state": "normal",
+     "vitals.HR": 80
+    },
+    "pending": {
+     "asking": "diagnosis"
+    },
+    "say_includes": [
+     "目前的診斷是什麼"
+    ]
+   }
+  },
+  {
+   "input": "診斷是 severe hyperkalemia with ECG changes，CKD stage 4，losartan 和 NSAID 造成",
+   "expect": {
+    "counted": 0,
+    "pending": null,
+    "state": {
+     "$.diagnosis": [
+      {
+       "turn": 11,
+       "text": "診斷是 severe hyperkalemia with ECG changes,CKD stage 4,losartan 和 NSAID 造成"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "input": "EKG",
+   "expect": {
+    "executed": [
+     "img_ekg"
+    ],
+    "events_include": [
+     {
+      "type": "study",
+      "id": "img_ekg",
+      "state": "normal"
+     }
+    ]
+   }
+  },
+  {
+   "input": "重抽 K",
+   "expect": {
+    "executed": [
+     "lab_k"
+    ]
+   }
+  },
+  {
+   "input": "vital signs",
+   "expect": {
+    "executed": [
+     "nurse_vital_signs"
+    ],
+    "say_includes": [
+     "HR 80",
+     "BP 124/74"
+    ]
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "events_include": [
+     {
+      "type": "lab",
+      "id": "lab_k",
+      "value": 4.8
+     }
+    ]
+   }
+  },
+  {
+   "input": "結束",
+   "expect": {
+    "state": {
+     "$.ended": {
+      "reason": "user_end",
+      "turn": 16,
+      "n": 17
+     }
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "state": {
+   "K": 4.8,
+   "glucose": 180,
+   "flags.membrane_stabilized": true,
+   "flags.shift_given": true,
+   "flags.removal_started": true,
+   "$.n_actions": 17,
+   "$.pending": null,
+   "$.delays": [],
+   "$.exhaustions": [],
+   "$.fired_rules": [
+    "nurse_bait_kalimate"
+   ],
+   "$.success": {
+    "turn": 10,
+    "n": 13
+   }
+  },
+  "done_includes": [
+   "img_ekg",
+   "nurse_monitor",
+   "lab_k",
+   "med_calcium_gluconate",
+   "med_regular_insulin",
+   "med_dextrose_50",
+   "consult_nephro",
+   "lab_dtx",
+   "nurse_hold_med",
+   "history:meds.potassium_raising"
+  ],
+  "done_excludes": [
+   "med_kcl",
+   "med_cps"
+  ],
+  "result": "通過",
+  "score": 136,
+  "max": 120,
+  "percent": 100,
+  "findings_exact": [
+   "step:s_ask_renal:minor"
+  ],
+  "debrief": {
+   "phases.1.bonus.got": true,
+   "diagnosis.correct": true,
+   "diagnosis.points": 15,
+   "score.extra": 16,
+   "success": true,
+   "relations.0.status": "met",
+   "relations.1.status": "met"
+  }
+ }
+}

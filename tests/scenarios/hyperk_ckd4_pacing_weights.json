@@ -1,0 +1,68 @@
+{
+ "id": "hk_pace_weights",
+ "title": "階段 2（不能延誤）：問過敏不扣、問用藥扣 1、問家族史額度直接歸零",
+ "case": "hyperk_ckd4",
+ "mode": "formal",
+ "level": "r",
+ "seed": 23,
+ "steps": [
+  {
+   "input": "12 lead EKG、on monitor",
+   "expect": {
+    "state": {
+     "$.phase": "p2_ekg_changes",
+     "$.budget": 2
+    }
+   }
+  },
+  {
+   "input": "有沒有過敏",
+   "expect": {
+    "delays_applied": [],
+    "state": {
+     "$.budget": 2
+    }
+   }
+  },
+  {
+   "input": "有沒有吃什麼藥",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "meds",
+      "relevance": "relevant",
+      "cost": 1
+     }
+    ],
+    "state": {
+     "$.budget": 1
+    }
+   }
+  },
+  {
+   "input": "家族史",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "family",
+      "relevance": "non_urgent",
+      "cost": "exhaust"
+     }
+    ],
+    "state": {
+     "$.budget": 0,
+     "$.ended.reason": "critical_delay"
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "未通過",
+  "score": 15,
+  "max": 120,
+  "percent": 13,
+  "findings_exact": [
+   "step:s_stabilize:critical"
+  ]
+ }
+}

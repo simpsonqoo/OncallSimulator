@@ -1,0 +1,54 @@
+{
+ "id": "hk_pace_same_msg",
+ "title": "同一則訊息「Ca glu 30 mL、抽 K、問用藥」→ 不算延誤",
+ "case": "hyperk_ckd4",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 22,
+ "steps": [
+  {
+   "input": "EKG、monitor",
+   "expect": {
+    "state": {
+     "$.phase": "p2_ekg_changes",
+     "$.budget": 2
+    }
+   }
+  },
+  {
+   "input": "Ca glu 30 mL、抽 K、問用藥",
+   "expect": {
+    "executed": [
+     "med_calcium_gluconate",
+     "lab_k"
+    ],
+    "answered": [
+     {
+      "kind": "history",
+      "id": "meds"
+     }
+    ],
+    "delays_applied": [],
+    "state": {
+     "$.phase": "p3_stabilized",
+     "$.budget": 4,
+     "$.delays": []
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "未通過",
+  "score": 50,
+  "max": 120,
+  "percent": 42,
+  "findings_exact": [
+   "step:s_bridge:critical",
+   "step:s_dialysis:critical",
+   "step:s_insulin:major",
+   "step:s_hold_losartan:major",
+   "step:s_hold_nsaid:major",
+   "step:s_ask_renal:minor"
+  ]
+ }
+}

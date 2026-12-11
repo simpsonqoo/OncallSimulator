@@ -1,0 +1,130 @@
+{
+ "id": "hk_teach_undo",
+ "title": "教學模式：EKG 出來後問家族史 → 惡化並暫停 → 退回 → 問用藥（扣額度，總醫師出來提問）→ 回答 → 改正",
+ "case": "hyperk_ckd4",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 26,
+ "steps": [
+  {
+   "input": "EKG、monitor",
+   "expect": {
+    "state": {
+     "$.phase": "p2_ekg_changes",
+     "$.budget": 2
+    }
+   }
+  },
+  {
+   "input": "家族史",
+   "expect": {
+    "events_include": [
+     {
+      "type": "pause",
+      "reason": "critical_delay",
+      "steps": [
+       "s_stabilize"
+      ],
+      "undo_keep": 1
+     }
+    ],
+    "state": {
+     "$.paused.reason": "critical_delay",
+     "$.ended": null,
+     "vitals.HR": 64
+    },
+    "say_includes": [
+     "QRS 好像越來越寬"
+    ]
+   }
+  },
+  {
+   "input": "Ca glu 30 mL",
+   "expect": {
+    "executed": [],
+    "say_includes": [
+     "暫停中"
+    ]
+   }
+  },
+  {
+   "undo": "pause",
+   "expect": {
+    "state": {
+     "$.paused": null,
+     "$.budget": 2,
+     "vitals.HR": 118,
+     "$.exhaustions": []
+    }
+   }
+  },
+  {
+   "input": "有沒有吃什麼藥",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "meds",
+      "relevance": "relevant",
+      "cost": 1
+     }
+    ],
+    "state": {
+     "$.budget": 1,
+     "$.paused": null
+    },
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p2_ekg_changes",
+      "speaker": "總醫師"
+     }
+    ]
+   }
+  },
+  {
+   "input": "給 calcium gluconate",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p2_ekg_changes",
+      "correct": true
+     }
+    ]
+   }
+  },
+  {
+   "input": "Ca glu 30 mL",
+   "expect": {
+    "executed": [
+     "med_calcium_gluconate"
+    ],
+    "state": {
+     "$.phase": "p3_stabilized",
+     "vitals.HR": 96
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "未通過",
+  "score": 35,
+  "max": 120,
+  "percent": 29,
+  "findings_exact": [
+   "step:s_bridge:critical",
+   "step:s_dialysis:critical",
+   "step:s_insulin:major",
+   "step:s_hold_losartan:major",
+   "step:s_hold_nsaid:major",
+   "step:s_recheck_k:minor",
+   "step:s_ask_renal:minor"
+  ],
+  "debrief": {
+   "phases.1.bonus.got": false,
+   "score.breakdown.0.ref": "s_ekg"
+  }
+ }
+}

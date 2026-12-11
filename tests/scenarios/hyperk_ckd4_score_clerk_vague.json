@@ -1,0 +1,63 @@
+{
+ "id": "hk_sc_clerk_vague",
+ "title": "評分：Clerk 只寫「給降鉀的藥」→ 護理師反問是哪一類，不執行、不算一件事、不扣額度",
+ "mode": "formal",
+ "level": "clerk",
+ "steps": [
+  {
+   "input": "EKG、monitor"
+  },
+  {
+   "input": "給降鉀的藥",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "say_includes": [
+     "講清楚一點"
+    ],
+    "delays_applied": [],
+    "findings_new": [],
+    "state": {
+     "$.budget": 2
+    }
+   }
+  },
+  {
+   "input": "鈣劑",
+   "expect": {
+    "executed": [
+     "med_calcium_gluconate"
+    ],
+    "done_record": {
+     "med_calcium_gluconate": {
+      "dose": {
+       "value": 10,
+       "unit": "mL"
+      },
+      "dose_standard": true,
+      "from_class": "cls_calcium"
+     }
+    },
+    "findings_new": []
+   }
+  }
+ ],
+ "case": "hyperk_ckd4",
+ "seed": 1,
+ "note": "PLAN「Clerk：給降鉀的藥 → 護理師反問是哪一類」：太籠統的種類不執行、不算一件事、不扣額度、不記錯。之後寫「鈣劑」→ calcium gluconate 標準劑量，p2 第一優先加分照拿",
+ "expect_final": {
+  "max": 110,
+  "findings_exclude": [
+   {
+    "kind": "class_only"
+   },
+   {
+    "kind": "dose"
+   }
+  ],
+  "debrief": {
+   "phases.1.bonus.got": true,
+   "counts.class_only": 0
+  }
+ }
+}

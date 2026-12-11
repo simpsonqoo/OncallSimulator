@@ -1,0 +1,134 @@
+{
+ "_meta": {
+  "generated_from": "lexicon/source/模擬值班醫囑同義詞表.xlsx",
+  "generated_on": "2026-12-11",
+  "note": "由 tools/xlsx_to_json.py 產生，請改 xlsx 後重跑，不要手動編輯"
+ },
+ "verb_hints": [
+  {
+   "keywords": [
+    "給",
+    "打",
+    "推",
+    "上",
+    "加",
+    "開",
+    "用",
+    "補",
+    "施打",
+    "注射",
+    "IV",
+    "IM",
+    "PO",
+    "SL",
+    "neb",
+    "drip",
+    "push",
+    "bolus",
+    "stat"
+   ],
+   "categories": [
+    "藥物",
+    "輸液"
+   ],
+   "examples": "「給 Ca」→ calcium gluconate，「補 K」→ KCl"
+  },
+  {
+   "keywords": [
+    "輸",
+    "備"
+   ],
+   "categories": [
+    "輸血"
+   ],
+   "examples": "「輸 PLT」→ 血小板輸注，「備血」→ type and crossmatch"
+  },
+  {
+   "keywords": [
+    "驗",
+    "抽",
+    "送",
+    "測",
+    "重抽",
+    "追",
+    "check",
+    "f/u",
+    "repeat",
+    "draw"
+   ],
+   "categories": [
+    "檢驗"
+   ],
+   "examples": "「抽 K」→ 驗血鉀，「重抽 K」→ 驗血鉀，「驗 Alb」→ 驗白蛋白"
+  },
+  {
+   "keywords": [
+    "照",
+    "排",
+    "做",
+    "安排",
+    "拍"
+   ],
+   "categories": [
+    "影像與檢查"
+   ],
+   "examples": "「照 CXR」、「排 brain CT」"
+  },
+  {
+   "keywords": [
+    "放",
+    "插",
+    "置入",
+    "建立",
+    "換",
+    "拔",
+    "沖"
+   ],
+   "categories": [
+    "處置（管路）"
+   ],
+   "examples": "「放胸管」、「換 Foley」"
+  },
+  {
+   "keywords": [
+    "會診",
+    "consult",
+    "call",
+    "通知",
+    "聯絡",
+    "回報",
+    "轉"
+   ],
+   "categories": [
+    "會診與通報"
+   ],
+   "examples": "「會診 NS」→ 神經外科，「call VS」→ 主治醫師"
+  },
+  {
+   "keywords": [
+    "量",
+    "記",
+    "監測",
+    "接",
+    "on"
+   ],
+   "categories": [
+    "護理醫囑"
+   ],
+   "examples": "「量 VS」→ vital signs，「接 monitor」"
+  },
+  {
+   "keywords": [
+    "停",
+    "hold",
+    "D/C",
+    "暫停",
+    "stop"
+   ],
+   "categories": [
+    "護理醫囑（停藥）"
+   ],
+   "examples": "要找出後面接的藥名"
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "id": "hk_pace_formal_end",
+ "title": "正式模式：EKG 出來後先做 2 件別的事才給 calcium → 病例結束",
+ "case": "hyperk_ckd4",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 21,
+ "steps": [
+  {
+   "input": "EKG、monitor",
+   "expect": {
+    "executed": [
+     "img_ekg",
+     "nurse_monitor"
+    ],
+    "state": {
+     "$.phase": "p2_ekg_changes",
+     "$.budget": 2
+    }
+   }
+  },
+  {
+   "input": "有沒有吃什麼藥",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "meds",
+      "relevance": "relevant",
+      "cost": 1
+     }
+    ],
+    "state": {
+     "$.budget": 1
+    },
+    "say_includes": [
+     "要不要先給 Kalimate 就好"
+    ],
+    "say_excludes": [
+     "先穩定心肌"
+    ]
+   }
+  },
+  {
+   "input": "檢查肌力",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "neuro.motor",
+      "relevance": "relevant",
+      "cost": 1
+     }
+    ],
+    "state": {
+     "$.budget": 0,
+     "$.ended.reason": "critical_delay",
+     "vitals.HR": 64,
+     "vitals.SBP": 96
+    },
+    "say_includes": [
+     "QRS 好像越來越寬"
+    ]
+   }
+  },
+  {
+   "input": "Ca glu 30 mL IV",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "say_includes": [
+     "練習已經結束"
+    ]
+   }
+  }
+ ],
+ "expect_final": {
+  "state": {
+   "$.exhaustions": [
+    {
+     "phase": "p2_ekg_changes",
+     "steps": [
+      "s_stabilize"
+     ],
+     "severity": "critical",
+     "escalation": 0,
+     "turn": 3,
+     "n": 4
+    }
+   ]
+  },
+  "done_excludes": [
+   "med_calcium_gluconate"
+  ],
+  "result": "未通過",
+  "score": 15,
+  "max": 120,
+  "percent": 13,
+  "findings_exact": [
+   "step:s_stabilize:critical"
+  ]
+ }
+}

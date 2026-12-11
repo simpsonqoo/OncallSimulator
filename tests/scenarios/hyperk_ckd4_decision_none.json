@@ -1,0 +1,153 @@
+{
+ "id": "hk_dq_none",
+ "title": "教學模式：一路做對 → 總醫師完全不出現；說結束時必要步驟都做了 → 不問提問；還沒寫診斷 → 護理師先問診斷，回答完結束；回饋標「沒做錯，所以沒問」",
+ "case": "hyperk_ckd4",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 2,
+ "expect_opening": {
+  "events_exclude": [
+   {
+    "type": "decision"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "input": "EKG、monitor、抽 K",
+   "expect": {
+    "executed": [
+     "img_ekg",
+     "nurse_monitor",
+     "lab_k"
+    ],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ]
+   }
+  },
+  {
+   "input": "Ca glu 30 mL",
+   "expect": {
+    "executed": [
+     "med_calcium_gluconate"
+    ],
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.phase": "p3_stabilized"
+    }
+   }
+  },
+  {
+   "input": "RI 10 U IV、D50W 40 mL、DTx",
+   "expect": {
+    "executed": [
+     "med_regular_insulin",
+     "med_dextrose_50",
+     "lab_dtx"
+    ],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.phase": "p4_lowering"
+    }
+   }
+  },
+  {
+   "input": "會診腎臟科",
+   "expect": {
+    "executed": [
+     "consult_nephro"
+    ],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ]
+   }
+  },
+  {
+   "input": "有沒有吃會讓鉀升高的藥",
+   "expect": {
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ]
+   }
+  },
+  {
+   "input": "有沒有腎臟病",
+   "expect": {
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ]
+   }
+  },
+  {
+   "input": "停 losartan 和 ibuprofen",
+   "expect": {
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ]
+   }
+  },
+  {
+   "input": "結束",
+   "expect": {
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.ended": null
+    },
+    "pending": {
+     "asking": "diagnosis",
+     "kind": "before_end"
+    },
+    "say_includes": [
+     "診斷"
+    ]
+   }
+  },
+  {
+   "input": "嚴重高血鉀",
+   "expect": {
+    "pending": null,
+    "state": {
+     "$.ended.reason": "user_end",
+     "$.diagnosis.0.text": "嚴重高血鉀"
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "state": {
+   "$.decisions": []
+  },
+  "debrief": {
+   "decisions.enabled": true,
+   "decisions.items.0.status": "not_needed",
+   "decisions.items.1.status": "not_needed",
+   "decisions.items.2.status": "not_needed",
+   "decisions.items.3.status": "not_needed",
+   "decisions.summary.answered": 0
+  }
+ }
+}

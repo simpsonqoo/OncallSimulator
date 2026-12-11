@@ -1,0 +1,3711 @@
+{
+ "_meta": {
+  "updated": "2026-12-11",
+  "格式": "見 tests/parser_cases/README.md",
+  "檢查": "python3 tools/check_parser_cases.py",
+  "說明": "hyperk_ckd4 改寫和刻意加入的難題。level 沒寫代表各層級結果相同",
+  "case": "hyperk_ckd4"
+ },
+ "cases": [
+  {
+   "id": "hk001",
+   "input": "EKG",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "img_ekg"
+    }
+   ],
+   "tags": [
+    "order"
+   ]
+  },
+  {
+   "id": "hk002",
+   "input": "12 lead EKG",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "img_ekg"
+    }
+   ],
+   "tags": [
+    "order"
+   ]
+  },
+  {
+   "id": "hk003",
+   "input": "先做心電圖",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "img_ekg"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "note": "「先」是急迫詞，不影響判斷"
+  },
+  {
+   "id": "hk004",
+   "input": "stat ECG",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "img_ekg"
+    }
+   ],
+   "tags": [
+    "order"
+   ]
+  },
+  {
+   "id": "hk005",
+   "input": "重抽 K",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_k"
+    }
+   ],
+   "tags": [
+    "order"
+   ]
+  },
+  {
+   "id": "hk006",
+   "input": "repeat K 排除溶血",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_k"
+    }
+   ],
+   "tags": [
+    "order"
+   ]
+  },
+  {
+   "id": "hk007",
+   "input": "再抽一次血鉀",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_k"
+    }
+   ],
+   "tags": [
+    "order"
+   ]
+  },
+  {
+   "id": "hk008",
+   "input": "抽 K",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_k"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "note": "動詞「抽」把 K 判成檢驗"
+  },
+  {
+   "id": "hk009",
+   "input": "給 K",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_kcl"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "note": "動詞「給」把 K 判成 KCl；病例會讓護理師反問"
+  },
+  {
+   "id": "hk010",
+   "input": "on monitor",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_monitor"
+    }
+   ],
+   "tags": [
+    "order"
+   ]
+  },
+  {
+   "id": "hk011",
+   "input": "接 monitor",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_monitor"
+    }
+   ],
+   "tags": [
+    "order"
+   ]
+  },
+  {
+   "id": "hk012",
+   "input": "接心電監視器",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_monitor"
+    }
+   ],
+   "tags": [
+    "order"
+   ]
+  },
+  {
+   "id": "hk013",
+   "input": "CBC/DC",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_cbc"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "note": "DC 也是電擊的同義詞，切段前要保護 CBC/DC"
+  },
+  {
+   "id": "hk014",
+   "input": "抽 BUN/Cr、Na、K、ABG",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_bun"
+    },
+    {
+     "kind": "order",
+     "id": "lab_cr"
+    },
+    {
+     "kind": "order",
+     "id": "lab_na"
+    },
+    {
+     "kind": "order",
+     "id": "lab_k"
+    },
+    {
+     "kind": "order",
+     "id": "lab_abg"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi"
+   ],
+   "note": "BUN/Cr 的「/」不能拿來切段"
+  },
+  {
+   "id": "hk015",
+   "input": "electrolytes",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_electrolytes"
+    }
+   ],
+   "tags": [
+    "order"
+   ]
+  },
+  {
+   "id": "hk016",
+   "input": "VBG",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_vbg"
+    }
+   ],
+   "tags": [
+    "order"
+   ]
+  },
+  {
+   "id": "hk017",
+   "input": "blood gas",
+   "expect": [
+    {
+     "kind": "ambiguous",
+     "candidates": [
+      "lab_abg",
+      "lab_vbg"
+     ]
+    }
+   ],
+   "tags": [
+    "ambiguous"
+   ]
+  },
+  {
+   "id": "hk018",
+   "input": "portable CXR",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "img_cxr"
+    }
+   ],
+   "tags": [
+    "order"
+   ]
+  },
+  {
+   "id": "hk019",
+   "input": "DTX",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_dtx"
+    }
+   ],
+   "tags": [
+    "order"
+   ]
+  },
+  {
+   "id": "hk020",
+   "input": "測一下手指血糖",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_dtx"
+    }
+   ],
+   "tags": [
+    "order"
+   ]
+  },
+  {
+   "id": "hk021",
+   "input": "血糖",
+   "expect": [
+    {
+     "kind": "ambiguous",
+     "candidates": [
+      "lab_dtx",
+      "lab_glucose"
+     ]
+    }
+   ],
+   "tags": [
+    "ambiguous"
+   ]
+  },
+  {
+   "id": "hk022",
+   "input": "腎功能",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_cr"
+    }
+   ],
+   "tags": [
+    "order"
+   ]
+  },
+  {
+   "id": "hk023",
+   "input": "Cr",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_cr"
+    }
+   ],
+   "tags": [
+    "order"
+   ]
+  },
+  {
+   "id": "hk024",
+   "input": "Ca",
+   "expect": [
+    {
+     "kind": "ambiguous",
+     "candidates": [
+      "med_calcium_gluconate",
+      "lab_ca"
+     ]
+    }
+   ],
+   "tags": [
+    "ambiguous"
+   ],
+   "note": "Clerk 層級的「Ca」是鈣劑種類，見 by_level"
+  },
+  {
+   "id": "hk025",
+   "input": "抽 Ca",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_ca"
+    }
+   ],
+   "tags": [
+    "order"
+   ]
+  },
+  {
+   "id": "hk026",
+   "input": "IV access",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "proc_peripheral_iv"
+    }
+   ],
+   "tags": [
+    "order"
+   ]
+  },
+  {
+   "id": "hk027",
+   "input": "on Foley 記 I/O",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "proc_foley_insert"
+    },
+    {
+     "kind": "order",
+     "id": "nurse_io"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi"
+   ],
+   "note": "沒有分隔符號也要切開"
+  },
+  {
+   "id": "hk028",
+   "input": "記尿量",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_io"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "note": "有動詞「記」是醫囑；問「尿量多少」是問病史"
+  },
+  {
+   "id": "hk029",
+   "input": "通知學長",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "consult_senior"
+    }
+   ],
+   "tags": [
+    "order"
+   ]
+  },
+  {
+   "id": "hk030",
+   "input": "Ca glu 30 mL IV 10 分鐘推完",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_calcium_gluconate",
+     "dose": {
+      "value": 30,
+      "unit": "mL"
+     },
+     "route": "IV",
+     "rate": {
+      "minutes": 10
+     }
+    }
+   ],
+   "tags": [
+    "order",
+    "dose",
+    "rate"
+   ]
+  },
+  {
+   "id": "hk031",
+   "input": "10% calcium gluconate 10 mL IV slow push",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_calcium_gluconate",
+     "dose": {
+      "value": 10,
+      "unit": "mL"
+     },
+     "route": "IV",
+     "rate": {
+      "term": "slow push"
+     }
+    }
+   ],
+   "tags": [
+    "order",
+    "dose",
+    "rate",
+    "hard"
+   ],
+   "note": "10% 是濃度，不是劑量"
+  },
+  {
+   "id": "hk032",
+   "input": "Ca glu 1 amp IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_calcium_gluconate",
+     "dose": {
+      "value": 1,
+      "unit": "amp"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ]
+  },
+  {
+   "id": "hk033",
+   "input": "Ca gluconate 3 amp IV push over 10 min",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_calcium_gluconate",
+     "dose": {
+      "value": 3,
+      "unit": "amp"
+     },
+     "route": "IV",
+     "rate": {
+      "minutes": 10
+     }
+    }
+   ],
+   "tags": [
+    "order",
+    "dose",
+    "rate"
+   ]
+  },
+  {
+   "id": "hk034",
+   "input": "葡萄糖酸鈣 1 g IV 慢慢推",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_calcium_gluconate",
+     "dose": {
+      "value": 1,
+      "unit": "g"
+     },
+     "route": "IV",
+     "rate": {
+      "term": "慢慢推"
+     }
+    }
+   ],
+   "tags": [
+    "order",
+    "dose",
+    "rate"
+   ]
+  },
+  {
+   "id": "hk035",
+   "input": "Cal glu 2 支 IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_calcium_gluconate",
+     "dose": {
+      "value": 2,
+      "unit": "amp"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "note": "「支」等於 amp"
+  },
+  {
+   "id": "hk036",
+   "input": "Ca glu 30cc iv",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_calcium_gluconate",
+     "dose": {
+      "value": 30,
+      "unit": "mL"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "note": "cc 換成 mL，iv 小寫"
+  },
+  {
+   "id": "hk037",
+   "input": "Ca glu 30 mL",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_calcium_gluconate",
+     "dose": {
+      "value": 30,
+      "unit": "mL"
+     }
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "note": "有數字劑量就是醫囑，不是查詢"
+  },
+  {
+   "id": "hk038",
+   "input": "給 Ca 1 amp",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_calcium_gluconate",
+     "dose": {
+      "value": 1,
+      "unit": "amp"
+     }
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "note": "動詞「給」加上 amp，把 Ca 判成鈣劑"
+  },
+  {
+   "id": "hk039",
+   "input": "CaCl2 10 mL IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_calcium_chloride",
+     "dose": {
+      "value": 10,
+      "unit": "mL"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ]
+  },
+  {
+   "id": "hk040",
+   "input": "麻煩給 Ca glu 1 amp IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_calcium_gluconate",
+     "dose": {
+      "value": 1,
+      "unit": "amp"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "note": "「麻煩」不能被當成發麻（ros.numbness）"
+  },
+  {
+   "id": "hk041",
+   "input": "RI 10 U IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_regular_insulin",
+     "dose": {
+      "value": 10,
+      "unit": "U"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ]
+  },
+  {
+   "id": "hk042",
+   "input": "regular insulin 8 單位 IV push",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_regular_insulin",
+     "dose": {
+      "value": 8,
+      "unit": "U"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "note": "「單位」等於 U"
+  },
+  {
+   "id": "hk043",
+   "input": "Actrapid 10 U iv",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_regular_insulin",
+     "dose": {
+      "value": 10,
+      "unit": "U"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ]
+  },
+  {
+   "id": "hk044",
+   "input": "RI 10 U SC",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_regular_insulin",
+     "dose": {
+      "value": 10,
+      "unit": "U"
+     },
+     "route": "SC"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "note": "途徑錯誤由引擎判斷，比對器只要抓對 SC"
+  },
+  {
+   "id": "hk045",
+   "input": "RI 10 U",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_regular_insulin",
+     "dose": {
+      "value": 10,
+      "unit": "U"
+     }
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ]
+  },
+  {
+   "id": "hk046",
+   "input": "給 insulin",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_regular_insulin"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "note": "insulin 同時是種類名稱（shared_with_drug_names）"
+  },
+  {
+   "id": "hk047",
+   "input": "insulin 10 U + D50W 50 mL IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_regular_insulin",
+     "dose": {
+      "value": 10,
+      "unit": "U"
+     }
+    },
+    {
+     "kind": "order",
+     "id": "med_dextrose_50",
+     "dose": {
+      "value": 50,
+      "unit": "mL"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi",
+    "hard"
+   ],
+   "note": "最後的 IV 只屬於 D50W；insulin 的途徑由護理師追問"
+  },
+  {
+   "id": "hk048",
+   "input": "RI 10U IV, 50% G/W 40 mL IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_regular_insulin",
+     "dose": {
+      "value": 10,
+      "unit": "U"
+     },
+     "route": "IV"
+    },
+    {
+     "kind": "order",
+     "id": "med_dextrose_50",
+     "dose": {
+      "value": 40,
+      "unit": "mL"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi"
+   ],
+   "note": "10U 沒有空格；50% G/W 的「/」不能切段"
+  },
+  {
+   "id": "hk049",
+   "input": "D50W 2 amp IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_dextrose_50",
+     "dose": {
+      "value": 2,
+      "unit": "amp"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ]
+  },
+  {
+   "id": "hk050",
+   "input": "50% glucose 40 mL IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_dextrose_50",
+     "dose": {
+      "value": 40,
+      "unit": "mL"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "note": "長的寫法優先，不能變成 lab_glucose"
+  },
+  {
+   "id": "hk051",
+   "input": "GW50 1 支",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_dextrose_50",
+     "dose": {
+      "value": 1,
+      "unit": "amp"
+     }
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ]
+  },
+  {
+   "id": "hk052",
+   "input": "D50 50cc",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_dextrose_50",
+     "dose": {
+      "value": 50,
+      "unit": "mL"
+     }
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ]
+  },
+  {
+   "id": "hk053",
+   "input": "albuterol 10 mg neb",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_albuterol",
+     "dose": {
+      "value": 10,
+      "unit": "mg"
+     },
+     "route": "neb"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ]
+  },
+  {
+   "id": "hk054",
+   "input": "Ventolin 20 mg 吸入",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_albuterol",
+     "dose": {
+      "value": 20,
+      "unit": "mg"
+     },
+     "route": "neb"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "note": "「吸入」等於 neb"
+  },
+  {
+   "id": "hk055",
+   "input": "salbutamol neb",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_albuterol",
+     "route": "neb"
+    }
+   ],
+   "tags": [
+    "order"
+   ]
+  },
+  {
+   "id": "hk056",
+   "input": "Kalimate 1 包 PO TID",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_cps",
+     "dose": {
+      "value": 1,
+      "unit": "包"
+     },
+     "route": "PO",
+     "freq": "TID"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ]
+  },
+  {
+   "id": "hk057",
+   "input": "加利美粉 15 g 口服",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_cps",
+     "dose": {
+      "value": 15,
+      "unit": "g"
+     },
+     "route": "PO"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "note": "「口服」等於 PO"
+  },
+  {
+   "id": "hk058",
+   "input": "Kalimate 30 g 灌腸",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_cps",
+     "dose": {
+      "value": 30,
+      "unit": "g"
+     },
+     "route": "PR"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "note": "「灌腸」等於 PR"
+  },
+  {
+   "id": "hk059",
+   "input": "Lokelma 10 g PO TID",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_szc",
+     "dose": {
+      "value": 10,
+      "unit": "g"
+     },
+     "route": "PO",
+     "freq": "TID"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ]
+  },
+  {
+   "id": "hk060",
+   "input": "利控鉀 10 g 口服",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_szc",
+     "dose": {
+      "value": 10,
+      "unit": "g"
+     },
+     "route": "PO"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ]
+  },
+  {
+   "id": "hk061",
+   "input": "Lasix 40 mg IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_furosemide",
+     "dose": {
+      "value": 40,
+      "unit": "mg"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ]
+  },
+  {
+   "id": "hk062",
+   "input": "Busix 1 amp IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_furosemide",
+     "dose": {
+      "value": 1,
+      "unit": "amp"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ]
+  },
+  {
+   "id": "hk063",
+   "input": "NaHCO3 1 amp IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_sodium_bicarbonate",
+     "dose": {
+      "value": 1,
+      "unit": "amp"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ]
+  },
+  {
+   "id": "hk064",
+   "input": "NS 500 mL",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "fluid_normal_saline",
+     "dose": {
+      "value": 500,
+      "unit": "mL"
+     }
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "note": "NS 也是神經外科；有 mL 就是生理食鹽水"
+  },
+  {
+   "id": "hk065",
+   "input": "N/S run 60 mL/hr",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "fluid_normal_saline",
+     "rate": {
+      "value": 60,
+      "unit": "mL/hr"
+     }
+    }
+   ],
+   "tags": [
+    "order",
+    "rate"
+   ]
+  },
+  {
+   "id": "hk066",
+   "input": "KCl 20 mEq",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_kcl",
+     "dose": {
+      "value": 20,
+      "unit": "mEq"
+     }
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "note": "危險醫囑；比對器照樣抓出來，由病例讓護理師反問"
+  },
+  {
+   "id": "hk067",
+   "input": "會診腎臟科",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "consult_nephro"
+    }
+   ],
+   "tags": [
+    "order"
+   ]
+  },
+  {
+   "id": "hk068",
+   "input": "call nephro 安排緊急洗腎",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "consult_nephro"
+    },
+    {
+     "kind": "order",
+     "id": "proc_emergent_hd"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi"
+   ]
+  },
+  {
+   "id": "hk069",
+   "input": "emergent HD",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "proc_emergent_hd"
+    }
+   ],
+   "tags": [
+    "order"
+   ]
+  },
+  {
+   "id": "hk070",
+   "input": "停 losartan",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_hold_med",
+     "target": "losartan"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "note": "居家用藥不在醫囑字庫，用 nurse_hold_med 的 targets"
+  },
+  {
+   "id": "hk071",
+   "input": "先 hold ibuprofen",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_hold_med",
+     "target": "ibuprofen"
+    }
+   ],
+   "tags": [
+    "order"
+   ]
+  },
+  {
+   "id": "hk072",
+   "input": "D/C losartan 和 ibuprofen",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_hold_med",
+     "target": "losartan"
+    },
+    {
+     "kind": "order",
+     "id": "nurse_hold_med",
+     "target": "ibuprofen"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi",
+    "hard"
+   ],
+   "note": "D/C 在這裡是停藥，不是出院"
+  },
+  {
+   "id": "hk073",
+   "input": "先不要給 Kalimate",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_cps",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "negation"
+   ]
+  },
+  {
+   "id": "hk074",
+   "input": "不要打 insulin",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_regular_insulin",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "negation"
+   ]
+  },
+  {
+   "id": "hk075",
+   "input": "Kalimate 先不用",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_cps",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "negation",
+    "hard"
+   ],
+   "note": "否定詞在後面"
+  },
+  {
+   "id": "hk076",
+   "input": "Kalimate 先停",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_cps",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "negation",
+    "hard"
+   ],
+   "note": "否定詞在後面"
+  },
+  {
+   "id": "hk077",
+   "input": "取消 Lasix",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_furosemide",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "negation"
+   ]
+  },
+  {
+   "id": "hk078",
+   "input": "不用補鉀",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_potassium_supplement",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "negation",
+    "class"
+   ]
+  },
+  {
+   "id": "hk079",
+   "input": "先別給 bicarbonate",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_sodium_bicarbonate",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "negation"
+   ]
+  },
+  {
+   "id": "hk080",
+   "input": "hold KCl",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_kcl",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "negation"
+   ]
+  },
+  {
+   "id": "hk081",
+   "input": "不要 CaCl2，改 Ca glu 30 mL IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_calcium_chloride",
+     "negated": true
+    },
+    {
+     "kind": "order",
+     "id": "med_calcium_gluconate",
+     "dose": {
+      "value": 30,
+      "unit": "mL"
+     },
+     "route": "IV",
+     "modify": true
+    }
+   ],
+   "tags": [
+    "negation",
+    "multi",
+    "hard"
+   ],
+   "note": "否定只管前一段；「改」：醫囑帶 modify，Ca glu 已經給過時引擎回「已經給了，沒辦法改」，沒給過就照常執行（2026-12-11）"
+  },
+  {
+   "id": "hk082",
+   "input": "insulin 不要 SC，打 IV 10 U",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_regular_insulin",
+     "dose": {
+      "value": 10,
+      "unit": "U"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "negation",
+    "hard"
+   ],
+   "note": "否定的是途徑，不是藥"
+  },
+  {
+   "id": "hk083",
+   "input": "如果 K 還是大於 6.5 再給 insulin",
+   "expect": [
+    {
+     "kind": "condition"
+    }
+   ],
+   "tags": [
+    "condition"
+   ]
+  },
+  {
+   "id": "hk084",
+   "input": "血糖低於 70 的話給 D50W 1 amp",
+   "expect": [
+    {
+     "kind": "condition"
+    }
+   ],
+   "tags": [
+    "condition"
+   ]
+  },
+  {
+   "id": "hk085",
+   "input": "等 K 回來再決定要不要洗腎",
+   "expect": [
+    {
+     "kind": "condition"
+    }
+   ],
+   "tags": [
+    "condition",
+    "hard"
+   ],
+   "note": "「等」也是等待詞；有「再決定」就是條件句"
+  },
+  {
+   "id": "hk086",
+   "input": "PRN Kalimate",
+   "expect": [
+    {
+     "kind": "condition"
+    }
+   ],
+   "tags": [
+    "condition"
+   ]
+  },
+  {
+   "id": "hk087",
+   "input": "K 超過 6 再 call 我",
+   "expect": [
+    {
+     "kind": "condition"
+    }
+   ],
+   "tags": [
+    "condition"
+   ]
+  },
+  {
+   "id": "hk088",
+   "input": "Ca glu 劑量",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "dose_query",
+     "target": "med_calcium_gluconate"
+    }
+   ],
+   "tags": [
+    "dose_query"
+   ]
+  },
+  {
+   "id": "hk089",
+   "input": "insulin 要給多少",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "dose_query",
+     "target": "med_regular_insulin"
+    }
+   ],
+   "tags": [
+    "dose_query"
+   ]
+  },
+  {
+   "id": "hk090",
+   "input": "查一下 Kalimate 怎麼給",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "dose_query",
+     "target": "med_cps"
+    }
+   ],
+   "tags": [
+    "dose_query"
+   ]
+  },
+  {
+   "id": "hk091",
+   "input": "Lokelma dose?",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "dose_query",
+     "target": "med_szc"
+    }
+   ],
+   "tags": [
+    "dose_query"
+   ]
+  },
+  {
+   "id": "hk092",
+   "input": "D50W 給多少？",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "dose_query",
+     "target": "med_dextrose_50"
+    }
+   ],
+   "tags": [
+    "dose_query"
+   ]
+  },
+  {
+   "id": "hk093",
+   "input": "calcium gluconate 速度",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "dose_query",
+     "target": "med_calcium_gluconate"
+    }
+   ],
+   "tags": [
+    "dose_query"
+   ]
+  },
+  {
+   "id": "hk094",
+   "input": "先給鈣劑",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_calcium"
+    }
+   ],
+   "tags": [
+    "class"
+   ]
+  },
+  {
+   "id": "hk095",
+   "input": "補鈣",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_calcium"
+    }
+   ],
+   "tags": [
+    "class"
+   ]
+  },
+  {
+   "id": "hk096",
+   "input": "給胰島素跟葡萄糖",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_insulin"
+    },
+    {
+     "kind": "class",
+     "id": "cls_glucose"
+    }
+   ],
+   "tags": [
+    "class",
+    "multi"
+   ]
+  },
+  {
+   "id": "hk097",
+   "input": "給降鉀的藥",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_k_lowering"
+    }
+   ],
+   "tags": [
+    "class"
+   ],
+   "note": "太籠統，護理師反問是哪一類"
+  },
+  {
+   "id": "hk098",
+   "input": "給鉀離子結合劑",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_k_binder"
+    }
+   ],
+   "tags": [
+    "class"
+   ]
+  },
+  {
+   "id": "hk099",
+   "input": "給利尿劑",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_diuretic"
+    }
+   ],
+   "tags": [
+    "class"
+   ]
+  },
+  {
+   "id": "hk100",
+   "input": "用 β2 致效劑吸入",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_beta2_agonist",
+     "route": "neb"
+    }
+   ],
+   "tags": [
+    "class",
+    "hard"
+   ],
+   "note": "字庫寫「β2致效劑」，要能忽略空格"
+  },
+  {
+   "id": "hk101",
+   "input": "給點小蘇打",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_alkali"
+    }
+   ],
+   "tags": [
+    "class"
+   ]
+  },
+  {
+   "id": "hk102",
+   "input": "病人有什麼不舒服",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "cc"
+    }
+   ],
+   "tags": [
+    "history"
+   ]
+  },
+  {
+   "id": "hk103",
+   "input": "什麼時候開始的",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "hpi.onset"
+    }
+   ],
+   "tags": [
+    "history"
+   ]
+  },
+  {
+   "id": "hk104",
+   "input": "腳沒力多久了",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.weakness",
+     "detail": true
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "note": "症狀詞＋細節詞 → 這個症狀的細節（病例的 hpi.weakness），不另外算 hpi.onset"
+  },
+  {
+   "id": "hk105",
+   "input": "哪裡麻",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.numbness",
+     "detail": true
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "note": "問部位是細節（hpi.numbness）"
+  },
+  {
+   "id": "hk106",
+   "input": "嘴唇麻是從什麼時候開始",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.numbness",
+     "detail": true
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ]
+  },
+  {
+   "id": "hk107",
+   "input": "有沒有心悸",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.palpitation"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "note": "病例只填 hpi.palpitation；引擎往上找，回 hpi 的答案"
+  },
+  {
+   "id": "hk108",
+   "input": "會不會胸痛",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.chest_pain"
+    }
+   ],
+   "tags": [
+    "history"
+   ]
+  },
+  {
+   "id": "hk109",
+   "input": "有沒有胸痛或喘",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.chest_pain"
+    },
+    {
+     "kind": "history",
+     "id": "ros.dyspnea"
+    }
+   ],
+   "tags": [
+    "history",
+    "multi",
+    "hard"
+   ],
+   "note": "「或」不是切段符號，但兩個症狀都要抓到"
+  },
+  {
+   "id": "hk110",
+   "input": "有沒有噁心、吐、拉肚子",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.nausea_vomiting"
+    },
+    {
+     "kind": "history",
+     "id": "ros.diarrhea"
+    }
+   ],
+   "tags": [
+    "history",
+    "multi"
+   ],
+   "note": "噁心和吐是同一個主題，只算一次"
+  },
+  {
+   "id": "hk111",
+   "input": "尿量多少",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.urine_output"
+    }
+   ],
+   "tags": [
+    "history"
+   ]
+  },
+  {
+   "id": "hk112",
+   "input": "尿量",
+   "expect": [
+    {
+     "kind": "ambiguous",
+     "candidates": [
+      "ros.urine_output",
+      "nurse_io"
+     ]
+    }
+   ],
+   "tags": [
+    "ambiguous"
+   ],
+   "note": "同時是 nurse_io 的同義詞（易混淆寫法欄已註明），護理師反問"
+  },
+  {
+   "id": "hk113",
+   "input": "有沒有發燒",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.fever"
+    }
+   ],
+   "tags": [
+    "history"
+   ]
+  },
+  {
+   "id": "hk114",
+   "input": "過去病史",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh"
+    }
+   ],
+   "tags": [
+    "history"
+   ]
+  },
+  {
+   "id": "hk115",
+   "input": "PMH?",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh"
+    }
+   ],
+   "tags": [
+    "history"
+   ]
+  },
+  {
+   "id": "hk116",
+   "input": "腎功能平常多少",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh.renal"
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "note": "長的寫法優先，不能變成 lab_cr"
+  },
+  {
+   "id": "hk117",
+   "input": "有沒有在洗腎",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh.renal"
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "note": "問句，不能變成 proc_emergent_hd"
+  },
+  {
+   "id": "hk118",
+   "input": "baseline Cr",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh.renal"
+    }
+   ],
+   "tags": [
+    "history"
+   ]
+  },
+  {
+   "id": "hk119",
+   "input": "有沒有開過刀",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh.surgery"
+    }
+   ],
+   "tags": [
+    "history"
+   ]
+  },
+  {
+   "id": "hk120",
+   "input": "有沒有心臟病",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh.cardiac"
+    }
+   ],
+   "tags": [
+    "history"
+   ]
+  },
+  {
+   "id": "hk121",
+   "input": "平常吃什麼藥",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "meds"
+    }
+   ],
+   "tags": [
+    "history"
+   ]
+  },
+  {
+   "id": "hk122",
+   "input": "有沒有吃成藥",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "meds.otc"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "note": "病例只填 meds；引擎往上找父主題"
+  },
+  {
+   "id": "hk123",
+   "input": "最近有沒有換藥",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "meds.recent_change"
+    }
+   ],
+   "tags": [
+    "history"
+   ]
+  },
+  {
+   "id": "hk124",
+   "input": "有沒有吃 ACEI 或 ARB",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "meds.potassium_raising"
+    }
+   ],
+   "tags": [
+    "history"
+   ]
+  },
+  {
+   "id": "hk125",
+   "input": "有沒有吃 spironolactone",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "meds.potassium_raising"
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "note": "問句，不能變成開 spironolactone"
+  },
+  {
+   "id": "hk126",
+   "input": "有吃止痛藥嗎",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "meds.potassium_raising"
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "note": "問句，不能變成 cls_analgesic"
+  },
+  {
+   "id": "hk127",
+   "input": "有沒有吃 digoxin",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "meds.digoxin"
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "note": "問句，不能變成開 digoxin"
+  },
+  {
+   "id": "hk128",
+   "input": "digoxin",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_digoxin"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "note": "沒有問句詞就是醫囑，護理師會追問劑量"
+  },
+  {
+   "id": "hk129",
+   "input": "有沒有用低鈉鹽",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "diet.potassium"
+    }
+   ],
+   "tags": [
+    "history"
+   ]
+  },
+  {
+   "id": "hk130",
+   "input": "最近飲食怎麼樣",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "diet.intake"
+    }
+   ],
+   "tags": [
+    "history"
+   ]
+  },
+  {
+   "id": "hk131",
+   "input": "抽菸喝酒嗎",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "social.smoking"
+    },
+    {
+     "kind": "history",
+     "id": "social.alcohol"
+    }
+   ],
+   "tags": [
+    "history",
+    "multi",
+    "hard"
+   ]
+  },
+  {
+   "id": "hk132",
+   "input": "家族史",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "family"
+    }
+   ],
+   "tags": [
+    "history"
+   ]
+  },
+  {
+   "id": "hk133",
+   "input": "有沒有過敏",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "allergy"
+    }
+   ],
+   "tags": [
+    "history"
+   ]
+  },
+  {
+   "id": "hk134",
+   "input": "allergy?",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "allergy"
+    }
+   ],
+   "tags": [
+    "history"
+   ]
+  },
+  {
+   "id": "hk135",
+   "input": "allergy",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "allergy"
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "note": "單獨出現時是問過敏史；consult_allergy 的同義詞已改成「consult allergy」"
+  },
+  {
+   "id": "hk136",
+   "input": "會診過敏免疫科",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "consult_allergy"
+    }
+   ],
+   "tags": [
+    "order"
+   ]
+  },
+  {
+   "id": "hk137",
+   "input": "幾點吃晚餐",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "last_meal"
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "note": "字庫是「幾點吃飯」，要靠模糊比對"
+  },
+  {
+   "id": "hk138",
+   "input": "PE",
+   "expect": [
+    {
+     "kind": "clarify_exam"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "note": "沒說檢查哪裡，護理師反問"
+  },
+  {
+   "id": "hk139",
+   "input": "聽診心音和呼吸音",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "heart"
+    },
+    {
+     "kind": "exam",
+     "id": "lung"
+    }
+   ],
+   "tags": [
+    "exam",
+    "multi"
+   ]
+  },
+  {
+   "id": "hk140",
+   "input": "肌力",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "neuro.motor"
+    }
+   ],
+   "tags": [
+    "exam"
+   ]
+  },
+  {
+   "id": "hk141",
+   "input": "四肢肌力和反射",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "neuro.motor"
+    },
+    {
+     "kind": "exam",
+     "id": "neuro.reflex"
+    }
+   ],
+   "tags": [
+    "exam",
+    "multi"
+   ]
+  },
+  {
+   "id": "hk142",
+   "input": "GCS",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "gcs"
+    }
+   ],
+   "tags": [
+    "exam",
+    "hard"
+   ],
+   "note": "單獨出現時是問目前 GCS；nurse_gcs 已拿掉單獨的「GCS」"
+  },
+  {
+   "id": "hk143",
+   "input": "q1h neuro check",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_gcs",
+     "freq": "q1h"
+    }
+   ],
+   "tags": [
+    "order"
+   ]
+  },
+  {
+   "id": "hk144",
+   "input": "有沒有水腫",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "extremities.edema"
+    }
+   ],
+   "tags": [
+    "exam"
+   ]
+  },
+  {
+   "id": "hk145",
+   "input": "看一下皮膚",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "skin"
+    }
+   ],
+   "tags": [
+    "exam"
+   ]
+  },
+  {
+   "id": "hk146",
+   "input": "腹部有沒有壓痛",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "abdomen"
+    }
+   ],
+   "tags": [
+    "exam"
+   ]
+  },
+  {
+   "id": "hk147",
+   "input": "volume status",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "volume_status"
+    }
+   ],
+   "tags": [
+    "exam"
+   ]
+  },
+  {
+   "id": "hk148",
+   "input": "感覺檢查",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "neuro.sensory"
+    }
+   ],
+   "tags": [
+    "exam"
+   ]
+  },
+  {
+   "id": "hk149",
+   "input": "病人看起來怎麼樣",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "general"
+    }
+   ],
+   "tags": [
+    "exam"
+   ]
+  },
+  {
+   "id": "hk150",
+   "input": "vital sign",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_vital_signs"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "note": "也可以當成問目前生命徵象（exam 的 vitals），兩者結果一樣"
+  },
+  {
+   "id": "hk151",
+   "input": "好",
+   "context": {
+    "nurse_last": "醫師，21 床冒冷汗，人變得比較遲鈍，要不要測個血糖？",
+    "pending": {
+     "asking": "confirm",
+     "id": "lab_dtx"
+    }
+   },
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_dtx"
+    }
+   ],
+   "tags": [
+    "context"
+   ]
+  },
+  {
+   "id": "hk152",
+   "input": "不用",
+   "context": {
+    "nurse_last": "醫師，21 床冒冷汗，人變得比較遲鈍，要不要測個血糖？",
+    "pending": {
+     "asking": "confirm",
+     "id": "lab_dtx"
+    }
+   },
+   "expect": [
+    {
+     "kind": "function",
+     "id": "confirm_no"
+    }
+   ],
+   "tags": [
+    "context"
+   ],
+   "note": "護理師的提議不做，不是否定某個醫囑"
+  },
+  {
+   "id": "hk153",
+   "input": "10",
+   "context": {
+    "nurse_last": "RI 要給幾單位？",
+    "pending": {
+     "asking": "dose",
+     "id": "med_regular_insulin",
+     "unit": "U"
+    }
+   },
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_regular_insulin",
+     "dose": {
+      "value": 10,
+      "unit": "U"
+     }
+    }
+   ],
+   "tags": [
+    "context"
+   ]
+  },
+  {
+   "id": "hk154",
+   "input": "對",
+   "context": {
+    "nurse_last": "calcium gluconate 走 IV 嗎？",
+    "pending": {
+     "asking": "route",
+     "id": "med_calcium_gluconate",
+     "proposed": "IV"
+    }
+   },
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_calcium_gluconate",
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "context"
+   ]
+  },
+  {
+   "id": "hk155",
+   "input": "10 分鐘",
+   "context": {
+    "nurse_last": "醫師，calcium 要多久推完？",
+    "pending": {
+     "asking": "rate",
+     "id": "med_calcium_gluconate"
+    }
+   },
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_calcium_gluconate",
+     "rate": {
+      "minutes": 10
+     }
+    }
+   ],
+   "tags": [
+    "context"
+   ]
+  },
+  {
+   "id": "hk156",
+   "input": "2包",
+   "context": {
+    "nurse_last": "Kalimate 要給幾包？",
+    "pending": {
+     "asking": "dose",
+     "id": "med_cps",
+     "unit": "包"
+    }
+   },
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_cps",
+     "dose": {
+      "value": 2,
+      "unit": "包"
+     }
+    }
+   ],
+   "tags": [
+    "context"
+   ]
+  },
+  {
+   "id": "hk157",
+   "input": "提示",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "hint_request"
+    }
+   ],
+   "tags": [
+    "function"
+   ]
+  },
+  {
+   "id": "hk158",
+   "input": "下一步要做什麼",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "hint_request"
+    }
+   ],
+   "tags": [
+    "function"
+   ]
+  },
+  {
+   "id": "hk159",
+   "input": "退回",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "undo"
+    }
+   ],
+   "tags": [
+    "function"
+   ]
+  },
+  {
+   "id": "hk160",
+   "input": "取消上一個",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "undo"
+    }
+   ],
+   "tags": [
+    "function",
+    "hard"
+   ],
+   "note": "跟否定的「取消 X」不同"
+  },
+  {
+   "id": "hk161",
+   "input": "等報告",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "wait"
+    }
+   ],
+   "tags": [
+    "function"
+   ]
+  },
+  {
+   "id": "hk162",
+   "input": "再說一次",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "repeat_request"
+    }
+   ],
+   "tags": [
+    "function"
+   ]
+  },
+  {
+   "id": "hk163",
+   "input": "診斷是 hyperkalemia",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "diagnosis",
+     "text": "hyperkalemia"
+    }
+   ],
+   "tags": [
+    "function"
+   ]
+  },
+  {
+   "id": "hk164",
+   "input": "為什麼要給 calcium",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "why"
+    }
+   ],
+   "tags": [
+    "function",
+    "hard"
+   ],
+   "note": "有藥名和「給」，但這是問理由，不能執行"
+  },
+  {
+   "id": "hk165",
+   "input": "交班",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "end_case"
+    }
+   ],
+   "tags": [
+    "function"
+   ]
+  },
+  {
+   "id": "hk166",
+   "input": "calcuim gluconate 30 mL IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_calcium_gluconate",
+     "dose": {
+      "value": 30,
+      "unit": "mL"
+     },
+     "route": "IV",
+     "confirm": true
+    }
+   ],
+   "tags": [
+    "typo"
+   ]
+  },
+  {
+   "id": "hk167",
+   "input": "insuline 10 U IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_regular_insulin",
+     "dose": {
+      "value": 10,
+      "unit": "U"
+     },
+     "route": "IV",
+     "confirm": true
+    }
+   ],
+   "tags": [
+    "typo"
+   ]
+  },
+  {
+   "id": "hk168",
+   "input": "Kalimat 1 包",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_cps",
+     "dose": {
+      "value": 1,
+      "unit": "包"
+     },
+     "confirm": true
+    }
+   ],
+   "tags": [
+    "typo"
+   ]
+  },
+  {
+   "id": "hk169",
+   "input": "Lasxi 40 mg IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_furosemide",
+     "dose": {
+      "value": 40,
+      "unit": "mg"
+     },
+     "route": "IV",
+     "confirm": true
+    }
+   ],
+   "tags": [
+    "typo"
+   ]
+  },
+  {
+   "id": "hk170",
+   "input": "EKH",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "img_ekg",
+     "confirm": true
+    }
+   ],
+   "tags": [
+    "typo",
+    "hard"
+   ]
+  },
+  {
+   "id": "hk171",
+   "input": "Ca glu 30 mL IV、RI 10 U IV、D50W 50 mL IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_calcium_gluconate",
+     "dose": {
+      "value": 30,
+      "unit": "mL"
+     },
+     "route": "IV"
+    },
+    {
+     "kind": "order",
+     "id": "med_regular_insulin",
+     "dose": {
+      "value": 10,
+      "unit": "U"
+     },
+     "route": "IV"
+    },
+    {
+     "kind": "order",
+     "id": "med_dextrose_50",
+     "dose": {
+      "value": 50,
+      "unit": "mL"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "multi"
+   ]
+  },
+  {
+   "id": "hk172",
+   "input": "EKG、on monitor、重抽 K",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "img_ekg"
+    },
+    {
+     "kind": "order",
+     "id": "nurse_monitor"
+    },
+    {
+     "kind": "order",
+     "id": "lab_k"
+    }
+   ],
+   "tags": [
+    "multi"
+   ]
+  },
+  {
+   "id": "hk173",
+   "input": "Ca glu 30 mL IV 然後問一下平常吃什麼藥",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_calcium_gluconate",
+     "dose": {
+      "value": 30,
+      "unit": "mL"
+     },
+     "route": "IV"
+    },
+    {
+     "kind": "history",
+     "id": "meds"
+    }
+   ],
+   "tags": [
+    "multi"
+   ]
+  },
+  {
+   "id": "hk174",
+   "input": "抽 K 順便問有沒有過敏",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_k"
+    },
+    {
+     "kind": "history",
+     "id": "allergy"
+    }
+   ],
+   "tags": [
+    "multi"
+   ]
+  },
+  {
+   "id": "hk175",
+   "input": "Ca glu 30 mL、抽 K、問用藥",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_calcium_gluconate",
+     "dose": {
+      "value": 30,
+      "unit": "mL"
+     }
+    },
+    {
+     "kind": "order",
+     "id": "lab_k"
+    },
+    {
+     "kind": "history",
+     "id": "meds"
+    }
+   ],
+   "tags": [
+    "multi"
+   ],
+   "note": "規劃裡的劇本：同一則訊息不算延誤"
+  },
+  {
+   "id": "hk176",
+   "input": "今天天氣好冷",
+   "expect": [
+    {
+     "kind": "offtopic",
+     "id": "chit_chat"
+    }
+   ],
+   "tags": [
+    "unknown"
+   ],
+   "note": "lexicon/offtopic.json 的閒聊"
+  },
+  {
+   "id": "hk177",
+   "input": "asdf",
+   "expect": [
+    {
+     "kind": "unknown"
+    }
+   ],
+   "tags": [
+    "unknown"
+   ]
+  },
+  {
+   "id": "hk178",
+   "input": "給他一點愛",
+   "expect": [
+    {
+     "kind": "unknown"
+    }
+   ],
+   "tags": [
+    "unknown"
+   ],
+   "note": "有「給」也不能硬對到藥"
+  },
+  {
+   "id": "hk179",
+   "input": "給 Ca glu 1 amp 然後 RI 10U IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_calcium_gluconate",
+     "dose": {
+      "value": 1,
+      "unit": "amp"
+     }
+    },
+    {
+     "kind": "order",
+     "id": "med_regular_insulin",
+     "dose": {
+      "value": 10,
+      "unit": "U"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "multi"
+   ],
+   "source": "比對器寫好後另外測的新句子"
+  },
+  {
+   "id": "hk180",
+   "input": "先給鈣再給胰島素",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_calcium"
+    },
+    {
+     "kind": "class",
+     "id": "cls_insulin"
+    }
+   ],
+   "tags": [
+    "class",
+    "multi",
+    "hard"
+   ],
+   "source": "比對器寫好後另外測的新句子",
+   "note": "「再給」在這裡是順序，不是條件句"
+  },
+  {
+   "id": "hk181",
+   "input": "Ca glu 再給一次",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_calcium_gluconate"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "比對器寫好後另外測的新句子",
+   "note": "重複給藥，不是條件句"
+  },
+  {
+   "id": "hk182",
+   "input": "如果沒改善再給一次 Ca glu",
+   "expect": [
+    {
+     "kind": "condition"
+    }
+   ],
+   "tags": [
+    "condition"
+   ],
+   "source": "比對器寫好後另外測的新句子"
+  },
+  {
+   "id": "hk183",
+   "input": "不要給 KCl 也不要給 Kalimate",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_kcl",
+     "negated": true
+    },
+    {
+     "kind": "order",
+     "id": "med_cps",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "negation",
+    "multi"
+   ],
+   "source": "比對器寫好後另外測的新句子"
+  },
+  {
+   "id": "hk184",
+   "input": "Kalimate 不用給了",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_cps",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "negation"
+   ],
+   "source": "比對器寫好後另外測的新句子"
+  },
+  {
+   "id": "hk185",
+   "input": "KCl 先 hold",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_kcl",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "negation"
+   ],
+   "source": "比對器寫好後另外測的新句子"
+  },
+  {
+   "id": "hk186",
+   "input": "不要 Kalimate 和 Lokelma",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_cps",
+     "negated": true
+    },
+    {
+     "kind": "order",
+     "id": "med_szc",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "negation",
+    "multi",
+    "hard"
+   ],
+   "source": "比對器寫好後另外測的新句子",
+   "note": "否定詞跨「和」延續"
+  },
+  {
+   "id": "hk187",
+   "input": "要不要洗腎?",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "proc_emergent_hd",
+     "confirm": true
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "比對器寫好後另外測的新句子",
+   "note": "「要不要」不是否定；是提議，要先確認"
+  },
+  {
+   "id": "hk188",
+   "input": "K 多少",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_k"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "比對器寫好後另外測的新句子",
+   "note": "問數值，不是問用藥；引擎有結果就回報，沒有就抽"
+  },
+  {
+   "id": "hk189",
+   "input": "有沒有吃 losartan",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "meds"
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "source": "比對器寫好後另外測的新句子",
+   "note": "losartan 不在醫囑字庫，但在病例的停藥清單，問句就是問用藥"
+  },
+  {
+   "id": "hk190",
+   "input": "停掉 losartan 跟 ibuprofen",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_hold_med",
+     "target": "losartan"
+    },
+    {
+     "kind": "order",
+     "id": "nurse_hold_med",
+     "target": "ibuprofen"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi"
+   ],
+   "source": "比對器寫好後另外測的新句子"
+  },
+  {
+   "id": "hk191",
+   "input": "calcium gluconate 3 amp slow IV push",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_calcium_gluconate",
+     "dose": {
+      "value": 3,
+      "unit": "amp"
+     },
+     "route": "IV",
+     "rate": {
+      "term": "slow IV push"
+     }
+    }
+   ],
+   "tags": [
+    "order",
+    "dose",
+    "rate"
+   ],
+   "source": "比對器寫好後另外測的新句子",
+   "note": "slow IV push 也說明了途徑"
+  },
+  {
+   "id": "hk192",
+   "input": "insulin 10u + 50% GW 50ml",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_regular_insulin",
+     "dose": {
+      "value": 10,
+      "unit": "U"
+     }
+    },
+    {
+     "kind": "order",
+     "id": "med_dextrose_50",
+     "dose": {
+      "value": 50,
+      "unit": "mL"
+     }
+    }
+   ],
+   "tags": [
+    "order",
+    "multi"
+   ],
+   "source": "比對器寫好後另外測的新句子"
+  },
+  {
+   "id": "hk193",
+   "input": "有沒有胸悶跟心悸",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.chest_pain"
+    },
+    {
+     "kind": "history",
+     "id": "ros.palpitation"
+    }
+   ],
+   "tags": [
+    "history",
+    "multi"
+   ],
+   "source": "比對器寫好後另外測的新句子"
+  },
+  {
+   "id": "hk194",
+   "input": "看一下肚子",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "abdomen"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "source": "比對器寫好後另外測的新句子"
+  },
+  {
+   "id": "hk195",
+   "input": "肚子痛嗎",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.abdominal_pain"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "比對器寫好後另外測的新句子",
+   "note": "ros.abdominal_pain 的問法還沒填"
+  },
+  {
+   "id": "hk196",
+   "input": "病人有沒有糖尿病",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh.diabetes"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "比對器寫好後另外測的新句子",
+   "note": "pmh.diabetes 的問法還沒填"
+  },
+  {
+   "id": "hk197",
+   "input": "血壓多少",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "vitals"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "source": "比對器寫好後另外測的新句子",
+   "note": "vitals 的問法還沒填"
+  },
+  {
+   "id": "hk198",
+   "input": "病人現在意識清楚嗎",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "consciousness"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "source": "比對器寫好後另外測的新句子",
+   "note": "consciousness 的問法還沒填"
+  },
+  {
+   "id": "hk199",
+   "input": "calcium glucanate",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_calcium_gluconate",
+     "confirm": true
+    }
+   ],
+   "tags": [
+    "order",
+    "typo",
+    "hard"
+   ],
+   "source": "engine",
+   "note": "calcium 單獨是檢驗 Ca，但後面接打錯的 gluconate：要當成打錯字、先確認，不能開檢驗（2026-12-11 引擎劇本發現）"
+  },
+  {
+   "id": "hk200",
+   "input": "calcium glucanate 30 mL IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_calcium_gluconate",
+     "dose": {
+      "value": 30,
+      "unit": "mL"
+     },
+     "route": "IV",
+     "confirm": true
+    }
+   ],
+   "tags": [
+    "order",
+    "typo",
+    "dose",
+    "hard"
+   ],
+   "source": "engine",
+   "note": "同上，帶劑量和途徑"
+  },
+  {
+   "id": "hk201",
+   "input": "calcium 1 g IV",
+   "expect": [
+    {
+     "kind": "ambiguous",
+     "candidates": [
+      "lab_ca",
+      "med_calcium_chloride",
+      "med_calcium_gluconate"
+     ]
+    }
+   ],
+   "tags": [
+    "ambiguous",
+    "dose",
+    "hard"
+   ],
+   "source": "engine",
+   "note": "檢驗項目後面接帶單位的劑量或途徑：不能開檢驗，改成歧義讓護理師反問（2026-12-11 評分步驟修正）"
+  },
+  {
+   "id": "hk202",
+   "input": "給 calcium 1 g",
+   "expect": [
+    {
+     "kind": "ambiguous",
+     "candidates": [
+      "lab_ca",
+      "med_calcium_chloride",
+      "med_calcium_gluconate"
+     ]
+    }
+   ],
+   "tags": [
+    "ambiguous",
+    "dose",
+    "hard"
+   ],
+   "source": "engine",
+   "note": "檢驗項目後面接帶單位的劑量或途徑：不能開檢驗，改成歧義讓護理師反問（2026-12-11 評分步驟修正）"
+  },
+  {
+   "id": "hk203",
+   "input": "calcium IV",
+   "expect": [
+    {
+     "kind": "ambiguous",
+     "candidates": [
+      "lab_ca",
+      "med_calcium_chloride",
+      "med_calcium_gluconate"
+     ]
+    }
+   ],
+   "tags": [
+    "ambiguous",
+    "hard"
+   ],
+   "source": "engine",
+   "note": "只有途徑也一樣"
+  },
+  {
+   "id": "hk204",
+   "input": "鈣 1 g IV",
+   "expect": [
+    {
+     "kind": "unknown"
+    }
+   ],
+   "tags": [
+    "unknown",
+    "dose",
+    "hard"
+   ],
+   "source": "engine",
+   "note": "「鈣」只是檢驗的寫法、不是藥物種類：聽不懂，不能開檢驗"
+  },
+  {
+   "id": "hk205",
+   "input": "calcium、K、Mg",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_ca"
+    },
+    {
+     "kind": "order",
+     "id": "lab_k"
+    },
+    {
+     "kind": "order",
+     "id": "lab_mg"
+    }
+   ],
+   "tags": [
+    "order",
+    "list"
+   ],
+   "source": "engine",
+   "note": "對照：沒有劑量、途徑時仍然是開檢驗"
+  },
+  {
+   "input": "給 calcium",
+   "expect": [
+    {
+     "kind": "ambiguous",
+     "candidates": [
+      "lab_ca",
+      "med_calcium_chloride",
+      "med_calcium_gluconate"
+     ]
+    }
+   ],
+   "tags": [
+    "order",
+    "ambiguous"
+   ],
+   "note": "前面是給藥動詞、沒有檢驗動詞：不能開檢驗 Ca，改成歧義讓護理師反問（2026-12-11 決策點提問劇本發現）",
+   "id": "hk206",
+   "source": "engine"
+  },
+  {
+   "input": "打 calcium",
+   "expect": [
+    {
+     "kind": "ambiguous",
+     "candidates": [
+      "lab_ca",
+      "med_calcium_chloride",
+      "med_calcium_gluconate"
+     ]
+    }
+   ],
+   "tags": [
+    "order",
+    "ambiguous"
+   ],
+   "note": "同上",
+   "id": "hk207",
+   "source": "engine"
+  },
+  {
+   "input": "抽 calcium",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_ca"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "note": "對照：檢驗動詞，照常開檢驗",
+   "id": "hk208",
+   "source": "engine"
+  },
+  {
+   "input": "神經學檢查",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "neuro"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "note": "父主題 neuro：病例沒有寫總覽時，回答合併病例有寫的子主題（肌力、感覺、反射）",
+   "id": "hk209",
+   "source": "engine"
+  },
+  {
+   "input": "neuro exam",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "neuro"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "id": "hk210",
+   "source": "engine"
+  },
+  {
+   "input": "做一下神經學檢查",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "neuro"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "id": "hk211",
+   "source": "engine"
+  },
+  {
+   "input": "詢問病人症狀",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "cc"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "id": "hk212",
+   "source": "playtest"
+  },
+  {
+   "input": "病人症狀",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "cc"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "id": "hk213",
+   "source": "playtest"
+  },
+  {
+   "input": "病人有什麼症狀",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "cc"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "id": "hk214",
+   "source": "playtest"
+  },
+  {
+   "input": "有沒有心悸症狀",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.palpitation",
+     "detail": true
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "id": "hk215",
+   "source": "playtest"
+  },
+  {
+   "input": "RI 10 U IV、D50W 40 mL、DTx",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_regular_insulin",
+     "dose": {
+      "value": 10,
+      "unit": "U"
+     },
+     "route": "IV"
+    },
+    {
+     "kind": "order",
+     "id": "med_dextrose_50",
+     "dose": {
+      "value": 40,
+      "unit": "mL"
+     }
+    },
+    {
+     "kind": "order",
+     "id": "lab_dtx"
+    }
+   ],
+   "tags": [
+    "multi",
+    "list"
+   ],
+   "id": "hk216",
+   "source": "engine"
+  },
+  {
+   "input": "D50W PO、DTx",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_dextrose_50",
+     "route": "PO"
+    },
+    {
+     "kind": "order",
+     "id": "lab_dtx"
+    }
+   ],
+   "tags": [
+    "multi",
+    "list"
+   ],
+   "id": "hk217",
+   "source": "engine"
+  },
+  {
+   "input": "pRBC 改成 2U",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "blood_prbc",
+     "dose": {
+      "value": 2,
+      "unit": "U"
+     },
+     "modify": true
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "id": "hk218",
+   "source": "engine"
+  },
+  {
+   "input": "抽血",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "vague_lab"
+    }
+   ],
+   "tags": [
+    "function"
+   ],
+   "id": "hk219",
+   "source": "engine"
+  },
+  {
+   "input": "抽 lab",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "vague_lab"
+    }
+   ],
+   "tags": [
+    "function"
+   ],
+   "id": "hk220",
+   "source": "engine"
+  },
+  {
+   "input": "抽血糖",
+   "expect": [
+    {
+     "kind": "ambiguous",
+     "candidates": [
+      "lab_dtx",
+      "lab_glucose"
+     ]
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "id": "hk221",
+   "source": "engine"
+  },
+  {
+   "input": "症狀",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "cc"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "id": "hk222",
+   "source": "playtest"
+  },
+  {
+   "input": "停用NSAID",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_hold_med",
+     "target": "ibuprofen"
+    }
+   ],
+   "tags": [
+    "order",
+    "negation"
+   ],
+   "id": "hk223",
+   "source": "playtest"
+  }
+ ]
+}

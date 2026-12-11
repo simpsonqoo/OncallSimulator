@@ -1,0 +1,119 @@
+{
+ "_meta": {
+  "說明": "步驟分類與嚴重度的預設值。規格見 docs/evaluation.md",
+  "version": "0.2"
+ },
+ "severity": {
+  "critical": {
+   "label": "致命錯誤",
+   "formal": "end",
+   "teaching": "pause",
+   "result": "未通過"
+  },
+  "major": {
+   "label": "錯誤",
+   "formal": "record",
+   "teaching": "flag_and_offer_undo",
+   "result": "待加強"
+  },
+  "minor": {
+   "label": "不理想",
+   "formal": "record",
+   "teaching": "flag",
+   "result": null
+  },
+  "note": {
+   "label": "備註",
+   "formal": "debrief_only",
+   "teaching": "debrief_only",
+   "result": null
+  }
+ },
+ "class_defaults": {
+  "immediate": {
+   "severity": "critical"
+  },
+  "required": {
+   "severity": "major"
+  },
+  "conditional": {
+   "severity": "critical"
+  },
+  "recommended": {
+   "severity": null
+  },
+  "contraindicated": {
+   "severity": "critical"
+  },
+  "inappropriate": {
+   "severity": "minor"
+  },
+  "order": {
+   "severity": "major"
+  },
+  "paired": {
+   "severity": "major"
+  },
+  "follow_up": {
+   "severity": "major"
+  },
+  "interval": {
+   "severity": "major"
+  },
+  "dose_below_range": {
+   "severity": "minor"
+  },
+  "dose_above_range": {
+   "severity": "major"
+  },
+  "route_not_accepted": {
+   "severity": "major",
+   "說明": "途徑不在病例的 route.accept，病例 route.wrong 沒有另外設定時用"
+  },
+  "rate_out_of_range": {
+   "severity": "minor",
+   "說明": "寫了速度但不在病例 rate.accept_minutes／accept_terms 內（護理師不反問）"
+  }
+ },
+ "result_order": [
+  "未通過",
+  "待加強",
+  "通過"
+ ],
+ "score": {
+  "max": "auto",
+  "display": "percent",
+  "max_includes": [
+   "immediate",
+   "required",
+   "conditional",
+   "first_bonus",
+   "paired",
+   "follow_up",
+   "diagnosis"
+  ],
+  "extra_credit": [
+   "recommended",
+   "diagnosis_bonus_terms"
+  ],
+  "percent_cap": 100,
+  "說明": "建議步驟和診斷關鍵詞是額外加分，不算進滿分，也不算進百分比（另外列）：加分不能補回沒做到的事。百分比 = 不含加分的得分／滿分，最低 0、最高 100（2026-12-11 使用者同意；同日修改：加分不算進百分比）"
+ },
+ "default_points": {
+  "說明": "沒有寫分數的錯誤（劑量、途徑、速度、醫囑不完整、只寫藥物種類）依嚴重度扣分。2026-12-11 使用者同意",
+  "note": 0,
+  "minor": 0,
+  "major": -5,
+  "critical": -10
+ },
+ "judging": {
+  "order_same_message": "ok",
+  "diagnosis_answer": "first",
+  "cut_off_reasons": [
+   "critical_delay",
+   "critical_action",
+   "failure"
+  ],
+  "說明": "順序：同一則訊息裡做到 before 不算錯。診斷看第一次回答。病例因 critical 或失敗提前結束時，還沒到的必要步驟不判錯（2026-12-11 使用者同意）"
+ }
+}

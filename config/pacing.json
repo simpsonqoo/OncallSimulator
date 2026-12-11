@@ -1,0 +1,85 @@
+{
+ "_meta": {
+  "說明": "階段與延誤額度的預設值。規格見 docs/pacing.md。不計時，敘事時間只用來呈現",
+  "version": "0.2"
+ },
+ "urgency_levels": {
+  "immediate": {
+   "label": "完全不能延誤",
+   "說明": "延誤幾分鐘就可能致命：EKG 有變化的高血鉀、VF、過敏性休克、tension pneumothorax",
+   "budget": 2
+  },
+  "urgent": {
+   "label": "需要儘快處理",
+   "說明": "病人暫時穩定，但要在短時間內接著處理",
+   "budget": 2
+  },
+  "routine": {
+   "label": "不急",
+   "說明": "已經穩定，處理後續和找原因",
+   "budget": null
+  }
+ },
+ "relevance_levels": {
+  "free": "同時進行、由護理師執行的事：vital signs、monitor、IV、抽血、EKG；同一則訊息裡有第一優先時的其他項目；提示、退回、查劑量、回答決策點提問、聽不懂的句子",
+  "focused": "直接影響眼前處置的快速評估，由階段的 focused 清單定義（例如用藥前確認過敏、VF 電擊前確認脈搏）",
+  "relevant": "跟病例有關、但可以等穩定後再做的事：找原因的病史、相關的理學檢查、非第一優先但合理的處置",
+  "non_urgent": "跟當下無關或完全不急：不相關的病史（家族史、社會史、手術史……）、不相關的檢查、病例沒有的醫囑、「等一下」"
+ },
+ "weights": {
+  "說明": "第一優先還沒做時，每件事扣幾點。exhaust = 額度直接歸零",
+  "immediate": {
+   "free": 0,
+   "focused": 0,
+   "relevant": 1,
+   "non_urgent": "exhaust"
+  },
+  "urgent": {
+   "free": 0,
+   "focused": 0,
+   "relevant": 1,
+   "non_urgent": 2
+  },
+  "routine": {
+   "free": 0,
+   "focused": 0,
+   "relevant": 0,
+   "non_urgent": 0
+  }
+ },
+ "free": {
+  "說明": "永遠是 free 的項目",
+  "order_ids": [
+   "nurse_vital_signs",
+   "nurse_monitor",
+   "proc_peripheral_iv",
+   "img_ekg"
+  ],
+  "order_id_prefixes": [
+   "lab_"
+  ],
+  "exam_topics_from_state": true,
+  "same_message_as_first_priority": true,
+  "non_clinical": [
+   "hint_request",
+   "undo",
+   "dose_query",
+   "decision_answer",
+   "unmatched"
+  ]
+ },
+ "default_relevance": {
+  "說明": "病例沒有在 relevance 列出時的預設分類",
+  "orders_in_evaluation": "relevant",
+  "orders_not_in_case": "non_urgent",
+  "history": "non_urgent",
+  "exam": "non_urgent",
+  "wait": "non_urgent"
+ },
+ "turnaround_actions": {
+  "stat": 2,
+  "routine": 4,
+  "poc": 0
+ },
+ "narrative_minutes_per_action": 1
+}

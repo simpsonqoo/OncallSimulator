@@ -1,0 +1,154 @@
+{
+ "id": "hk_hints",
+ "title": "教學模式：提示連問三層（第 3 層之後不再往下）→ 做完換下一步從第 1 層開始 → 退回後提示紀錄還在；提示不改 state、不放進輸入清單",
+ "case": "hyperk_ckd4",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 2,
+ "steps": [
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "img_ekg",
+      "level": 1,
+      "max_level": 3
+     }
+    ]
+   }
+  },
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "img_ekg",
+      "level": 2
+     }
+    ]
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "hint"
+   },
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "img_ekg",
+      "level": 3,
+      "text": "做 12 導程 EKG。"
+     }
+    ]
+   }
+  },
+  {
+   "input": "下一步要做什麼",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "img_ekg",
+      "level": 3
+     }
+    ],
+    "state": {
+     "$.turn": 0,
+     "$.n_actions": 0
+    }
+   }
+  },
+  {
+   "input": "EKG",
+   "expect": {
+    "executed": [
+     "img_ekg"
+    ]
+   }
+  },
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "nurse_monitor",
+      "level": 1
+     }
+    ]
+   }
+  },
+  {
+   "input": "monitor",
+   "expect": {
+    "executed": [
+     "nurse_monitor"
+    ]
+   }
+  },
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "med_calcium_gluconate",
+      "level": 1
+     }
+    ]
+   }
+  },
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "med_calcium_gluconate",
+      "level": 2
+     }
+    ]
+   }
+  },
+  {
+   "input": "退回",
+   "expect": {
+    "state": {
+     "$.n_actions": 1,
+     "$.turn": 1
+    }
+   }
+  },
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "nurse_monitor",
+      "level": 1
+     }
+    ]
+   }
+  }
+ ],
+ "expect_final": {
+  "debrief": {
+   "hints.used": 8,
+   "counts.hints": 8,
+   "hints.by_step.0.step": "img_ekg",
+   "hints.by_step.0.max_level": 3,
+   "hints.by_step.0.count": 4,
+   "hints.by_step.2.step": "med_calcium_gluconate",
+   "hints.by_step.2.max_level": 2,
+   "hints.log.7.level": 1,
+   "hints.log.0.at": 0,
+   "hints.log.5.at": 2
+  }
+ }
+}

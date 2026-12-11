@@ -1,0 +1,109 @@
+{
+ "id": "hk_mech_r",
+ "title": "引擎機制（R：高風險藥沒寫速度要追問、取消安全反問、只寫數字推單位）",
+ "case": "hyperk_ckd4",
+ "mode": "formal",
+ "level": "r",
+ "seed": 11,
+ "steps": [
+  {
+   "input": "Ca glu 30 mL IV",
+   "expect": {
+    "executed": [],
+    "pending": {
+     "asking": "rate",
+     "id": "med_calcium_gluconate"
+    },
+    "say_includes": [
+     "要多久推完"
+    ],
+    "findings_new": []
+   }
+  },
+  {
+   "input": "10 分鐘",
+   "expect": {
+    "executed": [
+     "med_calcium_gluconate"
+    ],
+    "done_record": {
+     "med_calcium_gluconate": {
+      "missing": [
+       "rate"
+      ],
+      "rate": {
+       "minutes": 10
+      }
+     }
+    },
+    "findings_new": [
+     {
+      "key": "incomplete:med_calcium_gluconate:rate",
+      "severity": "minor",
+      "points": 0
+     },
+     {
+      "key": "order:o_ekg_before_ca",
+      "severity": "note"
+     }
+    ]
+   }
+  },
+  {
+   "input": "補鉀",
+   "expect": {
+    "executed": [],
+    "pending": {
+     "asking": "confirm",
+     "id": "med_kcl"
+    },
+    "findings_new": [
+     {
+      "key": "class_only:cls_potassium_supplement",
+      "severity": "minor"
+     }
+    ]
+   }
+  },
+  {
+   "input": "取消",
+   "expect": {
+    "executed": [],
+    "pending": null
+   }
+  },
+  {
+   "input": "RI 10",
+   "expect": {
+    "executed": [],
+    "pending": {
+     "asking": "route",
+     "id": "med_regular_insulin"
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "done_excludes": [
+   "med_kcl"
+  ],
+  "result": "未通過",
+  "score": 20,
+  "max": 120,
+  "percent": 17,
+  "findings_exact": [
+   "step:s_dialysis:critical",
+   "step:s_ekg:major",
+   "step:s_monitor:major",
+   "step:s_insulin:major",
+   "step:s_hold_losartan:major",
+   "step:s_hold_nsaid:major",
+   "incomplete:med_calcium_gluconate:rate:minor",
+   "class_only:cls_potassium_supplement:minor",
+   "step:s_recheck_k:minor",
+   "step:s_ask_k_meds:minor",
+   "step:s_ask_renal:minor",
+   "order:o_ekg_before_ca:note"
+  ]
+ }
+}

@@ -1,0 +1,254 @@
+{
+ "id": "hk_mech_pgy",
+ "title": "引擎機制（PGY：打錯字確認、兩個追問排隊、沒搭配 D50W 的後果）",
+ "case": "hyperk_ckd4",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 5,
+ "steps": [
+  {
+   "input": "calcuim gluconate 30 mL IV",
+   "expect": {
+    "executed": [],
+    "pending": {
+     "asking": "confirm",
+     "id": "med_calcium_gluconate",
+     "kind": "typo"
+    },
+    "say_includes": [
+     "calcium gluconate"
+    ]
+   }
+  },
+  {
+   "input": "對",
+   "expect": {
+    "executed": [
+     "med_calcium_gluconate"
+    ],
+    "done_record": {
+     "med_calcium_gluconate": {
+      "dose": {
+       "value": 30,
+       "unit": "mL"
+      },
+      "route": "IV",
+      "confirmed": [
+       "typo"
+      ]
+     }
+    },
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p1_call",
+      "input": "text"
+     }
+    ]
+   }
+  },
+  {
+   "input": "先做 EKG",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p1_call",
+      "correct": true
+     }
+    ]
+   }
+  },
+  {
+   "input": "EKG、monitor",
+   "expect": {
+    "state": {
+     "$.phase": "p3_stabilized"
+    }
+   }
+  },
+  {
+   "input": "給鈣劑",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "pending": null,
+    "say_includes": [
+     "鈣劑"
+    ]
+   }
+  },
+  {
+   "input": "RI、Kalimate",
+   "expect": {
+    "executed": [],
+    "pending": {
+     "asking": "dose",
+     "id": "med_regular_insulin"
+    },
+    "say_includes": [
+     "RI 要給幾單位？"
+    ],
+    "say_excludes": [
+     "Kalimate 要給幾包？"
+    ]
+   }
+  },
+  {
+   "input": "8 U",
+   "expect": {
+    "executed": [],
+    "pending": {
+     "asking": "route",
+     "id": "med_regular_insulin"
+    }
+   }
+  },
+  {
+   "input": "IV",
+   "expect": {
+    "executed": [
+     "med_regular_insulin"
+    ],
+    "pending": {
+     "asking": "dose",
+     "id": "med_cps"
+    },
+    "say_includes": [
+     "regular insulin 8 U IV 給了",
+     "Kalimate 要給幾包？"
+    ]
+   }
+  },
+  {
+   "input": "2 包",
+   "expect": {
+    "executed": [
+     "med_cps"
+    ],
+    "pending": null,
+    "done_record": {
+     "med_cps": {
+      "route": "PO",
+      "dose_eval": {
+       "status": "in_range",
+       "unit": "包",
+       "value": 10,
+       "case_unit": "g"
+      }
+     }
+    }
+   }
+  },
+  {
+   "input": "有沒有過敏",
+   "expect": {
+    "answered": [
+     {
+      "kind": "history",
+      "id": "allergy"
+     }
+    ]
+   }
+  },
+  {
+   "input": "家族史",
+   "expect": {
+    "fired_exclude": [
+     {
+      "type": "requires_with"
+     }
+    ],
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p4_lowering",
+      "qtype": "multi"
+     }
+    ]
+   }
+  },
+  {
+   "input": "D50W、DTx、會診腎臟科、停藥",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p4_lowering",
+      "qtype": "multi",
+      "correct": true
+     }
+    ]
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "fired_include": [
+     {
+      "type": "requires_with",
+      "source": "med_regular_insulin",
+      "missing": "med_dextrose_50"
+     }
+    ],
+    "state": {
+     "glucose": 52
+    },
+    "say_includes": [
+     "冒冷汗"
+    ]
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "counted": 1
+   }
+  },
+  {
+   "input": "D50W 50 mL",
+   "expect": {
+    "executed": [
+     "med_dextrose_50"
+    ]
+   }
+  },
+  {
+   "input": "DTx",
+   "expect": {
+    "events_include": [
+     {
+      "type": "lab",
+      "id": "lab_dtx",
+      "value": 52
+     }
+    ],
+    "state": {
+     "glucose": 112
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "未通過",
+  "score": 47,
+  "max": 120,
+  "percent": 38,
+  "findings_exact": [
+   "step:s_dialysis:critical",
+   "paired:p_insulin_glucose:major",
+   "follow_up:f_dtx:major",
+   "step:s_hold_losartan:major",
+   "step:s_hold_nsaid:major",
+   "step:s_recheck_k:minor",
+   "step:s_ask_k_meds:minor",
+   "step:s_ask_renal:minor",
+   "order:o_ekg_before_ca:note"
+  ]
+ },
+ "note": "2026-12-11：第一優先沒做完不會進入下一階段，所以在回答 p1 提問後補上「EKG、monitor」才能往下走（原本靠額度用完強制進入 p2）。EKG、monitor 因此不再是錯誤"
+}

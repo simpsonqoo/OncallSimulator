@@ -1,0 +1,107 @@
+{
+ "_meta": {
+  "說明": "練習畫面「檢驗、檢查」按鈕裡可以點選的常做項目（所有病例共用）。id 必須在 lexicon/orders.json；label 是按鈕上的字，沒寫就用醫囑名稱。點選送出的醫囑和打字下的一樣，照樣算件數和延誤",
+  "依據": "台灣病房夜班常開的檢驗和檢查，待審核。電解質、肝功能拆成單項（病例的評分看單項，例如重抽 K 是 lab_k）",
+  "version": "0.1",
+  "updated": "2026-12-11",
+  "status": "待審核"
+ },
+ "groups": [
+  {
+   "label": "血液常規與生化",
+   "items": [
+    { "id": "lab_cbc", "label": "CBC/DC" },
+    { "id": "lab_bun", "label": "BUN" },
+    { "id": "lab_cr", "label": "Cr" },
+    { "id": "lab_na", "label": "Na" },
+    { "id": "lab_k", "label": "K" },
+    { "id": "lab_cl", "label": "Cl" },
+    { "id": "lab_ca", "label": "Ca" },
+    { "id": "lab_ica", "label": "free Ca" },
+    { "id": "lab_mg", "label": "Mg" },
+    { "id": "lab_p", "label": "P" },
+    { "id": "lab_glucose", "label": "血糖（serum）" },
+    { "id": "lab_dtx", "label": "DTX（指尖血糖）" },
+    { "id": "lab_uric_acid", "label": "uric acid" }
+   ]
+  },
+  {
+   "label": "肝膽胰",
+   "items": [
+    { "id": "lab_ast", "label": "AST" },
+    { "id": "lab_alt", "label": "ALT" },
+    { "id": "lab_bilirubin", "label": "bilirubin T/D" },
+    { "id": "lab_albumin", "label": "albumin" },
+    { "id": "lab_alp", "label": "ALP" },
+    { "id": "lab_ggt", "label": "rGT" },
+    { "id": "lab_amylase", "label": "amylase" },
+    { "id": "lab_lipase", "label": "lipase" },
+    { "id": "lab_ammonia", "label": "NH3" }
+   ]
+  },
+  {
+   "label": "血氣與代謝",
+   "items": [
+    { "id": "lab_abg", "label": "ABG" },
+    { "id": "lab_vbg", "label": "VBG" },
+    { "id": "lab_lactate", "label": "lactate" },
+    { "id": "lab_ketone", "label": "ketone" },
+    { "id": "lab_osmolality", "label": "serum osmolality" }
+   ]
+  },
+  {
+   "label": "心臟",
+   "items": [
+    { "id": "lab_troponin", "label": "troponin" },
+    { "id": "lab_ck", "label": "CK" },
+    { "id": "lab_ckmb", "label": "CK-MB" },
+    { "id": "lab_bnp", "label": "BNP / NT-proBNP" }
+   ]
+  },
+  {
+   "label": "凝血與備血",
+   "items": [
+    { "id": "lab_pt_inr", "label": "PT/INR" },
+    { "id": "lab_aptt", "label": "aPTT" },
+    { "id": "lab_fibrinogen", "label": "fibrinogen" },
+    { "id": "lab_d_dimer", "label": "D-dimer" },
+    { "id": "lab_type_cross", "label": "備血（type & cross）" }
+   ]
+  },
+  {
+   "label": "感染",
+   "items": [
+    { "id": "lab_crp", "label": "CRP" },
+    { "id": "lab_pct", "label": "procalcitonin" },
+    { "id": "lab_blood_culture", "label": "blood culture" },
+    { "id": "lab_urine_culture", "label": "urine culture" },
+    { "id": "lab_sputum_culture", "label": "sputum culture" }
+   ]
+  },
+  {
+   "label": "尿液與糞便",
+   "items": [
+    { "id": "lab_ua", "label": "U/A" },
+    { "id": "lab_urine_lytes", "label": "urine lytes / FENa" },
+    { "id": "lab_stool_ob", "label": "stool OB" }
+   ]
+  },
+  {
+   "label": "影像與檢查",
+   "items": [
+    { "id": "img_ekg", "label": "12 導程 EKG" },
+    { "id": "img_cxr", "label": "CXR" },
+    { "id": "img_kub", "label": "KUB" },
+    { "id": "img_brain_ct", "label": "brain CT" },
+    { "id": "img_chest_ct", "label": "chest CT" },
+    { "id": "img_ctpa", "label": "CTPA" },
+    { "id": "img_abd_ct", "label": "abdomen CT" },
+    { "id": "img_echo", "label": "心臟超音波" },
+    { "id": "img_pocus", "label": "POCUS" },
+    { "id": "img_abd_sono", "label": "腹部超音波" },
+    { "id": "img_renal_sono", "label": "腎臟超音波" },
+    { "id": "img_bladder_scan", "label": "bladder scan" }
+   ]
+  }
+ ]
+}

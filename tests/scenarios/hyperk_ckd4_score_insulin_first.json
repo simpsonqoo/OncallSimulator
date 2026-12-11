@@ -1,0 +1,57 @@
+{
+ "id": "hk_sc_insulin_first",
+ "title": "評分：EKG 有變化先給 insulin、沒給 calcium（PGY 正式）",
+ "mode": "formal",
+ "level": "pgy",
+ "steps": [
+  {
+   "input": "EKG、monitor"
+  },
+  {
+   "input": "RI 10 U IV、D50W 50 mL IV",
+   "expect": {
+    "executed": [
+     "med_regular_insulin",
+     "med_dextrose_50"
+    ],
+    "findings_new": [
+     {
+      "key": "step:s_stabilize",
+      "severity": "critical",
+      "via": "delay"
+     }
+    ],
+    "state": {
+     "$.ended.reason": "critical_delay"
+    }
+   }
+  }
+ ],
+ "case": "hyperk_ckd4",
+ "seed": 1,
+ "note": "PLAN「先給 insulin、沒給 calcium」：p2（不能延誤）insulin、D50W 各算 relevant 扣 1 → 額度用完 → s_stabilize 是 critical → 正式模式結束。insulin 本身和搭配仍然給分；還沒到的必要步驟不判錯",
+ "expect_final": {
+  "result": "未通過",
+  "score": 35,
+  "max": 120,
+  "percent": 29,
+  "findings_exact": [
+   "step:s_stabilize:critical"
+  ],
+  "debrief": {
+   "cut_off": true,
+   "top.0.key": "step:s_stabilize",
+   "phases.1.phase": "p2_ekg_changes",
+   "phases.1.budget.used": 2,
+   "phases.1.first.0.late": true,
+   "end_checks.not_judged": [
+    "s_dialysis",
+    "s_recheck_k",
+    "s_hold_losartan",
+    "s_hold_nsaid",
+    "s_ask_k_meds",
+    "s_ask_renal"
+   ]
+  }
+ }
+}

@@ -1,0 +1,1184 @@
+{
+ "_meta": {
+  "version": "0.1",
+  "updated": "2026-12-11",
+  "說明": "劑量查詢用的藥物資料，兩種模式都會用到。ID 和 orders.json 一致。只寫一般成人劑量，跟病例無關",
+  "規則": [
+   "每個劑量都要有 source，沒有來源的不要填",
+   "院內規格（安瓿大小、商品名）以使用者醫院為準，目前標示「院內規格待確認」",
+   "indications 依適應症分列；查詢時全部列出"
+  ],
+  "status": "101 個藥物 ID，其中 10 個已填（hyperk_ckd4 用到的藥），其餘待填；台灣劑量來源：臺大醫院健康電子報、Kalimate 添付文書"
+ },
+ "drugs": [
+  {
+   "id": "med_epinephrine",
+   "name": "epinephrine",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_norepinephrine",
+   "name": "norepinephrine",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_vasopressin",
+   "name": "vasopressin",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_dopamine",
+   "name": "dopamine",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_dobutamine",
+   "name": "dobutamine",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_amiodarone",
+   "name": "amiodarone",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_lidocaine",
+   "name": "lidocaine",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_atropine",
+   "name": "atropine",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_adenosine",
+   "name": "adenosine",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_diltiazem",
+   "name": "diltiazem",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_digoxin",
+   "name": "digoxin",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_magnesium_sulfate",
+   "name": "magnesium sulfate",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_ntg_iv",
+   "name": "nitroglycerin IV",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_ntg_sl",
+   "name": "nitroglycerin SL",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_labetalol",
+   "name": "labetalol",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_nicardipine",
+   "name": "nicardipine",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_amlodipine",
+   "name": "amlodipine",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_propranolol",
+   "name": "propranolol",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_carvedilol",
+   "name": "carvedilol",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_glucagon",
+   "name": "glucagon",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_calcium_gluconate",
+   "name": "calcium gluconate",
+   "forms": [
+    "10% calcium gluconate（每 10 mL 含 1 g，約 2.2 mmol Ca）。院內規格待確認"
+   ],
+   "indications": [
+    {
+     "indication": "高血鉀合併 EKG 變化（穩定心肌膜）",
+     "dose": "10% calcium gluconate 30 mL（3 g，約 6.8 mmol Ca）",
+     "route": "IV",
+     "rate": "10 分鐘推完",
+     "repeat": "給完重做 EKG；EKG 變化持續時可以再給一劑",
+     "source": "UKKA Clinical Practice Guideline: Management of Hyperkalaemia in Adults (July 2026)，refs/hyperkalemia/"
+    }
+   ],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [
+    "不會降低血鉀，作用只能維持約 30–60 分鐘，給完一定要接降鉀處置"
+   ],
+   "status": "高血鉀適應症已填，其他適應症待填"
+  },
+  {
+   "id": "med_calcium_chloride",
+   "name": "calcium chloride",
+   "forms": [
+    "10% calcium chloride（每 10 mL 約 6.8 mmol Ca）。院內規格待確認"
+   ],
+   "indications": [
+    {
+     "indication": "高血鉀合併 EKG 變化，急救情境（例如心跳停止）優先使用",
+     "dose": "10% calcium chloride 10 mL",
+     "route": "IV",
+     "rate": "5 分鐘推完",
+     "repeat": "同 calcium gluconate",
+     "source": "UKKA Clinical Practice Guideline: Management of Hyperkalaemia in Adults (July 2026)，refs/hyperkalemia/"
+    }
+   ],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [
+    "刺激性強，外滲會造成組織壞死，最好走大靜脈"
+   ],
+   "status": "高血鉀適應症已填，其他適應症待填"
+  },
+  {
+   "id": "med_regular_insulin",
+   "name": "regular insulin",
+   "forms": [
+    "Regular（soluble）insulin。院內規格待確認"
+   ],
+   "indications": [
+    {
+     "indication": "高血鉀（K ≥ 6.0 mmol/L）：把鉀移入細胞",
+     "dose": "10 U soluble insulin 加 25 g glucose",
+     "route": "IV infusion",
+     "rate": null,
+     "repeat": null,
+     "source": "UKKA Clinical Practice Guideline: Management of Hyperkalaemia in Adults (July 2026)，refs/hyperkalemia/"
+    },
+    {
+     "indication": "高血鉀：台灣常用劑量",
+     "dose": "8 U regular insulin 加 50% glucose 40 mL；血糖過高或過低時調整 glucose",
+     "route": "IV",
+     "rate": null,
+     "repeat": null,
+     "source": "臺大醫院健康電子報 211 期〈高血鉀的藥物治療〉（藥劑部藥師陳佳其，2025-06），refs/hyperkalemia/"
+    }
+   ],
+   "renal": "腎衰竭病人 insulin 半衰期延長，低血糖風險高（ESRD 病人可達 33%）",
+   "monitoring": [
+    "給藥後血糖監測：0、30、60、90、120、180、240、300、360 分鐘",
+    "治療前血糖 < 126 mg/dL（7 mmol/L）時，接著給 10% glucose 50 mL/hr，持續 5 小時"
+   ],
+   "cautions": [
+    "一定要搭配 glucose",
+    "研究顯示 5 U 的降鉀效果比 10 U 差，而且沒有比較少低血糖"
+   ],
+   "status": "高血鉀適應症已填，其他適應症待填"
+  },
+  {
+   "id": "med_dextrose_50",
+   "name": "D50W",
+   "forms": [
+    "50% dextrose（每 mL 含 0.5 g glucose）。院內規格待確認，台灣常見 20 mL/amp"
+   ],
+   "indications": [
+    {
+     "indication": "高血鉀：搭配 insulin",
+     "dose": "25 g glucose（50% dextrose 50 mL）",
+     "route": "IV",
+     "rate": null,
+     "repeat": null,
+     "source": "UKKA Clinical Practice Guideline: Management of Hyperkalaemia in Adults (July 2026)，refs/hyperkalemia/"
+    },
+    {
+     "indication": "高血鉀：搭配 insulin（台灣常用）",
+     "dose": "50% glucose 40 mL（20 g）",
+     "route": "IV",
+     "rate": null,
+     "repeat": null,
+     "source": "臺大醫院健康電子報 211 期〈高血鉀的藥物治療〉（藥劑部藥師陳佳其，2025-06），refs/hyperkalemia/"
+    }
+   ],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "高血鉀適應症已填；低血糖適應症待填"
+  },
+  {
+   "id": "med_albuterol",
+   "name": "albuterol (salbutamol)",
+   "forms": [
+    "Salbutamol nebuliser solution。院內規格待確認"
+   ],
+   "indications": [
+    {
+     "indication": "高血鉀：輔助治療",
+     "dose": "10–20 mg",
+     "route": "neb",
+     "rate": null,
+     "repeat": null,
+     "source": "UKKA Clinical Practice Guideline: Management of Hyperkalaemia in Adults (July 2026)，refs/hyperkalemia/"
+    }
+   ],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [
+    "不能單獨使用（單一療法不足）",
+    "高血鉀用的劑量遠高於氣喘劑量"
+   ],
+   "status": "高血鉀適應症已填，氣喘與 COPD 適應症待填"
+  },
+  {
+   "id": "med_ipratropium",
+   "name": "ipratropium",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_ipratropium_fenoterol",
+   "name": "ipratropium + fenoterol",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_ipratropium_salbutamol",
+   "name": "ipratropium + salbutamol",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_sodium_bicarbonate",
+   "name": "sodium bicarbonate",
+   "forms": [
+    "院內規格待確認"
+   ],
+   "indications": [
+    {
+     "indication": "高血鉀",
+     "dose": "急性高血鉀不建議常規靜脈使用",
+     "route": null,
+     "rate": null,
+     "repeat": null,
+     "source": "UKKA Clinical Practice Guideline: Management of Hyperkalaemia in Adults (July 2026)，refs/hyperkalemia/"
+    }
+   ],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "高血鉀部分已填；代謝性酸中毒、急救等適應症待填"
+  },
+  {
+   "id": "med_kcl",
+   "name": "potassium chloride",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_potassium_phosphate",
+   "name": "potassium phosphate",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_furosemide",
+   "name": "furosemide",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_spironolactone",
+   "name": "spironolactone",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_cps",
+   "name": "calcium polystyrene sulfonate",
+   "forms": [
+    "Kalimate（加利美粉，calcium polystyrene sulfonate）粉劑。台灣常見 5 g/包，院內規格待確認"
+   ],
+   "indications": [
+    {
+     "indication": "急性及慢性腎衰竭的高血鉀（台灣最常用的鉀離子結合劑）",
+     "dose": "PO：一天 15–30 g，分 2–3 次（每次 5–15 g，以 30–50 mL 水調勻）；PR：每次 30 g 加 100 mL 水灌腸，保留 30–60 分鐘",
+     "route": "PO 或 PR",
+     "rate": null,
+     "repeat": null,
+     "source": "Kalimate 散 添付文書（興和，PMDA），refs/hyperkalemia/"
+    },
+    {
+     "indication": "中度高血鉀（K 6.0–6.4 mmol/L），短期選項",
+     "dose": "15 g（PO）或 30 g（灌腸）",
+     "route": "PO 或 PR",
+     "rate": "PO 一天三次；PR 一天兩次",
+     "repeat": null,
+     "source": "UKKA Clinical Practice Guideline: Management of Hyperkalaemia in Adults (July 2026)，refs/hyperkalemia/（指引用的商品名是 Calcium Resonium，成分同為 calcium polystyrene sulfonate）"
+    }
+   ],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [
+    "腸阻塞禁用；可能造成便秘、腸阻塞、腸穿孔",
+    "口服時與其他口服藥間隔 3 小時",
+    "UKKA 2026：急性高血鉀已經不建議常規使用（國際觀點）；台灣仍常用作輔助",
+    "起效要好幾個小時，不能取代 calcium、insulin、透析"
+   ],
+   "status": "已填",
+   "cautions_source": [
+    "Kalimate 散 添付文書（興和，PMDA），refs/hyperkalemia/",
+    "臺大醫院健康電子報 211 期〈高血鉀的藥物治療〉（藥劑部藥師陳佳其，2025-06），refs/hyperkalemia/"
+   ]
+  },
+  {
+   "id": "med_sps",
+   "name": "sodium polystyrene sulfonate",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_szc",
+   "name": "sodium zirconium cyclosilicate",
+   "forms": [
+    "Lokelma 5 g、10 g 粉包。院內規格待確認"
+   ],
+   "indications": [
+    {
+     "indication": "嚴重高血鉀（K ≥ 6.5 mmol/L）急性處置；中度（6.0–6.4）可以考慮",
+     "dose": "10 g",
+     "route": "PO",
+     "rate": "一天三次",
+     "repeat": "最多 72 小時；72 小時內沒有控制住就停用",
+     "source": "UKKA Clinical Practice Guideline: Management of Hyperkalaemia in Adults (July 2026)，refs/hyperkalemia/"
+    }
+   ],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [
+    "約 1 小時開始作用，不能取代 calcium 和 insulin",
+    "台灣 2024 年 6 月取得許可證；無健保給付，需自費（臺大醫院健康電子報 211 期〈高血鉀的藥物治療〉（藥劑部藥師陳佳其，2025-06），refs/hyperkalemia/）"
+   ],
+   "status": "已填"
+  },
+  {
+   "id": "med_patiromer",
+   "name": "patiromer",
+   "forms": [
+    "Veltassa 8.4 g 粉包。院內規格待確認"
+   ],
+   "indications": [
+    {
+     "indication": "高血鉀（K > 6.0 mmol/L）",
+     "dose": "8.4 g",
+     "route": "PO",
+     "rate": "一天一次",
+     "repeat": null,
+     "source": "UKKA Clinical Practice Guideline: Management of Hyperkalaemia in Adults (July 2026)，refs/hyperkalemia/"
+    }
+   ],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "已填"
+  },
+  {
+   "id": "med_diphenhydramine",
+   "name": "diphenhydramine",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_chlorpheniramine",
+   "name": "chlorpheniramine",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_cetirizine",
+   "name": "cetirizine",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_famotidine",
+   "name": "famotidine",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_hydrocortisone",
+   "name": "hydrocortisone",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_methylprednisolone",
+   "name": "methylprednisolone",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_dexamethasone",
+   "name": "dexamethasone",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_metoclopramide",
+   "name": "metoclopramide",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_ondansetron",
+   "name": "ondansetron",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_ceftriaxone",
+   "name": "ceftriaxone",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_vancomycin",
+   "name": "vancomycin",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_ampicillin",
+   "name": "ampicillin",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_pip_tazo",
+   "name": "piperacillin-tazobactam",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_meropenem",
+   "name": "meropenem",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_cefazolin",
+   "name": "cefazolin",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_cefepime",
+   "name": "cefepime",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_aztreonam",
+   "name": "aztreonam",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_levofloxacin",
+   "name": "levofloxacin",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_metronidazole",
+   "name": "metronidazole",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_acyclovir",
+   "name": "acyclovir",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_liposomal_amphob",
+   "name": "liposomal amphotericin B",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_amphob_conventional",
+   "name": "amphotericin B deoxycholate",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_flucytosine",
+   "name": "flucytosine",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_fluconazole",
+   "name": "fluconazole",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_octreotide",
+   "name": "octreotide",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_terlipressin",
+   "name": "terlipressin",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_pantoprazole",
+   "name": "pantoprazole",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_esomeprazole",
+   "name": "esomeprazole",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_omeprazole",
+   "name": "omeprazole",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_erythromycin",
+   "name": "erythromycin",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_lactulose",
+   "name": "lactulose",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_tranexamic_acid",
+   "name": "tranexamic acid",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_vitamin_k",
+   "name": "vitamin K",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_loperamide",
+   "name": "loperamide",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_heparin",
+   "name": "heparin",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_enoxaparin",
+   "name": "enoxaparin",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_aspirin",
+   "name": "aspirin",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_clopidogrel",
+   "name": "clopidogrel",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_ticagrelor",
+   "name": "ticagrelor",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_alteplase",
+   "name": "alteplase",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_morphine",
+   "name": "morphine",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_fentanyl",
+   "name": "fentanyl",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_acetaminophen",
+   "name": "acetaminophen",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_ketorolac",
+   "name": "ketorolac",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_tramadol",
+   "name": "tramadol",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_midazolam",
+   "name": "midazolam",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_lorazepam",
+   "name": "lorazepam",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_diazepam",
+   "name": "diazepam",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_haloperidol",
+   "name": "haloperidol",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_propofol",
+   "name": "propofol",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_etomidate",
+   "name": "etomidate",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_ketamine",
+   "name": "ketamine",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_succinylcholine",
+   "name": "succinylcholine",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_rocuronium",
+   "name": "rocuronium",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_levetiracetam",
+   "name": "levetiracetam",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_phenytoin",
+   "name": "phenytoin",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_valproate",
+   "name": "valproate",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_mannitol",
+   "name": "mannitol",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_acetazolamide",
+   "name": "acetazolamide",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_naloxone",
+   "name": "naloxone",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_flumazenil",
+   "name": "flumazenil",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_thiamine",
+   "name": "thiamine",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_activated_charcoal",
+   "name": "activated charcoal",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "fluid_d10w",
+   "name": "D10W",
+   "forms": [
+    "10% dextrose。院內規格待確認"
+   ],
+   "indications": [
+    {
+     "indication": "高血鉀：給完 insulin-glucose 後預防低血糖（治療前血糖 < 126 mg/dL）",
+     "dose": "50 mL/hr，持續 5 小時（共 25 g）",
+     "route": "IV infusion",
+     "rate": "50 mL/hr",
+     "repeat": null,
+     "source": "UKKA Clinical Practice Guideline: Management of Hyperkalaemia in Adults (July 2026)，refs/hyperkalemia/"
+    }
+   ],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "高血鉀適應症已填"
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "id": "hk_teach_ca_wears_off",
+ "title": "教學模式：給完 calcium 後拖太久沒降鉀 → QRS 又變寬、回到 p2 → 再給 calcium 後接著處理",
+ "case": "hyperk_ckd4",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 28,
+ "steps": [
+  {
+   "input": "EKG、monitor",
+   "expect": {
+    "state": {
+     "$.phase": "p2_ekg_changes"
+    }
+   }
+  },
+  {
+   "input": "Ca glu 30 mL",
+   "expect": {
+    "state": {
+     "$.phase": "p3_stabilized",
+     "$.budget": 4,
+     "flags.membrane_stabilized": true
+    }
+   }
+  },
+  {
+   "input": "家族史",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "family",
+      "relevance": "non_urgent",
+      "cost": 2
+     }
+    ],
+    "state": {
+     "$.budget": 2
+    },
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p3_stabilized"
+     }
+    ]
+   }
+  },
+  {
+   "input": "insulin",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p3_stabilized",
+      "correct": true
+     }
+    ]
+   }
+  },
+  {
+   "input": "社會史",
+   "expect": {
+    "events_include": [
+     {
+      "type": "pause",
+      "steps": [
+       "s_bridge"
+      ]
+     }
+    ],
+    "say_includes": [
+     "QRS 又變寬了"
+    ],
+    "state": {
+     "$.phase": "p2_ekg_changes",
+     "$.budget": 2,
+     "flags.membrane_stabilized": false,
+     "ekg_state": "hyperk_wide_qrs"
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {
+    "state": {
+     "$.paused": null
+    }
+   }
+  },
+  {
+   "input": "Ca glu 30 mL",
+   "expect": {
+    "executed": [
+     "med_calcium_gluconate"
+    ],
+    "state": {
+     "$.phase": "p3_stabilized",
+     "$.budget": 4
+    }
+   }
+  },
+  {
+   "input": "RI 10 U IV、D50W 40 mL",
+   "expect": {
+    "state": {
+     "$.phase": "p4_lowering"
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "state": {
+   "$.exhaustions": [
+    {
+     "phase": "p3_stabilized",
+     "steps": [
+      "s_bridge"
+     ],
+     "severity": "critical",
+     "escalation": 0,
+     "turn": 5,
+     "n": 5
+    }
+   ]
+  },
+  "result": "未通過",
+  "score": 65,
+  "max": 120,
+  "percent": 54,
+  "findings_exact": [
+   "step:s_bridge:critical",
+   "step:s_dialysis:critical",
+   "step:s_hold_losartan:major",
+   "step:s_hold_nsaid:major",
+   "follow_up:f_dtx:major",
+   "step:s_recheck_k:minor",
+   "step:s_ask_k_meds:minor",
+   "step:s_ask_renal:minor"
+  ]
+ }
+}

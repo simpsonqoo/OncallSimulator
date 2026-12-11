@@ -1,0 +1,153 @@
+{
+ "id": "hk_playtest_1211",
+ "title": "試玩紀錄 2026-12-11：「症狀」是問主訴；troponin 有數值；第二次 EKG 有圖；「緊急透析」直接等於會診腎臟科；已經會診過再說「緊急透析」先問要不要再聯絡；問「用藥」算問過升鉀藥物；「停用NSAID」是停 ibuprofen",
+ "case": "hyperk_ckd4",
+ "mode": "teaching",
+ "level": "clerk",
+ "seed": 2,
+ "steps": [
+  {
+   "input": "vital sign"
+  },
+  {
+   "input": "EKG",
+   "expect": {
+    "executed": [
+     "img_ekg"
+    ]
+   }
+  },
+  {
+   "input": "症狀",
+   "expect": {
+    "events_include": [
+     {
+      "type": "say",
+      "speaker": "patient"
+     }
+    ]
+   }
+  },
+  {
+   "input": "calcium gluconate 10% 30ml"
+  },
+  {
+   "input": "calcium gluconate 10% 30ml",
+   "expect": {
+    "executed": [
+     "med_calcium_gluconate"
+    ]
+   }
+  },
+  {
+   "input": "insulin + D50W"
+  },
+  {
+   "input": "troponin"
+  },
+  {
+   "input": "指尖血糖"
+  },
+  {
+   "input": "重抽K",
+   "expect": {
+    "events_include": [
+     {
+      "type": "lab",
+      "id": "lab_troponin",
+      "value": 8
+     }
+    ]
+   }
+  },
+  {
+   "input": "wait"
+  },
+  {
+   "input": "緊急透析",
+   "expect": {
+    "executed": [
+     "consult_nephro"
+    ]
+   }
+  },
+  {
+   "input": "緊急透析",
+   "expect": {
+    "executed": [],
+    "pending": {
+     "asking": "confirm",
+     "id": "consult_nephro",
+     "kind": "repeat"
+    }
+   }
+  },
+  {
+   "input": "monitor",
+   "expect": {
+    "executed": [
+     "nurse_monitor"
+    ],
+    "pending": null
+   }
+  },
+  {
+   "input": "EKG",
+   "expect": {
+    "events_include": [
+     {
+      "type": "study",
+      "id": "img_ekg",
+      "image": "images/ekg_peaked_t.jpg"
+     }
+    ]
+   }
+  },
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "history:meds.potassium_raising"
+     }
+    ]
+   }
+  },
+  {
+   "input": "用藥"
+  },
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "nurse_hold_med"
+     }
+    ]
+   }
+  },
+  {
+   "input": "停用losartan"
+  },
+  {
+   "input": "停用NSAID",
+   "expect": {
+    "executed": [
+     "nurse_hold_med"
+    ]
+   }
+  },
+  {
+   "input": "提示",
+   "expect": {
+    "events_exclude": [
+     {
+      "type": "hint"
+     }
+    ]
+   }
+  }
+ ]
+}

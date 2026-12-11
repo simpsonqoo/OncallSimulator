@@ -1,0 +1,486 @@
+// 比對器主程式：一句輸入 → 認出的項目清單。規格見 tests/parser_cases/README.md。
+// 原則：寧可聽不懂，也不要聽錯。問句裡的藥名不會變成醫囑；否定詞的範圍寧寬勿窄。
+// 確定性：相同輸入、相同字庫 → 相同結果（不用亂數、不看時間）。
+import { normalize, compact, boundaryOk, editDistance } from "./normalize.js";
+import { segment } from "./segment.js";
+import { parseAttributes, UNIT_WORDS } from "./dose.js";
+import { core } from "./lexicon.js";
+
+const DOSED_PREFIX = /^(med_|fluid_|blood_)/;
+const DETAIL_WORDS = ["什麼時候", "甚麼時候", "多久", "哪裡", "哪邊", "哪一側", "何時", "幾點", "位置", "部位", "性質", "多嚴重", "幾分", "症狀", "怎麼開始", "開始"];
+const QUESTION_PREFIX = /^(請問)?(有沒有|是否|會不會|有無|是不是)/;
+const BODY_PARTS = ["下肢", "上肢", "小腿", "大腿", "四肢", "手臂", "胸部", "背部", "頭頸", "呼吸"];
+const EXAM_GENERIC = ["pe", "理學檢查", "身體檢查", "physical exam", "physical examination"];
+const SCHEDULE_RE = /(\d+|[一二兩三四五六七八九十半])\s*(分鐘|min|小時|hr)\s*(後|以後|之後)/;
+// 「再給」「之後再」單獨出現多半是順序（先給鈣再給胰島素）或重複（再給一次），要搭配其他條件詞才算條件句
+const WEAK_CONDITION = new Set(["再給", "之後再"]);
+// 改醫囑（「pRBC 改成 2U」「改用 Ca glu」）：醫囑項目加 modify，已經執行過的由引擎回「已經給了，沒辦法改」，不會再開一次
+const MODIFY_RE = /改成|改為|改用|改|換成|換用|調成|調為|調整成|調整為/;
+const NEG_FALSE_FRIENDS = /(特|個|分|區|類|級|性)別|別人/;
+const FUZZY_STOP = new Set(["with", "and", "over", "push", "slow", "bolus", "loading", "dose", "stat", "run", "check", "pulse", "call", "max", "the", "for", "total", "direct", "level", "protocol", "repeat", "portable", "follow", "then", "give", "start", "keep", "please", "consult", "drip", "units", "unit", "amps", "pack", "packs", "hours", "hour", "mins", "minutes"]);
+
+function has(text, words) {
+  return words.some((w) => {
+    const i = text.indexOf(w);
+    return i !== -1 && boundaryOk(text, i, i + w.length);
+  });
+}
+
+function findWord(text, words) {
+  for (const w of words) {
+    let i = text.indexOf(w);
+    while (i !== -1) {
+      if (boundaryOk(text, i, i + w.length)) return { word: w, index: i };
+      i = text.indexOf(w, i + 1);
+    }
+  }
+  return null;
+}
+
+/** 在一段文字裡找所有寫法，長的優先、不重疊 */
+function matchSpans(text, lex) {
+  const cands = [];
+  for (let i = 0; i < text.length; i++) {
+    const list = lex.byFirst.get(text[i]);
+    if (!list) continue;
+    for (const p of list) {
+      if (text.startsWith(p, i) && boundaryOk(text, i, i + p.length)) {
+        // 數字後面的單位（300 mg、1 g）不是醫囑名稱
+        if (UNIT_WORDS.has(p) && /\d\s*$/.test(text.slice(0, i))) continue;
+        cands.push({ start: i, end: i + p.length, phrase: p, entries: lex.phrases.get(p) });
+      }
+    }
+  }
+  cands.sort((a, b) => (b.end - b.start) - (a.end - a.start) || a.start - b.start);
+  const chosen = [];
+  for (const c of cands) {
+    if (!chosen.some((x) => c.start < x.end && x.start < c.end)) chosen.push(c);
+  }
+  chosen.sort((a, b) => a.start - b.start);
+  return chosen;
+}
+
+/**
+ * 文字裡（扣掉醫囑名稱）出現的動詞 → 傾向的類別。
+ * leadingOnly：只看第一個醫囑名稱前面的動詞（清單後面的項目沿用的那些：「給 A、B」的「給」；「A IV、B」的 IV 是 A 的途徑，不往後帶）
+ */
+function verbCategories(text, spans, lex, { leadingOnly = false } = {}) {
+  let rest = text;
+  for (const s of [...spans].sort((a, b) => b.start - a.start)) rest = rest.slice(0, s.start) + " ".repeat(s.end - s.start) + rest.slice(s.end);
+  if (leadingOnly && spans.length) rest = rest.slice(0, Math.min(...spans.map((s) => s.start)));
+  const cats = new Set();
+  for (const v of lex.verbs) {
+    if (v.categories.includes("護理醫囑（停藥）")) continue;
+    const i = rest.indexOf(v.word);
+    if (i !== -1 && boundaryOk(rest, i, i + v.word.length)) v.categories.forEach((c) => cats.add(c));
+  }
+  if (/檢查|驗/.test(rest)) cats.add("檢驗");
+  return cats;
+}
+
+function negationBefore(text, lex) {
+  text = text.replace(/要不要|需不需要|用不用|給不給|做不做/g, " "); // 問句，不是否定
+  if (NEG_FALSE_FRIENDS.test(text)) text = text.replace(NEG_FALSE_FRIENDS, "");
+  return has(text, lex.fw.negation);
+}
+
+/** 醫囑名稱後面接否定詞（「Kalimate 先不用」）。後面還接途徑時，否定的是途徑（「insulin 不要 SC」） */
+function negationAfter(text, lex) {
+  const m = text.match(/^\s*(先|就|也|都)?\s*(.*)$/);
+  const t = m[2];
+  const w = lex.fw.negation.find((n) => t.startsWith(n) && boundaryOk(t, 0, n.length));
+  if (!w) return { negated: false };
+  const after = t.slice(w.length);
+  const attrs = parseAttributes(after);
+  if (attrs.routes.length) return { negated: false, negatedRoute: attrs.routes[0].route };
+  return { negated: true };
+}
+
+function resolveOrders(entries, ctx) {
+  // 同一個寫法對到好幾個醫囑：依劑量、動詞、整句的類別決定；決定不了就是歧義
+  let c = entries;
+  if (c.length > 1 && ctx.hasDose) {
+    const d = c.filter((e) => /^(藥物|輸液|輸血)$/.test(e.category) || e.id === "proc_defibrillation");
+    if (d.length) c = d;
+  }
+  if (c.length > 1 && ctx.verbCats.size) {
+    const v = c.filter((e) => ctx.verbCats.has(e.category));
+    if (v.length) c = v;
+  }
+  if (c.length > 1 && ctx.listCategory) {
+    const l = c.filter((e) => e.category === ctx.listCategory);
+    if (l.length) c = l;
+  }
+  return c;
+}
+
+function orderItem(id, attrs, opts = {}) {
+  const it = { kind: "order", id };
+  if (DOSED_PREFIX.test(id) || id === "proc_defibrillation") {
+    if (attrs.dose) it.dose = attrs.dose;
+  }
+  if (DOSED_PREFIX.test(id)) {
+    const route = attrs.routes.map((r) => r.route).find((r) => r !== opts.negatedRoute);
+    if (route) it.route = route;
+    if (attrs.rate) it.rate = attrs.rate;
+  }
+  if (attrs.freq && (DOSED_PREFIX.test(id) || id.startsWith("nurse_"))) it.freq = attrs.freq;
+  if (opts.target) it.target = opts.target;
+  if (opts.negated) it.negated = true;
+  if (opts.confirm) it.confirm = true;
+  return it;
+}
+
+/** 打錯字：英文字詞和字庫英文寫法比編輯距離。找到就標 confirm，請使用者確認 */
+function fuzzyAscii(text, spans, lex) {
+  let rest = text;
+  for (const s of spans) rest = rest.slice(0, s.start) + " ".repeat(s.end - s.start) + rest.slice(s.end);
+  const words = [...rest.matchAll(/[a-z][a-z\-]*[a-z]/g)].filter((w) => !FUZZY_STOP.has(w[0]) && w[0].length >= 3);
+  const found = [];
+  for (let n = 3; n >= 1; n--) {
+    for (let i = 0; i + n <= words.length; i++) {
+      const group = words.slice(i, i + n);
+      if (group.some((g) => g.used)) continue;
+      const start = group[0].index, end = group[n - 1].index + group[n - 1][0].length;
+      const str = rest.slice(start, end).replace(/\s+/g, " ");
+      const len = str.replace(/[^a-z]/g, "").length;
+      const max = len >= 8 ? 2 : 1;
+      const hits = new Map();
+      for (const a of lex.asciiPhrases) {
+        if (Math.abs(a.phrase.length - str.length) > max) continue;
+        const d = editDistance(str, a.phrase, max);
+        if (d > 0 && d <= max) for (const e of a.entries) hits.set(e.kind + ":" + e.id, { e, d, phrase: a.phrase });
+      }
+      if (!hits.size) continue;
+      const best = Math.min(...[...hits.values()].map((h) => h.d));
+      const top = [...hits.values()].filter((h) => h.d === best);
+      const ids = new Set(top.map((h) => h.e.id));
+      if (len <= 4 && ids.size !== 1) continue; // 短字只有唯一候選才算
+      group.forEach((g) => (g.used = true));
+      found.push({ start, end, phrase: str, entries: top.map((h) => h.e), fuzzy: true });
+    }
+  }
+  return found;
+}
+
+/**
+ * 完全比對到的短英文寫法，後面（或前面）緊接著沒對到的英文字：合起來再比一次打錯字。
+ * 例如「calcium glucanate」：calcium 單獨是檢驗 Ca，但合起來接近 calcium gluconate，要改成模糊比對（先確認），不能當成開檢驗。
+ */
+function absorbIntoFuzzy(text, spans, lex) {
+  const covered = (i) => spans.some((s) => i >= s.start && i < s.end);
+  const words = [...text.matchAll(/[a-z][a-z\-]*[a-z]/g)]
+    .filter((w) => !covered(w.index) && !FUZZY_STOP.has(w[0]) && w[0].length >= 3)
+    .map((w) => ({ start: w.index, end: w.index + w[0].length }));
+  const out = [];
+  for (const s of spans) {
+    if (s.fuzzy || !/^[a-z][a-z0-9 \-]*$/.test(s.phrase)) { out.push(s); continue; }
+    const gap = (a, b) => /^\s*$/.test(text.slice(a, b));
+    const next = words.find((w) => w.start >= s.end && gap(s.end, w.start));
+    const prevW = [...words].reverse().find((w) => w.end <= s.start && gap(w.end, s.start));
+    let best = null;
+    for (const [a, b] of [next && [s.start, next.end], prevW && [prevW.start, s.end]].filter(Boolean)) {
+      const str = text.slice(a, b).replace(/\s+/g, " ");
+      const len = str.replace(/[^a-z]/g, "").length;
+      const max = len >= 8 ? 2 : 1;
+      for (const ap of lex.asciiPhrases) {
+        if (ap.phrase.length <= s.phrase.length || Math.abs(ap.phrase.length - str.length) > max) continue;
+        const d = editDistance(str, ap.phrase, max);
+        if (d > 0 && d <= max && (!best || d < best.d)) best = { d, start: a, end: b, phrase: str, entries: ap.entries, ids: new Set(ap.entries.map((e) => e.id)) };
+        else if (best && d === best.d && d > 0 && d <= max) for (const e of ap.entries) best.ids.add(e.id);
+      }
+    }
+    if (best && best.ids.size === 1) out.push({ start: best.start, end: best.end, phrase: best.phrase, entries: best.entries, fuzzy: true });
+    else out.push(s);
+  }
+  return out;
+}
+
+/** 整段都沒對到時，比對病史、理學檢查問法的「核心」，允許差一個字 */
+function fuzzyTopic(text, lex) {
+  const c = core(text);
+  if (lex.wholeIndex?.has(c)) return lex.wholeIndex.get(c); // questions_whole：整句就是這個寫法
+  if (c.length < 3) return null;
+  if (lex.coreIndex.has(c)) return lex.coreIndex.get(c);
+  if (c.length < 4) return null;
+  let best = null;
+  for (const [k, e] of lex.coreIndex) {
+    if (k.length < 4 || Math.abs(k.length - c.length) > 1) continue;
+    if (editDistance(c, k, 1) <= 1) {
+      if (best && best.id !== e.id) return null; // 有兩個候選就不猜
+      best = e;
+    }
+  }
+  return best;
+}
+
+/**
+ * 主程式
+ * input：使用者輸入的一句話
+ * opts：{ level, context: { nurse_last, pending }, caseData }
+ */
+export function parse(input, lex, opts = {}) {
+  const raw = normalize(input);
+  let text = compact(input);
+  const pending = opts.context?.pending || null;
+  const fw = lex.fw;
+  const items = [];
+  const push = (it) => {
+    const key = JSON.stringify(it, Object.keys(it).sort());
+    if (!items.some((x) => JSON.stringify(x, Object.keys(x).sort()) === key)) items.push(it);
+  };
+  const plain = text.replace(/[?。.!！]+$/, "");
+
+  // ── 一、整句層級的功能
+  if (pending?.asking === "diagnosis") return [{ kind: "function", id: "diagnosis", text: raw }];
+  if (fw.undo.some((w) => plain === w) || /退回|取消上一|undo|復原/.test(plain)) return [{ kind: "function", id: "undo" }];
+  if (has(text, fw.why)) return [{ kind: "function", id: "why" }];
+  const dx = findWord(text, fw.diagnosis_trigger);
+  if (dx) {
+    const after = raw.slice(raw.toLowerCase().indexOf(dx.word) + dx.word.length).replace(/^\s*(是|為|:|：)\s*/, "").trim();
+    if (after) return [{ kind: "function", id: "diagnosis", text: after }];
+  }
+
+  // 護理師剛問完問題的簡短回答
+  if (pending) {
+    // 用問句裡的動詞回答也是「好」：「我幫你聯絡嗎？」→「聯絡」
+    const echo = pending.asking === "confirm" && pending.question && /[\u4e00-\u9fff]/.test(plain)
+      && compact(pending.question).includes(plain + "嗎");
+    const yes = fw.confirm_yes.includes(plain) || echo, no = fw.confirm_no.includes(plain);
+    if (pending.asking === "confirm") {
+      if (yes) return pending.id ? [{ kind: "order", id: pending.id }] : [{ kind: "function", id: "confirm_yes" }];
+      if (no) return [{ kind: "function", id: "confirm_no" }];
+    }
+    const spans0 = matchSpans(text, lex);
+    if (!spans0.length && pending.id) {
+      const a = parseAttributes(text);
+      if (pending.asking === "dose" && a.dose) {
+        return [orderItem(pending.id, { ...a, dose: { value: a.dose.value, unit: a.dose.unit || pending.unit || null } })];
+      }
+      if (pending.asking === "route") {
+        if (a.route) return [orderItem(pending.id, a)];
+        if (yes && pending.proposed) return [{ kind: "order", id: pending.id, route: pending.proposed }];
+      }
+      if (pending.asking === "rate" && a.rate) return [orderItem(pending.id, a)];
+    }
+  }
+
+  // CBC 後面緊接的 DC 是分類計數
+  text = text.replace(/\bcbc\s*[,，、]\s*dc\b/g, "cbc/dc");
+
+  // ── 二、切段、逐段比對
+  const segs = segment(text, lex);
+  // 停藥對象和它的別名（targets.<藥>.aliases，例如 ibuprofen 的「NSAID」「止痛藥」）：比對到別名也是停這個藥
+  const holdTerms = Object.entries(opts.caseData?.actions?.nurse_hold_med?.targets || {})
+    .flatMap(([name, def]) => [name, ...(def?.aliases || [])].map((term) => ({ term: compact(term), target: name.toLowerCase() })));
+  const segInfos = segs.map((s) => ({ ...s, spans: matchSpans(s.text, lex) }));
+
+  // 整句的類別（列清單時用）：沒有歧義的醫囑裡最多的類別
+  const catCount = new Map();
+  for (const si of segInfos) for (const sp of si.spans) {
+    const os = sp.entries.filter((e) => e.kind === "order");
+    if (os.length === 1) catCount.set(os[0].category, (catCount.get(os[0].category) || 0) + 1);
+  }
+  const listCategory = [...catCount.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || null;
+
+  let prev = null; // 前一段的狀態：動詞、否定、問句開頭、最後一個醫囑
+  let lastOrder = null;
+  for (const si of segInfos) {
+    const t = si.text;
+    let spans = si.spans;
+    const fromList = si.sep === "list" || si.sep === "colon" || si.sep === "comma";
+    let verbCats = verbCategories(t, spans, lex);
+    let carry = verbCategories(t, spans, lex, { leadingOnly: true }); // 給清單下一段沿用的動詞
+    if (!verbCats.size && prev && fromList) verbCats = carry = prev.verbCats;
+
+    // 條件句、排定之後的醫囑：有醫囑或種類時，整段改成 condition
+    const hasOrderish = spans.some((s) => s.entries.some((e) => e.kind === "order" || e.kind === "class"));
+    const strongCond = fw.condition.filter((w) => !WEAK_CONDITION.has(w));
+    if (hasOrderish && (has(t, strongCond) || SCHEDULE_RE.test(t))) {
+      push({ kind: "condition" });
+      prev = { verbCats: carry, negated: false, question: null };
+      continue;
+    }
+
+    const isQuestion = has(t, fw.question);
+    const proposal = /要不要|需不需要|用不用|給不給|做不做/.test(t); // 「要不要洗腎?」：當成醫囑，但要先確認
+    if (isQuestion && /多少|幾/.test(t)) verbCats = new Set([...verbCats, "檢驗"]);
+
+    // 查劑量：有藥名、有查詢詞、沒有數字劑量
+    const attrsAll = parseAttributes(t.replace(/[^\s]/g, (ch, i) => (spans.some((s) => i >= s.start && i < s.end) ? " " : ch)));
+    const meds = spans.filter((s) => s.entries.some((e) => e.kind === "order" && DOSED_PREFIX.test(e.id)));
+    if (meds.length && has(t.replace(/檢查/g, ""), fw.dose_query) && !attrsAll.dose) {
+      for (const m of meds) {
+        const os = m.entries.filter((e) => e.kind === "order" && DOSED_PREFIX.test(e.id));
+        push({ kind: "function", id: "dose_query", target: os[0].id });
+      }
+      prev = { verbCats: carry, negated: false, question: null };
+      continue;
+    }
+
+    // 「neb」「打 IV」同時是醫囑名稱：同一段有別的藥或劑量時，當成途徑
+    const ROUTE_LIKE = new Set(["resp_neb_generic", "proc_peripheral_iv"]);
+    const hasOtherMed = spans.some((s) => s.entries.some((e) => e.kind === "class" || (e.kind === "order" && DOSED_PREFIX.test(e.id))));
+    if (hasOtherMed || attrsAll.dose) {
+      spans = spans.filter((s) => !s.entries.every((e) => e.kind === "order" && ROUTE_LIKE.has(e.id)));
+    }
+
+    // 停藥對象（病例的 nurse_hold_med targets）
+    const holdAt = new Map(); // 停藥對象 → 在這段出現的位置（最前面的寫法）
+    for (const { term, target } of holdTerms) {
+      const i = t.indexOf(term);
+      if (i !== -1 && boundaryOk(t, i, i + term.length) && !(holdAt.get(target) <= i)) holdAt.set(target, i);
+    }
+    const holdHits = [...holdAt.keys()].sort((a, b) => holdAt.get(a) - holdAt.get(b));
+
+    // 「hold」「D/C」「暫停」同時是 nurse_hold_med 和否定詞：後面接了別的醫囑或停藥對象時，當成否定詞
+    const otherOrders = spans.filter((s) => !s.entries.some((e) => e.id === "nurse_hold_med") && s.entries.some((e) => e.kind === "order" || e.kind === "class"));
+    let holdWordUsed = false;
+    if (otherOrders.length || holdHits.length) {
+      const before = spans.length;
+      spans = spans.filter((s) => !s.entries.some((e) => e.id === "nurse_hold_med"));
+      holdWordUsed = spans.length < before;
+    }
+
+    // 問句裡的藥名不是醫囑：改找病史問法
+    const topicSpans = spans.filter((s) => s.entries.some((e) => e.kind === "history" || e.kind === "exam"));
+    const drugSpans = spans.filter((s) => s.entries.every((e) => e.kind === "class" || (e.kind === "order" && DOSED_PREFIX.test(e.id))));
+    if (isQuestion && !proposal && (drugSpans.length || holdHits.length) && !attrsAll.dose) {
+      const c = lex.coreIndex.get(core(t));
+      if (c) { push({ kind: c.kind, id: c.id }); prev = { verbCats: carry, negated: false, question: t.match(QUESTION_PREFIX)?.[0] || null }; continue; }
+      if (!topicSpans.length) {
+        push({ kind: "history", id: "meds" });
+        prev = { verbCats: carry, negated: false, question: null };
+        continue;
+      }
+      spans = spans.filter((s) => !drugSpans.includes(s));
+    }
+
+    // 沒有任何寫法：依序試「前一段的問句開頭」「去掉細節詞」「問句核心／差一個字」「打錯字」
+    let detail = has(t, DETAIL_WORDS);
+    let fuzzySpans = [];
+    if (!spans.length && !holdHits.length) {
+      if (prev?.question && fromList) {
+        const sp = matchSpans(prev.question + t, lex);
+        if (sp.length) spans = sp;
+      }
+      if (!spans.length && detail) {
+        let stripped = t;
+        for (const w of DETAIL_WORDS) stripped = stripped.split(w).join("");
+        const sp = matchSpans(stripped, lex).filter((s) => s.entries.some((e) => e.kind === "history"));
+        if (sp.length) spans = sp;
+      }
+      if (!spans.length) {
+        const ft = fuzzyTopic(t, lex);
+        if (ft) { push({ kind: ft.kind, id: ft.id }); prev = { verbCats: carry, negated: false, question: null }; continue; }
+      }
+      if (!spans.length) {
+        fuzzySpans = fuzzyAscii(t, [], lex);
+        spans = fuzzySpans;
+      }
+    } else if (spans.length) {
+      spans = absorbIntoFuzzy(t, spans, lex);
+      const extra = fuzzyAscii(t, spans, lex);
+      if (extra.length) { fuzzySpans = extra; spans = [...spans, ...extra].sort((a, b) => a.start - b.start); }
+    }
+
+    // 否定
+    const firstSpanStart = spans.length ? spans[0].start : t.length;
+    let segNegated = holdWordUsed || negationBefore(t.slice(0, Math.min(firstSpanStart, holdHits.length ? holdAt.get(holdHits[0]) : t.length)), lex);
+    if (!segNegated && prev?.negated && si.sep === "list" && !verbCategories(t, spans, lex).size) segNegated = true;
+
+    // 停藥對象
+    for (const h of holdHits) {
+      if (segNegated || has(t, lex.fw.negation)) push({ kind: "order", id: "nurse_hold_med", target: h });
+    }
+    if (holdHits.length) { prev = { verbCats: carry, negated: true, question: null }; continue; }
+
+    // 症狀＋細節：ros.X 加 detail，不另外算 hpi.*
+    const hasSymptom = spans.some((s) => s.entries.some((e) => e.kind === "history" && e.id.startsWith("ros.")));
+    if (hasSymptom && spans.some((s) => s.entries.some((e) => e.kind === "history" && e.id.startsWith("hpi.")))) detail = true;
+
+    let segOrders = 0;
+    for (let k = 0; k < spans.length; k++) {
+      const s = spans[k];
+      const winStart = k === 0 ? 0 : spans[k - 1].end;
+      const winEnd = k + 1 < spans.length ? spans[k + 1].start : t.length;
+      const before = t.slice(winStart, s.start), after = t.slice(s.end, winEnd);
+      const attrs = parseAttributes(before + " " + after);
+      const neg = segNegated || (k > 0 && negationBefore(before, lex)) ? { negated: true } : negationAfter(after, lex);
+
+      const topics = s.entries.filter((e) => e.kind === "history" || e.kind === "exam");
+      let orders = s.entries.filter((e) => e.kind === "order");
+      const classes = s.entries.filter((e) => e.kind === "class");
+
+      // 問法和醫囑同義詞完全相同（「尿量」）：有「記」這類護理動詞就是醫囑，問句就是病史，否則歧義
+      if (topics.length && orders.length) {
+        if (isQuestion) orders = [];
+        else if ([...verbCats].some((c) => orders.some((o) => o.category === c))) topics.length = 0;
+        else {
+          push({ kind: "ambiguous", candidates: [...topics.map((e) => e.id), ...orders.map((e) => e.id)].sort() });
+          continue;
+        }
+      }
+      for (const e of topics) {
+        if (e.kind === "history" && e.id.startsWith("hpi.") && hasSymptom) continue;
+        const it = { kind: e.kind, id: e.id };
+        if (detail && e.kind === "history" && e.id.startsWith("ros.")) it.detail = true;
+        push(it);
+      }
+      if (orders.length) {
+        const r = resolveOrders(orders, { hasDose: !!attrs.dose, verbCats, listCategory });
+        if (r.length > 1) {
+          push({ kind: "ambiguous", candidates: [...new Set(r.map((e) => e.id))].sort() });
+          continue;
+        }
+        // 檢驗項目後面接了帶單位的劑量或給藥途徑（「calcium 1 g IV」），或前面是給藥的動詞、沒有檢驗的動詞（「給 calcium」）：
+        // 不能開檢驗。同一個寫法也是藥物種類時，列出檢驗和種類裡的藥讓護理師反問；否則聽不懂
+        const medVerb = verbCats.has("藥物") && !verbCats.has("檢驗");
+        if (r[0].id.startsWith("lab_") && !neg.negated && ((attrs.dose && attrs.dose.unit) || attrs.route || medVerb)) {
+          const members = classes.flatMap((c) => lex.classInfo.get(c.id)?.members || []);
+          push(members.length ? { kind: "ambiguous", candidates: [...new Set([r[0].id, ...members])].sort() } : { kind: "unknown" });
+          continue;
+        }
+        const it = orderItem(r[0].id, attrs, { negated: neg.negated, negatedRoute: neg.negatedRoute, confirm: !!s.fuzzy || proposal });
+        if (!neg.negated && MODIFY_RE.test(t)) it.modify = true;
+        push(it);
+        lastOrder = it;
+        segOrders++;
+      } else if (classes.length) {
+        const it = { kind: "class", id: classes[0].id };
+        if (attrs.route) it.route = attrs.route;
+        if (neg.negated) it.negated = true;
+        if (s.fuzzy) it.confirm = true;
+        push(it);
+        segOrders++;
+      }
+    }
+
+    // 只有劑量、途徑的段落（「打 IV 10 U」）補給前一段的醫囑
+    const attrsOnly = spans.length ? null : parseAttributes(t);
+    if (attrsOnly && lastOrder && DOSED_PREFIX.test(lastOrder.id) && (attrsOnly.dose || attrsOnly.route || attrsOnly.rate)) {
+      if (attrsOnly.dose && !lastOrder.dose) lastOrder.dose = attrsOnly.dose;
+      if (attrsOnly.route && !lastOrder.negated) lastOrder.route = attrsOnly.route;
+      if (attrsOnly.rate && !lastOrder.rate) lastOrder.rate = attrsOnly.rate;
+    } else if (!spans.length) {
+      // 只說了部位或「PE」：反問要檢查什麼
+      const part = BODY_PARTS.find((p) => t.includes(p));
+      if (part) push({ kind: "clarify_exam", part });
+      else if (has(t, EXAM_GENERIC)) push({ kind: "clarify_exam" });
+    }
+
+    prev = { verbCats: carry, negated: segNegated, question: t.match(QUESTION_PREFIX)?.[0] || null };
+  }
+
+  // ── 三、什麼都沒認出：功能詞、離題、聽不懂
+  if (!items.length) {
+    if (fw.vague_lab && has(plain, fw.vague_lab)) return [{ kind: "function", id: "vague_lab" }]; // 「抽血」：護理師問要抽哪些
+    if (has(plain, fw.hint_request)) return [{ kind: "function", id: "hint_request" }];
+    if (has(plain, fw.repeat_request)) return [{ kind: "function", id: "repeat_request" }];
+    if (has(plain, fw.end_case)) return [{ kind: "function", id: "end_case" }];
+    if (has(plain, fw.wait)) return [{ kind: "function", id: "wait" }];
+    for (const o of lex.offtopic) if (has(plain, o.patterns)) return [{ kind: "offtopic", id: o.id }];
+    return [{ kind: "unknown" }];
+  }
+  return items;
+}

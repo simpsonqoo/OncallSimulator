@@ -1,0 +1,76 @@
+{
+ "id": "hk_sc_paired_formal",
+ "title": "評分：insulin 之後 2 件事內沒給 D50W → 搭配錯誤 major（PGY 正式）",
+ "mode": "formal",
+ "level": "pgy",
+ "steps": [
+  {
+   "input": "EKG、monitor"
+  },
+  {
+   "input": "Ca glu 30 mL"
+  },
+  {
+   "input": "RI 10 U IV",
+   "expect": {
+    "executed": [
+     "med_regular_insulin"
+    ]
+   }
+  },
+  {
+   "input": "有沒有過敏"
+  },
+  {
+   "input": "有沒有吃什麼藥",
+   "expect": {
+    "findings_new": []
+   }
+  },
+  {
+   "input": "家族史",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "paired:p_insulin_glucose",
+      "severity": "major",
+      "points": -15
+     }
+    ],
+    "say_excludes": [
+     "標示"
+    ]
+   }
+  },
+  {
+   "input": "D50W 50 mL",
+   "expect": {
+    "executed": [
+     "med_dextrose_50"
+    ],
+    "findings_new": []
+   }
+  }
+ ],
+ "case": "hyperk_ckd4",
+ "seed": 1,
+ "note": "PLAN「insulin 之後 2 件事內沒給 D50W → 搭配 major」。期限 = insulin 那則訊息結束時第 4 件 + 2 = 第 6 件；第 7 件（家族史）時還沒給 → 記錯，扣 penalty 15。正式模式不顯示。結束前算回饋＝假設現在結束",
+ "expect_final": {
+  "result": "未通過",
+  "score": 45,
+  "percent": 38,
+  "findings_include": [
+   {
+    "key": "paired:p_insulin_glucose",
+    "severity": "major"
+   },
+   {
+    "key": "follow_up:f_dtx",
+    "severity": "major"
+   }
+  ],
+  "debrief": {
+   "relations.0.status": "missed"
+  }
+ }
+}

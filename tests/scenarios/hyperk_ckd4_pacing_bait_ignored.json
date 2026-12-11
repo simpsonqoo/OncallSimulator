@@ -1,0 +1,57 @@
+{
+ "id": "hk_pace_bait_ignored",
+ "title": "誘答沒理會：講別的事，提議就失效，不會再問",
+ "case": "hyperk_ckd4",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 25,
+ "steps": [
+  {
+   "input": "EKG、monitor、抽 K",
+   "expect": {
+    "pending": {
+     "asking": "confirm",
+     "id": "med_cps",
+     "kind": "offer"
+    }
+   }
+  },
+  {
+   "input": "Ca glu 30 mL",
+   "expect": {
+    "executed": [
+     "med_calcium_gluconate"
+    ],
+    "pending": null,
+    "say_excludes": [
+     "Kalimate"
+    ]
+   }
+  },
+  {
+   "input": "好",
+   "expect": {
+    "executed": [],
+    "counted": 0
+   }
+  }
+ ],
+ "expect_final": {
+  "done_excludes": [
+   "med_cps"
+  ],
+  "result": "未通過",
+  "score": 50,
+  "max": 120,
+  "percent": 42,
+  "findings_exact": [
+   "step:s_bridge:critical",
+   "step:s_dialysis:critical",
+   "step:s_insulin:major",
+   "step:s_hold_losartan:major",
+   "step:s_hold_nsaid:major",
+   "step:s_ask_k_meds:minor",
+   "step:s_ask_renal:minor"
+  ]
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "id": "hk_sc_levels_same",
+ "title": "評分：同一段操作換三個層級，階段、延誤、額度用完的結果相同；層級只改變要負責的範圍",
+ "mode": "formal",
+ "levels": [
+  "clerk",
+  "pgy",
+  "r"
+ ],
+ "same_across_levels": [
+  "phase_log",
+  "delays",
+  "exhaustions"
+ ],
+ "steps": [
+  {
+   "input": "家族史",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "step:s_ekg",
+      "severity": "major"
+     },
+     {
+      "key": "step:s_monitor",
+      "severity": "major"
+     }
+    ],
+    "state": {
+     "$.phase": "p1_call"
+    }
+   }
+  },
+  {
+   "input": "EKG、monitor",
+   "expect": {
+    "state": {
+     "$.phase": "p2_ekg_changes"
+    }
+   }
+  },
+  {
+   "input": "有沒有吃什麼藥",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "meds",
+      "relevance": "relevant",
+      "cost": 1
+     }
+    ]
+   }
+  },
+  {
+   "input": "Ca glu 30 mL IV 10 分鐘推完"
+  },
+  {
+   "input": "RI 10 U IV、D50W 50 mL IV"
+  },
+  {
+   "input": "會診腎臟科"
+  },
+  {
+   "input": "DTx"
+  },
+  {
+   "input": "有沒有腎臟病"
+  },
+  {
+   "input": "結束"
+  }
+ ],
+ "case": "hyperk_ckd4",
+ "seed": 1,
+ "note": "PLAN「同一段操作換層級：判斷優先順序、延誤額度的結果相同」。p1 問家族史 → 額度用完（EKG、monitor major）→ 留在 p1（第一優先沒做完不進下一階段）；做了 EKG、monitor 才進入 p2；p2 問用藥扣 1；之後完整醫囑。三個層級的 phase_log、delays、exhaustions 完全相同；差別只有 Clerk 的停藥、問升鉀藥物是建議（滿分 110）",
+ "expect_final": {
+  "result": "待加強",
+  "score": 65
+ },
+ "expect_final_by_level": {
+  "clerk": {
+   "max": 110,
+   "percent": 59,
+   "findings_exact": [
+    "step:s_ekg:major",
+    "step:s_monitor:major",
+    "step:s_recheck_k:minor"
+   ]
+  },
+  "pgy": {
+   "max": 120,
+   "percent": 54,
+   "findings_exact": [
+    "step:s_ekg:major",
+    "step:s_monitor:major",
+    "step:s_hold_losartan:major",
+    "step:s_hold_nsaid:major",
+    "step:s_recheck_k:minor"
+   ]
+  },
+  "r": {
+   "max": 120,
+   "percent": 54,
+   "findings_exact": [
+    "step:s_ekg:major",
+    "step:s_monitor:major",
+    "step:s_hold_losartan:major",
+    "step:s_hold_nsaid:major",
+    "step:s_recheck_k:minor"
+   ]
+  }
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "_meta": {
+  "說明": "層級設定。規格見 docs/levels.md。延誤額度和階段的規則不分層級",
+  "version": "0.1"
+ },
+ "levels": {
+  "clerk": {
+   "label": "Clerk",
+   "framing": "跟學長報告處置",
+   "order_specificity": "class_or_name",
+   "autocomplete": false,
+   "missing_dose": {
+    "behavior": "auto_standard",
+    "severity": null
+   },
+   "missing_route": {
+    "behavior": "auto_standard",
+    "severity": null
+   },
+   "rate": {
+    "required": false
+   },
+   "dose_severity": null,
+   "dose_lookup": {
+    "allowed": true,
+    "recorded": true
+   },
+   "class_only": {
+    "behavior": "accept_via_class_map",
+    "severity": null
+   }
+  },
+  "pgy": {
+   "label": "PGY",
+   "framing": "自己下醫囑",
+   "order_specificity": "name",
+   "autocomplete": true,
+   "missing_dose": {
+    "behavior": "nurse_asks",
+    "severity": null
+   },
+   "missing_route": {
+    "behavior": "nurse_asks_if_matters",
+    "severity": null
+   },
+   "rate": {
+    "required": false
+   },
+   "dose_severity": {
+    "below_range": "minor",
+    "above_range": "major",
+    "danger": "critical"
+   },
+   "dose_lookup": {
+    "allowed": true,
+    "recorded": true
+   },
+   "class_only": {
+    "behavior": "nurse_asks_which",
+    "counts_as_delay": false,
+    "severity": null
+   }
+  },
+  "r": {
+   "label": "R 以上",
+   "framing": "自己下醫囑",
+   "order_specificity": "name",
+   "autocomplete": true,
+   "missing_dose": {
+    "behavior": "nurse_asks",
+    "severity": "minor",
+    "label": "醫囑不完整：沒寫劑量"
+   },
+   "missing_route": {
+    "behavior": "nurse_asks",
+    "severity": "minor",
+    "label": "醫囑不完整：沒寫途徑"
+   },
+   "rate": {
+    "required": "when_case_marks",
+    "severity": "minor",
+    "label": "醫囑不完整：高風險藥沒寫速度"
+   },
+   "dose_severity": {
+    "below_range": "major",
+    "above_range": "critical",
+    "danger": "critical"
+   },
+   "dose_lookup": {
+    "allowed": true,
+    "recorded": true
+   },
+   "class_only": {
+    "behavior": "nurse_asks_which",
+    "counts_as_delay": false,
+    "severity": "minor",
+    "label": "醫囑不完整：只寫藥物種類"
+   }
+  }
+ },
+ "autocomplete": {
+  "min_chars": 2,
+  "max_items": 8,
+  "sources": [
+   "orders.json 全部項目"
+  ],
+  "match": [
+   "name",
+   "synonyms"
+  ],
+  "match_type": "prefix",
+  "sort": "alphabetical",
+  "case_weighted": false,
+  "keys": {
+   "next": "ArrowDown",
+   "prev": "ArrowUp",
+   "select": [
+    "Enter",
+    "Tab"
+   ],
+   "close": "Escape"
+  },
+  "keep_focus_in_input": true,
+  "insert": "canonical_name_then_space",
+  "segment_separators": "function_words.segment_separator",
+  "ime_safe": "組字中不啟動、不攔截方向鍵（compositionstart～compositionend）"
+ }
+}

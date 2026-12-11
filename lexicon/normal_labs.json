@@ -1,0 +1,531 @@
+{
+ "_meta": {
+  "version": "0.1",
+  "updated": "2026-12-11",
+  "說明": "病例 labs 沒有列出的檢驗，回這裡的正常值。ID 和 orders.json 的檢驗類一致。",
+  "規則": [
+   "value 是正常值，可以是數字、文字或 {子項目: 數值}（例如 CBC）",
+   "unit、ref 有些先從 hyperk_ckd4 病例帶入，其餘待填",
+   "turnaround：stat / routine / poc，時間定義在引擎設定"
+  ],
+  "status": "72 個檢驗 ID，value 全部待填"
+ },
+ "labs": {
+  "lab_cbc": {
+   "name": "CBC with DC",
+   "value": null,
+   "unit": {
+    "WBC": "K/µL",
+    "Hb": "g/dL",
+    "Plt": "K/µL"
+   },
+   "ref": {
+    "WBC": "4.0–10.0",
+    "Hb": "13.5–17.5",
+    "Plt": "150–400"
+   },
+   "turnaround": "stat"
+  },
+  "lab_hb": {
+   "name": "hemoglobin",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_plt": {
+   "name": "platelet count",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_bun": {
+   "name": "BUN",
+   "value": null,
+   "unit": "mg/dL",
+   "ref": "7–20",
+   "turnaround": "stat"
+  },
+  "lab_cr": {
+   "name": "creatinine",
+   "value": null,
+   "unit": "mg/dL",
+   "ref": "0.7–1.3",
+   "turnaround": "stat"
+  },
+  "lab_electrolytes": {
+   "name": "electrolytes (Na/K/Cl)",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_na": {
+   "name": "sodium",
+   "value": null,
+   "unit": "mmol/L",
+   "ref": "136–145",
+   "turnaround": "stat"
+  },
+  "lab_k": {
+   "name": "potassium",
+   "value": null,
+   "unit": "mmol/L",
+   "ref": "3.5–5.1",
+   "turnaround": "stat"
+  },
+  "lab_cl": {
+   "name": "chloride",
+   "value": null,
+   "unit": "mmol/L",
+   "ref": "98–107",
+   "turnaround": "stat"
+  },
+  "lab_ca": {
+   "name": "calcium",
+   "value": null,
+   "unit": "mg/dL",
+   "ref": "8.6–10.2",
+   "turnaround": "stat"
+  },
+  "lab_ica": {
+   "name": "ionized calcium",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_mg": {
+   "name": "magnesium",
+   "value": null,
+   "unit": "mg/dL",
+   "ref": "1.7–2.4",
+   "turnaround": "stat"
+  },
+  "lab_p": {
+   "name": "phosphate",
+   "value": null,
+   "unit": "mg/dL",
+   "ref": "2.5–4.5",
+   "turnaround": "stat"
+  },
+  "lab_glucose": {
+   "name": "serum glucose",
+   "value": null,
+   "unit": "mg/dL",
+   "ref": "70–99",
+   "turnaround": "stat"
+  },
+  "lab_dtx": {
+   "name": "fingerstick glucose (DTX)",
+   "value": null,
+   "unit": "mg/dL",
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_lactate": {
+   "name": "lactate",
+   "value": null,
+   "unit": "mmol/L",
+   "ref": "0.5–2.2",
+   "turnaround": "stat"
+  },
+  "lab_abg": {
+   "name": "ABG",
+   "value": null,
+   "unit": {
+    "PaCO2": "mmHg",
+    "PaO2": "mmHg",
+    "HCO3": "mmol/L"
+   },
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_vbg": {
+   "name": "VBG",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_troponin": {
+   "name": "troponin",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_ck": {
+   "name": "CK",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_ckmb": {
+   "name": "CK-MB",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_bnp": {
+   "name": "BNP / NT-proBNP",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_crp": {
+   "name": "CRP",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_pct": {
+   "name": "procalcitonin",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_esr": {
+   "name": "ESR",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_liver_panel": {
+   "name": "liver function panel",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_ast": {
+   "name": "AST",
+   "value": null,
+   "unit": "U/L",
+   "ref": "< 40",
+   "turnaround": "stat"
+  },
+  "lab_alt": {
+   "name": "ALT",
+   "value": null,
+   "unit": "U/L",
+   "ref": "< 40",
+   "turnaround": "stat"
+  },
+  "lab_bilirubin": {
+   "name": "bilirubin (total/direct)",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_albumin": {
+   "name": "albumin (serum)",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_alp": {
+   "name": "ALP",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_ggt": {
+   "name": "GGT",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_amylase": {
+   "name": "amylase",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_lipase": {
+   "name": "lipase",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_ammonia": {
+   "name": "ammonia",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_pt_inr": {
+   "name": "PT/INR",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_aptt": {
+   "name": "aPTT",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_coag_panel": {
+   "name": "coagulation panel",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_fibrinogen": {
+   "name": "fibrinogen",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_d_dimer": {
+   "name": "D-dimer",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_type_cross": {
+   "name": "type and crossmatch",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_osmolality": {
+   "name": "serum osmolality",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_ketone": {
+   "name": "serum ketone",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_uric_acid": {
+   "name": "uric acid",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_ldh": {
+   "name": "LDH",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_tsh": {
+   "name": "TSH / free T4",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_cortisol": {
+   "name": "cortisol",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_tryptase": {
+   "name": "serum tryptase",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_hiv": {
+   "name": "HIV Ag/Ab",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_cd4": {
+   "name": "CD4 count",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_viral_load": {
+   "name": "HIV viral load",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_serum_crag": {
+   "name": "serum cryptococcal antigen",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_digoxin_level": {
+   "name": "digoxin level",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_vanco_trough": {
+   "name": "vancomycin trough",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_ethanol": {
+   "name": "ethanol level",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_tox_screen": {
+   "name": "toxicology screen",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_blood_culture": {
+   "name": "blood culture",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_fungal_blood_culture": {
+   "name": "fungal blood culture",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_urine_culture": {
+   "name": "urine culture",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_sputum_culture": {
+   "name": "sputum culture",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_ua": {
+   "name": "urinalysis",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_urine_lytes": {
+   "name": "urine electrolytes / FENa",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_stool_ob": {
+   "name": "stool occult blood",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_csf_routine": {
+   "name": "CSF routine (cell count, protein, glucose)",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_csf_gram_culture": {
+   "name": "CSF Gram stain and culture",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_csf_india_ink": {
+   "name": "CSF India ink",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_csf_crag": {
+   "name": "CSF cryptococcal antigen",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_csf_fungal_culture": {
+   "name": "CSF fungal culture",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_csf_hsv_pcr": {
+   "name": "CSF HSV PCR",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_csf_tb": {
+   "name": "CSF TB studies",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_pleural_fluid": {
+   "name": "pleural fluid analysis",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_ascites_fluid": {
+   "name": "ascites fluid analysis",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  }
+ }
+}

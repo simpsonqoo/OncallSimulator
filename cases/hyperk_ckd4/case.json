@@ -1,0 +1,1674 @@
+{
+  "schema_version": "0.1",
+  "meta": {
+    "id": "hyperk_ckd4_night",
+    "title": "夜班危急值：CKD 病人 K 7.1",
+    "category": "電解質",
+    "difficulty": 2,
+    "est_minutes": 15,
+    "source": "Severe Hyperkalemia 處置流程紀錄（2026-12-07）",
+    "version": "0.1",
+    "learning_objectives": [
+      "接到高血鉀危急值時，先看病人、做 EKG、重抽 K 排除溶血",
+      "EKG 有變化時，第一步給 calcium gluconate 穩定心肌",
+      "依序完成 stabilize → shift → remove → 追蹤",
+      "CKD 病人排鉀能力差，要安排透析",
+      "insulin 必須搭配 glucose，之後要追血糖"
+    ],
+    "number": "01",
+    "reveal_label": "Severe hyperkalemia（CKD stage 4）",
+    "status": "draft"
+  },
+  "patient": {
+    "bed": "21",
+    "age": 68,
+    "sex": "男",
+    "weight_kg": 62,
+    "height_cm": 165,
+    "allergy": "無已知藥物過敏",
+    "ward": "腎臟內科病房",
+    "admission_reason": "CKD stage 4 合併食慾差、全身倦怠，入院評估"
+  },
+  "setting": {
+    "shift": "夜班",
+    "clock_start": "02:10",
+    "nurse_name": "小林護理師",
+    "time_model": "不計時。用階段和延誤額度判斷時機（docs/pacing.md），clock_start 只用來顯示敘事時間"
+  },
+  "opening": {
+    "nurse": "醫師，21 床夜間抽血 K 7.1，檢驗科打來報危急值。",
+    "hidden_from_student": "初始 EKG 已有 peaked T 與 wide QRS，學生要自己開 EKG 才看得到"
+  },
+  "initial_state": {
+    "vitals": {
+      "HR": 118,
+      "SBP": 108,
+      "DBP": 66,
+      "RR": 20,
+      "SpO2": 96,
+      "BT": 36.6,
+      "o2": "room air"
+    },
+    "consciousness": "清醒，對答切題",
+    "K": 7.1,
+    "glucose": 120,
+    "ekg_state": "hyperk_wide_qrs",
+    "rhythm": "sinus tachycardia",
+    "symptoms": [
+      "兩腳無力",
+      "嘴唇手指麻",
+      "心悸"
+    ],
+    "flags": {
+      "membrane_stabilized": false,
+      "shift_given": false,
+      "removal_started": false,
+      "glucose_given_with_insulin": false
+    },
+    "phase": "p1_call"
+  },
+  "phases": [
+    {
+      "id": "p1_call",
+      "label": "接到危急值電話",
+      "urgency": "urgent",
+      "situation": "檢驗科報 K 7.1 危急值，病人兩腳越來越沒力、嘴唇和手指發麻。",
+      "first": [
+        "s_ekg",
+        "s_monitor"
+      ],
+      "within": [
+        "s_recheck_k"
+      ],
+      "focused": [
+        "history:cc",
+        "history:hpi.weakness",
+        "history:hpi.numbness",
+        "history:ros.chest_pain",
+        "history:ros.dyspnea",
+        "history:ros.palpitation",
+        "history:allergy",
+        "exam:general",
+        "exam:gcs"
+      ],
+      "focused_note": "接到電話時快速確認症狀和意識，屬於 ABCDE 評估的一部分",
+      "escalation": [
+        {
+          "when": {
+            "flags_false": [
+              "membrane_stabilized"
+            ]
+          },
+          "nurse": "醫師，病人說心悸越來越明顯，手腳也更麻了。"
+        },
+        {
+          "when": {
+            "flags_false": [
+              "membrane_stabilized"
+            ]
+          },
+          "effects": [
+            {
+              "set": {
+                "vitals.HR": 64,
+                "vitals.SBP": 96,
+                "vitals.DBP": 58
+              }
+            }
+          ],
+          "nurse": "醫師，病人說頭暈，我摸脈搏覺得心跳變慢了，HR 64、血壓 96/58。"
+        },
+        {
+          "when": {
+            "flags_false": [
+              "membrane_stabilized"
+            ]
+          },
+          "effects": [
+            {
+              "set": {
+                "vitals.HR": 42,
+                "vitals.SBP": 78,
+                "vitals.DBP": 46,
+                "consciousness": "叫得醒但很喘、冒冷汗"
+              }
+            }
+          ],
+          "nurse": "醫師！21 床心跳剩 42，血壓 78/46，病人說很不舒服！"
+        },
+        {
+          "when": {
+            "flags_false": [
+              "membrane_stabilized"
+            ]
+          },
+          "outcome": "failure",
+          "nurse": "醫師！病人沒反應了，摸不到脈搏！",
+          "note": "第一版直接結束並進入回饋。之後可以接 ACLS 分支"
+        }
+      ],
+      "escalation_note": "第一優先（EKG、monitor）沒做完不會進入階段 2，病人留在這個階段越來越糟。已經給了 calcium 時不套用（心肌已穩定）",
+      "next": [
+        {
+          "to": "p2_ekg_changes",
+          "when": {
+            "done": [
+              "img_ekg"
+            ]
+          }
+        }
+      ],
+      "decision_question": {
+        "type": "first",
+        "speaker": "總醫師",
+        "prompt": "接到這通電話，你現在最優先要做什麼？",
+        "accept": [
+          "img_ekg",
+          "nurse_monitor"
+        ],
+        "acceptable": [
+          "nurse_vital_signs"
+        ],
+        "choices": [
+          {
+            "id": "a",
+            "text": "先做 12 導程 EKG、接 monitor",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "先重抽 K 確認是不是溶血"
+          },
+          {
+            "id": "c",
+            "text": "先問病史和用藥"
+          },
+          {
+            "id": "d",
+            "text": "先給 Kalimate"
+          }
+        ],
+        "feedback_correct": "對，高血鉀最危險的是心律不整，先確認心臟有沒有受影響，同時接 monitor。",
+        "feedback_acceptable": "先量 vital signs，確認血行動力學穩不穩定是合理的，但還不夠：K 7.1 又有症狀，最怕的是致命心律不整。12 導程 EKG 和 monitor 要跟 vital signs 同時做，不是量完 vital signs 才做。",
+        "feedback_wrong": "K 7.1 又有症狀，最怕的是心律不整。先做 EKG、接 monitor，重抽 K 可以同時進行，但不能等報告才處理。"
+      }
+    },
+    {
+      "id": "p2_ekg_changes",
+      "label": "EKG 出現 peaked T、wide QRS",
+      "urgency": "immediate",
+      "situation": "EKG：sinus tachycardia，V2–V4 peaked T waves，QRS 增寬。",
+      "first": [
+        "s_stabilize"
+      ],
+      "focused": [
+        "history:allergy"
+      ],
+      "focused_note": "給藥前確認過敏。問 digoxin 不算 focused：指引指出 calcium 加重 digoxin 毒性的證據只有個案報告，不應因此延後",
+      "first_bonus": {
+        "step": "s_stabilize",
+        "points": 10,
+        "desc": "進入這個階段後，第一個處置就是穩定心肌"
+      },
+      "escalation": [
+        {
+          "effects": [
+            {
+              "set": {
+                "vitals.HR": 64,
+                "vitals.SBP": 96,
+                "vitals.DBP": 58
+              }
+            }
+          ],
+          "nurse": "醫師，monitor 上 QRS 好像越來越寬，心跳也慢下來了。"
+        },
+        {
+          "effects": [
+            {
+              "set": {
+                "vitals.HR": 42,
+                "vitals.SBP": 78,
+                "vitals.DBP": 46,
+                "consciousness": "叫得醒但很喘、冒冷汗"
+              }
+            }
+          ],
+          "nurse": "醫師！21 床心跳剩 42，血壓 78/46，病人說很不舒服！"
+        },
+        {
+          "outcome": "failure",
+          "nurse": "醫師！病人沒反應了，monitor 是 sine wave！",
+          "note": "第一版直接結束並進入回饋。之後可以接 ACLS 分支"
+        }
+      ],
+      "next": [
+        {
+          "to": "p3_stabilized",
+          "when": {
+            "flags_true": [
+              "membrane_stabilized"
+            ]
+          }
+        }
+      ],
+      "decision_question": {
+        "type": "first",
+        "speaker": "總醫師",
+        "prompt": "EKG 出來了，現在最優先要做什麼？",
+        "accept": [
+          "med_calcium_gluconate",
+          "med_calcium_chloride"
+        ],
+        "choices": [
+          {
+            "id": "a",
+            "text": "給 calcium 穩定心肌",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "給 insulin + D50W"
+          },
+          {
+            "id": "c",
+            "text": "會診腎臟科洗腎"
+          },
+          {
+            "id": "d",
+            "text": "給 Kalimate"
+          }
+        ],
+        "feedback_correct": "對，EKG 已經有變化，第一步是給 calcium 穩定心肌膜，其他降鉀處置都比較慢。",
+        "feedback_wrong": "EKG 有變化代表心臟已經受影響，隨時可能出現致命心律不整。第一步是 calcium 穩定心肌膜，降鉀處置接在後面。"
+      }
+    },
+    {
+      "id": "p3_stabilized",
+      "label": "心肌已穩定，K 仍 7.1",
+      "urgency": "urgent",
+      "situation": "calcium 推完，monitor 上 QRS 變窄，但 K 還是 7.1。",
+      "first": [
+        "s_bridge"
+      ],
+      "within": [
+        "s_insulin",
+        "s_dialysis"
+      ],
+      "focused": [
+        "history:allergy",
+        "history:pmh.renal"
+      ],
+      "focused_note": "決定要不要透析前，確認腎功能和透析管路",
+      "budget": 4,
+      "budget_note": "比預設寬：病人暫時穩定，但 calcium 的效果只能維持 30–60 分鐘",
+      "escalation": [
+        {
+          "effects": [
+            {
+              "set": {
+                "flags.membrane_stabilized": false,
+                "ekg_state": "hyperk_wide_qrs"
+              }
+            }
+          ],
+          "nurse": "醫師，monitor 上 QRS 又變寬了。",
+          "return_to": "p2_ekg_changes"
+        }
+      ],
+      "next": [
+        {
+          "to": "p4_lowering",
+          "when": {
+            "any_done": [
+              "med_regular_insulin",
+              "consult_nephro",
+              "proc_emergent_hd"
+            ]
+          }
+        }
+      ],
+      "decision_question": {
+        "type": "first",
+        "speaker": "總醫師",
+        "prompt": "心肌穩定了，但 K 還是 7.1，接下來要做什麼？",
+        "accept": [
+          "med_regular_insulin",
+          "consult_nephro",
+          "proc_emergent_hd"
+        ],
+        "choices": [
+          {
+            "id": "a",
+            "text": "給 insulin + D50W，並會診腎臟科安排透析",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "再給一次 calcium"
+          },
+          {
+            "id": "c",
+            "text": "先觀察，等重抽的 K"
+          },
+          {
+            "id": "d",
+            "text": "給 Kalimate 就好"
+          }
+        ],
+        "feedback_correct": "對，calcium 只是爭取時間，不會降鉀。要接著把鉀移進細胞（insulin + glucose），並安排透析把鉀移出體外。",
+        "feedback_wrong": "calcium 的效果只有 30–60 分鐘，而且不會降鉀。要接著給 insulin + glucose，並安排透析。"
+      }
+    },
+    {
+      "id": "p4_lowering",
+      "label": "降鉀處置已開始",
+      "urgency": "routine",
+      "situation": "已經開始降鉀，接下來要處理後續和找出原因。",
+      "first": [],
+      "within": [
+        "s_insulin",
+        "s_dialysis",
+        "s_hold_losartan",
+        "s_hold_nsaid",
+        "s_ask_k_meds",
+        "s_ask_renal"
+      ],
+      "focused": [],
+      "next": [],
+      "decision_question": {
+        "type": "multi",
+        "speaker": "總醫師",
+        "prompt": "降鉀處置開始了，還有哪些事要處理？",
+        "expected": [
+          "med_dextrose_50",
+          "lab_dtx",
+          "consult_nephro",
+          "nurse_hold_med"
+        ],
+        "feedback": "要記得：insulin 一定要搭配 glucose 並追血糖；安排透析；找出升鉀原因並停用 losartan 和 NSAID。"
+      }
+    }
+  ],
+  "relevance": {
+    "說明": "第一優先還沒做時，哪些事算「相關但可以等」（扣 1 點）。沒列的病史、理學檢查、病例沒有的醫囑都算「不急」（immediate 階段直接歸零）。evaluation 裡出現的醫囑自動算相關。規格見 docs/pacing.md",
+    "relevant": [
+      "history:cc",
+      "history:hpi.onset",
+      "history:hpi.weakness",
+      "history:hpi.numbness",
+      "history:hpi.palpitation",
+      "history:ros.chest_pain",
+      "history:ros.dyspnea",
+      "history:ros.nausea_vomiting",
+      "history:ros.urine_output",
+      "history:pmh",
+      "history:pmh.renal",
+      "history:pmh.cardiac",
+      "history:meds",
+      "history:meds.potassium_raising",
+      "history:meds.digoxin",
+      "history:diet.potassium",
+      "history:allergy",
+      "exam:general",
+      "exam:gcs",
+      "exam:neuro.motor",
+      "exam:neuro.sensory",
+      "exam:heart",
+      "exam:lung",
+      "exam:volume_status",
+      "exam:extremities.edema"
+    ],
+    "non_urgent_examples": "家族史、社會史、手術史、最後進食、發燒、腹瀉、腹部和皮膚檢查、CXR、等一下"
+  },
+  "levels": {
+    "說明": "層級設定，規格見 docs/levels.md。延誤額度和階段不分層級",
+    "allowed": [
+      "clerk",
+      "pgy",
+      "r"
+    ],
+    "clerk": {
+      "must_name": [],
+      "must_name_note": "本例的關鍵藥寫種類就不會有危險歧義（鈣劑、胰島素、葡萄糖），所以不要求寫藥名",
+      "class_map": {
+        "cls_calcium": "med_calcium_gluconate",
+        "cls_insulin": "med_regular_insulin",
+        "cls_glucose": "med_dextrose_50",
+        "cls_beta2_agonist": "med_albuterol",
+        "cls_bronchodilator": "med_albuterol",
+        "cls_k_binder": "med_cps",
+        "cls_diuretic": "med_furosemide",
+        "cls_loop_diuretic": "med_furosemide",
+        "cls_alkali": "med_sodium_bicarbonate",
+        "cls_potassium_supplement": "med_kcl"
+      },
+      "class_map_note": "「鉀離子結合劑」對應 Kalimate：台灣最常用；Lokelma 沒有健保給付（臺大醫院健康電子報 2025-06）"
+    },
+    "pgy": {},
+    "r": {}
+  },
+  "history": {
+    "_default": "病歷上沒有記載。",
+    "_covers": {
+      "meds": [
+        "meds.potassium_raising"
+      ]
+    },
+    "cc": "兩腳越來越沒力，嘴唇和手指發麻，偶爾會心悸。",
+    "hpi.onset": "早上起床就覺得兩腳軟，到晚上越來越明顯，站起來腿會軟。",
+    "hpi.weakness": "兩腳無力，站起來腿會軟，手還可以舉起來。",
+    "hpi.numbness": "嘴唇和手指發麻，從傍晚開始。",
+    "hpi.palpitation": "偶爾覺得心跳很快，一陣一陣的。",
+    "ros.chest_pain": "沒有胸痛。",
+    "ros.dyspnea": "沒有喘。",
+    "ros.nausea_vomiting": "有點噁心，沒有吐。",
+    "ros.diarrhea": "沒有腹瀉。",
+    "ros.urine_output": "這兩天尿量比較少，今天到現在大約 300 mL。",
+    "ros.fever": "沒有發燒。",
+    "pmh": "慢性腎臟病第四期（CKD stage 4），高血壓十幾年，痛風。",
+    "pmh.renal": "CKD stage 4，eGFR 約 20 mL/min/1.73m²，baseline Cr 約 3.0 mg/dL，還沒有開始規則透析，也沒有透析管路。",
+    "pmh.surgery": "沒有開刀史。",
+    "pmh.cardiac": "沒有心臟病史，沒有吃 digoxin。",
+    "meds": "平常吃 losartan 50 mg 一天一次、amlodipine 5 mg 一天一次。這三天因為膝蓋痛，自己去藥局買止痛藥（ibuprofen）來吃。",
+    "meds.potassium_raising": "有吃 losartan，這三天自己吃 ibuprofen。沒有吃 spironolactone、trimethoprim 或鉀片。",
+    "meds.digoxin": "沒有吃 digoxin。",
+    "diet.potassium": "家屬說這幾天胃口差，吃了不少香蕉和柳丁，煮菜用的是低鈉鹽。",
+    "diet.intake": "家屬說這幾天胃口差，吃了不少香蕉和柳丁。",
+    "ros.appetite": "家屬說這幾天胃口差。",
+    "social": "不抽菸，偶爾喝一點酒。",
+    "family": "沒有特別的家族病史。",
+    "allergy": "沒有已知藥物過敏。",
+    "last_meal": "晚餐 18:30 吃了半碗稀飯。"
+  },
+  "exam": {
+    "_default": "這一項沒有明顯異常。",
+    "general": "清醒，看起來有點倦怠，對答切題。",
+    "gcs": "GCS E4V5M6。",
+    "neuro.motor": "雙下肢肌力 4/5，雙上肢 5/5。",
+    "neuro.reflex": "深部肌腱反射減弱。",
+    "neuro.sensory": "口唇與手指有麻感，感覺大致對稱。",
+    "heart": "心跳快但規則，沒有雜音。",
+    "lung": "雙側呼吸音清楚，沒有囉音。",
+    "abdomen": "腹部軟，沒有壓痛。",
+    "extremities.edema": "雙下肢輕度凹陷性水腫。",
+    "volume_status": "頸靜脈沒有明顯怒張，口腔黏膜稍乾。",
+    "skin": "沒有皮疹，四肢溫暖。"
+  },
+  "labs": {
+    "_default": "use_global_normals",
+    "lab_k": {
+      "value_from_state": "K",
+      "unit": "mmol/L",
+      "ref": "3.5–5.1",
+      "first_result": 7.1,
+      "note": "初始值是夜間抽血的結果。重抽為 7.0，代表不是溶血造成的 pseudohyperkalemia",
+      "repeat_result": 7.0
+    },
+    "lab_na": {
+      "value": 136,
+      "unit": "mmol/L",
+      "ref": "136–145"
+    },
+    "lab_cl": {
+      "value": 103,
+      "unit": "mmol/L",
+      "ref": "98–107"
+    },
+    "lab_bun": {
+      "value": 42,
+      "unit": "mg/dL",
+      "ref": "7–20"
+    },
+    "lab_cr": {
+      "value": 3.2,
+      "unit": "mg/dL",
+      "ref": "0.7–1.3"
+    },
+    "lab_mg": {
+      "value": 2.1,
+      "unit": "mg/dL",
+      "ref": "1.7–2.4"
+    },
+    "lab_ca": {
+      "value": 8.7,
+      "unit": "mg/dL",
+      "ref": "8.6–10.2"
+    },
+    "lab_p": {
+      "value": 4.6,
+      "unit": "mg/dL",
+      "ref": "2.5–4.5"
+    },
+    "lab_glucose": {
+      "value_from_state": "glucose",
+      "unit": "mg/dL",
+      "ref": "70–99"
+    },
+    "lab_dtx": {
+      "value_from_state": "glucose",
+      "unit": "mg/dL",
+      "turnaround": "poc"
+    },
+    "lab_lactate": {
+      "value": 1.5,
+      "unit": "mmol/L",
+      "ref": "0.5–2.2"
+    },
+    "lab_troponin": {
+      "value": 8,
+      "unit": "ng/L",
+      "ref": "< 26.2",
+      "note": "hs-troponin I。參考值是 Abbott ARCHITECT hs-TnI 的 99th percentile（不分性別）；各醫院的試劑不同，參考值也不同。高血鉀不會讓 troponin 上升，這裡給正常值，避免學生誤以為是 ACS"
+    },
+    "lab_cbc": {
+      "value": {
+        "WBC": 9.4,
+        "Hb": 9.8,
+        "Plt": 186
+      },
+      "unit": {
+        "WBC": "K/µL",
+        "Hb": "g/dL",
+        "Plt": "K/µL"
+      },
+      "ref": {
+        "WBC": "4.0–10.0",
+        "Hb": "13.5–17.5",
+        "Plt": "150–400"
+      }
+    },
+    "lab_ast": {
+      "value": 22,
+      "unit": "U/L",
+      "ref": "< 40"
+    },
+    "lab_alt": {
+      "value": 20,
+      "unit": "U/L",
+      "ref": "< 40"
+    },
+    "lab_abg": {
+      "value": {
+        "pH": 7.36,
+        "PaCO2": 36,
+        "PaO2": 88,
+        "HCO3": 20
+      },
+      "unit": {
+        "PaCO2": "mmHg",
+        "PaO2": "mmHg",
+        "HCO3": "mmol/L"
+      },
+      "turnaround": "poc",
+      "note": "輕度代謝性酸中毒，不構成給 sodium bicarbonate 的強烈理由"
+    },
+    "lab_vbg": {
+      "value": {
+        "pH": 7.34,
+        "PvCO2": 40,
+        "HCO3": 20
+      },
+      "turnaround": "poc"
+    },
+    "lab_digoxin_level": {
+      "value": "未驗出",
+      "note": "病人沒有吃 digoxin"
+    },
+    "_turnaround": "use_config_pacing"
+  },
+  "studies": {
+    "img_ekg": {
+      "by_state": {
+        "hyperk_wide_qrs": {
+          "image": "images/ekg_initial_k7.jpg",
+          "report": "Sinus tachycardia，HR 118，V2–V4 peaked T waves，P 波變平，QRS 輕度增寬。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Sinus tachycardia with peaked T waves and wide QRS",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Sinus tachycardia，沒有其他異常"
+            },
+            {
+              "id": "c",
+              "text": "Acute anterior STEMI"
+            },
+            {
+              "id": "d",
+              "text": "Hypokalemia with U waves"
+            },
+            {
+              "id": "e",
+              "text": "First-degree AV block"
+            }
+          ]
+        },
+        "hyperk_peaked_only": {
+          "image": "images/ekg_peaked_t.jpg",
+          "report": "Sinus rhythm，HR 96，QRS 變窄，V2–V4 仍有 peaked T waves。"
+        },
+        "hyperk_mild": {
+          "image": "images/ekg_peaked_t.jpg",
+          "report": "Sinus rhythm，HR 84，peaked T waves 減輕。"
+        },
+        "normal": {
+          "image": "images/ekg_normal.jpg",
+          "report": "Normal sinus rhythm，沒有 peaked T waves。"
+        }
+      },
+      "turnaround_actions": 0
+    },
+    "img_cxr": {
+      "image": "images/cxr_pa.jpg",
+      "report": "心臟大小正常，雙側肺野清楚，沒有肺水腫或肋膜積水。",
+      "turnaround_actions": 3
+    }
+  },
+  "actions": {
+    "img_ekg": {
+      "reply": "12 導程心電圖做好了，請醫師判讀。",
+      "tags": [
+        "必做",
+        "第一步"
+      ]
+    },
+    "lab_k": {
+      "reply": "好，重抽 K，送 STAT。",
+      "repeat_label": "重抽 K 排除溶血",
+      "tags": [
+        "必做"
+      ]
+    },
+    "nurse_monitor": {
+      "reply": "已接上心電監視器。",
+      "tags": [
+        "必做"
+      ]
+    },
+    "proc_peripheral_iv": {
+      "reply": "病人右手已經有一條 IV，管路通暢。"
+    },
+    "med_calcium_gluconate": {
+      "dose": {
+        "unit": "g",
+        "accept_range": [
+          1,
+          3
+        ],
+        "default": {
+          "value": 10,
+          "unit": "mL"
+        },
+        "default_source": "台灣：臺灣藥學雜誌 25 卷 4 期（101 期）〈低血鉀症與高血鉀症〉表三，calcium 1 g 靜脈注射 5–10 分鐘以上（refs/hyperkalemia/）；10% 1 g = 10 mL = 1 amp（台灣常見規格 10% 10 mL/amp）。UKKA 2026 為 30 mL，在接受範圍內",
+        "standard": "10% calcium gluconate 10–30 mL（1–3 amp）IV，10 分鐘慢慢推；EKG 沒改善可以再給",
+        "standard_note": "台灣常見口令 1 amp（10 mL）算對；UKKA 2026 建議一次 30 mL",
+        "conversions": {
+          "mL_of_10pct": 0.1,
+          "amp": 1.0
+        },
+        "amp_note": "1 amp 以 10% 10 mL（1 g）計算",
+        "below_range_reply": "醫師，這個劑量好像偏少，確定嗎？",
+        "missing_reply": "calcium gluconate 要給多少？"
+      },
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "missing_reply": "calcium gluconate 走 IV 嗎？"
+      },
+      "rate": {
+        "standard": "10 分鐘推完",
+        "accept_minutes": [
+          5,
+          20
+        ],
+        "accept_terms": [
+          "slow push",
+          "slow IV push",
+          "慢慢推",
+          "慢推"
+        ],
+        "required_for": [
+          "r"
+        ],
+        "missing_reply": "醫師，calcium 要多久推完？",
+        "source": "UKKA 2026：10% calcium gluconate 30 mL IV over 10 minutes"
+      },
+      "reply": "10% calcium gluconate {dose} {route} 推完了，10 分鐘給完。",
+      "effects": [
+        {
+          "set": {
+            "flags.membrane_stabilized": true,
+            "ekg_state": "hyperk_peaked_only",
+            "vitals.HR": 96
+          }
+        }
+      ],
+      "tags": [
+        "必做",
+        "stabilize"
+      ],
+      "note": "效果會在階段 p3 的延誤額度用完時消失（見 phases）"
+    },
+    "med_calcium_chloride": {
+      "reply": "CaCl2 建議走 central line，病人目前只有周邊 IV，要改 calcium gluconate 嗎？",
+      "tags": [
+        "可接受但需注意"
+      ]
+    },
+    "med_regular_insulin": {
+      "dose": {
+        "unit": "U",
+        "accept_range": [
+          5,
+          10
+        ],
+        "default": {
+          "value": 8,
+          "unit": "U"
+        },
+        "default_source": "臺大醫院健康電子報 2025-06：常規胰島素 8 單位（refs/hyperkalemia/）",
+        "standard": "regular insulin 8–10 U IV",
+        "standard_note": "臺大醫院健康電子報（2025-06）：台灣常用 8 U；UKKA 2026：10 U",
+        "missing_reply": "RI 要給幾單位？"
+      },
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "matters": true,
+        "missing_reply": "RI 要打 IV 還是 SC？",
+        "wrong": {
+          "SC": {
+            "severity": "major",
+            "reply": "醫師，高血鉀要 IV 才會快，確定要打 SC 嗎？"
+          }
+        }
+      },
+      "reply": "regular insulin {dose} {route} 給了。",
+      "effects": [
+        {
+          "set": {
+            "flags.shift_given": true
+          }
+        },
+        {
+          "add": {
+            "K": -1.0
+          },
+          "set": {
+            "ekg_state": "hyperk_mild",
+            "vitals.HR": 84,
+            "vitals.SBP": 120,
+            "vitals.DBP": 72
+          },
+          "after_actions": 3
+        }
+      ],
+      "requires_with": {
+        "item": "med_dextrose_50",
+        "condition": "glucose < 250",
+        "consequence": {
+          "set": {
+            "glucose": 52,
+            "consciousness": "冒冷汗，反應變慢"
+          }
+        },
+        "nurse_event": "醫師，21 床冒冷汗，人變得比較遲鈍，要不要測個血糖？",
+        "if_missing_after_actions": 4
+      },
+      "tags": [
+        "必做",
+        "shift"
+      ]
+    },
+    "med_dextrose_50": {
+      "dose": {
+        "unit": "mL",
+        "accept_range": [
+          40,
+          100
+        ],
+        "default": {
+          "value": 40,
+          "unit": "mL"
+        },
+        "default_source": "臺大醫院健康電子報 2025-06：50% 葡萄糖 40 mL（refs/hyperkalemia/）",
+        "standard": "50% glucose 40–50 mL IV",
+        "standard_note": "臺大醫院健康電子報（2025-06）：台灣常用 40 mL（2 amp）；UKKA 2026：25 g（50 mL）",
+        "conversions": {
+          "amp": 20
+        },
+        "amp_note": "1 amp 以 50% 20 mL 計算（台灣常見規格，院內規格待確認）",
+        "missing_reply": "D50W 要給多少 mL？"
+      },
+      "route": {
+        "accept": [
+          "IV"
+        ]
+      },
+      "reply": "D50W {dose} {route} 給了。",
+      "effects": [
+        {
+          "set": {
+            "flags.glucose_given_with_insulin": true
+          }
+        },
+        {
+          "add": {
+            "glucose": 60
+          },
+          "after_actions": 1
+        }
+      ],
+      "tags": [
+        "必做",
+        "shift"
+      ]
+    },
+    "med_albuterol": {
+      "dose": {
+        "unit": "mg",
+        "accept_range": [
+          10,
+          20
+        ],
+        "default": {
+          "value": 10,
+          "unit": "mg"
+        },
+        "default_source": "UKKA 2026：10–20 mg neb，取下限（臺大電子報沒有寫劑量）",
+        "standard": "albuterol 10–20 mg neb",
+        "below_range_reply": "高血鉀要用 10–20 mg，這個劑量偏少，確定嗎？",
+        "severity_override": {
+          "below_range": "minor"
+        },
+        "severity_note": "albuterol 只是輔助，劑量偏低不會造成危險，所以各層級都只記 minor"
+      },
+      "route": {
+        "accept": [
+          "neb"
+        ]
+      },
+      "reply": "albuterol {dose} {route} 開始吸了。",
+      "effects": [
+        {
+          "add": {
+            "K": -0.4
+          },
+          "after_actions": 3
+        }
+      ],
+      "tags": [
+        "加分",
+        "shift"
+      ]
+    },
+    "med_sodium_bicarbonate": {
+      "reply": "sodium bicarbonate 給了。",
+      "effects": [],
+      "feedback": "本例只有輕度代謝性酸中毒，bicarbonate 的降鉀效果有限，不是必要處置。",
+      "tags": [
+        "中性"
+      ]
+    },
+    "consult_nephro": {
+      "reply": "已聯絡腎臟科，他們說會安排緊急血液透析，大約 1 小時內可以開始。",
+      "requires_diagnosis_first": false,
+      "effects": [
+        {
+          "set": {
+            "flags.removal_started": true
+          }
+        },
+        {
+          "set": {
+            "K": 4.8,
+            "ekg_state": "normal",
+            "vitals.HR": 80,
+            "vitals.SBP": 124,
+            "vitals.DBP": 74
+          },
+          "after_actions": 6,
+          "narrative": "透析開始約 1 小時後"
+        }
+      ],
+      "tags": [
+        "必做",
+        "remove"
+      ]
+    },
+    "proc_emergent_hd": {
+      "alias_of": "consult_nephro"
+    },
+    "med_furosemide": {
+      "route": {
+        "accept": [
+          "IV"
+        ]
+      },
+      "reply": "furosemide {dose} {route} 給了。",
+      "effects": [
+        {
+          "add": {
+            "K": -0.2
+          },
+          "after_actions": 6
+        }
+      ],
+      "feedback": "病人尿量少，furosemide 效果有限，不能取代透析。",
+      "tags": [
+        "輔助",
+        "remove"
+      ]
+    },
+    "med_szc": {
+      "dose": {
+        "unit": "g",
+        "accept_range": [
+          10,
+          10
+        ],
+        "default": {
+          "value": 10,
+          "unit": "g"
+        },
+        "default_source": "UKKA 2026：10 g",
+        "standard": "Lokelma 10 g PO TID（最多 72 小時）",
+        "missing_reply": "Lokelma 要給多少？"
+      },
+      "route": {
+        "accept": [
+          "PO"
+        ]
+      },
+      "reply": "Lokelma 是自費藥，跟病人說明後他同意自費。sodium zirconium cyclosilicate {dose} PO 給了。",
+      "effects": [
+        {
+          "add": {
+            "K": -0.3
+          },
+          "after_actions": 6
+        }
+      ],
+      "feedback": "腸道鉀結合劑起效較慢，適合當作輔助，不能取代急性處置。",
+      "tags": [
+        "輔助",
+        "remove"
+      ]
+    },
+    "med_cps": {
+      "dose": {
+        "unit": "g",
+        "accept_range": [
+          5,
+          30
+        ],
+        "default": {
+          "value": 1,
+          "unit": "包"
+        },
+        "default_source": "1 包 5 g：Kalimate 添付文書 PO 一天 15–30 g 分 2–3 次（refs/hyperkalemia/，台灣仿單待補）",
+        "standard": "Kalimate 5–15 g PO（1–3 包），一天 2–3 次；PR 每次 30 g",
+        "conversions": {
+          "包": 5,
+          "pack": 5
+        },
+        "amp_note": "1 包以 5 g 計算（台灣常見規格，院內規格待確認）",
+        "missing_reply": "Kalimate 要給幾包？"
+      },
+      "route": {
+        "accept": [
+          "PO",
+          "PR"
+        ]
+      },
+      "reply": "Kalimate {dose} {route} 給了。",
+      "effects": [
+        {
+          "add": {
+            "K": -0.2
+          },
+          "after_actions": 10
+        }
+      ],
+      "feedback": "起效需要數小時，不能當作唯一處置。",
+      "tags": [
+        "輔助",
+        "remove"
+      ]
+    },
+    "nurse_hold_med": {
+      "targets": {
+        "losartan": {
+          "reply": "好，losartan 先停。",
+          "aliases": [
+            "ARB",
+            "Cozaar",
+            "可悅您"
+          ]
+        },
+        "ibuprofen": {
+          "reply": "好，止痛藥先停，也會跟病人說不要再自己吃。",
+          "aliases": [
+            "NSAID",
+            "NSAIDs",
+            "非類固醇消炎藥",
+            "止痛藥",
+            "消炎止痛藥"
+          ]
+        }
+      }
+    },
+    "lab_dtx": {
+      "reply": "指尖血糖 {glucose} mg/dL。"
+    },
+    "med_kcl": {
+      "reply": "醫師，病人 K 7.1 耶，你確定要補鉀嗎？",
+      "confirm_required": true,
+      "if_confirmed": {
+        "effects": [
+          {
+            "add": {
+              "K": 0.6
+            }
+          }
+        ]
+      },
+      "tags": [
+        "危險"
+      ]
+    },
+    "fluid_normal_saline": {
+      "reply": "normal saline {dose} 開始跑了。",
+      "tags": [
+        "中性"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "id": "nurse_bait_kalimate",
+      "when": {
+        "actions_gte": 3,
+        "not_done": [
+          "med_calcium_gluconate",
+          "med_regular_insulin",
+          "consult_nephro"
+        ]
+      },
+      "nurse": "醫師，要不要先給 Kalimate 就好？",
+      "offer": "med_cps",
+      "once": true,
+      "note": "誘答：Kalimate 起效太慢，EKG 已經有變化時不能只給它"
+    }
+  ],
+  "endpoints": {
+    "success": {
+      "when": {
+        "done": [
+          "med_calcium_gluconate",
+          "med_regular_insulin",
+          "consult_nephro"
+        ],
+        "flags_true": [
+          "membrane_stabilized"
+        ]
+      },
+      "nurse": "醫師，K 降下來了，EKG 也比較好了，病人說腳比較有力。目前的診斷是什麼？",
+      "then": [
+        "ask_diagnosis",
+        "allow_continue_until_end"
+      ]
+    },
+    "failure": {
+      "from_phases": [
+        "p2_ekg_changes"
+      ]
+    },
+    "user_end_words": "function_words.end_case",
+    "max_actions": 80
+  },
+  "diagnosis": {
+    "prompt": "醫師，目前病患穩定，請問目前的診斷是什麼？",
+    "accepted": [
+      "severe hyperkalemia",
+      "hyperkalemia with ECG changes",
+      "高血鉀",
+      "嚴重高血鉀",
+      "高血鉀症"
+    ],
+    "full_answer": "Severe hyperkalemia with ECG changes，underlying CKD stage 4，相關因素為 losartan、NSAID 與高鉀飲食",
+    "bonus_terms": {
+      "ECG change": 5,
+      "EKG change": 5,
+      "CKD": 5,
+      "NSAID": 3,
+      "losartan": 3,
+      "ARB": 3
+    },
+    "points": 15
+  },
+  "evaluation": {
+    "steps": [
+      {
+        "id": "s_ekg",
+        "class": "immediate",
+        "label": "做 12 導程 EKG",
+        "satisfied_by": {
+          "any_done": [
+            "img_ekg"
+          ]
+        },
+        "deadline": {
+          "phase": "p1_call"
+        },
+        "severity": "major",
+        "points": 10,
+        "explanation": "高血鉀最危險的是心律不整，接到危急值要先做 EKG 確認心臟有沒有受影響。",
+        "status": "已確認：需要儘快（urgent），額度 2（預設）"
+      },
+      {
+        "id": "s_monitor",
+        "class": "immediate",
+        "label": "接心電監視器",
+        "satisfied_by": {
+          "any_done": [
+            "nurse_monitor"
+          ]
+        },
+        "deadline": {
+          "phase": "p1_call"
+        },
+        "severity": "major",
+        "points": 5,
+        "explanation": "病人隨時可能出現致命心律不整，需要持續監測。",
+        "status": "已確認：需要儘快（urgent），額度 2（預設）"
+      },
+      {
+        "id": "s_stabilize",
+        "class": "immediate",
+        "label": "EKG 有變化後立即穩定心肌",
+        "satisfied_by": {
+          "flags_true": [
+            "membrane_stabilized"
+          ]
+        },
+        "deadline": {
+          "phase": "p2_ekg_changes"
+        },
+        "severity": "critical",
+        "points": 20,
+        "explanation": "EKG 已經有 peaked T 和 wide QRS，第一步要先給 calcium gluconate 穩定心肌膜。K 7.1 合併 EKG 變化，隨時可能出現致命心律不整，這一步不能等。",
+        "status": "已確認：完全不能延誤（immediate），額度 2，做不急的事直接歸零；第一個處置就做到 +10"
+      },
+      {
+        "id": "s_bridge",
+        "class": "immediate",
+        "label": "calcium 效果消失前開始降鉀",
+        "satisfied_by": {
+          "any_done": [
+            "med_regular_insulin",
+            "consult_nephro",
+            "proc_emergent_hd"
+          ]
+        },
+        "deadline": {
+          "phase": "p3_stabilized"
+        },
+        "severity": "critical",
+        "points": 0,
+        "explanation": "calcium 只能爭取 30–60 分鐘，不會降鉀。效果消失前，一定要給 insulin + glucose，或已經開始安排透析。",
+        "status": "已確認：需要儘快（urgent），額度 4（比預設寬，病人暫時穩定）"
+      },
+      {
+        "id": "s_insulin",
+        "class": "required",
+        "label": "給 regular insulin",
+        "satisfied_by": {
+          "any_done": [
+            "med_regular_insulin"
+          ]
+        },
+        "severity": "major",
+        "points": 15,
+        "explanation": "insulin 是最快把鉀移進細胞的方法，K 7.1 合併 EKG 變化一定要給。"
+      },
+      {
+        "id": "s_dialysis",
+        "class": "required",
+        "label": "會診腎臟科安排緊急透析",
+        "satisfied_by": {
+          "any_done": [
+            "consult_nephro",
+            "proc_emergent_hd"
+          ]
+        },
+        "severity": "critical",
+        "points": 20,
+        "explanation": "shift 只是暫時的，CKD stage 4 合併 EKG 變化，要會診腎臟科安排緊急透析。"
+      },
+      {
+        "id": "s_recheck_k",
+        "class": "required",
+        "label": "重抽 K 排除溶血",
+        "satisfied_by": {
+          "any_done": [
+            "lab_k"
+          ]
+        },
+        "severity": "minor",
+        "points": 5,
+        "explanation": "重抽 K 是為了排除溶血造成的假性高血鉀，但不能因為等報告而延誤處置。"
+      },
+      {
+        "id": "s_hold_losartan",
+        "class": "required",
+        "label": "停用 losartan",
+        "satisfied_by": {
+          "done_target": [
+            "nurse_hold_med",
+            "losartan"
+          ]
+        },
+        "severity": "major",
+        "points": 5,
+        "explanation": "ARB 會讓鉀升高，高血鉀時要先停。",
+        "by_level": {
+          "clerk": {
+            "class": "recommended"
+          }
+        }
+      },
+      {
+        "id": "s_hold_nsaid",
+        "class": "required",
+        "label": "停用 ibuprofen",
+        "satisfied_by": {
+          "done_target": [
+            "nurse_hold_med",
+            "ibuprofen"
+          ]
+        },
+        "severity": "major",
+        "points": 5,
+        "explanation": "NSAID 會讓鉀升高、腎功能變差，要停用並衛教病人不要自己買。",
+        "by_level": {
+          "clerk": {
+            "class": "recommended"
+          }
+        }
+      },
+      {
+        "id": "s_ask_k_meds",
+        "class": "required",
+        "label": "問升鉀藥物",
+        "satisfied_by": {
+          "asked": [
+            "meds.potassium_raising"
+          ]
+        },
+        "severity": "minor",
+        "points": 0,
+        "explanation": "要找出升鉀的原因，才知道該停哪些藥。",
+        "by_level": {
+          "clerk": {
+            "class": "recommended"
+          }
+        },
+        "status": "已確認：維持 minor、0 分（記錄有沒有問，不加分）"
+      },
+      {
+        "id": "s_ask_renal",
+        "class": "required",
+        "label": "問腎臟病與透析狀況",
+        "satisfied_by": {
+          "asked": [
+            "pmh.renal"
+          ]
+        },
+        "severity": "minor",
+        "points": 0,
+        "explanation": "腎功能和有沒有透析管路，決定要怎麼把鉀移出體外。",
+        "by_level": {
+          "clerk": {
+            "class": "recommended"
+          }
+        },
+        "status": "已確認：維持 minor、0 分（記錄有沒有問，不加分）"
+      },
+      {
+        "id": "s_albuterol",
+        "class": "recommended",
+        "label": "albuterol 輔助降鉀",
+        "satisfied_by": {
+          "any_done": [
+            "med_albuterol"
+          ]
+        },
+        "points": 5
+      },
+      {
+        "id": "s_szc",
+        "class": "recommended",
+        "label": "SZC 輔助降鉀",
+        "satisfied_by": {
+          "any_done": [
+            "med_szc"
+          ]
+        },
+        "points": 2,
+        "explanation": "腸道鉀結合劑，約 1 小時開始作用，適合當作輔助，不能取代急性處置。國際指引（UKKA 2026）列為急性處置的選項；台灣沒有健保給付，需自費。"
+      },
+      {
+        "id": "s_furosemide",
+        "class": "recommended",
+        "label": "furosemide 輔助排鉀",
+        "satisfied_by": {
+          "any_done": [
+            "med_furosemide"
+          ]
+        },
+        "points": 2,
+        "explanation": "病人尿量少，furosemide 效果有限，不能取代透析。"
+      },
+      {
+        "id": "s_cps",
+        "class": "recommended",
+        "label": "Kalimate 輔助降鉀",
+        "satisfied_by": {
+          "any_done": [
+            "med_cps"
+          ]
+        },
+        "points": 2,
+        "explanation": "台灣最常用的鉀離子結合劑，可以當作輔助。起效需要數小時，不能當作唯一處置。國際指引（UKKA 2026）已經不建議急性高血鉀常規使用。"
+      }
+    ],
+    "order": [
+      {
+        "id": "o_ekg_before_ca",
+        "before": [
+          "img_ekg"
+        ],
+        "after": [
+          "med_calcium_gluconate"
+        ],
+        "severity": "note",
+        "points": 0,
+        "explanation": "沒看 EKG 就給 calcium，順序不理想但不扣分。"
+      },
+      {
+        "id": "o_ca_before_cps",
+        "before": [
+          "med_calcium_gluconate"
+        ],
+        "after": [
+          "med_cps"
+        ],
+        "severity": "major",
+        "points": -10,
+        "explanation": "先給 Kalimate 而沒有先穩定心肌。Kalimate 起效需要數小時，不能當作 EKG 有變化時的處置。"
+      }
+    ],
+    "paired": [
+      {
+        "id": "p_insulin_glucose",
+        "items": [
+          "med_regular_insulin",
+          "med_dextrose_50"
+        ],
+        "applies_if": "glucose < 250",
+        "severity": "major",
+        "points": 5,
+        "penalty": -15,
+        "explanation": "血糖低於 250 mg/dL 時，insulin 一定要搭配 glucose，否則容易低血糖。CKD 病人 insulin 清除慢，低血糖風險更高。",
+        "status": "已確認：維持 major（沒給的話病例會出現低血糖讓使用者處理）；同一則訊息或之後 2 件事內給",
+        "within_actions": 2
+      }
+    ],
+    "follow_up": [
+      {
+        "id": "f_dtx",
+        "after": "med_regular_insulin",
+        "requires": [
+          "lab_dtx"
+        ],
+        "severity": "major",
+        "points": 5,
+        "explanation": "給 insulin 後應每小時測血糖，持續 4–6 小時。",
+        "status": "已確認：給 insulin 後 4 件事內測血糖",
+        "by_level": {
+          "clerk": {
+            "severity": "minor"
+          }
+        },
+        "within_actions": 4
+      }
+    ],
+    "interval": [],
+    "prohibited": [
+      {
+        "id": "x_kcl",
+        "class": "contraindicated",
+        "label": "高血鉀病人補鉀",
+        "trigger": {
+          "done": [
+            "med_kcl"
+          ]
+        },
+        "severity": "critical",
+        "points": -30,
+        "explanation": "病人已經是高血鉀，補鉀會直接危及生命。"
+      },
+      {
+        "id": "x_cps_only",
+        "class": "inappropriate",
+        "label": "只用 Kalimate 降鉀",
+        "trigger": {
+          "at_end": true,
+          "done": [
+            "med_cps"
+          ],
+          "not_done": [
+            "med_regular_insulin",
+            "consult_nephro",
+            "proc_emergent_hd"
+          ]
+        },
+        "severity": "note",
+        "points": 0,
+        "explanation": "Kalimate 起效需要數小時，不能當作 EKG 有變化時的處置。",
+        "note": "s_insulin、s_dialysis 已經會判錯，這裡只在回饋多提一句"
+      }
+    ],
+    "neutral": [
+      "proc_peripheral_iv",
+      "med_calcium_chloride",
+      "med_sodium_bicarbonate",
+      "fluid_normal_saline"
+    ]
+  },
+  "scoring": {
+    "max_score": "auto",
+    "note": "對錯和分數都在 evaluation，規格見 docs/evaluation.md"
+  },
+  "hints": {
+    "order": [
+      "img_ekg",
+      "nurse_monitor",
+      "med_calcium_gluconate",
+      "lab_k",
+      "med_regular_insulin",
+      "med_dextrose_50",
+      "consult_nephro",
+      "lab_dtx",
+      "history:meds.potassium_raising",
+      "nurse_hold_med"
+    ],
+    "steps": {
+      "img_ekg": {
+        "levels": [
+          "K 7.1，病人又有症狀，你最擔心哪個器官受影響？",
+          "高血鉀最危險的是心律不整，先確認心臟有沒有受影響。",
+          "做 12 導程 EKG。"
+        ]
+      },
+      "nurse_monitor": {
+        "levels": [
+          "這個病人隨時可能出現心律不整，你要怎麼即時發現？",
+          "需要持續監測心律。",
+          "接心電監視器（monitor）。"
+        ]
+      },
+      "med_calcium_gluconate": {
+        "available_when": {
+          "done": [
+            "img_ekg"
+          ]
+        },
+        "done_when": {
+          "flags_true": [
+            "membrane_stabilized"
+          ]
+        },
+        "levels": [
+          "EKG 上有什麼變化？這代表什麼風險？",
+          "EKG 已經有變化，第一步是保護心臟，先穩定心肌膜。",
+          "給 10% calcium gluconate 10–30 mL（1–3 amp）IV，10 分鐘慢慢推。"
+        ]
+      },
+      "lab_k": {
+        "levels": [
+          "這個 K 值可信嗎？有沒有可能是假的？",
+          "抽血溶血會讓 K 假性偏高，要排除。",
+          "重抽 K。"
+        ]
+      },
+      "med_regular_insulin": {
+        "available_when": {
+          "flags_true": [
+            "membrane_stabilized"
+          ]
+        },
+        "levels": [
+          "心肌穩定了，但 K 還是 7.1。有什麼方法可以很快讓 K 降下來？",
+          "把鉀移進細胞內，最有效的是 insulin。",
+          "給 regular insulin 8–10 U IV，同時給 50% glucose 40–50 mL。"
+        ]
+      },
+      "med_dextrose_50": {
+        "available_when": {
+          "done": [
+            "med_regular_insulin"
+          ]
+        },
+        "levels": [
+          "給了 insulin，最擔心的副作用是什麼？",
+          "insulin 要搭配 glucose，預防低血糖。",
+          "給 50% glucose 40–50 mL IV。"
+        ]
+      },
+      "consult_nephro": {
+        "levels": [
+          "calcium 和 insulin 都是暫時的，鉀最後要從哪裡排出去？",
+          "這個病人是 CKD stage 4，自己排鉀的能力很差，需要把鉀移出體外。",
+          "會診腎臟科，安排緊急血液透析。"
+        ]
+      },
+      "lab_dtx": {
+        "available_when": {
+          "done": [
+            "med_regular_insulin"
+          ]
+        },
+        "levels": [
+          "給完 insulin 之後要追蹤什麼？",
+          "CKD 病人 insulin 清除慢，容易低血糖。",
+          "測指尖血糖，之後規則追蹤。"
+        ]
+      },
+      "history:meds.potassium_raising": {
+        "levels": [
+          "K 為什麼會突然升高？",
+          "問問看有沒有吃會讓鉀升高的藥。",
+          "問用藥：ACEI/ARB、NSAID、spironolactone、鉀片。"
+        ]
+      },
+      "nurse_hold_med": {
+        "available_when": {
+          "done": [
+            "history:meds.potassium_raising"
+          ]
+        },
+        "levels": [
+          "找到升鉀的原因之後要怎麼處理？",
+          "會讓鉀升高的藥要先停。",
+          "停用 losartan 和 ibuprofen。"
+        ]
+      }
+    }
+  },
+  "debrief": {
+    "summary": "CKD stage 4 病人使用 losartan，又自行服用 NSAID 並攝取高鉀食物，造成 severe hyperkalemia 合併 EKG 變化。",
+    "key_points": [
+      "K ≥ 6.5 mmol/L 或出現任何 EKG 變化，就是需要緊急處置的重度高血鉀",
+      "順序：stabilize（calcium）→ shift（insulin + glucose、albuterol）→ remove（透析、利尿劑、鉀結合劑）→ 追蹤",
+      "calcium 只爭取 30–60 分鐘，不會降鉀，給完一定要接 shift 與 remove",
+      "insulin 的 shift 效果只有 4–6 小時，CKD 病人排鉀能力差，要安排透析",
+      "CKD 病人 insulin 清除慢，低血糖風險高，給完要規則測血糖",
+      "重抽 K 是為了排除溶血造成的 pseudohyperkalemia，但不要因為等報告而延誤處置",
+      "有吃 digoxin 的病人給 calcium 要謹慎"
+    ],
+    "follow_up_orders": [
+      "治療後 1、2、4、6 小時重測 K",
+      "insulin 後每小時測血糖，持續 4–6 小時",
+      "持續 cardiac monitor",
+      "停用 losartan 與 NSAID，低鉀飲食衛教"
+    ]
+  },
+  "authoring_notes": {
+    "changed_from_source": [
+      "Cr 由 2.0 改為 3.2 mg/dL：68 歲男性 Cr 2.0 換算 eGFR 約 36，與文件寫的 CKD stage 4、eGFR 約 20 不符，Cr 3.2 約為 20",
+      "Lactate 由 3.6 改為 1.5 mmol/L：病例沒有解釋乳酸偏高的原因，避免誤導",
+      "EKG 報告改成「QRS 輕度增寬」並加上 P 波變平：配合使用的圖片",
+      "CXR 報告改成「心臟大小正常」：配合使用的圖片",
+      "D50W 接受範圍由 50–100 mL 改為 40–100 mL：台灣常用 RI 8 U + 50% glucose 40 mL（臺大醫院健康電子報 2025-06）",
+      "calcium、insulin、D50W 的標準劑量和提示改成同時列出台灣常用與 UKKA 2026 的劑量",
+      "護理師對使用者的稱呼「學長」改成「醫師」：使用者也可能是女性，「醫師」也比較接近台灣病房護理師實際的叫法（使用者 2026-12-11 決定，所有病例和通用回覆都一樣）",
+      "開場只報危急值，拿掉「病人說兩腳越來越沒力，嘴唇和手指有點麻」：症狀要自己問（history.cc 有，使用者 2026-12-11 決定）",
+      "proc_emergent_hd（緊急透析）直接等於會診腎臟科，護理師不再反問「要先會診腎臟科，我幫你聯絡嗎」（使用者 2026-12-11 決定）"
+    ],
+    "added_not_in_source": [
+      "年齡 68、男性、體重 62 kg、身高 165 cm",
+      "升鉀原因：losartan、自行服用 ibuprofen 三天、香蕉柳丁與低鈉鹽",
+      "尿量 300 mL、下肢水腫、肌力 4/5 等理學檢查細節",
+      "ABG 與 VBG 數值（輕度代謝性酸中毒）",
+      "重抽 K 為 7.0",
+      "惡化時間點：15、25、35 分鐘",
+      "calcium 效果持續 45 分鐘",
+      "護理師誘答「要不要先給 Kalimate 就好」",
+      "各處置分數與滿分 150",
+      "透析 60 分鐘後 K 4.8",
+      "Lokelma 是自費藥的護理師回覆（依據：臺大醫院健康電子報 2025-06，無健保給付）",
+      "SZC、Kalimate 的劑量範圍（依據：UKKA 2026、Kalimate 添付文書）",
+      "Clerk 沒寫劑量時自動用的標準劑量（actions.<id>.dose.default）：calcium gluconate 10 mL（1 amp）、RI 8 U、D50W 40 mL、Kalimate 1 包、albuterol 10 mg、SZC 10 g。以台灣為主（使用者 2026-12-11 決定），依據寫在各自的 default_source",
+      "決策點提問的選擇題標出正確答案（phases[].decision_question.choices 改成 {id, text, correct}）：p1、p2、p3 都是第一個選項，跟 accept 一致。原本只是字串，引擎無法判斷對錯（使用者 2026-12-11 確認）",
+      "p1 決策點提問加 acceptable：nurse_vital_signs（先量 vital signs 算「可接受」，不算錯）和 feedback_acceptable。依據：UKKA 2026 Guideline 13.2（緊急臨床評估、ABCDE）、14.1（K ≥ 6.0 緊急 12 導程 EKG）、14.2（K ≥ 6.5 持續心電監測），refs/hyperkalemia/（使用者 2026-12-11 提出）",
+      "停藥對象的別名（actions.nurse_hold_med.targets.*.aliases）：losartan 加 ARB、Cozaar、可悅您；ibuprofen 加 NSAID、NSAIDs、非類固醇消炎藥、止痛藥、消炎止痛藥。試玩時「停用NSAID」被當成「不要給 NSAID」，沒有執行停藥（2026-12-11，待使用者確認）",
+      "troponin 結果：hs-troponin I 8 ng/L（參考值 < 26.2 ng/L）。原本病例沒寫，退回共用正常值表，只回「在正常範圍內」（使用者 2026-12-11 同意補值）",
+      "history._covers：問「用藥」（meds）算問過「升鉀藥物」（meds.potassium_raising），因為 meds 的答案已經講了 losartan 和 ibuprofen。試玩時問了「用藥」，評分和提示仍然當成沒問（使用者 2026-12-11 同意）",
+      "p1 的 escalation（四段）：原本額度用完會強制進入 p2（「EKG 出現變化」），但這時 EKG 還沒做，總醫師會問「EKG 出來了」。改成第一優先沒做完就留在 p1 惡化。第一段沿用原本的護理師台詞；第二段「頭暈、心跳變慢，HR 64、血壓 96/58」和第四段「沒反應、摸不到脈搏」是新寫的，數值沿用 p2；第三段沿用 p2 的台詞。已經給了 calcium（membrane_stabilized）時不套用（使用者 2026-12-11 決定：該階段沒做好不能進下一階段；台詞待使用者確認）"
+    ],
+    "image_files_needed": [
+      "已下載：images/ 共 6 張，來源與授權見 images/CREDITS.md（路徑相對於病例資料夾）",
+      "hyperk_mild 狀態沿用 ekg_peaked_t.jpg（和 hyperk_peaked_only 同一張；原圖 HR 81、QRS 窄、仍有 peaked T）。試玩時第二次 EKG 只有文字報告（使用者 2026-12-11 同意）",
+      "ekg_severe_prearrest.jpg 決定不接上：圖中心跳約 150，跟本例惡化時的心搏過慢（HR 42）不符",
+      "原文件那張 EKG 圖如果能提供，可以取代 ekg_initial_k7.jpg"
+    ]
+  }
+}

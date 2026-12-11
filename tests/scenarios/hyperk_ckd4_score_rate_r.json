@@ -1,0 +1,59 @@
+{
+ "id": "hk_sc_rate_r",
+ "title": "評分：R 寫了速度但不在接受範圍（calcium 1 分鐘推完）→ minor，護理師不反問",
+ "case": "hyperk_ckd4",
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "note": "2026-12-11 決定：速度寫了但不在 rate.accept_minutes／accept_terms 內，記 minor（config class_defaults.rate_out_of_range），不扣分；寫 slow push 這類接受的說法不記",
+ "steps": [
+  {
+   "input": "EKG、monitor"
+  },
+  {
+   "input": "Ca glu 30 mL IV 1 分鐘推完",
+   "expect": {
+    "executed": [
+     "med_calcium_gluconate"
+    ],
+    "done_record": {
+     "med_calcium_gluconate": {
+      "rate": {
+       "minutes": 1
+      },
+      "missing": []
+     }
+    },
+    "findings_new": [
+     {
+      "key": "rate:med_calcium_gluconate",
+      "severity": "minor",
+      "points": 0
+     }
+    ]
+   }
+  },
+  {
+   "input": "Ca glu 30 mL IV slow push",
+   "expect": {
+    "executed": [
+     "med_calcium_gluconate"
+    ],
+    "findings_new": []
+   }
+  }
+ ],
+ "expect_final": {
+  "findings_include": [
+   {
+    "key": "rate:med_calcium_gluconate",
+    "severity": "minor"
+   }
+  ],
+  "findings_exclude": [
+   {
+    "kind": "incomplete"
+   }
+  ]
+ }
+}

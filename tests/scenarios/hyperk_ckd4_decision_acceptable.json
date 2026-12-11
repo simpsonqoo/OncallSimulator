@@ -1,0 +1,132 @@
+{
+ "id": "hk_dq_acceptable",
+ "title": "教學模式：先問用藥（扣額度）→ 總醫師提問，回答「vital signs」算可接受（不算錯），講解提醒 EKG、monitor 要同時做；同時提到 EKG 就是答對；之後 vital signs、EKG、monitor 一起做不扣延誤",
+ "case": "hyperk_ckd4",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 5,
+ "note": "依據 UKKA 2026 Guideline 13.2、14.1、14.2（refs/hyperkalemia/）",
+ "steps": [
+  {
+   "input": "有沒有吃什麼藥",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "meds",
+      "relevance": "relevant",
+      "cost": 1
+     }
+    ],
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p1_call",
+      "input": "text",
+      "speaker": "總醫師"
+     }
+    ],
+    "state": {
+     "$.decision.phase": "p1_call",
+     "$.budget": 1
+    }
+   }
+  },
+  {
+   "input": "先量 vital signs",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p1_call",
+      "correct": true,
+      "grade": "acceptable",
+      "recognized": [
+       {
+        "id": "nurse_vital_signs",
+        "label": "vital signs"
+       }
+      ]
+     }
+    ],
+    "say_includes": [
+     "要跟 vital signs 同時做"
+    ],
+    "state": {
+     "$.decisions.0.grade": "acceptable"
+    }
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "量 vital signs，同時做 EKG",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p1_call",
+      "correct": true,
+      "grade": "correct"
+     }
+    ],
+    "say_includes": [
+     "高血鉀最危險的是心律不整"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "先給 Kalimate",
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p1_call",
+      "correct": false,
+      "grade": "wrong"
+     }
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "vital signs",
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision_result",
+      "grade": "acceptable"
+     }
+    ]
+   }
+  },
+  {
+   "input": "vital signs、EKG、monitor",
+   "expect": {
+    "executed": [
+     "nurse_vital_signs",
+     "img_ekg",
+     "nurse_monitor"
+    ],
+    "delays_applied": []
+   }
+  }
+ ],
+ "expect_final": {
+  "debrief": {
+   "decisions.items.0.grade": "acceptable",
+   "decisions.items.0.correct": true,
+   "decisions.summary.first_correct": 1,
+   "decisions.summary.first_acceptable": 1
+  }
+ }
+}

@@ -1,0 +1,132 @@
+# 來源：使用者在 drcharming.net 的互動紀錄，2026-12-11 貼到 Claude Code 對話中
+# 病例：12 床胸口悶痛（NSTEMI）
+# 用途：比對器測試集的原始資料。YOU 開頭的是使用者輸入，NURSE 是系統回覆
+# 只當參考：NURSE 的回覆是別的系統的表現，有不少聽錯或聽不懂的地方，不要照抄。測試題只取 YOU 的寫法，正確答案依我們的字庫重新標，要比它做得更好
+
+NURSE
+護理師：醫師！12 床說胸口有點悶痛，問能不能開止痛藥？
+YOU
+vital sign
+NURSE
+護理師：目前 vital signs：HR 112、BP 92/58、RR 22、SpO₂ 95% on room air；冒冷汗。
+YOU
+normal saline 500
+NURSE
+護理師：已給 normal saline 500 mL。
+YOU
+悶痛位置
+NURSE
+護理師：「悶痛位置」我不確定是什麼，可以換個說法嗎？
+YOU
+胸口哪裡痛
+NURSE
+護理師：胸口悶痛，可能放射到手臂，也可能伴冒冷汗或噁心；病人不一定會主動講出來。
+YOU
+放射到哪一側的手臂
+NURSE
+護理師：可能放射到手臂；病人不一定會主動講出來。
+YOU
+是否有腹痛
+NURSE
+護理師：沒有腹痛。
+YOU
+放射到左手還是右手臂
+NURSE
+護理師：可能放射到手臂；病人不一定會主動講出來。
+「放射到左手還是右手臂」我不確定是什麼，可以換個說法嗎？
+YOU
+聽診心音和呼吸音
+NURSE
+護理師：心肺聽診無明顯異常，無頸靜脈怒張與下肢水腫。
+YOU
+病史
+NURSE
+護理師：病患本身有三高，之前沒有CAD、stroke。
+YOU
+EKG
+NURSE
+護理師：已完成 12 導程心電圖，影像已放入病歷，請醫師自行判讀。
+NURSE
+護理師：已記錄 EKG 判讀為 NSTEMI with diffuse ST depression。
+YOU
+甚麼時候開始胸痛
+NURSE
+護理師：胸口悶痛，可能放射到手臂，也可能伴冒冷汗或噁心；病人不一定會主動講出來。
+YOU
+安排檢查：CBC, DC, BUN, Cr, Na, K, Cl, lactate, CRP, troponin-I, blood gas, AST, ALT, CXR
+NURSE
+護理師：CXR 已完成：影像已放入病歷，請醫師自行判讀。
+已抽 CBC、DC、BUN/Cr、電解質、lactate、CRP、troponin、ABG、AST/ALT。結果：ABG：pH 7.40、PaCO₂ 40、PaO₂ 92、HCO₃⁻ 24。CBC、DC、BUN/Cr、電解質、lactate、CRP、troponin、AST/ALT 的報告回來再告訴你。檢驗報告
+YOU
+是否會喘
+NURSE
+護理師：病歷上沒有記載。
+YOU
+喘
+NURSE
+護理師：病歷上沒有記載。
+YOU
+意識狀況
+NURSE
+護理師：意識清楚，可以正常對答。
+報告回來了：CBC：WBC 11.8 K/µL、Hb 13.4 g/dL、Plt 226 K/µL；DC：Neutrophil 65%、Lymphocyte 27%；BUN/Cr：BUN 18 mg/dL、Cr 1.1 mg/dL；電解質：Na 139 mmol/L、K 4.2 mmol/L、Cl 103 mmol/L；lactate：1.4 mmol/L；CRP：3 mg/L；troponin：640 ng/L；AST/ALT：AST 22 U/L、ALT 20 U/L。檢驗報告
+YOU
+建立 IV access
+NURSE
+護理師：目前已經有 2 條 IC 管路。
+YOU
+評估意識、末梢灌流、呼吸狀況
+NURSE
+護理師：意識清楚，可以正常對答。
+冒冷汗，四肢末梢偏冷。
+心肺聽診無明顯異常，無頸靜脈怒張與下肢水腫。
+YOU
+Aspirin 300 mg PO
+NURSE
+護理師：已給 aspirin 300 mg PO。
+胸悶仍在、血壓偏低，仍需再灌流評估。
+目前 vital signs：HR 108、BP 96/60、RR 22、SpO₂ 95% on room air。
+YOU
+Ticagrelor
+NURSE
+護理師：ticagrelor 要給多少劑量？
+YOU
+EKG
+NURSE
+護理師：已完成 12 導程心電圖，影像已放入病歷，請醫師自行判讀。
+ticagrelor 先不給，要給請再下一次醫囑。
+NURSE
+護理師：已記錄 EKG 判讀為 NSTEMI with diffuse ST depression。
+YOU
+Ticagrelor 180 mg PO STAT
+NURSE
+護理師：已給 ticagrelor 180 mg PO STAT。
+YOU
+Heparin 60 U/kg IV bolus（max 4,000 U）
+NURSE
+護理師：已給 heparin 3600 U IV。
+「max」我不確定是什麼，可以換個說法嗎？
+YOU
+Atorvastatin 80 mg PO
+NURSE
+護理師：「Atorvastatin」我不確定是什麼藥，請講學名。
+YOU
+床邊心臟超音波
+NURSE
+護理師：醫師您要自己做echo嗎?我們護理站沒有心臟超音波可以用
+YOU
+心臟超音波
+NURSE
+護理師：醫師您要自己做echo嗎?我們護理站沒有心臟超音波可以用
+YOU
+緊急會診心臟內科，評估立即心導管及再灌流治療
+NURSE
+護理師：醫師您目前的診斷是什麼？心臟科醫師要聽您的診斷，才會決定要不要出動。
+YOU
+NSTEMI
+NURSE
+護理師：已聯絡心臟內科，他們會過來評估。
+胸悶與生命徵象較前穩定，持續心電監測中。
+已聯絡心導管室。
+好，醫師的診斷我記下來了。
+目前 vital signs：HR 88、BP 112/70、RR 18、SpO₂ 97% on room air；準備送導管室。

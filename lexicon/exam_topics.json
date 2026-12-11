@@ -1,0 +1,556 @@
+{
+ "_meta": {
+  "version": "0.1",
+  "updated": "2026-12-11",
+  "說明": "所有病例共用的理學檢查主題。病例 JSON 的 exam 只填結果，key 必須是這裡的 id。",
+  "規則": [
+   "from_state 為 true 的項目由引擎讀目前病人狀態，病例 exam 不用填",
+   "病例沒有填的主題，子主題沒填就找父主題（例如 abdomen.ascites → abdomen）；都沒有才回 exam._default（通常是「這一項沒有明顯異常」）",
+   "questions：依教科書的檢查項目和術語翻成台灣臨床用語；question_sources 是依據代號，見 refs/history_physical/README.md",
+   "questions_colloquial：台灣臨床口語、縮寫，沒有書面出處，待審核。比對器兩份都用",
+   "同一個寫法只能屬於一個主題（填寫工具會檢查）；比對時長的寫法優先"
+  ],
+  "status": "主題清單初版；hyperk_ckd4 用到的主題已填問法（待審核），其他主題的 questions 尚未填"
+ },
+ "groups": [
+  {
+   "id": "state",
+   "label": "從病例狀態讀取（不是寫死的文字）",
+   "topics": [
+    {
+     "id": "vitals",
+     "label": "vital signs",
+     "answers": "HR、BP、RR、SpO₂、BT，讀目前狀態",
+     "questions": [],
+     "from_state": true
+    },
+    {
+     "id": "monitor",
+     "label": "monitor 節律",
+     "answers": "目前 monitor 上的節律，讀目前狀態",
+     "questions": [],
+     "from_state": true
+    },
+    {
+     "id": "consciousness",
+     "label": "意識",
+     "answers": "目前意識狀態，讀目前狀態",
+     "questions": [],
+     "from_state": true
+    }
+   ]
+  },
+  {
+   "id": "general",
+   "label": "一般與神經",
+   "topics": [
+    {
+     "id": "general",
+     "label": "一般外觀",
+     "answers": "整體看起來怎樣、有沒有急性病容",
+     "questions": [
+      "一般外觀",
+      "外觀",
+      "病人看起來怎麼樣",
+      "看起來如何",
+      "整體狀況",
+      "有沒有急性病容",
+      "病容",
+      "general appearance",
+      "general survey",
+      "looks ill",
+      "acute ill-looking"
+     ],
+     "questions_colloquial": [
+      "GA",
+      "general",
+      "看起來怎樣",
+      "精神怎麼樣",
+      "看一下病人",
+      "去看病人",
+      "看病人"
+     ],
+     "question_sources": [
+      "openrn 1.1",
+      "openrn 6.4"
+     ]
+    },
+    {
+     "id": "gcs",
+     "label": "GCS",
+     "answers": "E、V、M 分數",
+     "questions": [
+      "GCS",
+      "GCS 多少",
+      "GCS 幾分",
+      "昏迷指數",
+      "Glasgow",
+      "Glasgow coma scale",
+      "睜眼、語言、運動",
+      "eye opening verbal motor",
+      "coma scale"
+     ],
+     "questions_colloquial": [
+      "EVM",
+      "E V M",
+      "E幾V幾M幾",
+      "check GCS",
+      "看 GCS",
+      "評估 GCS",
+      "意識指數"
+     ],
+     "question_sources": [
+      "openrn 6.4"
+     ]
+    },
+    {
+     "id": "pupils",
+     "label": "瞳孔",
+     "answers": "大小、對光反射、是否對稱",
+     "questions": []
+    },
+    {
+     "id": "neuro",
+     "label": "神經學檢查",
+     "answers": "肌力、感覺、反射等神經學檢查（病例沒有寫總覽時，合併病例有寫的子主題）",
+     "questions": [
+      "神經學檢查",
+      "神經學理學檢查",
+      "神經檢查",
+      "神經學評估",
+      "neuro exam",
+      "neurological exam",
+      "neurologic exam",
+      "neurological examination"
+     ],
+     "questions_colloquial": [
+      "neuro PE",
+      "神經學 PE",
+      "做一下神經學檢查"
+     ]
+    },
+    {
+     "id": "neuro.motor",
+     "label": "肌力",
+     "answers": "四肢肌力",
+     "questions": [
+      "肌力",
+      "四肢肌力",
+      "肌力多少",
+      "測肌力",
+      "肌力檢查",
+      "上下肢肌力",
+      "肌肉力量",
+      "握力",
+      "muscle strength",
+      "muscle power",
+      "motor exam",
+      "motor strength"
+     ],
+     "questions_colloquial": [
+      "MP",
+      "power",
+      "check 肌力",
+      "肌力幾分"
+     ],
+     "question_sources": [
+      "openrn 6.7"
+     ]
+    },
+    {
+     "id": "neuro.sensory",
+     "label": "感覺",
+     "answers": "感覺有無異常",
+     "questions": [
+      "感覺檢查",
+      "感覺功能",
+      "感覺有沒有異常",
+      "感覺對稱嗎",
+      "觸覺",
+      "痛覺",
+      "皮節",
+      "light touch",
+      "pinprick",
+      "sensory exam",
+      "sensation",
+      "sensory"
+     ],
+     "questions_colloquial": [
+      "check sensation",
+      "測感覺",
+      "感覺 PE"
+     ],
+     "question_sources": [
+      "openrn 6.6"
+     ]
+    },
+    {
+     "id": "neuro.reflex",
+     "label": "反射",
+     "answers": "深部肌腱反射",
+     "questions": [
+      "反射",
+      "深部肌腱反射",
+      "肌腱反射",
+      "膝反射",
+      "膝跳反射",
+      "有沒有 Babinski",
+      "Babinski",
+      "deep tendon reflex",
+      "DTR",
+      "reflex",
+      "reflexes",
+      "patellar reflex",
+      "plantar reflex"
+     ],
+     "questions_colloquial": [
+      "check 反射",
+      "敲反射",
+      "反射 PE"
+     ],
+     "question_sources": [
+      "openrn 6.9"
+     ]
+    },
+    {
+     "id": "neuro.focal",
+     "label": "局部神經學徵象",
+     "answers": "有沒有偏癱、口齒不清、臉歪",
+     "questions": []
+    },
+    {
+     "id": "neuro.meningeal",
+     "label": "腦膜刺激徵象",
+     "answers": "頸部僵硬、Kernig、Brudzinski",
+     "questions": []
+    },
+    {
+     "id": "neuro.cranial_nerve",
+     "label": "腦神經",
+     "answers": "腦神經檢查",
+     "questions": []
+    }
+   ]
+  },
+  {
+   "id": "head_neck",
+   "label": "頭頸與呼吸道",
+   "topics": [
+    {
+     "id": "airway",
+     "label": "呼吸道",
+     "answers": "有沒有 stridor、能不能講話、口腔或舌頭腫",
+     "questions": []
+    },
+    {
+     "id": "heent",
+     "label": "頭眼耳鼻喉",
+     "answers": "結膜蒼白、黃疸、口腔黏膜",
+     "questions": []
+    },
+    {
+     "id": "neck.jvp",
+     "label": "頸靜脈",
+     "answers": "有沒有頸靜脈怒張",
+     "questions": []
+    },
+    {
+     "id": "neck.trachea",
+     "label": "氣管位置",
+     "answers": "氣管有沒有偏移",
+     "questions": []
+    }
+   ]
+  },
+  {
+   "id": "chest",
+   "label": "胸部",
+   "topics": [
+    {
+     "id": "chest.inspection",
+     "label": "胸部視診",
+     "answers": "兩側起伏是否對稱、有沒有皮下氣腫",
+     "questions": []
+    },
+    {
+     "id": "lung",
+     "label": "呼吸音",
+     "answers": "呼吸音、囉音、哮鳴音、兩側是否對稱",
+     "questions": [
+      "呼吸音",
+      "聽呼吸音",
+      "肺音",
+      "聽肺音",
+      "肺部聽診",
+      "聽診肺部",
+      "囉音",
+      "有沒有囉音",
+      "哮鳴音",
+      "兩側呼吸音對稱嗎",
+      "breath sounds",
+      "breath sound",
+      "lung sounds",
+      "crackles",
+      "rales",
+      "wheezing",
+      "wheeze",
+      "rhonchi"
+     ],
+     "questions_colloquial": [
+      "聽肺",
+      "lung",
+      "lung PE",
+      "聽一下肺"
+     ],
+     "question_sources": [
+      "openrn 10.3"
+     ]
+    },
+    {
+     "id": "lung.percussion",
+     "label": "胸部叩診",
+     "answers": "過度共鳴或濁音",
+     "questions": []
+    },
+    {
+     "id": "heart",
+     "label": "心音",
+     "answers": "心跳規則與否、雜音",
+     "questions": [
+      "心音",
+      "聽心音",
+      "心臟聽診",
+      "聽診心臟",
+      "聽心臟",
+      "心雜音",
+      "有沒有心雜音",
+      "S1 S2",
+      "S3",
+      "S4",
+      "gallop",
+      "heart sound",
+      "heart sounds",
+      "murmur",
+      "cardiac auscultation"
+     ],
+     "questions_colloquial": [
+      "聽一下心臟",
+      "心臟聽起來怎樣",
+      "heart PE"
+     ],
+     "question_sources": [
+      "openrn 9.3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abdomen",
+   "label": "腹部",
+   "topics": [
+    {
+     "id": "abdomen",
+     "label": "腹部總覽",
+     "answers": "軟硬、壓痛",
+     "questions": [
+      "腹部",
+      "腹部檢查",
+      "腹部觸診",
+      "腹部壓痛",
+      "有沒有壓痛",
+      "反彈痛",
+      "肚子軟嗎",
+      "腹部軟硬",
+      "腹脹",
+      "abdomen",
+      "abdominal exam",
+      "tenderness",
+      "rebound tenderness",
+      "guarding"
+     ],
+     "questions_colloquial": [
+      "摸肚子",
+      "按肚子",
+      "看肚子",
+      "abd PE",
+      "肚子"
+     ],
+     "question_sources": [
+      "openrn 12.3"
+     ]
+    },
+    {
+     "id": "abdomen.bowel_sound",
+     "label": "腸音",
+     "answers": "腸音",
+     "questions": []
+    },
+    {
+     "id": "abdomen.ascites",
+     "label": "腹水",
+     "answers": "有沒有腹水、shifting dullness",
+     "questions": []
+    },
+    {
+     "id": "abdomen.bladder",
+     "label": "膀胱",
+     "answers": "恥骨上有沒有脹、膀胱觸診",
+     "questions": []
+    },
+    {
+     "id": "rectal",
+     "label": "肛門指診",
+     "answers": "有沒有黑便、血便",
+     "questions": []
+    }
+   ]
+  },
+  {
+   "id": "extremities_skin",
+   "label": "四肢與皮膚",
+   "topics": [
+    {
+     "id": "extremities.edema",
+     "label": "水腫",
+     "answers": "下肢水腫程度",
+     "questions": [
+      "水腫",
+      "有沒有水腫",
+      "下肢水腫",
+      "凹陷性水腫",
+      "腳有沒有腫",
+      "腳踝腫",
+      "小腿腫",
+      "腿腫",
+      "pitting edema",
+      "edema",
+      "leg edema",
+      "pedal edema",
+      "ankle edema"
+     ],
+     "questions_colloquial": [
+      "腳腫",
+      "按下去會凹嗎",
+      "四肢水腫",
+      "下肢腫脹"
+     ],
+     "question_sources": [
+      "openrn 14.4",
+      "openrn 9.3"
+     ]
+    },
+    {
+     "id": "extremities.pulse",
+     "label": "周邊脈搏",
+     "answers": "脈搏強弱、是否對稱",
+     "questions": []
+    },
+    {
+     "id": "extremities.perfusion",
+     "label": "末梢灌流",
+     "answers": "四肢冰冷、CRT、冒冷汗",
+     "questions": []
+    },
+    {
+     "id": "skin",
+     "label": "皮膚",
+     "answers": "顏色、溫度、濕冷、黃疸",
+     "questions": [
+      "皮膚",
+      "皮膚狀況",
+      "檢查皮膚",
+      "皮膚顏色",
+      "皮膚溫度",
+      "皮膚乾濕",
+      "有沒有蒼白",
+      "有沒有發紺",
+      "skin",
+      "skin color",
+      "skin temperature",
+      "pallor",
+      "cyanosis"
+     ],
+     "questions_colloquial": [
+      "皮膚 PE",
+      "看一下皮膚"
+     ],
+     "question_sources": [
+      "openrn 14.4"
+     ]
+    },
+    {
+     "id": "skin.rash",
+     "label": "皮疹",
+     "answers": "蕁麻疹、紅疹、瘀斑",
+     "questions": []
+    },
+    {
+     "id": "volume_status",
+     "label": "容積狀態",
+     "answers": "黏膜乾濕、頸靜脈、水腫綜合判斷",
+     "questions": [
+      "容積狀態",
+      "脫水",
+      "有沒有脫水",
+      "黏膜乾嗎",
+      "黏膜濕潤嗎",
+      "口腔黏膜乾不乾",
+      "皮膚彈性",
+      "volume status",
+      "fluid status",
+      "hydration status",
+      "dehydration",
+      "dry mucous membranes",
+      "skin turgor"
+     ],
+     "questions_colloquial": [
+      "volume",
+      "水分狀態",
+      "看起來乾嗎",
+      "dry 嗎"
+     ],
+     "question_sources": [
+      "openrn 12.3",
+      "openrn 14.4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "devices",
+   "label": "管路與傷口",
+   "topics": [
+    {
+     "id": "lines.site",
+     "label": "管路部位",
+     "answers": "CVP、IV 置放處有沒有紅腫、出血",
+     "questions": []
+    },
+    {
+     "id": "foley.check",
+     "label": "Foley 檢查",
+     "answers": "Foley 有沒有折到、血塊、尿袋位置",
+     "questions": []
+    },
+    {
+     "id": "ngt.output",
+     "label": "NG 引流",
+     "answers": "NG 引流量與顏色",
+     "questions": []
+    },
+    {
+     "id": "dialysis_access",
+     "label": "透析管路檢查",
+     "answers": "廔管 thrill、bruit",
+     "questions": []
+    },
+    {
+     "id": "wound",
+     "label": "傷口",
+     "answers": "傷口狀況",
+     "questions": []
+    }
+   ]
+  }
+ ]
+}

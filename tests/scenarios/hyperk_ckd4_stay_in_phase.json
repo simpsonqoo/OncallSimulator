@@ -1,0 +1,87 @@
+{
+ "id": "hk_stay_in_phase",
+ "title": "第一優先沒做完不進下一階段：一直觀察 → 留在 p1 惡化、問 p1 的題目；先給 calcium 再拖 → 不惡化；做了 EKG 才往下走",
+ "case": "hyperk_ckd4",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "note": "2026-12-11 使用者決定：該階段沒做好不能進下一階段。原本 p1 額度用完會強制進入 p2，總醫師問「EKG 出來了」但 EKG 沒做",
+ "steps": [
+  {
+   "input": "觀察",
+   "expect": {
+    "state": {
+     "$.phase": "p1_call"
+    },
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p1_call"
+     }
+    ],
+    "events_exclude": [
+     {
+      "type": "decision",
+      "phase": "p2_ekg_changes"
+     }
+    ]
+   }
+  },
+  {
+   "input": "EKG、monitor",
+   "note": "這句是回答 p1 的提問，不會執行醫囑",
+   "expect": {
+    "executed": [],
+    "state": {
+     "$.phase": "p1_call"
+    }
+   }
+  },
+  {
+   "input": "觀察",
+   "expect": {
+    "state": {
+     "$.phase": "p1_call",
+     "vitals.HR": 64
+    }
+   }
+  },
+  {
+   "input": "Ca glu 30 mL IV",
+   "expect": {
+    "state": {
+     "$.phase": "p1_call",
+     "flags.membrane_stabilized": true,
+     "vitals.HR": 96
+    }
+   }
+  },
+  {
+   "input": "觀察",
+   "expect": {
+    "state": {
+     "$.phase": "p1_call",
+     "vitals.HR": 96
+    }
+   }
+  },
+  {
+   "input": "觀察",
+   "expect": {
+    "state": {
+     "$.phase": "p1_call",
+     "vitals.HR": 96,
+     "$.ended": null
+    }
+   }
+  },
+  {
+   "input": "EKG、monitor",
+   "expect": {
+    "state": {
+     "$.phase": "p3_stabilized"
+    }
+   }
+  }
+ ]
+}
