@@ -182,7 +182,7 @@ export function afterAction(ctx, st) {
 
 /** 第 n 件事是在第幾則訊息做的（醫囑、病史、理學檢查、等報告都有記 turn 和 n） */
 function turnOfN(st, n) {
-  for (const recs of [...Object.values(st.done), ...Object.values(st.asked), st.waits]) {
+  for (const recs of [...Object.values(st.done), ...Object.values(st.asked), st.waits, (st.discontinued || []).map((d) => d.ordered)]) {
     const r = recs.find((x) => x.n === n);
     if (r) return r.turn;
   }

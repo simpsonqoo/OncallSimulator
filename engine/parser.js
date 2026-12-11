@@ -15,6 +15,7 @@ const SCHEDULE_RE = /(\d+|[一二兩三四五六七八九十半])\s*(分鐘|min|
 // 「再給」「之後再」單獨出現多半是順序（先給鈣再給胰島素）或重複（再給一次），要搭配其他條件詞才算條件句
 const WEAK_CONDITION = new Set(["再給", "之後再"]);
 // 改醫囑（「pRBC 改成 2U」「改用 Ca glu」）：醫囑項目加 modify，已經執行過的由引擎回「已經給了，沒辦法改」，不會再開一次
+const STOP_WORDS = new Set(["dc", "d/c"]); // 醫囑寫法裡同時是「停止、取消」的字（比對用的小寫）
 const MODIFY_RE = /改成|改為|改用|改|換成|換用|調成|調為|調整成|調整為/;
 const NEG_FALSE_FRIENDS = /(特|個|分|區|類|級|性)別|別人/;
 const FUZZY_STOP = new Set(["with", "and", "over", "push", "slow", "bolus", "loading", "dose", "stat", "run", "check", "pulse", "call", "max", "the", "for", "total", "direct", "level", "protocol", "repeat", "portable", "follow", "then", "give", "start", "keep", "please", "consult", "drip", "units", "unit", "amps", "pack", "packs", "hours", "hour", "mins", "minutes"]);
@@ -266,7 +267,7 @@ export function parse(input, lex, opts = {}) {
   }
 
   // CBC 後面緊接的 DC 是分類計數
-  text = text.replace(/\bcbc\s*[,，、]\s*dc\b/g, "cbc/dc");
+  text = text.replace(/\bcbc\s*[,，、]?\s*dc\b/g, "cbc/dc");
 
   // ── 二、切段、逐段比對
   const segs = segment(text, lex);
@@ -333,12 +334,17 @@ export function parse(input, lex, opts = {}) {
     }
     const holdHits = [...holdAt.keys()].sort((a, b) => holdAt.get(a) - holdAt.get(b));
 
-    // 「hold」「D/C」「暫停」同時是 nurse_hold_med 和否定詞：後面接了別的醫囑或停藥對象時，當成否定詞
-    const otherOrders = spans.filter((s) => !s.entries.some((e) => e.id === "nurse_hold_med") && s.entries.some((e) => e.kind === "order" || e.kind === "class"));
+    // 「hold」「D/C」「暫停」同時是 nurse_hold_med 和否定詞；單獨的「DC」同時是 CBC/DC 和電擊：
+    // 同一段還有別的醫囑或停藥對象時（「DC insulin」「insulin DC」），當成否定詞
+    // 同一段另一個醫囑正是「DC」本身的意思（「DC 200J defib」）時，DC 是那個醫囑，不是否定詞
+    const ownIds = (s) => s.entries.map((e) => e.id);
+    const isStopWord = (s) => s.entries.some((e) => e.id === "nurse_hold_med")
+      || (STOP_WORDS.has(t.slice(s.start, s.end)) && !spans.some((o) => o !== s && ownIds(o).some((id) => ownIds(s).includes(id))));
+    const otherOrders = spans.filter((s) => !isStopWord(s) && s.entries.some((e) => e.kind === "order" || e.kind === "class"));
     let holdWordUsed = false;
     if (otherOrders.length || holdHits.length) {
       const before = spans.length;
-      spans = spans.filter((s) => !s.entries.some((e) => e.id === "nurse_hold_med"));
+      spans = spans.filter((s) => !isStopWord(s));
       holdWordUsed = spans.length < before;
     }
 
@@ -430,7 +436,8 @@ export function parse(input, lex, opts = {}) {
       if (orders.length) {
         const r = resolveOrders(orders, { hasDose: !!attrs.dose, verbCats, listCategory });
         if (r.length > 1) {
-          push({ kind: "ambiguous", candidates: [...new Set(r.map((e) => e.id))].sort() });
+          // 否定的歧義（「取消 K」）：引擎看已經開過哪一個來決定
+          push({ kind: "ambiguous", candidates: [...new Set(r.map((e) => e.id))].sort(), ...(neg.negated ? { negated: true } : {}) });
           continue;
         }
         // 檢驗項目後面接了帶單位的劑量或給藥途徑（「calcium 1 g IV」），或前面是給藥的動詞、沒有檢驗的動詞（「給 calcium」）：

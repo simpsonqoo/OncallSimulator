@@ -3706,6 +3706,117 @@
    ],
    "id": "hk223",
    "source": "playtest"
+  },
+  {
+   "input": "DC insulin",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_regular_insulin",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "negation"
+   ],
+   "id": "hk224",
+   "source": "DC 功能（2026-12-12）"
+  },
+  {
+   "input": "insulin DC",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_regular_insulin",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "negation"
+   ],
+   "id": "hk225",
+   "source": "DC 功能（2026-12-12）"
+  },
+  {
+   "input": "DC D50W",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_dextrose_50",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "negation"
+   ],
+   "id": "hk226",
+   "source": "DC 功能（2026-12-12）"
+  },
+  {
+   "input": "取消 K",
+   "expect": [
+    {
+     "kind": "ambiguous",
+     "candidates": [
+      "lab_k",
+      "med_kcl"
+     ],
+     "negated": true
+    }
+   ],
+   "tags": [
+    "negation",
+    "ambiguous"
+   ],
+   "id": "hk227",
+   "source": "DC 功能（2026-12-12）"
+  },
+  {
+   "input": "EKG 取消",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "img_ekg",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "negation"
+   ],
+   "id": "hk228",
+   "source": "DC 功能（2026-12-12）"
+  },
+  {
+   "input": "DC 200J defib",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "proc_defibrillation",
+     "dose": {
+      "value": 200,
+      "unit": "J"
+     }
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "id": "hk229",
+   "source": "DC 功能（2026-12-12）"
+  },
+  {
+   "input": "抽 CBC DC",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_cbc"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "id": "hk230",
+   "source": "DC 功能（2026-12-12）"
   }
  ]
 }

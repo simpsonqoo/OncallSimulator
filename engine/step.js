@@ -8,7 +8,7 @@ import { compact } from "./normalize.js";
 import { clone, advance } from "./state.js";
 import { pick, say, formatDose, fixedReply } from "./reply.js";
 import { answerHistory, answerExam, noteVitals, vitalsValues, vitalsText } from "./answers.js";
-import { handleOrder, processDue, rejectPending, openPending, orderName } from "./orders.js";
+import { handleOrder, processDue, rejectPending, openPending, orderName, discontinue } from "./orders.js";
 import { classTarget, mustName } from "./levels.js";
 import { unsatisfiedFirst, checkTransitions, relevanceOf, costOf, applyMessageDelays, resume, modeSetting } from "./phases.js";
 import { stepSatisfied } from "./steps.js";
@@ -220,7 +220,7 @@ function handleItem(ctx, st, out, it) {
       }
       if (it.negated) {
         if (st.pending?.id === it.id) { rejectPending(ctx, st, out); return; }
-        say(st, out, pick(ctx, st, "negated", { name: orderName(ctx, it.id) }));
+        discontinue(ctx, st, out, it.id); // DC、取消：看開過了沒、做完了沒
         return;
       }
       handleOrder(ctx, st, out, it);
@@ -252,6 +252,12 @@ function handleItem(ctx, st, out, it) {
       handleFunction(ctx, st, out, it);
       return;
     case "ambiguous": {
+      // 「取消 K」：候選裡只有一個開過（或正在追問、排隊）就是取消那一個；都沒開過就都先不用
+      if (it.negated) {
+        const placed = it.candidates.filter((c) => st.done[c] || st.pending?.id === c || st.pending_queue.some((p) => p.id === c));
+        if (placed.length === 1) { handleItem(ctx, st, out, { kind: "order", id: placed[0], negated: true }); return; }
+        if (!placed.length) { say(st, out, pick(ctx, st, "negated", { name: it.candidates.map((c) => orderName(ctx, c)).join("、") })); return; }
+      }
       const names = it.candidates.map((c) => ctx.lex.orderInfo.has(c) ? orderName(ctx, c)
         : ctx.topicLabels.get(`history:${c}`) || ctx.topicLabels.get(`exam:${c}`) || c);
       say(st, out, pick(ctx, st, "ambiguous", { options: names.join(" 還是 ") }));

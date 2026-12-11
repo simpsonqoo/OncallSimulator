@@ -133,6 +133,8 @@ const visitByPhaseTurn = (vs, phase, turn) => [...vs].reverse().find((v) => v.ph
 function actionList(ctx, st) {
   const acts = [];
   for (const [id, recs] of Object.entries(st.done)) for (const r of recs) if (!r.alias_of) acts.push({ turn: r.turn, n: r.n, kind: "order", id, label: name(ctx, id) + (r.target ? `（${r.target}）` : "") });
+  // 報告回來前取消的檢驗、影像：開的時候算過一件事，時間軸照樣列，標明取消
+  for (const d of st.discontinued || []) acts.push({ turn: d.ordered.turn, n: d.ordered.n, kind: "order", id: d.id, label: `${name(ctx, d.id)}（取消）`, discontinued: true });
   for (const [key, recs] of Object.entries(st.asked)) {
     const [kind, id] = [key.slice(0, key.indexOf(":")), key.slice(key.indexOf(":") + 1)];
     for (const r of recs) acts.push({ turn: r.turn, n: r.n, kind, id, label: ctx.topicLabels.get(key) || id });

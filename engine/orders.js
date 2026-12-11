@@ -63,6 +63,52 @@ export function rejectPending(ctx, st, out) {
   say(st, out, pick(ctx, st, "cancelled", { name }));
 }
 
+/**
+ * 停止、取消醫囑（「DC insulin」「取消 K」「EKG 不用了」）。不算一件事。
+ * - 還在排隊等追問：拿掉，不會再問
+ * - 報告還沒回來的檢驗、影像：取消。紀錄從 state.done 移到 state.discontinued，評分、提示、步驟都當成沒做；
+ *   已經靠它完成的搭配、追蹤重新打開
+ * - 已經做完（給了藥、報告出來了）：沒辦法取消，之後不再追加
+ * - 沒開過：先不用
+ */
+export function discontinue(ctx, st, out, id) {
+  const qi = st.pending_queue.findIndex((p) => p.id === id);
+  if (qi !== -1) {
+    st.pending_queue.splice(qi, 1);
+    out.trace.cancelled.push(id);
+    say(st, out, pick(ctx, st, "cancelled", { name: orderName(ctx, id) }));
+    return;
+  }
+  const all = st.done[id] || [];
+  if (!all.length) { say(st, out, pick(ctx, st, "negated", { name: orderName(ctx, id) })); return; }
+  const base = all.at(-1).alias_of || id; // 用等同的寫法開的（alias_of）：取消的是它等同的醫囑
+  const name = orderName(ctx, base);
+  const s = [...st.scheduled].reverse().find((x) => (x.type === "lab" || x.type === "study") && x.source === base);
+  if (!s) { say(st, out, pick(ctx, st, "dc_already", { name })); return; }
+
+  st.scheduled = st.scheduled.filter((x) => x !== s);
+  const recs = st.done[base] || [];
+  const rec = recs.find((r) => r.n === s.rec_n) || recs.at(-1);
+  for (const [k, rs] of Object.entries(st.done)) {
+    const left = rs.filter((r) => !(k === base ? r === rec : r.alias_of === base && r.n === rec.n));
+    if (left.length) st.done[k] = left; else delete st.done[k];
+  }
+  (st.discontinued ||= []).push({ id: base, turn: st.turn, n: st.n_actions, ordered: { turn: rec.turn, n: rec.n } });
+  out.trace.discontinued = [...(out.trace.discontinued || []), base];
+  reopenWatches(st, base);
+  say(st, out, pick(ctx, st, "dc_cancelled", { name }));
+}
+
+/** 取消的醫囑已經沒有其他紀錄：靠它完成的搭配、追蹤改回還沒完成（期限在訊息結束時照常檢查） */
+function reopenWatches(st, id) {
+  if (st.done[id]) return;
+  for (const w of st.watches) {
+    if (!w.got.includes(id)) continue;
+    w.got = w.got.filter((x) => x !== id);
+    if (w.status === "met") { w.status = "open"; delete w.met_turn; delete w.met_n; }
+  }
+}
+
 /** 處理一個醫囑（比對器的 order 項目，或 Clerk 種類對應出來的醫囑） */
 export function handleOrder(ctx, st, out, item0) {
   let item = orderFields(item0);
@@ -210,10 +256,10 @@ function execute(ctx, st, out, { id, item, flags, via, action, doseEval, routeEv
   // 檢驗、影像：開單當下取值，報告依事件數回來
   if (id.startsWith("lab_")) {
     const r = labResult(ctx, id, st);
-    schedule(st, { due: st.n_actions + r.delay, type: "lab", result: r, source: id });
+    schedule(st, { due: st.n_actions + r.delay, type: "lab", result: r, source: id, rec_n: rec.n });
   } else if (id.startsWith("img_")) {
     const r = studyResult(ctx, id, st);
-    schedule(st, { due: st.n_actions + r.delay, type: "study", result: r, source: id });
+    schedule(st, { due: st.n_actions + r.delay, type: "study", result: r, source: id, rec_n: rec.n });
   }
 }
 

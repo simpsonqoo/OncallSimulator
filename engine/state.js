@@ -30,6 +30,7 @@ export function initialState(caseData, opts) {
     fired_rules: [],
     rule_log: [],
     done: {}, // 醫囑 id → [{ turn, n, dose, route, rate, target, ... }]
+    discontinued: [], // 報告回來前取消的檢驗、影像（紀錄已經從 done 拿掉）[{ id, turn, n, ordered: { turn, n } }]
     asked: {}, // "history:主題" 或 "exam:主題" → [{ turn, n, answered_by }]
     scheduled: [], // { due, seq, type, ... }
     seq: 0,
