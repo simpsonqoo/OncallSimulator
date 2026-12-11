@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <title>瀏覽器測試：手機寬度</title>
+  <style>html, body { margin: 0; background: #000; } iframe { display: block; border: 0; width: 390px; height: 844px; }</style>
+</head>
+<body>
+  <!-- 無頭 Chrome 的視窗有最小寬度，拍不到手機寬度：把練習畫面放進 390×844 的 iframe 拍。參數原樣傳給 play.html -->
+  <iframe id="f"></iframe>
+  <script>document.getElementById("f").src = "play.html" + location.search;</script>
+</body>
+</html>

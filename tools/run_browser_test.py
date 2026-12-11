@@ -82,11 +82,12 @@ def main():
                 print(f"    {line}")
             if shot:
                 stem = f"{Path(name).stem}_{mode or 'own'}"
-                # 練習畫面拍兩種寬度：窄（右邊欄收成抽屜）、寬（右邊欄在旁邊）
-                for screen, size in (("play", "820,1300"), ("play_wide", "1280,900"), ("debrief", "820,1300"), ("fix_wide", "1280,900"), ("demo_wide", "1280,900")):
+                # 練習畫面拍三種寬度：手機、窄（右邊欄收成抽屜）、寬（右邊欄在旁邊）
+                for screen, size in (("play", "820,1300"), ("play_phone", "500,844"), ("play_wide", "1280,900"), ("debrief", "820,1300"), ("fix_wide", "1280,900"), ("demo_wide", "1280,900")):
                     p = dict(params, screen=screen.split("_")[0])
+                    page = base.replace("play.html", "phone.html") if screen.endswith("_phone") else base  # 手機寬度放進 iframe 拍
                     chrome([f"--screenshot={shot / f'{stem}_{screen}.png'}", f"--window-size={size}",
-                            f"{base}?{urllib.parse.urlencode(p)}"])
+                            f"{page}?{urllib.parse.urlencode(p)}"])
     finally:
         srv.shutdown()
         shutil.rmtree(PROFILE, ignore_errors=True)
