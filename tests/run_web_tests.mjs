@@ -2,7 +2,7 @@
 // 加上「用劇本從頭玩一次」：把 tests/scenarios 的輸入送進 createSession，整串轉成畫面資料，印成純文字對話紀錄。
 // 用法（在專案根目錄）：python3 tools/run_web_tests.py [-v] [劇本檔名 ...]
 import { DATA_FILES, buildContext, createSession } from "../engine/session.js";
-import { buildOrderIndex, searchOrders } from "../web/search.js";
+import { buildOrderIndex, searchOrders, completionAt } from "../web/search.js";
 import { makeStore, memoryStorage, drawCase } from "../web/store.js";
 import { buildTranscript, liveHints } from "../web/transcript.js";
 import { toViews, perKg, inputPlaceholder, EVENT_VIEWS } from "../web/views.js";
@@ -102,6 +102,17 @@ t("最多 8 筆、字母排序", () => {
 t("全形和大小寫", () => searchOrders(drugIndex, "ＣＡ ＧＬＵ").some((h) => h.id === "med_calcium_gluconate"));
 t("查劑量：字的開頭也算（glu → calcium gluconate）", () => searchOrders(drugIndex, "glu", { wordStart: true }).some((h) => h.id === "med_calcium_gluconate"));
 t("查劑量只列藥典有的", () => drugIndex.every((e) => ctx.formulary.has(e.id)) && drugIndex.length === ctx.formulary.size || `${drugIndex.length} / ${ctx.formulary.size}`);
+// 自動補齊：游標前正在打的醫囑
+const acAt = (text, caret = text.length) => completionAt(allIndex, text, caret, { separators: ctx.lex.fw.segment_separator });
+const acWord = (text) => { const r = acAt(text); return r ? text.slice(r.start, r.end) : null; };
+t("補齊：打 Kali 跳出 Kalimate", () => acAt("Kali")?.hits.some((h) => h.id === "med_cps") || "沒有");
+t("補齊：前面有動詞（打Kali、給 Bos）", () => eq([acWord("打Kali"), acWord("給 Bos")], ["Kali", "Bos"]));
+t("補齊：多個字的寫法（給 ca gl → ca gl）", () => eq(acWord("給 ca gl"), "ca gl"));
+t("補齊：逗號、頓號、「然後」之後重新開始", () => eq([acWord("Ca glu 1 amp IV, Kali"), acWord("RI 10U、Kali"), acWord("RI 10U IV 然後 Kali")], ["Kali", "Kali", "Kali"]));
+t("補齊：劑量之後不跳（1 amp IV、300 mg PO）", () => eq([acAt("Ca glu 1 amp IV"), acAt("Aspirin 300 mg PO"), acAt("RI 10")], [null, null, null]));
+t("補齊：打完整的寫法不跳（Enter 照常送出）", () => eq([acAt("Kalimate"), acAt("給 ca glu")], [null, null]));
+t("補齊：游標前是空白、1 個字不跳", () => eq([acAt("Kali "), acAt("K")], [null, null]));
+t("補齊：看游標位置，不看後面", () => eq(acAt("Kali 30g", 4)?.start, 0));
 
 // ── store.js ──
 out("== store.js");

@@ -1,6 +1,6 @@
 // 入口：載入資料、切換畫面（開始 → 練習 → 回饋）、存檔和恢復。
 // 練習紀錄存在 localStorage（web/store.js）；重新整理後靠重播恢復，狀態永遠由引擎算出來。
-import { createSession } from "../engine/session.js";
+import { createSession, demoRecord } from "../engine/session.js";
 import { loadShared, loadCatalog, loadSelection, loadQuickOrders, contextFor } from "./data.js";
 import { makeStore, memoryStorage, drawCase } from "./store.js";
 import { mountStart } from "./start.js";
@@ -95,9 +95,27 @@ async function main() {
     showDebrief(ctx, session, cur, d);
   }
 
-  /** 回饋畫面（只排版；存檔在 debrief() 做一次，從「看正確做法」回來不會再存） */
+  /** 回饋畫面（只排版；存檔在 debrief() 做一次，從「看正確做法」「示範參考」回來不會再存） */
   function showDebrief(ctx, session, cur, d, scrollY = 0) {
     const e = entryOf(session.record.case);
+    // 回到醫囑：退回到結束流程開始之前，回練習畫面繼續下醫囑（記在 meta_log，回饋註明，不列入正式成績）
+    const reopen = () => {
+      session.undoTo(session.reopenKeep(), { reopen: true });
+      const next = { ...cur, record: session.record };
+      store.saveCurrent(next);
+      play(ctx, session, next);
+    };
+    // 唯讀的練習畫面（看正確做法、示範參考）：不存檔；「回到檢討」捲回原本的位置
+    const showPreview = (s, labels, preview) => {
+      const back = window.scrollY;
+      mountPlay({
+        root, ctx, orders: shared.orders.orders, quickOrders, session: s,
+        meta: { caseId: session.record.case, number: cur.number }, labels,
+        save: () => {}, onDebrief: () => {}, onLeave: () => {},
+        preview: { ...preview, onBack: () => showDebrief(ctx, session, cur, d, back), onReopen: reopen },
+      });
+    };
+    const demo = demoRecord(ctx, { caseId: session.record.case, level: session.record.level });
     mountDebrief({
       root, d, scrollY,
       info: { number: e.number, reveal_label: e.reveal_label, title: ctx.caseData.meta?.title },
@@ -107,26 +125,15 @@ async function main() {
         startNew({ caseId: session.record.case, pick: cur.pick }).catch((err) => home(`開始失敗：${err.message}`));
       },
       onHome: () => home(),
-      // 回到醫囑：退回到結束流程開始之前，回練習畫面繼續下醫囑（記在 meta_log，回饋註明，不列入正式成績）
-      onReopen: () => {
-        session.undoTo(session.reopenKeep(), { reopen: true });
-        const next = { ...cur, record: session.record };
-        store.saveCurrent(next);
-        play(ctx, session, next);
-      },
+      onReopen: reopen,
       // 看正確做法：原本整串對話，在補了還算及時的時間點插進正確醫囑和它的結果（另外重播一份算出來，不改這次的紀錄、不存檔）
       onShowFix: (f) => {
-        const back = window.scrollY;
         const fixed = createSession(ctx, null, { ...session.record, inputs: session.record.inputs.slice(0, f.fix.keep) });
         fixed.send({ t: "fix", finding: f.key, items: f.fix.items });
-        mountPlay({
-          root, ctx, orders: shared.orders.orders, quickOrders, session,
-          meta: { caseId: session.record.case, number: cur.number },
-          labels: labelsOf(session.record),
-          save: () => {}, onDebrief: () => {}, onLeave: () => {},
-          preview: { finding: f, at: f.fix.keep, turn: fixed.turns.at(-1), onBack: () => showDebrief(ctx, session, cur, d, back) },
-        });
+        showPreview(session, labelsOf(session.record), { finding: f, at: f.fix.keep, turn: fixed.turns.at(-1) });
       },
+      // 示範參考：病例寫好的標準問答，用這次的層級重播（另外一份練習紀錄，不存檔）
+      onShowDemo: demo ? () => showPreview(createSession(ctx, null, demo), labelsOf(session.record), { demo: true }) : null,
     });
   }
 

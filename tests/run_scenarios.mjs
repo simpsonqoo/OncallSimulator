@@ -1,7 +1,7 @@
 // 跑病例引擎的劇本（tests/scenarios/）。格式見 tests/scenarios/README.md。
 // 用法（在專案根目錄）：python3 tools/run_scenarios.py [-v] [劇本檔名 ...]
 // 也可以直接跑：jsc -m tests/run_scenarios.mjs -- 檔名.json ...（jsc 不能列資料夾，所以檔名由 Python 傳進來）
-import { DATA_FILES, buildContext, newRecord, start, replay, metaKind, hintFor } from "../engine/session.js";
+import { DATA_FILES, buildContext, newRecord, start, replay, metaKind, hintFor, demoRecord } from "../engine/session.js";
 import { step } from "../engine/step.js";
 import { getPath } from "../engine/state.js";
 import { score } from "../engine/scoring.js";
@@ -234,6 +234,31 @@ for (const f of files) {
   if (errs.length) failed++;
   const last = runs[levels[levels.length - 1]];
   out(`${errs.length ? "✗" : "✓"} ${sc.id}：${sc.title}（${levels.join("、")}；${sc.steps.length} 步、${last.state.n_actions} 件事；${last.db.result} ${last.db.score.percent}%）`);
+  for (const e of errs) out(`    ${e}`);
+}
+// 示範參考（病例的 debrief.demo）：每個開放的層級都要照標準做完、沒有任何錯誤，
+// 總醫師不出來提問、不暫停、沒有標錯，最後結束而且不是在等回答（回饋畫面只能看，有錯就是示範寫錯了）
+for (const c of J("cases/catalog.json").cases) {
+  let caseData;
+  try { caseData = J(`cases/${c.case_id}/case.json`); } catch { continue; } // 還沒有 case.json
+  if (!caseData.debrief?.demo) continue;
+  total++;
+  const ctx = ctxFor(c.case_id);
+  const errs = [];
+  const levels = caseData.levels?.allowed || ["clerk", "pgy", "r"];
+  for (const lv of levels) {
+    const rec = demoRecord(ctx, { caseId: c.case_id, level: lv });
+    const r = replay(ctx, rec);
+    const db = score(ctx, r.state, { record: rec });
+    const bad = r.turns.flatMap((t) => t.events).filter((e) => ["decision", "pause", "flag"].includes(e.type)).map((e) => e.type);
+    if (verbose) { out(`== 示範 ${c.case_id}（${lv}）`); for (const t of r.turns) { out(`  ${t.input.t === "text" ? t.input.text : JSON.stringify(t.input)}`); show(t); } showDebrief(db); }
+    if (db.findings.length) errs.push(`[${lv}] 有錯誤：${db.findings.map((f) => `${f.key}:${f.severity}`).join("、")}`);
+    if (bad.length) errs.push(`[${lv}] 出現 ${[...new Set(bad)].join("、")}`);
+    if (!r.state.ended || r.state.pending) errs.push(`[${lv}] 沒有結束（ended ${!!r.state.ended}、pending ${r.state.pending?.asking || "無"}）`);
+    if (db.result !== "通過") errs.push(`[${lv}] 結果是 ${db.result}`);
+  }
+  if (errs.length) failed++;
+  out(`${errs.length ? "✗" : "✓"} 示範參考 ${c.case_id}（${levels.join("、")}；${caseData.debrief.demo.inputs.length} 筆輸入）`);
   for (const e of errs) out(`    ${e}`);
 }
 out(`== 劇本 ${total - failed}/${total} 通過`);

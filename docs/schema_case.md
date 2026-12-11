@@ -37,7 +37,7 @@
 | scoring | 只剩 `max_score: "auto"` | |
 | hints | 教學模式的提示：`order`（提示順序）和 `steps`（每一步三層提示）。見下方說明 | ✓ |
 | modes | 覆寫 config/modes.json 的預設值，例如 `{"formal": {"dose_lookup_counts_as_delay": true}}` | |
-| debrief | 摘要、重點、後續醫囑。每個錯誤的講解寫在 evaluation 的 explanation | ✓ |
+| debrief | 摘要、重點、後續醫囑。每個錯誤的講解寫在 evaluation 的 explanation。`demo`：回饋畫面「示範參考」的標準問答，`{ inputs, seed（預設 1）, mode（預設 teaching）, note }`；inputs 的字串是打字，物件是其他輸入（例如影像判讀 `{"t": "choice", "ref": "img_ekg", "answer": "a"}`）。用使用者的層級重播，每個開放的層級都要通過、沒有任何錯誤、總醫師不提問、最後結束（tools/run_scenarios.py 檢查）。沒寫就沒有示範參考（validate_case.py 提醒） | ✓ |
 | authoring_notes | 改過原文件的地方、補上的內容、需要的圖片。給人看的，引擎不讀 | |
 
 ## actions 的欄位

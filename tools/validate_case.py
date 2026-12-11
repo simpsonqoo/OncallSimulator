@@ -468,6 +468,27 @@ def validate(case_dir, order_ids, hist_ids, exam_ids, formulary, drug_classes):
     if (case_dir / "images").exists() and any((case_dir / "images").iterdir()) and not (case_dir / "images" / "CREDITS.md").exists():
         warns.append("images/ 有圖但沒有 CREDITS.md")
 
+    # 示範參考（debrief.demo）：格式；能不能照標準做完、沒有錯誤由 tools/run_scenarios.py 重播檢查
+    demo = c.get("debrief", {}).get("demo")
+    if demo is None:
+        warns.append("debrief.demo 沒寫：回饋畫面沒有「示範參考」")
+    else:
+        ins = demo.get("inputs")
+        if not isinstance(ins, list) or not ins:
+            errors.append("debrief.demo.inputs 要是非空的清單")
+        else:
+            for i, x in enumerate(ins, 1):
+                if isinstance(x, str):
+                    if not x.strip():
+                        errors.append(f"debrief.demo.inputs 第 {i} 筆是空字串")
+                elif isinstance(x, dict) and x.get("t") == "choice":
+                    if x.get("ref") not in {**c.get("studies", {}), **c.get("labs", {})} or not isinstance(x.get("answer"), str):
+                        errors.append(f"debrief.demo.inputs 第 {i} 筆：選擇題要有 studies／labs 裡的 ref 和 answer")
+                elif not (isinstance(x, dict) and x.get("t") in ("text", "button")):
+                    errors.append(f"debrief.demo.inputs 第 {i} 筆：要是字串（打字）或 {{t: choice|text|button, ...}}")
+        if demo.get("mode", "teaching") not in ("teaching", "formal"):
+            errors.append("debrief.demo.mode 要是 teaching 或 formal")
+
     # 基本資料
     p = c.get("patient", {})
     for k in ("age", "weight_kg"):

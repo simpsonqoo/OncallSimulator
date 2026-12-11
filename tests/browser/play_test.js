@@ -4,8 +4,8 @@
 //           stop=只做前 N 步、screen=play|debrief|fix|start|workup|drawer（最後顯示哪個畫面，給截圖用；
 //           workup：打開「檢驗」，drawer：打開右邊欄的抽屜，fix：回饋畫面按第一個「看正確做法」，
 //           檢查原本的對話全部還在、正確醫囑插在第 keep 筆之後、畫面是唯讀的、原本的紀錄沒變；
-//           result 另外檢查「回到檢討」「回到醫囑」）
-import { createSession } from "../../engine/session.js";
+//           demo：回饋畫面按「看示範參考」；result 另外檢查示範參考、「回到檢討」「回到醫囑」）
+import { createSession, demoRecord } from "../../engine/session.js";
 import { loadShared, loadCatalog, loadSelection, loadQuickOrders, contextFor, fetchJSON } from "../../web/data.js";
 import { makeStore, memoryStorage } from "../../web/store.js";
 import { mountPlay } from "../../web/play.js";
@@ -122,6 +122,38 @@ async function main() {
   if (session.record.inputs.length !== 0) errors.push("組字中按 Enter 送出了");
   ta.value = "";
 
+  // 自動補齊（PGY、R 才有）：打 Kali 跳出清單，組字中關掉，Tab 插入標準名稱和空白，Enter 沒選過照常送出
+  {
+    const typeIn = (v) => { ta.value = v; ta.setSelectionRange(v.length, v.length); ta.dispatchEvent(new Event("input")); };
+    const list = document.querySelector(".ac-list");
+    const shown = () => !!list && !list.hidden && list.querySelectorAll(".ac-item").length > 0;
+    typeIn("給 Kali");
+    if (!shared.levels.levels[level].autocomplete) {
+      if (shown()) errors.push(`補齊：${level} 不應該有自動補齊`);
+    } else {
+      if (!shown() || !/Kalimate/.test(list.textContent)) errors.push("補齊：打「給 Kali」沒有跳出 Kalimate");
+      ta.dispatchEvent(new CompositionEvent("compositionstart"));
+      if (shown()) errors.push("補齊：組字中清單應該關掉");
+      ta.dispatchEvent(new CompositionEvent("compositionend"));
+      if (!shown()) errors.push("補齊：組字結束後清單沒有回來");
+      ta.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", isComposing: true, bubbles: true }));
+      if (list.querySelector(".ac-item.on")) errors.push("補齊：組字中攔截了方向鍵");
+      const items = [...list.querySelectorAll(".ac-item")];
+      const want = items.findIndex((x) => /Kalimate/.test(x.textContent));
+      for (let k = 0; k <= want; k++) ta.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+      ta.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", bubbles: true }));
+      if (ta.value !== "給 calcium polystyrene sulfonate ") errors.push(`補齊：Tab 插入後是「${ta.value}」`);
+      if (shown()) errors.push("補齊：插入後清單應該關掉");
+      if (session.record.inputs.length !== 0) errors.push("補齊：選取時送出了");
+      typeIn("Bos");
+      ta.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+      if (shown()) errors.push("補齊：Esc 沒有關掉清單");
+      log.push("補齊：Kali → calcium polystyrene sulfonate；組字中不啟動；Tab 插入；Esc 關閉");
+    }
+    ta.value = "";
+    ta.dispatchEvent(new Event("input"));
+  }
+
   // 照劇本操作介面；同時把同樣的輸入直接送給引擎，最後比對
   const direct = createSession(ctx, { caseId: sc.case, mode, level, seed: sc.seed ?? 1 });
   let n = 0;
@@ -213,20 +245,48 @@ async function main() {
   }
 
   const screen = q.get("screen") || "play";
-  if (screen === "debrief" || screen === "result" || screen === "fix") {
+  if (screen === "debrief" || screen === "result" || screen === "fix" || screen === "demo") {
     const d = restored.debrief();
     const catalog = await loadCatalog();
     const e = catalog.cases.find((c) => c.case_id === sc.case);
-    // 看正確做法、回到醫囑：和 web/app.js 一樣
+    // 看正確做法、示範參考、回到醫囑：和 web/app.js 一樣
     let fixed = null, backed = false, reopened = false;
-    const showDebrief = () => mountDebrief({ root, d, info: { number: e.number, reveal_label: e.reveal_label, title: ctx.caseData.meta.title }, nameOf: (id) => ctx.lex.orderInfo.get(id)?.name || id, onAgain() {}, onHome() {}, onShowFix, onReopen });
+    const demo = demoRecord(ctx, { caseId: sc.case, level });
+    const showDebrief = () => mountDebrief({ root, d, info: { number: e.number, reveal_label: e.reveal_label, title: ctx.caseData.meta.title }, nameOf: (id) => ctx.lex.orderInfo.get(id)?.name || id, onAgain() {}, onHome() {}, onShowFix, onReopen, onShowDemo: demo ? onShowDemo : null });
+    const previewOpts = { onBack: () => { backed = true; showDebrief(); }, onReopen: () => onReopen() };
     const onShowFix = (f) => {
       fixed = createSession(ctx, null, { ...restored.record, inputs: restored.record.inputs.slice(0, f.fix.keep) });
       fixed.send({ t: "fix", finding: f.key, items: f.fix.items });
-      mount(restored, { finding: f, at: f.fix.keep, turn: fixed.turns.at(-1), onBack: () => { backed = true; showDebrief(); } });
+      mount(restored, { finding: f, at: f.fix.keep, turn: fixed.turns.at(-1), ...previewOpts });
     };
+    const onShowDemo = () => mount(createSession(ctx, null, demo), { demo: true, ...previewOpts });
     const onReopen = () => { reopened = true; restored.undoTo(restored.reopenKeep(), { reopen: true }); mount(restored); };
     showDebrief();
+    if (screen === "demo" || screen === "result") {
+      // 示範參考：回饋最後面有按鈕；畫面是病例的標準問答（每筆輸入都畫出來）、唯讀、不改原本的紀錄；「回到檢討」回到回饋
+      const inputsBefore = JSON.stringify(restored.record.inputs);
+      const btn = document.querySelector(".debrief .show-demo");
+      if (!demo) log.push("病例沒有示範參考");
+      else if (!btn) errors.push("示範參考：回饋畫面沒有按鈕");
+      else {
+        click(btn, "看示範參考");
+        const users = document.querySelectorAll(".chat .row-user, .chat .note.tone-user").length;
+        const texts = demo.inputs.filter((x) => x.t === "text").length;
+        if (users < texts) errors.push(`示範參考：應該畫出 ${texts} 則打字的輸入，只有 ${users} 則`);
+        if (!document.querySelector(".input-row").hidden || !document.querySelector(".tools").hidden) errors.push("示範參考：輸入框和工具列應該隱藏");
+        if (document.querySelector("dialog[open]")) errors.push("示範參考：不應該自動打開視窗");
+        if ($$(".card.tone-unknown").length) errors.push("示範參考：有介面不會畫的事件");
+        if (JSON.stringify(restored.record.inputs) !== inputsBefore) errors.push("示範參考：改到了原本的紀錄");
+        if (!byText(".preview-row button", /^回到醫囑$/).length) errors.push("示範參考：沒有「回到醫囑」");
+        log.push(`示範參考：${demo.inputs.length} 筆輸入，畫面 ${document.querySelectorAll(".chat > *").length} 則`);
+        if (screen === "result") {
+          backed = false;
+          click(byText(".preview-row button", /^回到檢討$/)[0], "回到檢討");
+          if (!backed || !document.querySelector(".debrief")) errors.push("示範參考：按「回到檢討」沒有回到回饋畫面");
+          backed = false; // 後面「看正確做法」另外檢查
+        }
+      }
+    }
     log.push(`回饋：${d.result}，${d.score.base}／${d.score.max}`);
     if (screen === "fix" || screen === "result") { // result 是測試用的：每份劇本都檢查一次
       const f = d.findings.find((x) => x.fix);

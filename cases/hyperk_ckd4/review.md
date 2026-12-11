@@ -436,3 +436,29 @@ furosemide、sodium bicarbonate、KCl 在病例裡沒有劑量欄，Clerk 選到
 | `history._covers` | `meds` → `meds.potassium_raising` | 問「用藥」得到的答案已經講了 losartan 和 ibuprofen，算問過升鉀藥物（s_ask_k_meds、提示、停藥提示的前提都算）。`meds` 的答案沒有講「沒吃 spironolactone、鉀片」，這部分只有直接問升鉀藥物才會聽到 |
 | `opening.nurse` | 改成「醫師，21 床夜間抽血 K 7.1，檢驗科打來報危急值。」，拿掉「病人說兩腳越來越沒力，嘴唇和手指有點麻」 | 使用者決定：開場只報危急值，症狀要自己問。症狀原本就在 `history.cc`、`hpi.weakness`、`hpi.numbness`，問「症狀」「主訴」會聽到。原文件的開場寫法記在 authoring_notes.changed_from_source |
 | `actions.proc_emergent_hd` | 拿掉 reply（「緊急洗腎要先會診腎臟科，我幫你聯絡嗎？」） | 使用者決定：寫「緊急透析」「緊急洗腎」就算會診腎臟科安排透析，護理師直接聯絡，不再反問。已經會診過再寫一次，仍然會問要不要再聯絡 |
+
+## 10. 示範參考（`debrief.demo`，2026-12-12 新增，待你確認）
+
+回饋畫面最後面的「示範參考」：照標準做法從頭到尾的問答，用使用者的層級重播（教學模式），只能看。內容都是病例原本就有的醫囑、劑量和問法，沒有新增臨床內容：
+
+| # | 輸入 | 依據 |
+|---|---|---|
+| 1 | 12 導程心電圖、接 monitor、重抽 K | p1 第一優先（hints 1、2、4） |
+| 2 | EKG 判讀選 a（peaked T + wide QRS） | studies.img_ekg 的正確選項 |
+| 3 | 不要（回答護理師「要不要先給 Kalimate 就好」） | 誘答 rules.nurse_bait_kalimate |
+| 4 | 10% calcium gluconate 10 mL IV 10 分鐘推完 | dose.default（台灣常用 1 amp）；rate.standard「10 分鐘推完」 |
+| 5 | RI 8 U IV、D50W 40 mL IV | dose.default（臺大醫院健康電子報 2025-06） |
+| 6 | 會診腎臟科 | hints consult_nephro |
+| 7 | DTx | hints lab_dtx |
+| 8 | 有沒有腎臟病 | s_ask_renal（PGY、R 必要） |
+| 9 | 有沒有吃會讓鉀升高的藥 | hints history:meds.potassium_raising |
+| 10 | 停 losartan 和 ibuprofen | hints nurse_hold_med |
+| 11 | 等報告 | 等透析效果（成功條件） |
+| 12 | 診斷 | diagnosis.full_answer |
+| 13 | 結束 | |
+
+三個層級都是通過、0 個錯誤（Clerk 110／110，PGY、R 120／120），總醫師不出來提問。
+
+要你確認：
+- 劑量用台灣常用的 calcium gluconate 10 mL、RI 8 U、D50W 40 mL；UKKA 2026 是 30 mL、10 U、50 mL。要不要改成 UKKA 的劑量，或在示範裡說明兩種都可以？
+- 建議（recommended）的步驟 albuterol、SZC、furosemide、Kalimate 沒有放進示範（做了加分，不做不算錯）。要不要加？

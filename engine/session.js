@@ -63,6 +63,18 @@ export function newRecord({ caseId, mode, level, seed }) {
   return { v: 1, case: caseId, mode, level, seed, inputs: [], meta_log: [] };
 }
 
+/**
+ * 回饋畫面「示範參考」的練習紀錄：病例 debrief.demo 寫好的標準問答，用使用者的層級、教學模式重播（只能看）。
+ * inputs 的字串是打字（{t:"text"}），物件照原樣（例如影像判讀的 {t:"choice", ref, answer}）。病例沒寫示範 → null
+ */
+export function demoRecord(ctx, { caseId, level }) {
+  const demo = ctx.caseData.debrief?.demo;
+  if (!demo?.inputs?.length) return null;
+  const rec = newRecord({ caseId, mode: demo.mode || "teaching", level, seed: demo.seed ?? 1 });
+  rec.inputs = demo.inputs.map((x) => (typeof x === "string" ? { t: "text", text: x } : x));
+  return rec;
+}
+
 function check(ctx, record) {
   if (!ctx.config.modes[record.mode]) throw new Error(`沒有這個模式：${record.mode}`);
   const allowed = ctx.caseData.levels?.allowed || ["clerk", "pgy", "r"];

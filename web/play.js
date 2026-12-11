@@ -4,7 +4,7 @@ import { h, renderView } from "./render.js";
 import { buildTranscript, insertTurn } from "./transcript.js";
 import { buildChart } from "./chart.js";
 import { toViews, inputPlaceholder } from "./views.js";
-import { buildOrderIndex, searchOrders } from "./search.js";
+import { buildOrderIndex, searchOrders, completionAt } from "./search.js";
 import { caseAsset } from "./data.js";
 import { modeSetting } from "../engine/phases.js";
 import { fixedReply } from "../engine/reply.js";
@@ -30,8 +30,9 @@ function patientLine(p) {
 /**
  * 開始練習畫面。opts：{ root, ctx, orders（lexicon/orders.json 的 orders）, quickOrders（config/quick_orders.json，可以沒有）,
  * session, meta: { caseId, number }, labels: { mode, level }, save(), onDebrief(), onLeave(),
- * preview（回饋畫面點錯誤進來的「正確做法」示範：{ finding, onBack, at, turn }。只能看，不能輸入、不存檔；
- *   session 是原本的練習，畫面是原本整串對話，在第 at 筆輸入之後插進 turn（{ input, events }：正確醫囑和它的結果）） }
+ * preview（從回饋畫面進來，只能看，不能輸入、不存檔。共同欄位：onBack()「回到檢討」、onReopen()「回到醫囑」（沒給就不顯示）
+ *   - 看正確做法：{ finding, at, turn }。session 是原本的練習，畫面是原本整串對話，在第 at 筆輸入之後插進 turn（{ input, events }：正確醫囑和它的結果）
+ *   - 示範參考：{ demo: true }。session 是病例 debrief.demo 重播出來的標準問答（engine/session.js 的 demoRecord），從頭看起） }
  */
 export function mountPlay({ root, ctx, orders, quickOrders = null, session, meta, labels, save, onDebrief, onLeave, preview = null }) {
   const cd = ctx.caseData;
@@ -39,6 +40,10 @@ export function mountPlay({ root, ctx, orders, quickOrders = null, session, meta
   const canUndo = () => !!modeSetting(ctx, session.state, "undo");
   const canLookup = () => modeSetting(ctx, session.state, "dose_lookup") !== false;
   const drugIndex = buildOrderIndex(orders, (o) => ctx.formulary.has(o.id)); // 查劑量：藥典查得到的藥
+  // 自動補齊：層級設定（config/levels.json）有開的才有（Clerk 沒有）；列所有醫囑，不只病例用得到的
+  const acCfg = ctx.config?.levels?.autocomplete || {};
+  const acOn = !preview && !!ctx.config?.levels?.levels?.[session.record.level]?.autocomplete;
+  const orderIndex = acOn ? buildOrderIndex(orders) : null;
 
   // ── 版面 ──
   const clock = h("span", { class: "clock" });
@@ -47,7 +52,7 @@ export function mountPlay({ root, ctx, orders, quickOrders = null, session, meta
   const header = h("header", { class: "play-head" },
     h("div", { class: "play-title" },
       h("strong", {}, `病例 ${meta.number}`),
-      h("span", { class: `badge mode-${session.record.mode}` }, labels.mode),
+      h("span", { class: `badge mode-${preview?.demo ? "demo" : session.record.mode}` }, preview?.demo ? "示範" : labels.mode),
       h("span", { class: "badge" }, labels.level),
       clock,
       chartToggle,
@@ -68,15 +73,22 @@ export function mountPlay({ root, ctx, orders, quickOrders = null, session, meta
   const endBtn = h("button", { type: "button", class: "btn ghost", onclick: () => confirmEnd() }, "結束");
   const debriefBtn = h("button", { type: "button", class: "btn primary big", onclick: () => onDebrief() }, "看回饋");
   const tools = h("div", { class: "tools" }, hintBtn, undoBtn, labBtn, studyBtn, doseBtn, h("span", { class: "spacer" }), endBtn);
-  const inputRow = h("div", { class: "input-row" }, input, sendBtn);
+  const acList = h("div", { class: "ac-list", role: "listbox", hidden: true });
+  const inputRow = h("div", { class: "input-row" }, h("div", { class: "input-wrap" }, input, acList), sendBtn);
   const endRow = h("div", { class: "end-row" }, h("span", {}, "這次練習已經結束。"), debriefBtn);
-  // 示範模式：輸入區換成說明和「回到檢討」
+  // 示範模式（看正確做法、示範參考）：輸入區換成說明和「回到檢討」「回到醫囑」
   const previewRow = preview ? h("div", { class: "preview-row" },
-    h("div", {},
-      h("strong", {}, `正確做法：${preview.finding.label}`),
-      h("div", { class: "muted small" }, "綠色那則是插在正確位置的正確醫囑和護理師的回覆；其他都是你原本的對話。只是示範，不影響這次的成績。"),
-      preview.finding.explanation ? h("div", { class: "small" }, preview.finding.explanation) : null),
-    h("button", { type: "button", class: "btn primary", onclick: () => preview.onBack() }, "回到檢討")) : null;
+    preview.demo
+      ? h("div", {},
+        h("strong", {}, "示範參考：標準做法"),
+        h("div", { class: "muted small" }, "照標準做法從頭到尾的問答和護理師的回覆，只能看。和你這次的對話無關，不影響成績。"))
+      : h("div", {},
+        h("strong", {}, `正確做法：${preview.finding.label}`),
+        h("div", { class: "muted small" }, "綠色那則是插在正確位置的正確醫囑和護理師的回覆；其他都是你原本的對話。只是示範，不影響這次的成績。"),
+        preview.finding.explanation ? h("div", { class: "small" }, preview.finding.explanation) : null),
+    h("div", { class: "preview-actions" },
+      preview.onReopen ? h("button", { type: "button", class: "btn", onclick: () => preview.onReopen() }, "回到醫囑") : null,
+      h("button", { type: "button", class: "btn primary", onclick: () => preview.onBack() }, "回到檢討"))) : null;
   const dock = h("footer", { class: "dock" }, transientBox, inputRow, tools, endRow, previewRow);
   const aside = h("aside", { class: "chart-panel", "aria-label": "目前已知資料" });
   const main = h("div", { class: "play-main" }, chat, dock);
@@ -215,17 +227,74 @@ export function mountPlay({ root, ctx, orders, quickOrders = null, session, meta
 
   // ── 輸入 ──
   input.addEventListener("keydown", (e) => {
-    // 注音組字中按 Enter 是選字，不送出
-    if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
+    // 注音組字中：方向鍵、Enter 是選字，不攔截
+    if (e.isComposing || e.keyCode === 229) return;
+    if (ac) {
+      const n = ac.hits.length;
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        ac.active = e.key === "ArrowDown" ? (ac.active + 1) % n : (ac.active <= 0 ? n - 1 : ac.active - 1);
+        return renderAc();
+      }
+      // Tab：插入選到的那一筆（還沒選就是第一筆）。Enter：用 ↓↑ 選過才插入，沒選照常送出（避免打完整句按 Enter 被換掉）
+      if ((e.key === "Tab" && !e.shiftKey) || (e.key === "Enter" && !e.shiftKey && ac.active >= 0)) {
+        e.preventDefault();
+        return pickAc(Math.max(ac.active, 0));
+      }
+      if (e.key === "Escape") { e.preventDefault(); return closeAc(); }
+    }
+    if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       submit();
     }
   });
   function submit() {
     const text = input.value.trim();
+    closeAc();
     if (!text || session.state.ended || session.state.paused) return;
     input.value = "";
     act(() => session.send({ t: "text", text }));
+  }
+
+  // ── 自動補齊（docs/levels.md 第四節）：焦點一直留在輸入框；注音組字中不啟動 ──
+  let ac = null; // { start, end, hits, active }
+  let composing = false;
+  const acSeparators = ctx.lex.fw?.segment_separator || [];
+  function updateAc() {
+    if (!acOn || composing || input.selectionStart !== input.selectionEnd) return closeAc();
+    const r = completionAt(orderIndex, input.value, input.selectionStart,
+      { max: acCfg.max_items || 8, minLength: acCfg.min_chars || 2, separators: acSeparators });
+    ac = r ? { ...r, active: -1 } : null;
+    renderAc();
+  }
+  function closeAc() { ac = null; renderAc(); }
+  function renderAc() {
+    acList.hidden = !ac;
+    if (!ac) return acList.replaceChildren();
+    acList.replaceChildren(...ac.hits.map((x, i) => h("div", {
+      class: `ac-item ${i === ac.active ? "on" : ""}`, role: "option", "aria-selected": i === ac.active ? "true" : "false",
+      onmousedown: (e) => { e.preventDefault(); pickAc(i); }, // mousedown + preventDefault：焦點不離開輸入框
+    }, x.name, x.matched ? h("span", { class: "muted" }, `（${x.matched}）`) : null)),
+    h("div", { class: "ac-help muted small" }, "↓↑ 選擇・Tab 插入・Esc 關閉"));
+  }
+  /** 插入標準名稱和一個空白，游標停在後面，可以接著打劑量 */
+  function pickAc(i) {
+    const x = ac?.hits[i];
+    if (!x) return;
+    const v = input.value;
+    const ins = `${x.name} `;
+    input.value = v.slice(0, ac.start) + ins + v.slice(ac.end).replace(/^ /, "");
+    const pos = ac.start + ins.length;
+    input.setSelectionRange(pos, pos);
+    closeAc();
+    input.focus({ preventScroll: true });
+  }
+  if (acOn) {
+    input.addEventListener("compositionstart", () => { composing = true; closeAc(); });
+    input.addEventListener("compositionend", () => { composing = false; updateAc(); });
+    input.addEventListener("input", (e) => { if (!e.isComposing) updateAc(); });
+    input.addEventListener("click", updateAc);
+    input.addEventListener("blur", closeAc);
   }
   dlgInput.addEventListener("keydown", (e) => {
     if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
@@ -382,9 +451,10 @@ export function mountPlay({ root, ctx, orders, quickOrders = null, session, meta
     chartToggle.classList.toggle("has-new", c.newCount > 0);
   }
 
+  let refreshed = false;
   function refresh(transient = []) {
     const st = session.state;
-    const entries = preview ? insertTurn(buildTranscript(session), preview.at, preview.turn) : buildTranscript(session);
+    const entries = preview && !preview.demo ? insertTurn(buildTranscript(session), preview.at, preview.turn) : buildTranscript(session);
     const { views, unknown, dialogs } = toViews(entries, { ctx, state: st, asset: (rel) => caseAsset(meta.caseId, rel) });
     if (unknown.length) console.warn("介面還不會畫的事件：", unknown);
     chat.replaceChildren(...views.map((v) => renderView(v, { onAction, onImage: showImage, folded })));
@@ -411,9 +481,11 @@ export function mountPlay({ root, ctx, orders, quickOrders = null, session, meta
     endBtn.disabled = paused;
     const t = narrativeTime(cd.setting, st.clock_min);
     clock.textContent = t ? `${cd.setting.shift || ""} ${t}`.trim() : "";
-    const fixBubble = preview ? chat.querySelector(".tone-fix") : null;
+    const fixBubble = preview && !preview.demo ? chat.querySelector(".tone-fix") : null;
     if (fixBubble) fixBubble.scrollIntoView({ block: "start" });
+    else if (preview?.demo) { if (!refreshed) chat.scrollTop = 0; } // 示範參考：從頭看起（之後打開提問視窗重畫時不跳）
     else chat.scrollTop = chat.scrollHeight;
+    refreshed = true;
     if (!ended && !paused && !preview) input.focus({ preventScroll: true });
     if (!renderDiagnosis(st)) renderDecision(dialogs, st);
   }

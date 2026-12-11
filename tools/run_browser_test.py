@@ -4,7 +4,7 @@
 
 用法：python3 tools/run_browser_test.py [--shot 資料夾] [劇本檔名 ...]
   沒給劇本：hyperk_ckd4 的標準解法（PGY 教學、PGY 正式、R 正式）和幾個暫停、退回的劇本
-  --shot 資料夾：每一份另外存練習畫面和回饋畫面的截圖
+  --shot 資料夾：每一份另外存練習畫面、回饋畫面、看正確做法、示範參考的截圖
 需要 Google Chrome（/Applications/Google Chrome.app）。只用 Python 標準函式庫。
 """
 import functools
@@ -83,7 +83,7 @@ def main():
             if shot:
                 stem = f"{Path(name).stem}_{mode or 'own'}"
                 # 練習畫面拍兩種寬度：窄（右邊欄收成抽屜）、寬（右邊欄在旁邊）
-                for screen, size in (("play", "820,1300"), ("play_wide", "1280,900"), ("debrief", "820,1300"), ("fix_wide", "1280,900")):
+                for screen, size in (("play", "820,1300"), ("play_wide", "1280,900"), ("debrief", "820,1300"), ("fix_wide", "1280,900"), ("demo_wide", "1280,900")):
                     p = dict(params, screen=screen.split("_")[0])
                     chrome([f"--screenshot={shot / f'{stem}_{screen}.png'}", f"--window-size={size}",
                             f"{base}?{urllib.parse.urlencode(p)}"])

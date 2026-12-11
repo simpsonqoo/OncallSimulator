@@ -147,7 +147,12 @@
   "debrief": {
     "summary": "",
     "key_points": [],
-    "follow_up_orders": []
+    "follow_up_orders": [],
+    "demo": {
+      "note": "回饋畫面「示範參考」的標準問答：字串是打字，物件是其他輸入（例如 {\"t\": \"choice\", \"ref\": \"img_ekg\", \"answer\": \"a\"}）",
+      "seed": 1,
+      "inputs": []
+    }
   },
 
   "authoring_notes": {

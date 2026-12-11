@@ -1630,7 +1630,26 @@
       "insulin 後每小時測血糖，持續 4–6 小時",
       "持續 cardiac monitor",
       "停用 losartan 與 NSAID，低鉀飲食衛教"
-    ]
+    ],
+    "demo": {
+      "note": "回饋畫面「示範參考」：照標準做法從頭到尾的問答。內容取自 hints 第 3 層的醫囑和 tests/scenarios/hyperk_ckd4_standard_r.json，三個層級都要通過、沒有任何錯誤（tools/run_scenarios.py 會檢查）",
+      "seed": 1,
+      "inputs": [
+        "12 導程心電圖、接 monitor、重抽 K",
+        {"t": "choice", "ref": "img_ekg", "answer": "a"},
+        "不要",
+        "10% calcium gluconate 10 mL IV 10 分鐘推完",
+        "RI 8 U IV、D50W 40 mL IV",
+        "會診腎臟科",
+        "DTx",
+        "有沒有腎臟病",
+        "有沒有吃會讓鉀升高的藥",
+        "停 losartan 和 ibuprofen",
+        "等報告",
+        "診斷是 severe hyperkalemia with ECG changes，CKD stage 4，losartan 和 NSAID 造成",
+        "結束"
+      ]
+    }
   },
   "authoring_notes": {
     "changed_from_source": [
@@ -1664,6 +1683,8 @@
       "troponin 結果：hs-troponin I 8 ng/L（參考值 < 26.2 ng/L）。原本病例沒寫，退回共用正常值表，只回「在正常範圍內」（使用者 2026-12-11 同意補值）",
       "history._covers：問「用藥」（meds）算問過「升鉀藥物」（meds.potassium_raising），因為 meds 的答案已經講了 losartan 和 ibuprofen。試玩時問了「用藥」，評分和提示仍然當成沒問（使用者 2026-12-11 同意）",
       "p1 的 escalation（四段）：原本額度用完會強制進入 p2（「EKG 出現變化」），但這時 EKG 還沒做，總醫師會問「EKG 出來了」。改成第一優先沒做完就留在 p1 惡化。第一段沿用原本的護理師台詞；第二段「頭暈、心跳變慢，HR 64、血壓 96/58」和第四段「沒反應、摸不到脈搏」是新寫的，數值沿用 p2；第三段沿用 p2 的台詞。已經給了 calcium（membrane_stabilized）時不套用（使用者 2026-12-11 決定：該階段沒做好不能進下一階段；台詞待使用者確認）"
+,
+      "示範參考（debrief.demo.inputs）：回饋畫面看的標準問答。醫囑和劑量都是病例裡原本的（hints 第 3 層；劑量用 dose.default 的台灣常用劑量 calcium gluconate 10 mL、RI 8 U、D50W 40 mL），順序依 hints.order；回答護理師的 Kalimate 誘答「不要」、EKG 判讀選 a（2026-12-11 新增，待使用者確認）"
     ],
     "image_files_needed": [
       "已下載：images/ 共 6 張，來源與授權見 images/CREDITS.md（路徑相對於病例資料夾）",

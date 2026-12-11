@@ -7,9 +7,10 @@ const SEVERITY = { critical: "致命錯誤", major: "錯誤", minor: "不理想"
 /**
  * opts：{ root, d（debrief 的回傳值）, info: { number, reveal_label, title }, nameOf(id)：醫囑名稱, onAgain(), onHome(),
  * onShowFix(f)：「看正確做法」，在 f.fix.keep 插入正確醫囑給使用者看（f.fix 是 null 或沒給 onShowFix 就不顯示按鈕）,
- * scrollY：回到這個畫面時捲到哪裡（從「看正確做法」回來時用）, onReopen()：「回到醫囑」，回練習畫面繼續下醫囑（沒給就不顯示） }
+ * scrollY：回到這個畫面時捲到哪裡（從「看正確做法」「示範參考」回來時用）, onReopen()：「回到醫囑」，回練習畫面繼續下醫囑（沒給就不顯示）,
+ * onShowDemo()：「示範參考」，看病例寫好的標準問答（只能看；病例沒寫 debrief.demo 就不給，不顯示） }
  */
-export function mountDebrief({ root, d, info, nameOf, onAgain, onHome, onShowFix = null, scrollY = 0, onReopen = null }) {
+export function mountDebrief({ root, d, info, nameOf, onAgain, onHome, onShowFix = null, scrollY = 0, onReopen = null, onShowDemo = null }) {
   const sc = d.score;
   const passed = d.result === "通過";
   const findingRow = (f) => h("li", { class: `finding sev-${f.severity}` },
@@ -58,6 +59,12 @@ export function mountDebrief({ root, d, info, nameOf, onAgain, onHome, onShowFix
 
   if (d.teaching?.key_points?.length) {
     parts.push(h("section", { class: "panel" }, h("h2", {}, "重點"), h("ul", {}, d.teaching.key_points.map((x) => h("li", {}, typeof x === "string" ? x : JSON.stringify(x))))));
+  }
+
+  if (onShowDemo) {
+    parts.push(h("section", { class: "panel demo" }, h("h2", {}, "示範參考"),
+      h("p", { class: "muted" }, "照標準做法從頭到尾的問答和護理師的回覆，可以跟自己的對話比較。只能看，不影響成績。"),
+      h("button", { type: "button", class: "btn show-demo", onclick: () => onShowDemo() }, "看示範參考")));
   }
 
   parts.push(h("div", { class: "row-actions" },
