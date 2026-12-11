@@ -1,0 +1,8 @@
+// Cloudflare Worker 設定：只放靜態檔案，內容由 tools/build_site.py 產生到 dist/
+{
+  "name": "oncallsimulator",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
