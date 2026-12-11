@@ -110,6 +110,8 @@ def validate(case_dir, order_ids, hist_ids, exam_ids, formulary, drug_classes):
     m = c.get("meta", {})
     if not re.fullmatch(r"\d{2}", str(m.get("number", ""))):
         errors.append("meta.number 要是兩位數字，例如 \"01\"")
+    if not m.get("chief_complaint"):
+        errors.append("meta.chief_complaint 沒填（選病例列表顯示的最精簡主訴或要處理的問題）")
     if not m.get("reveal_label"):
         errors.append("meta.reveal_label 沒填（自己選病例、打開顯示診斷時要用）")
     if m.get("status") not in ("draft", "ready"):

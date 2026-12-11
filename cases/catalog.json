@@ -12,6 +12,7 @@
   {
    "number": "01",
    "case_id": "hyperk_ckd4",
+   "chief_complaint": "K 7.1 危急值",
    "reveal_label": "Severe hyperkalemia（CKD stage 4）",
    "status": "draft",
    "difficulty": 2,

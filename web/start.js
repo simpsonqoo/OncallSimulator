@@ -1,5 +1,5 @@
 // 開始畫面：層級、選題方式（自己選／隨機抽）、練習模式；有還沒結束的練習時可以繼續。
-// 規格見 docs/levels.md 第五節、docs/case_selection.md。診斷（reveal_label）只有打開「顯示診斷」才顯示。
+// 規格見 docs/levels.md 第五節、docs/case_selection.md。列表顯示主訴（chief_complaint），診斷（reveal_label）只有打開「顯示診斷」才顯示。
 import { h } from "./render.js";
 import { doctorFigure } from "./figure.js";
 
@@ -62,6 +62,7 @@ export function mountStart({ root, shared, catalog, selection, store, onStart, o
           onclick: () => onStart({ caseId: c.case_id, number: c.number, pick: "self" }),
         },
           h("span", { class: "case-num" }, h("span", { class: "case-kicker" }, "病例"), h("strong", {}, c.number)),
+          c.chief_complaint ? h("span", { class: "case-cc" }, c.chief_complaint) : null,
           p.reveal ? h("span", { class: "case-label" }, c.reveal_label) : null,
           p.show_difficulty && c.difficulty ? h("span", { class: "muted small" }, `難度 ${c.difficulty}`) : null,
           p.show_est && c.est_minutes ? h("span", { class: "muted small" }, `約 ${c.est_minutes} 分鐘`) : null,

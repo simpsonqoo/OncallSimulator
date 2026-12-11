@@ -16,6 +16,7 @@
       "insulin 必須搭配 glucose，之後要追血糖"
     ],
     "number": "01",
+    "chief_complaint": "K 7.1 危急值",
     "reveal_label": "Severe hyperkalemia（CKD stage 4）",
     "status": "draft"
   },

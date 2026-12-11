@@ -21,13 +21,14 @@ def main():
         if d.name.startswith("_") or not f.exists():
             continue
         m = json.loads(f.read_text(encoding="utf-8")).get("meta", {})
-        missing = [k for k in ("number", "reveal_label", "status") if not m.get(k)]
+        missing = [k for k in ("number", "chief_complaint", "reveal_label", "status") if not m.get(k)]
         if missing:
             problems.append(f"{d.name} 的 meta 缺少 {missing}")
             continue
         entries.append({
             "number": m["number"],
             "case_id": d.name,
+            "chief_complaint": m["chief_complaint"],
             "reveal_label": m["reveal_label"],
             "status": m["status"],
             "difficulty": m.get("difficulty"),

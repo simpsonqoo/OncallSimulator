@@ -107,6 +107,7 @@ t("查劑量只列藥典有的", () => drugIndex.every((e) => ctx.formulary.has(
 out("== store.js");
 t("prefs 預設和儲存", () => {
   const s = makeStore(memoryStorage());
+  if (s.prefs().level !== "clerk") return `預設層級是 ${s.prefs().level}，應該是 clerk`;
   s.savePrefs({ level: "r" });
   return eq([s.prefs().level, s.prefs().mode], ["r", "teaching"]);
 });

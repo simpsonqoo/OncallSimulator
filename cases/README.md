@@ -11,7 +11,7 @@ cases/<病例 id>/
 └── source/       原始文件
 ```
 
-新增病例時，把 `_template/case.json` 複製過去，填好 meta 的 number、reveal_label、status，再執行：
+新增病例時，把 `_template/case.json` 複製過去，填好 meta 的 number、chief_complaint、reveal_label、status，再執行：
 
 ```
 python3 tools/validate_case.py <病例 id>

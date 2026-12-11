@@ -163,7 +163,8 @@ a { color: var(--accent); }
 .case-num { display: flex; flex-direction: column; line-height: 1.1; }
 .case-kicker { font-size: .72rem; letter-spacing: .12em; color: var(--muted); }
 .case-num strong { font-size: 1.7rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
-.case-label { font-size: .88rem; color: var(--text-2); }
+.case-cc { font-size: .95rem; color: var(--text); }
+.case-label { font-size: .82rem; color: var(--muted); }
 
 /* ── 練習畫面：左邊對話、右邊「目前已知資料」；窄螢幕右邊欄收成抽屜 ── */
 #app:has(.play) { max-width: 1320px; }

@@ -23,7 +23,7 @@
 - 條件寫法用清單形式：`flags_true`、`flags_false`、`done`、`not_done`
 - 每個病例要有 levels 區塊：Clerk 寫的種類對應到多個藥時，在 `levels.clerk.class_map` 指定；層級差異寫在 evaluation 的 `by_level`。藥物種類在 lexicon/drug_classes.json
 - 病例裡要檢查途徑的藥寫 `route`，高風險藥的速度寫 `rate`（附 source）
-- 每個病例的 meta 要有 number（兩位數，給了就不改）、reveal_label、status；改完執行 `python3 tools/build_catalog.py`
+- 每個病例的 meta 要有 number（兩位數，給了就不改）、chief_complaint（列表顯示的最精簡主訴或要處理的問題，不能透露診斷）、reveal_label、status；改完執行 `python3 tools/build_catalog.py`
 - formulary.json 的每個劑量都要有 source，沒有來源就留空
 - 引擎要維持確定性（相同輸入 → 相同結果），退回功能靠重播
 - 工具只用 Python 標準函式庫
