@@ -472,7 +472,7 @@
     "pmh.renal": "CKD stage 4，eGFR 約 20 mL/min/1.73m²，baseline Cr 約 3.0 mg/dL，還沒有開始規則透析，也沒有透析管路。",
     "pmh.surgery": "沒有開刀史。",
     "pmh.cardiac": "沒有心臟病史，沒有吃 digoxin。",
-    "meds": "平常吃 losartan 50 mg 一天一次、amlodipine 5 mg 一天一次。這三天因為膝蓋痛，自己去藥局買止痛藥（ibuprofen）來吃。",
+    "meds": "平常吃的藥：\n・losartan 50 mg 一天一次\n・amlodipine 5 mg 一天一次\n這三天自己買的藥：\n・止痛藥（ibuprofen），因為膝蓋痛，自己去藥局買來吃",
     "meds.potassium_raising": "有吃 losartan，這三天自己吃 ibuprofen。沒有吃 spironolactone、trimethoprim 或鉀片。",
     "meds.digoxin": "沒有吃 digoxin。",
     "diet.potassium": "家屬說這幾天胃口差，吃了不少香蕉和柳丁，煮菜用的是低鈉鹽。",

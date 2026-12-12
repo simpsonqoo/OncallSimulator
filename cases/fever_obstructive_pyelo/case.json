@@ -1056,7 +1056,7 @@
     "pmh.surgery": "沒有開過刀。",
     "pmh.hospitalization": "4 個月前（2026 年 8 月）因為發燒、右腰痛住本院 7 天，診斷右側急性腎盂腎炎。",
     "pmh.prior_cultures": "4 個月前（2026 年 8 月）本院：尿液培養 > 10⁵ CFU/mL、血液培養 2 套中 2 套，都是大腸桿菌（Escherichia coli），ESBL 陽性。藥敏：ampicillin、cefazolin、ceftriaxone、cefepime、ciprofloxacin、levofloxacin、sulfamethoxazole-trimethoprim 抗藥（R）；gentamicin、amikacin、piperacillin-tazobactam、flomoxef、ertapenem、meropenem 敏感（S）。",
-    "meds": "住院中：cefazolin 1 g IV q8h（治左小腿蜂窩組織炎，今天第 5 天）、insulin glargine 14 U 睡前、NovoRapid 4 U 三餐前、RI sliding scale、amlodipine 5 mg 一天一次（今天 08:00 已給）。metformin 入院後停用。沒有 acetaminophen 的 PRN 醫囑。在家用的藥：insulin glargine 12 U 睡前、metformin 500 mg 一天兩次、amlodipine 5 mg 一天一次。",
+    "meds": "住院中：\n・cefazolin 1 g IV q8h（治左小腿蜂窩組織炎，今天第 5 天）\n・insulin glargine 14 U 睡前\n・NovoRapid 4 U 三餐前\n・RI sliding scale\n・amlodipine 5 mg 一天一次（今天 08:00 已給）\n・metformin 入院後停用\n・沒有 acetaminophen 的 PRN 醫囑\n在家用的藥：\n・insulin glargine 12 U 睡前\n・metformin 500 mg 一天兩次\n・amlodipine 5 mg 一天一次",
     "meds.recent_antibiotics": "這次住院因為左小腿蜂窩組織炎打 cefazolin，今天第 5 天；4 個月前住院打 ertapenem 1 g 一天一次，共 7 天（當時培養是有抗藥性的大腸桿菌，ESBL）。",
     "meds.recent_change": "metformin 入院後停用。今天沒有新開的藥；白天的計畫是明天把 cefazolin 改成口服 cephalexin。",
     "events.recent_meds": "今天沒有新開的藥。",
