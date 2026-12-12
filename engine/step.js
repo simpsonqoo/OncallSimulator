@@ -7,7 +7,7 @@ import { parse } from "./parser.js";
 import { compact } from "./normalize.js";
 import { clone, advance } from "./state.js";
 import { pick, say, formatDose, fixedReply } from "./reply.js";
-import { answerHistory, answerExam, noteVitals, vitalsValues, vitalsText } from "./answers.js";
+import { answerHistory, answerExam, examStateValue, noteVitals, vitalsValues, vitalsText } from "./answers.js";
 import { handleOrder, processDue, rejectPending, openPending, orderName, discontinue } from "./orders.js";
 import { classTarget, mustName } from "./levels.js";
 import { unsatisfiedFirst, checkTransitions, relevanceOf, costOf, applyMessageDelays, resume, modeSetting } from "./phases.js";
@@ -117,6 +117,10 @@ function handleOrderButton(ctx, st, out, items) {
 function handleItems(ctx, st, out, items) {
   const startSeq = st.pending?.seq ?? null;
   const p = st.pending;
+  // 護理師提議的是藥物種類（開場的 opening.offer_class，例如「要不要幫她升級抗生素？」）：回答「好」等於說了這個種類
+  if (p?.kind === "offer" && p.offer_class && items.length === 1 && items[0].kind === "function" && items[0].id === "confirm_yes") {
+    items = [{ kind: "class", id: p.offer_class, from_offer: true }];
+  }
   out.trace.items = items;
   // 護理師的提議（誘答）、「已經會診過，要再聯絡一次嗎？」沒有被接受：講了別的事就失效
   if ((p?.kind === "offer" || p?.kind === "repeat") && !items.some((it) => it.kind === "order" && it.id === p.id && !it.negated)) st.pending = null;
@@ -242,8 +246,13 @@ function handleItem(ctx, st, out, it) {
       advance(ctx, st);
       const a = answerExam(ctx, it.id, st);
       const key = `exam:${it.id}`;
-      (st.asked[key] ||= []).push({ turn: st.turn, n: st.n_actions, answered_by: a.answered_by, ...(a.merged ? { merged: a.merged } : {}) });
-      out.trace.answered.push({ kind: "exam", id: it.id, answered_by: a.answered_by, ...(a.merged ? { merged: a.merged } : {}) });
+      // 病例的 exam._covers：用這個主題（或合併的子主題）的答案回答時，答案已經涵蓋的子主題也算檢查過
+      const cov = ctx.caseData.exam?._covers || {};
+      const covers = [...new Set([a.answered_by, ...(a.merged || [])].flatMap((t) => cov[t] || []))];
+      // 病例有 exam._by_state 時記下檢查當時的狀態值：右邊欄重畫的是當時看到的答案，病情變了要再檢查一次才知道
+      const sv = examStateValue(ctx, st);
+      (st.asked[key] ||= []).push({ turn: st.turn, n: st.n_actions, answered_by: a.answered_by, ...(a.merged ? { merged: a.merged } : {}), ...(covers.length ? { covers } : {}), ...(sv !== undefined ? { exam_state: sv } : {}) });
+      out.trace.answered.push({ kind: "exam", id: it.id, answered_by: a.answered_by, ...(a.merged ? { merged: a.merged } : {}), ...(a.by_state !== undefined ? { by_state: a.by_state } : {}), ...(sv !== undefined ? { exam_state: sv } : {}) });
       say(st, out, a.text, "exam");
       if (it.id === "vitals" && a.answered_by === "state") noteVitals(st, out);
       return;
@@ -289,6 +298,8 @@ function handleClass(ctx, st, out, it) {
     handleOrder(ctx, st, out, { kind: "order", id: target, ...(it.route ? { route: it.route } : {}), from_class: it.id });
     return;
   }
+  // 回答護理師提議的種類（「好」）：PGY、R 由護理師問是哪一個，不算「只寫藥物種類」
+  if (it.from_offer) { say(st, out, pick(ctx, st, "ask_which_drug", { class: label })); return; }
   out.trace.class_only.push(it.id);
   onClassOnly(ctx, st, it.id);
   const ta = target ? ctx.caseData.actions?.[target] : null;

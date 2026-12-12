@@ -1,0 +1,120 @@
+{
+ "id": "hk_order_sm_not_ok",
+ "title": "順序規則 same_message: not_ok：同一則訊息一起下也算錯；追問後才執行的以執行的訊息為準",
+ "case": "hyperk_ckd4",
+ "case_patch": {
+  "evaluation.order": [
+   {
+    "id": "o_culture_before_abx",
+    "before": [
+     "lab_blood_culture"
+    ],
+    "after": [
+     "med_ceftriaxone"
+    ],
+    "severity": "major",
+    "points": -10,
+    "explanation": "第一劑抗生素之前要先抽 blood culture（測試用規則）",
+    "same_message": "not_ok"
+   }
+  ],
+  "actions.med_ceftriaxone": {
+   "dose": {
+    "unit": "g",
+    "accept_range": [
+     1,
+     2
+    ],
+    "default": {
+     "value": 2,
+     "unit": "g"
+    },
+    "missing_reply": "ceftriaxone 要給多少？"
+   },
+   "route": {
+    "accept": [
+     "IV"
+    ]
+   },
+   "reply": "ceftriaxone {dose} {route} 給了。"
+  }
+ },
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "EKG、blood culture、ceftriaxone 2 g IV",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "order:o_culture_before_abx",
+      "severity": "major",
+      "detail": {
+       "after": "med_ceftriaxone",
+       "same_message": "not_ok"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "EKG、blood culture",
+   "expect": {
+    "findings_new": []
+   }
+  },
+  {
+   "input": "ceftriaxone 2 g IV",
+   "expect": {
+    "findings_new": []
+   }
+  },
+  {
+   "undo": 2
+  },
+  {
+   "input": "EKG、blood culture、ceftriaxone",
+   "expect": {
+    "executed": [
+     "img_ekg",
+     "lab_blood_culture"
+    ],
+    "pending": {
+     "asking": "dose",
+     "id": "med_ceftriaxone"
+    },
+    "findings_new": []
+   }
+  },
+  {
+   "input": "2 g IV",
+   "expect": {
+    "executed": [
+     "med_ceftriaxone"
+    ],
+    "findings_new": [
+     {
+      "key": "incomplete:med_ceftriaxone:dose",
+      "severity": "minor"
+     },
+     {
+      "key": "incomplete:med_ceftriaxone:route",
+      "severity": "minor"
+     }
+    ]
+   }
+  }
+ ],
+ "note": "引擎機制測試（case_patch 加測試用的順序規則）：culture 和 ceftriaxone 寫在同一則訊息 → 順序錯誤；culture 在前一則訊息 → 對。ceftriaxone 沒寫劑量、護理師追問後才執行：執行的是回答的那則訊息，culture 在更早的訊息，算對。追問要靠病例的 actions.dose，所以 case_patch 另外加了 med_ceftriaxone 的劑量（測試用，不是病例資料）；R 沒寫劑量、途徑記醫囑不完整 minor，跟順序無關",
+ "expect_final": {
+  "findings_exclude": [
+   {
+    "key": "order:o_culture_before_abx"
+   }
+  ]
+ }
+}

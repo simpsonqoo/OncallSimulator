@@ -1,0 +1,90 @@
+{
+ "id": "hk_mech_pending_labs",
+ "title": "引擎機制：開場時已經送出、報告還沒回來的檢驗（initial_state.pending_labs）：再開一次不執行；做了幾件事後報告回來；可以取消",
+ "case": "hyperk_ckd4",
+ "case_patch": {
+  "initial_state.pending_labs": [
+   {
+    "id": "lab_cbc",
+    "due_actions": 2,
+    "reorder_reply": "{name} 傍晚已經抽了，報告還在跑。"
+   }
+  ]
+ },
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "抽 CBC",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "say_includes": [
+     "傍晚已經抽了"
+    ]
+   }
+  },
+  {
+   "input": "EKG、monitor",
+   "expect": {
+    "executed": [
+     "img_ekg",
+     "nurse_monitor"
+    ],
+    "events_include": [
+     {
+      "type": "lab",
+      "id": "lab_cbc"
+     }
+    ],
+    "fired_include": [
+     {
+      "type": "lab",
+      "source": "lab_cbc"
+     }
+    ]
+   }
+  },
+  {
+   "input": "抽 CBC",
+   "expect": {
+    "executed": [
+     "lab_cbc"
+    ],
+    "counted": 1
+   }
+  },
+  {
+   "undo": 3
+  },
+  {
+   "input": "取消 CBC",
+   "expect": {
+    "executed": [],
+    "counted": 0
+   }
+  },
+  {
+   "input": "EKG、monitor",
+   "expect": {
+    "executed": [
+     "img_ekg",
+     "nurse_monitor"
+    ],
+    "events_exclude": [
+     {
+      "type": "lab",
+      "id": "lab_cbc"
+     }
+    ]
+   }
+  }
+ ],
+ "expect_final": {
+  "done_excludes": [
+   "lab_cbc"
+  ]
+ },
+ "note": "引擎機制測試（case_patch）：pending_labs（2026-12-12）"
+}

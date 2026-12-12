@@ -11,6 +11,7 @@ const ROUTES = [
   [/\bim\b|肌肉注射/, "IM"],
   [/\bio\b|骨內/, "IO"],
   [/\bsl\b|舌下/, "SL"],
+  [/\bia\b|intra-?\s*articular|關節腔內|關節內/, "IA"], // 關節內注射（例如 triamcinolone）
 ];
 
 const UNITS = [
@@ -43,8 +44,12 @@ export function parseAttributes(text) {
   let s = " " + stripModifiers(text) + " ";
   const out = { dose: null, route: null, routes: [], rate: null, freq: null, hasNumber: false };
 
+  // 每 24 小時的總量（200 mg/24h）是連續輸注，不是速度：先拿掉，免得「24 hr」被當成輸注時間
+  let m = s.match(/\/\s*24\s*(?:hrs|hr|h|小時)(?![a-z])/);
+  if (m) { out.freq = "continuous"; s = s.replace(m[0], " "); }
+
   // 速度
-  let m = s.match(/(\d+(?:\.\d+)?)\s*(?:ml|cc)\s*\/\s*(?:hr|h)\b/);
+  m = s.match(/(\d+(?:\.\d+)?)\s*(?:ml|cc)\s*\/\s*(?:hr|h)\b/);
   if (m) { out.rate = { value: Number(m[1]), unit: "mL/hr" }; s = s.replace(m[0], " "); }
   if (!out.rate) {
     m = s.match(/(?:over\s*)?(\d+(?:\.\d+)?)\s*(?:分鐘|minutes|minute|mins|min)(?!\s*後)/);
@@ -64,10 +69,15 @@ export function parseAttributes(text) {
     }
   }
 
-  // 頻率（STAT 不算頻率）
+  // 頻率（STAT 不算頻率）。連續輸注寫成 continuous（例如 hydrocortisone 200 mg/24h 連續輸注）
   m = s.match(/\b(qd|bid|tid|qid|qod|hs|q\d+(?:h|hr|min))\b/);
   if (m) {
     out.freq = /^q\d/.test(m[1]) ? m[1].replace(/hr$/, "h") : m[1].toUpperCase();
+    s = s.replace(m[0], " ");
+  }
+  m = s.match(/continuous(?:\s*infusion)?|持續輸注|持續滴注|連續輸注/);
+  if (m) {
+    out.freq ||= "continuous";
     s = s.replace(m[0], " ");
   }
 

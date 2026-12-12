@@ -1,7 +1,9 @@
 // 練習紀錄、重播、退回。一次練習 = { 病例, 模式, 層級, 種子, 輸入清單 }，狀態永遠由重播算出來。
 // 引擎不讀檔：呼叫的一方照 DATA_FILES 讀好 JSON 傳進 buildContext（網頁用 fetch，命令列用 readFile）。
 import { buildLexicon } from "./lexicon.js";
-import { initialState } from "./state.js";
+import { initialState, schedule } from "./state.js";
+import { labResult } from "./answers.js";
+import { openPending } from "./orders.js";
 import { step } from "./step.js";
 import { say, fixedReply } from "./reply.js";
 import { enterPhase, modeSetting } from "./phases.js";
@@ -81,13 +83,31 @@ function check(ctx, record) {
   if (!allowed.includes(record.level)) throw new Error(`這個病例沒有開放層級 ${record.level}`);
 }
 
-/** 開場：初始狀態和護理師的第一句話 */
+/**
+ * 開場：初始狀態和護理師的第一句話。
+ * - initial_state.pending_labs：開場前已經送出、報告還沒回來的檢驗，[{id, due_actions, reorder_reply}]：開場時取值，
+ *   做了 due_actions 件事後報告回來；期間再開同一項，護理師說已經在跑（orders.handleOrder），不算使用者做的
+ * - opening.offer（醫囑 id）或 opening.offer_class（藥物種類 id）：開場這句話是在提議（「可以開 acetaminophen 嗎？」），
+ *   跟 rules 的 offer 一樣：回答「好」就是開這個醫囑（種類：Clerk 對應 class_map 的藥，PGY、R 護理師問是哪一個），講別的事提議就失效
+ */
 export function start(ctx, record) {
   check(ctx, record);
   const state = initialState(ctx.caseData, { caseId: record.case, mode: record.mode, level: record.level, seed: record.seed });
   const out = { events: [] };
   if (state.phase) enterPhase(ctx, state, null, state.phase, "start");
-  say(state, out, ctx.caseData.opening.nurse);
+  for (const pl of ctx.caseData.initial_state?.pending_labs || []) {
+    const { on_result, ...r } = labResult(ctx, pl.id, state);
+    const due = pl.due_actions;
+    schedule(state, { due, type: "lab", result: { ...r, delay: due, never: false }, source: pl.id, rec_n: 0, preordered: true,
+      ...(pl.reorder_reply ? { reorder_reply: pl.reorder_reply } : {}), ...(on_result ? { on_result } : {}) });
+  }
+  const op = ctx.caseData.opening;
+  if (op.offer || op.offer_class) {
+    const cls = op.offer_class ? ctx.lex.classInfo.get(op.offer_class) : null;
+    state.seq += 1;
+    openPending(state, out, { asking: "confirm", kind: "offer", id: op.offer || null, item: {}, flags: { missing: [], auto: [], confirmed: [] },
+      question: op.nurse, no_reask: true, seq: state.seq, ...(cls ? { offer_class: op.offer_class, label: cls.label } : {}) });
+  } else say(state, out, op.nurse);
   return { state, events: out.events };
 }
 

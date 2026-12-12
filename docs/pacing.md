@@ -58,6 +58,8 @@
 | `relevant` 相關但可以等 | 跟病例有關，但可以等病人穩定後再做，由病例的 `relevance.relevant` 定義；evaluation 裡出現的醫囑也算 | 問用藥、問腎臟病、問有沒有吃 digoxin、神經學檢查；先給 insulin 才給 calcium |
 | `non_urgent` 不急 | 跟當下無關或完全不急：沒列在 relevant 的病史和檢查、病例沒有的醫囑、「等一下」 | 家族史、社會史、手術史、最後進食、腹部檢查、照 CXR |
 
+病史、理學檢查看「問的主題」、「實際用來回答的主題」和「父主題合併回答的子主題」，有一個列在清單就算。`history._covers`、`exam._covers` 涵蓋的子主題**不影響**相關程度（只影響「算不算問過」）：例如全身理學檢查在第一優先之前不想扣額度，就把 `exam:<全身理學檢查的主題>` 列進 focused。
+
 ### 扣點表
 
 | 急迫程度 | free | focused | relevant | non_urgent |
@@ -102,7 +104,17 @@ escalation 依序觸發：額度第 1 次用完觸發第一段，第 2 次用完
 | 不寫延遲 | 立即生效 | calcium 推完，QRS 變窄 |
 | `after_actions: N` | 之後再執行 N 件事（任何處置、詢問都算，包括不扣額度的）才生效 | insulin 給完，再 3 件事之後 K 降 1.0 |
 
-檢驗和影像報告也一樣，用 config/pacing.json 的 `turnaround_actions`：STAT 檢驗 2 件事後回來、一般檢驗 4 件、床邊檢驗（指尖血糖、血液氣體）立即。
+rules 的效果也可以寫 `after_actions`（例如會診泌尿科安排引流，再 3 件事後才引流完成）。
+
+檢驗和影像報告也一樣，用 config/pacing.json 的 `turnaround_actions`：STAT 檢驗 2 件事後回來、一般檢驗 4 件、床邊檢驗（指尖血糖、血液氣體）立即。另外：
+
+| 寫法 | 意思 | 例子 |
+|---|---|---|
+| `labs.<id>.turnaround: "never"` | 病例內不會回來：照樣算一件事，右邊欄一直是「等報告」，數值只在回饋顯示 | cortisol、ACTH（明天早上才發）；血液培養 |
+| `labs.<id>.on_result`、`studies.<id>.on_result` | 報告回來時套用的效果，階段轉換在那件事之後照常檢查 | 關節液 Gram stain 回來才設旗標、進入下一個階段 |
+| `initial_state.pending_labs` | 開場時已經送出：做了 `due_actions` 件事後報告回來；期間再開同一項，護理師說已經在跑（不算一件事） | 傍晚已經抽的 CBC |
+
+報告回來才要換階段時，用 `on_result` 設旗標，不要在醫囑的 effects 寫跟 turnaround 一樣的 `after_actions`（config 的事件數改了就會錯開）。
 
 使用者想等報告時，可以說「等報告」或「觀察一下」，相當於做了一件事。
 
@@ -129,7 +141,7 @@ escalation 依序觸發：額度第 1 次用完觸發第一段，第 2 次用完
 | 回答方式 | 自由輸入，用同一套比對器判斷提到哪些醫囑；也可以回答病史、理學檢查（`history:主題`、`exam:主題`）。藥物種類用 `levels.clerk.class_map` 對到病例的藥（各層級都一樣） |
 | 還沒回答就下醫囑 | 下一則文字就是回答：判斷對錯，**不執行**，系統另外說「回答總醫師的問題不會執行醫囑」。只有功能詞的輸入照常處理，提問繼續等：再說一次（重講題目）、查劑量、結束；提示和退回在 session 那層處理 |
 | 判斷對錯 | `type: "first"`：答案要包含 `accept` 裡至少一項。只對到 `acceptable`（合理但不完整，例如先量 vital signs）算「可接受」：不算錯（`correct: true`、`grade: "acceptable"`），講解用 `feedback_acceptable`，告訴使用者還要同時做什麼。`type: "multi"`：列出 `expected`，回饋顯示答到哪幾項、漏了哪幾項（全部答到才算對）。否定、條件句、聽不懂的部分忽略；歧義的候選一半在答案裡、一半不在，算聽不懂 |
-| 比對不到 | 顯示 `choices` 選擇題當作備案：`[{id, text, correct}]`，`first` 類要剛好一個 `correct: true`，送給介面的選項不帶答案。選擇題的回答是 `{t: "choice", ref: "decision:<階段>", answer}`。沒有 choices（例如 multi，複選題還沒做）就直接顯示講解 |
+| 比對不到 | 顯示 `choices` 選擇題當作備案：`[{id, text, correct}]`，`first` 類要剛好一個 `correct: true`，送給介面的選項不帶答案，順序依種子打亂、`label` 依顯示位置編 A、B、C（回答仍然送病例的 `id`）。選擇題的回答是 `{t: "choice", ref: "decision:<階段>", answer}`。沒有 choices（例如 multi，複選題還沒做）就直接顯示講解 |
 | 回答之後 | 顯示 `feedback_correct` 或 `feedback_wrong`（multi 是 `feedback`），**不會自動執行醫囑**，使用者要自己下醫囑 |
 | 對病人的影響 | 不扣延誤額度、不改變病情、不算一件事。回答完才檢查等著的劇情事件和結束條件（例如 Kalimate 誘答在回答之後出現） |
 | 計分 | 不計分，答對率顯示在回饋裡（只算 first 類；multi 另外顯示答到幾項）。沒問到的題目分成 `not_needed`（進過這個階段、沒做錯）、`not_asked`（做錯了，但當時護理師在追問或暫停中，之後已經離開）、`not_reached`；問過的附 `trigger`：mistake 或 before_end |

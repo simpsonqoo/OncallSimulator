@@ -1,0 +1,84 @@
+{
+ "id": "hk_mech_route_ia",
+ "title": "引擎機制：關節內途徑 IA（關節內、intra-articular、IA）",
+ "case": "hyperk_ckd4",
+ "case_patch": {
+  "actions.med_methylprednisolone": {
+   "dose": {
+    "unit": "mg",
+    "accept_range": [
+     20,
+     80
+    ]
+   },
+   "route": {
+    "accept": [
+     "IA"
+    ],
+    "matters": true
+   },
+   "reply": "{name} {dose} {route} 打了（測試用）。"
+  }
+ },
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "12 導程心電圖、接 monitor、重抽 K"
+  },
+  {
+   "input": "10% calcium gluconate 10 mL IV 10 分鐘推完"
+  },
+  {
+   "input": "RI 8 U IV、D50W 40 mL IV",
+   "expect": {
+    "state": {
+     "$.phase": "p4_lowering"
+    }
+   }
+  },
+  {
+   "input": "methylprednisolone 40 mg 關節內",
+   "expect": {
+    "executed": [
+     "med_methylprednisolone"
+    ],
+    "done_record": {
+     "med_methylprednisolone": {
+      "route": "IA",
+      "route_eval": "ok"
+     }
+    },
+    "say_includes": [
+     "40 mg IA"
+    ]
+   }
+  },
+  {
+   "input": "methylprednisolone 40 mg intra-articular",
+   "expect": {
+    "executed": [
+     "med_methylprednisolone"
+    ],
+    "done_record": {
+     "med_methylprednisolone": {
+      "route": "IA"
+     }
+    }
+   }
+  },
+  {
+   "input": "methylprednisolone 40 mg IV",
+   "expect": {
+    "executed": [],
+    "pending": {
+     "asking": "confirm",
+     "id": "med_methylprednisolone",
+     "kind": "wrong_route"
+    }
+   }
+  }
+ ],
+ "note": "引擎機制測試（case_patch）：途徑 IA（2026-12-12）"
+}

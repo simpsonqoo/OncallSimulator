@@ -16,7 +16,8 @@
 
 ## 待辦
 
-- 要不要接上 ekg_severe_prearrest.jpg：需要新增 hyperk_severe 狀態
-- teaching_hyperk_ecg_diagram.png 要等 debrief 頁面做好再接
-- 審核項目已依台灣臨床決定（review.md 第 0 節），剩院內規格：D50W 一支幾 mL、Kalimate 一包幾 g
+- teaching_1.webp（debrief 教學圖）還沒接上回饋畫面
 - furosemide 的劑量範圍：formulary 補上來源後再加
+- 惡化後再做 EKG，報告仍是初始的「Sinus tachycardia，HR 108」，跟 HR 42 對不上（review.md 第 9 節）
+
+已決定：審核項目依台灣臨床（review.md 第 0 節）；院內規格先用台灣常見規格 D50W 一支 20 mL、Kalimate 一包 5 g（2026-12-11）；ekg_4.webp 不接上（心跳約 150，跟惡化時的 HR 42 不符）

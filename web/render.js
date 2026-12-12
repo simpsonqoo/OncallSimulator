@@ -37,9 +37,9 @@ function block(b, onAction, onImage) {
       return h("div", { class: "blk-choices", "data-ref": b.ref },
         b.prompt ? h("div", { class: "blk-title" }, b.prompt) : null,
         b.options.map((o) => h("button", {
-          type: "button", class: `choice ${o.mark ? `mark-${o.mark}` : ""}`, disabled: !b.enabled,
+          type: "button", class: `choice ${o.mark ? `mark-${o.mark}` : ""}`, disabled: !b.enabled, "data-id": o.id,
           onclick: () => onAction({ op: "send", input: { t: "choice", ref: b.ref, answer: o.id } }),
-        }, h("span", { class: "choice-id" }, o.id.toUpperCase()), h("span", { class: "choice-text" }, o.text), o.mark ? h("span", { class: "choice-mark" }, MARK[o.mark]) : null)));
+        }, h("span", { class: "choice-id" }, o.label ?? o.id.toUpperCase()), h("span", { class: "choice-text" }, o.text), o.mark ? h("span", { class: "choice-mark" }, MARK[o.mark]) : null)));
     case "table":
       return h("div", { class: "blk-table-wrap" }, h("table", { class: "blk-table" },
         h("thead", {}, h("tr", {}, b.head.map((x) => h("th", {}, x)))),

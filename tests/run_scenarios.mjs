@@ -3,7 +3,7 @@
 // 也可以直接跑：jsc -m tests/run_scenarios.mjs -- 檔名.json ...（jsc 不能列資料夾，所以檔名由 Python 傳進來）
 import { DATA_FILES, buildContext, newRecord, start, replay, metaKind, hintFor, demoRecord } from "../engine/session.js";
 import { step } from "../engine/step.js";
-import { getPath } from "../engine/state.js";
+import { getPath, setPath } from "../engine/state.js";
 import { score } from "../engine/scoring.js";
 
 let read, args, out;
@@ -24,9 +24,15 @@ const J = (p) => JSON.parse(read(p));
 const shared = {};
 for (const [k, p] of Object.entries(DATA_FILES)) shared[k] = J(p);
 const ctxCache = new Map();
-function ctxFor(caseId) {
-  if (!ctxCache.has(caseId)) ctxCache.set(caseId, buildContext({ ...shared, caseData: J(`cases/${caseId}/case.json`) }));
-  return ctxCache.get(caseId);
+/** case_patch：只給這份劇本用、改在記憶體裡的病例欄位（{"evaluation.order": [...]}，路徑對應的值整個換掉），測引擎機制用，不改病例檔 */
+function ctxFor(caseId, patch = null) {
+  const key = patch ? `${caseId}|${JSON.stringify(patch)}` : caseId;
+  if (!ctxCache.has(key)) {
+    const caseData = J(`cases/${caseId}/case.json`);
+    for (const [p, v] of Object.entries(patch || {})) setPath(caseData, p, v);
+    ctxCache.set(key, buildContext({ ...shared, caseData }));
+  }
+  return ctxCache.get(key);
 }
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -62,8 +68,9 @@ function checkStep(exp, r, st, newFindings = []) {
   for (const s of exp.say_excludes || []) if (says.some((t) => t.includes(s))) errs.push(`不應該出現「${s}」`);
   for (const e of exp.events_include || []) if (!r.events.some((x) => partial(x, e))) errs.push(`沒有事件 ${JSON.stringify(e)}`);
   for (const e of exp.events_exclude || []) if (r.events.some((x) => partial(x, e))) errs.push(`不應該有事件 ${JSON.stringify(e)}`);
-  // 給介面的選擇題不能帶正確答案（決策點提問）
+  // 給介面的選擇題不能帶正確答案（決策點提問、影像判讀）
   for (const x of r.events) if (x.type === "decision" && (x.choices || []).some((c) => "correct" in c)) errs.push("決策點提問的選項帶了正確答案");
+  for (const x of r.events) if (x.type === "study" && (x.choices || []).some((c) => "correct" in c)) errs.push("影像選擇題的選項帶了正確答案");
   for (const a of exp.answered || []) if (!r.trace.answered.some((x) => partial(x, a))) errs.push(`沒有回答 ${JSON.stringify(a)}，實際 ${JSON.stringify(r.trace.answered)}`);
   for (const f of exp.fired_include || []) if (!r.trace.fired.some((x) => partial(x, f))) errs.push(`沒有觸發 ${JSON.stringify(f)}`);
   for (const f of exp.fired_exclude || []) if (r.trace.fired.some((x) => partial(x, f))) errs.push(`不應該觸發 ${JSON.stringify(f)}`);
@@ -111,7 +118,7 @@ function show(r) {
     else if (e.type === "flag") out(`      [標示 ${e.severity}] ${[...e.steps, ...(e.findings || [])].join("、")}`);
     else if (e.type === "end") out(`      [結束] ${e.reason}：${(e.findings || []).join("、")}`);
     else if (e.type === "hint") out(`      [提示 ${e.level}/${e.max_level}] ${e.label}：${e.text}`);
-    else if (e.type === "decision") out(`      [${e.speaker}提問 ${e.phase}] ${e.prompt}${e.choices ? `　選項：${e.choices.map((c) => `${c.id}. ${c.text}`).join("　")}` : ""}`);
+    else if (e.type === "decision") out(`      [${e.speaker}提問 ${e.phase}] ${e.prompt}${e.choices ? `　選項：${e.choices.map((c) => `${c.label}（${c.id}）. ${c.text}`).join("　")}` : ""}`);
     else if (e.type === "decision_result") out(`      [提問結果] ${e.grade === "acceptable" ? "可接受" : e.correct ? "答對" : "答錯"}（${e.recognized.map((x) => x.label).join("、") || e.answer}${e.missed ? `；漏了 ${e.missed.map((x) => x.label).join("、") || "無"}` : ""}）：${e.feedback}`);
     else if (e.type === "explain") out(`      [講解] ${e.label}：${e.text}`);
     else if (e.type === "undo") out(`      [退回] 保留前 ${e.keep} 筆輸入`);
@@ -135,7 +142,7 @@ function showDebrief(db) {
 
 /** 跑一份劇本的一個層級，回傳錯誤、最後的狀態和回饋 */
 function runOne(sc, level) {
-  const ctx = ctxFor(sc.case);
+  const ctx = ctxFor(sc.case, sc.case_patch);
   const record = newRecord({ caseId: sc.case, mode: sc.mode, level, seed: sc.seed });
   let { state, events } = start(ctx, record);
   const errs = [];
@@ -146,7 +153,7 @@ function runOne(sc, level) {
   const emptyR = (events = []) => ({ events, trace: { executed: [], answered: [], fired: [], relevance: [], delays: [], phase_changes: [], exhausted: [], rules_fired: [], pending: state.pending, counted: 0 } });
   sc.steps.forEach((s, i) => {
     const input0 = s.input !== undefined ? { t: "text", text: s.input } : s.raw;
-    const meta = input0 ? metaKind(ctxFor(sc.case), state, input0) : null;
+    const meta = input0 ? metaKind(ctx, state, input0) : null;
     // 提示：session 層處理，不放進輸入清單、不改 state，紀錄寫進 meta_log
     if (meta === "hint") {
       const before = JSON.stringify(state);

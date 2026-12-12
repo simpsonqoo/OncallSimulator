@@ -622,12 +622,23 @@
   {
    "id": "med_ceftriaxone",
    "name": "ceftriaxone",
-   "forms": [],
-   "indications": [],
+   "forms": [
+    "ceftriaxone 注射劑（Rocephin）。院內規格待確認"
+   ],
+   "indications": [
+    {
+     "indication": "腎盂腎炎靜脈經驗性治療",
+     "dose": "2 g q24h（高劑量 2 g q12h）",
+     "route": "IV",
+     "rate": null,
+     "repeat": null,
+     "source": "EAU Guidelines on Urological Infections, limited update March 2026（3.7.3.a.2、Table 6），refs/obstructive_pyelonephritis/README.md"
+    }
+   ],
    "renal": null,
    "monitoring": [],
    "cautions": [],
-   "status": "待填"
+   "status": "腎盂腎炎適應症已填，其他適應症待填；台灣仿單待補"
   },
   {
    "id": "med_vancomycin",
@@ -652,22 +663,97 @@
   {
    "id": "med_pip_tazo",
    "name": "piperacillin-tazobactam",
-   "forms": [],
-   "indications": [],
+   "forms": [
+    "piperacillin-tazobactam 注射劑（Tazocin）。院內規格待確認"
+   ],
+   "indications": [
+    {
+     "indication": "腎盂腎炎靜脈經驗性治療",
+     "dose": "4.5 g q8h（高劑量 4.5 g q6h，延長輸注）",
+     "route": "IV",
+     "rate": null,
+     "repeat": null,
+     "source": "EAU Guidelines on Urological Infections, limited update March 2026（3.7.3.a.2、Table 6），refs/obstructive_pyelonephritis/README.md"
+    }
+   ],
    "renal": null,
    "monitoring": [],
-   "cautions": [],
-   "status": "待填"
+   "cautions": [
+    "IDSA 2026 AMR Guidance：ESBL 菌只當替代，不建議用在重症或合併菌血症"
+   ],
+   "status": "腎盂腎炎適應症已填，其他適應症待填；台灣仿單待補",
+   "cautions_source": [
+    "IDSA 2026 Guidance on the Treatment of Antimicrobial Resistant Gram-Negative Infections，refs/obstructive_pyelonephritis/README.md"
+   ]
   },
   {
    "id": "med_meropenem",
    "name": "meropenem",
-   "forms": [],
-   "indications": [],
+   "forms": [
+    "meropenem 注射劑（Mepem、Merrem）。院內規格（500 mg 或 1 g 一瓶）待確認"
+   ],
+   "indications": [
+    {
+     "indication": "複雜性泌尿道感染、腎盂腎炎（重症或泌尿道阻塞時涵蓋 ESBL 和綠膿桿菌）",
+     "dose": "1 g q8h",
+     "route": "IV",
+     "rate": "15–30 分鐘輸注；≤ 1 g 也可以 5 分鐘推注",
+     "repeat": null,
+     "source": "EAU Guidelines on Urological Infections, limited update March 2026（3.7.3.a.2、Table 6），refs/obstructive_pyelonephritis/README.md；Meronem SmPC（Pfizer，英國 eMC）：cUTI 500 mg 或 1 g q8h、輸注速度"
+    }
+   ],
+   "renal": "CrCl 26–50：一個單位劑量 q12h；10–25：半個單位劑量 q12h；< 10：半個單位劑量 q24h（Meronem SmPC）",
+   "monitoring": [],
+   "cautions": [],
+   "status": "泌尿道感染適應症已填，其他適應症待填；台灣仿單待補"
+  },
+  {
+   "id": "med_ertapenem",
+   "name": "ertapenem",
+   "forms": [
+    "ertapenem 注射劑（Invanz）。院內規格（1 g 一瓶）待確認"
+   ],
+   "indications": [
+    {
+     "indication": "複雜性泌尿道感染",
+     "dose": "1 g q24h",
+     "route": "IV",
+     "rate": null,
+     "repeat": null,
+     "source": "Invanz EU SmPC（EMA EPAR），refs/obstructive_pyelonephritis/README.md"
+    }
+   ],
+   "renal": "CrCl > 30 不用調整；嚴重腎功能不全資料不足（Invanz EU SmPC）。US label 在 CrCl ≤ 30 的調整劑量待核對",
+   "monitoring": [],
+   "cautions": [
+    "沒有涵蓋綠膿桿菌",
+    "IDSA 2026 AMR Guidance：重症或低白蛋白時 meropenem、imipenem 優於 ertapenem"
+   ],
+   "cautions_source": [
+    "IDSA 2026 Guidance on the Treatment of Antimicrobial Resistant Gram-Negative Infections，refs/obstructive_pyelonephritis/README.md"
+   ],
+   "status": "泌尿道感染適應症已填；台灣仿單待補"
+  },
+  {
+   "id": "med_imipenem",
+   "name": "imipenem-cilastatin",
+   "forms": [
+    "imipenem-cilastatin 注射劑（Tienam）。院內規格待確認"
+   ],
+   "indications": [
+    {
+     "indication": "重症或泌尿道阻塞的腎盂腎炎（涵蓋 ESBL 和綠膿桿菌）",
+     "dose": "500 mg q6h",
+     "route": "IV",
+     "rate": null,
+     "repeat": null,
+     "source": "EAU Guidelines on Urological Infections, limited update March 2026（3.7.3.a.2、Table 6），refs/obstructive_pyelonephritis/README.md"
+    }
+   ],
    "renal": null,
    "monitoring": [],
    "cautions": [],
-   "status": "待填"
+   "status": "泌尿道感染適應症已填，腎功能調整待填"
   },
   {
    "id": "med_cefazolin",
@@ -682,12 +768,23 @@
   {
    "id": "med_cefepime",
    "name": "cefepime",
-   "forms": [],
-   "indications": [],
+   "forms": [
+    "cefepime 注射劑（Maxipime）。院內規格待確認"
+   ],
+   "indications": [
+    {
+     "indication": "腎盂腎炎靜脈經驗性治療",
+     "dose": "1 g q8h 或 2 g q12h（高劑量 2 g q8h）",
+     "route": "IV",
+     "rate": null,
+     "repeat": null,
+     "source": "EAU Guidelines on Urological Infections, limited update March 2026（3.7.3.a.2、Table 6），refs/obstructive_pyelonephritis/README.md"
+    }
+   ],
    "renal": null,
    "monitoring": [],
    "cautions": [],
-   "status": "待填"
+   "status": "腎盂腎炎適應症已填，其他適應症待填；台灣仿單待補"
   },
   {
    "id": "med_aztreonam",
@@ -702,6 +799,55 @@
   {
    "id": "med_levofloxacin",
    "name": "levofloxacin",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_flomoxef",
+   "name": "flomoxef",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_cefmetazole",
+   "name": "cefmetazole",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_amikacin",
+   "name": "amikacin",
+   "forms": [],
+   "indications": [
+    {
+     "indication": "腎盂腎炎靜脈經驗性治療",
+     "dose": "25–30 mg/kg q24h",
+     "route": "IV",
+     "rate": null,
+     "repeat": null,
+     "source": "EAU Guidelines on Urological Infections, limited update March 2026（3.7.3.a.2、Table 6），refs/obstructive_pyelonephritis/README.md"
+    }
+   ],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "腎盂腎炎適應症已填，腎功能調整待填"
+  },
+  {
+   "id": "med_tmp_smx",
+   "name": "sulfamethoxazole-trimethoprim",
    "forms": [],
    "indications": [],
    "renal": null,
@@ -952,12 +1098,23 @@
   {
    "id": "med_acetaminophen",
    "name": "acetaminophen",
-   "forms": [],
-   "indications": [],
+   "forms": [
+    "acetaminophen 500 mg 錠劑（台灣常見規格；院內規格待確認）"
+   ],
+   "indications": [
+    {
+     "indication": "退燒、止痛（成人）",
+     "dose": "每次 500 mg，必要時每 4–6 小時一次；24 小時總量不超過 4,000 mg",
+     "route": "PO",
+     "rate": null,
+     "repeat": null,
+     "source": "中國醫藥大學新竹附設醫院衛教 https://www.cmu-hch.cmu.edu.tw/NewsInfo/NewsArticle?no=5443 ，refs/obstructive_pyelonephritis/README.md"
+    }
+   ],
    "renal": null,
    "monitoring": [],
    "cautions": [],
-   "status": "待填"
+   "status": "口服退燒止痛已填；針劑、肝病和高齡的上限待填"
   },
   {
    "id": "med_ketorolac",
@@ -1180,5 +1337,6 @@
    "cautions": [],
    "status": "高血鉀適應症已填"
   }
- ]
+ ],
+ "status": null
 }

@@ -1,0 +1,85 @@
+{
+ "id": "hk_mech_opening_offer",
+ "title": "引擎機制：開場護理師提議醫囑（opening.offer）：回答好、不要、直接下醫囑、講別的事",
+ "case": "hyperk_ckd4",
+ "case_patch": {
+  "opening.nurse": "醫師，21 床 K 7.1，要不要先給 Kalimate？",
+  "opening.offer": "med_cps"
+ },
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "expect_opening": {
+  "events_include": [
+   {
+    "type": "say",
+    "text": "醫師，21 床 K 7.1，要不要先給 Kalimate？"
+   },
+   {
+    "type": "ask",
+    "asking": "confirm",
+    "id": "med_cps"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "input": "好",
+   "expect": {
+    "executed": [],
+    "pending": {
+     "asking": "dose",
+     "id": "med_cps"
+    }
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "不要",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "pending": null
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "Kalimate 2 包 PO",
+   "expect": {
+    "executed": [
+     "med_cps"
+    ],
+    "pending": null
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "EKG",
+   "expect": {
+    "executed": [
+     "img_ekg"
+    ],
+    "pending": null
+   }
+  },
+  {
+   "input": "好",
+   "expect": {
+    "executed": [],
+    "counted": 0
+   }
+  }
+ ],
+ "expect_final": {
+  "done_excludes": [
+   "med_cps"
+  ]
+ },
+ "note": "引擎機制測試（case_patch）：開場的提議跟 rules 的 offer 一樣，回答好就是開這個醫囑，講別的事就失效（2026-12-12）"
+}

@@ -4,6 +4,7 @@
 //
 // 呼叫點（都在 step.js、orders.js、phases.js）：
 //   onExecute    執行一個醫囑之後：禁忌、順序（暫定）、搭配和追蹤的 watch、劑量／途徑／速度／醫囑不完整
+//   onDiscontinue  DC 掉報告還沒回來的檢驗、影像：順序規則的 before 重新判斷
 //   onClassOnly  PGY、R 只寫藥物種類
 //   afterAction  每則訊息處理完：搭配和追蹤超過期限（同一則訊息裡寫的一起算）
 //   onDelayExhausted  額度用完：沒做的第一優先步驟各記一筆
@@ -60,7 +61,7 @@ const doneAfter = (st, id, turn, n) => (st.done[id] || []).some((r) => !r.alias_
 
 export function onExecute(ctx, st, out, id, rec, action) {
   prohibited(ctx, st, id);
-  order(ctx, st, id);
+  order(ctx, st, id, rec);
   watches(ctx, st, id, rec);
   orderQuality(ctx, st, id, rec, action);
 }
@@ -76,13 +77,47 @@ function prohibited(ctx, st, id) {
   }
 }
 
-/** 順序：做了 after 裡的醫囑、before 一個都還沒做 → 暫定，訊息結束時 before 還是沒做才算錯 */
-function order(ctx, st, id) {
+/**
+ * 順序規則「同一則訊息」的判斷（docs/evaluation.md 第六節）：規則的 same_message，沒寫用 config 的 judging.order_same_message
+ *   ok       同一則訊息裡寫到 before 就算對，不管寫的先後（預設；台灣病房同時開，護理師先抽培養再給藥）
+ *   in_order 同一則訊息照寫的順序：before 寫在 after 前面才算對
+ *   not_ok   before 要在更早的訊息做；同一則訊息一起下也算錯
+ */
+export function orderMode(ctx, o) {
+  return o.same_message || ctx.config.evaluation.judging?.order_same_message || "ok";
+}
+
+/** before 的紀錄有沒有一筆「算在 after 之前」。a 是 after 那一筆的 { turn, n } */
+function orderCovered(ctx, st, o, a) {
+  const mode = orderMode(ctx, o);
+  return o.before.some((b) => (st.done[b] || []).some((r) =>
+    mode === "not_ok" ? r.turn < a.turn
+      : mode === "in_order" ? r.n < a.n
+        : r.n < a.n || r.turn === a.turn));
+}
+
+const orderOpen = (st, o) => !st.findings.some((f) => f.key === `order:${o.id}`) && !st.order_pending.some((p) => p.id === o.id);
+
+/** 順序：做了 after 裡的醫囑、before 還沒有一筆算在它之前 → 暫定，訊息結束時再判斷一次（同一則訊息後面寫的 before 依 same_message） */
+function order(ctx, st, id, rec) {
   for (const o0 of ev(ctx).order || []) {
-    if (!o0.after.includes(id)) continue;
-    if (st.findings.some((f) => f.key === `order:${o0.id}`) || st.order_pending.some((p) => p.id === o0.id)) continue;
-    if (o0.before.some((b) => st.done[b])) continue;
-    st.order_pending.push({ id: o0.id, after: id, turn: st.turn, n: st.n_actions, phase: st.phase });
+    if (!o0.after.includes(id) || !orderOpen(st, o0)) continue;
+    if (orderCovered(ctx, st, o0, rec)) continue;
+    st.order_pending.push({ id: o0.id, after: id, turn: st.turn, n: rec.n, phase: st.phase });
+  }
+}
+
+/**
+ * DC 掉 before 裡的檢驗、影像（紀錄已經從 done 拿掉，等於沒做）：已經做過的 after 重新判斷，
+ * 剩下的 before 沒有一筆算在它之前 → 順序錯誤（例如抽了 blood culture、給了抗生素，再把 culture DC 掉）。
+ * 在 DC 的那則訊息結束時確定，退回點是 DC 那則訊息之前
+ */
+export function onDiscontinue(ctx, st, id) {
+  for (const o0 of ev(ctx).order || []) {
+    if (!o0.before.includes(id) || !orderOpen(st, o0)) continue;
+    const afters = o0.after.flatMap((x) => (st.done[x] || []).filter((r) => !r.alias_of).map((r) => ({ id: x, r })));
+    const bad = afters.sort((p, q) => p.r.n - q.r.n).find(({ r }) => !orderCovered(ctx, st, o0, r));
+    if (bad) st.order_pending.push({ id: o0.id, after: bad.id, turn: bad.r.turn, n: bad.r.n, phase: st.phase, discontinued: id });
   }
 }
 
@@ -238,12 +273,13 @@ export function onPhaseLeave(ctx, st, phase, how) {
 export function endMessage(ctx, st, out, modeSetting) {
   for (const p of st.order_pending) {
     const o0 = (ev(ctx).order || []).find((x) => x.id === p.id);
-    if (ctx.config.evaluation.judging?.order_same_message === "ok" && o0.before.some((b) => (st.done[b] || []).some((r) => r.turn === p.turn))) continue;
+    if (orderCovered(ctx, st, o0, p)) continue; // 同一則訊息後面寫到 before（same_message 是 ok 時）
     const o = ruleFor(ctx, o0, "order", st.level);
     addFinding(ctx, st, {
       key: `order:${o.id}`, kind: "order", ref: o.id, severity: o.severity, points: o.points, phase: p.phase,
       label: o.label || `${o.after.map((x) => name(ctx, x)).join("、")} 在 ${o.before.map((x) => name(ctx, x)).join("、")} 之前`,
-      explanation: o.explanation, detail: { after: p.after },
+      explanation: o.explanation,
+      detail: { after: p.after, same_message: orderMode(ctx, o0), ...(p.discontinued ? { discontinued: p.discontinued } : {}) },
     });
   }
   st.order_pending = [];

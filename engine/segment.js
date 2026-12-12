@@ -11,6 +11,8 @@ const SEPARATORS = [
 
 // 單位裡的「/」不能切：U/kg、mg/kg、mL/hr
 const UNIT_SLASH = /\d+(?:\.\d+)?\s*(?:u|iu|mg|mcg|ml|cc|g)\s*\/\s*(?:kg|hr|h|min)\b/g;
+// 每 24 小時的總量（hydrocortisone 200 mg/24h）也不能切：dose.js 把它當成連續輸注
+const UNIT_SLASH_24 = /\d+(?:\.\d+)?\s*(?:u|iu|mg|mcg|g)\s*\/\s*24\s*(?:hrs|hr|h|小時)(?![a-z])/g;
 
 function protectedRanges(text, lex) {
   const ranges = [];
@@ -21,7 +23,7 @@ function protectedRanges(text, lex) {
       i = text.indexOf(p, i + 1);
     }
   }
-  for (const m of text.matchAll(UNIT_SLASH)) ranges.push([m.index, m.index + m[0].length]);
+  for (const re of [UNIT_SLASH, UNIT_SLASH_24]) for (const m of text.matchAll(re)) ranges.push([m.index, m.index + m[0].length]);
   return ranges;
 }
 

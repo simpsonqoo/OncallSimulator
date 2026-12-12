@@ -844,7 +844,7 @@
         "conversions": {
           "amp": 20
         },
-        "amp_note": "1 amp 以 50% 20 mL 計算（台灣常見規格，院內規格待確認）",
+        "amp_note": "1 amp 以 50% 20 mL 計算（台灣常見規格，使用者 2026-12-11 確認）",
         "missing_reply": "D50W 要給多少 mL？"
       },
       "route": {
@@ -1019,7 +1019,7 @@
           "包": 5,
           "pack": 5
         },
-        "amp_note": "1 包以 5 g 計算（台灣常見規格，院內規格待確認）",
+        "amp_note": "1 包以 5 g 計算（台灣常見規格，使用者 2026-12-11 確認）",
         "missing_reply": "Kalimate 要給幾包？"
       },
       "route": {
@@ -1670,11 +1670,10 @@
       "尿量 300 mL、下肢水腫、肌力 4/5 等理學檢查細節",
       "ABG 與 VBG 數值（輕度代謝性酸中毒）",
       "重抽 K 為 7.0",
-      "惡化時間點：15、25、35 分鐘",
-      "calcium 效果持續 45 分鐘",
+      "惡化的設計（不計時，用階段和延誤額度）：p1 額度用完四段 escalation、p2 三段（最後一段失敗）、p3 額度 4 用完時 calcium 效果消退回到 p2",
       "護理師誘答「要不要先給 Kalimate 就好」",
-      "各處置分數與滿分 150",
-      "透析 60 分鐘後 K 4.8",
+      "各步驟的分數（evaluation）；滿分自動計算：PGY、R 120 分，Clerk 110 分",
+      "會診腎臟科後再 6 件事透析生效，K 4.8（敘事「透析開始約 1 小時後」）",
       "Lokelma 是自費藥的護理師回覆（依據：臺大醫院健康電子報 2025-06，無健保給付）",
       "SZC、Kalimate 的劑量範圍（依據：UKKA 2026、Kalimate 添付文書）",
       "Clerk 沒寫劑量時自動用的標準劑量（actions.<id>.dose.default）：calcium gluconate 10 mL（1 amp）、RI 8 U、D50W 40 mL、Kalimate 1 包、albuterol 10 mg、SZC 10 g。以台灣為主（使用者 2026-12-11 決定），依據寫在各自的 default_source",

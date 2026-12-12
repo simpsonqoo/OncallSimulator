@@ -9,7 +9,7 @@
 //     fold：可以摺疊收合的卡片，值是這張卡片的 key（重畫時用來記住收合了沒，例如 "drug:3:med_calcium_gluconate"）
 //     blocks：{ type: "text", text, cls? } | { type: "list", items } | { type: "image", src, alt }
 //             | { type: "lab", rows: [{ name, value, unit, ref, flag }] }
-//             | { type: "choices", ref, options: [{ id, text, mark }], enabled }
+//             | { type: "choices", ref, options: [{ id, label, text, mark }], enabled }（label：依顯示位置的 A、B、C，順序由引擎打亂）
 //             | { type: "table", head, rows } | { type: "result", correct, partial?, text }（partial：合理但不完整）
 //     actions：{ label, act: { op: "undo_to", keep } | { op: "send", input } | { op: "debrief" }, primary? }
 import { modeSetting } from "../engine/phases.js";
@@ -78,7 +78,7 @@ export const EVENT_VIEWS = {
     if (ev.choices?.length) {
       // 選擇題還沒回答時先不顯示報告（報告會講出答案），答完才顯示
       const open = env.state.open_choices?.[ev.id] !== undefined;
-      choices = { type: "choices", ref: ev.id, prompt: "你的判讀是？", options: ev.choices.map((c) => ({ id: c.id, text: c.text, mark: null })), enabled: open };
+      choices = { type: "choices", ref: ev.id, prompt: "你的判讀是？", options: ev.choices.map((c) => ({ id: c.id, label: c.label ?? letter(c.id), text: c.text, mark: null })), enabled: open };
       blocks.push(choices);
       report.hidden = true;
       report.placeholder = "（回答判讀之後顯示報告）";
@@ -133,7 +133,7 @@ export const EVENT_VIEWS = {
     const blocks = [{ type: "text", text: ev.prompt }];
     let choices = null;
     if (ev.choices?.length) {
-      choices = { type: "choices", ref: `decision:${ev.phase}`, options: ev.choices.map((c) => ({ id: c.id, text: c.text, mark: null })), enabled: false };
+      choices = { type: "choices", ref: `decision:${ev.phase}`, options: ev.choices.map((c) => ({ id: c.id, label: c.label ?? letter(c.id), text: c.text, mark: null })), enabled: false };
       blocks.push(choices);
     } else blocks.push({ type: "text", text: "（直接在下面的輸入框回答）", cls: "source" });
     const card = { kind: "card", tone: "decision", title: `${ev.speaker}的提問`, blocks, actions: [] };
@@ -215,7 +215,7 @@ function inputView(input, acc, env) {
     const ref = String(input.ref);
     const src = ref.startsWith("decision:") ? acc.decisionCards.get(ref.slice(9))?.choices : acc.choiceCards.get(ref)?.choices;
     const opt = src?.options.find((o) => o.id === input.answer);
-    return acc.push({ kind: "bubble", side: "user", who: "你", tone: "user", text: `選擇 ${letter(input.answer)}${opt ? `：${opt.text}` : ""}` });
+    return acc.push({ kind: "bubble", side: "user", who: "你", tone: "user", text: `選擇 ${opt?.label ?? letter(input.answer)}${opt ? `：${opt.text}` : ""}` });
   }
   if (input.t === "fix") {
     const parts = (input.items || []).map((it) => (it.kind === "order"

@@ -11,6 +11,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+# Windows 的主控台和管線預設是 cp950，印 ✅ 這類字元會當掉
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+
 ROOT = Path(__file__).resolve().parent.parent
 RUNNER = "tests/run_scenarios.mjs"
 JSC = Path("/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc")
@@ -32,7 +37,7 @@ def main():
     else:
         print("找不到 JavaScript 執行環境：macOS 內建 jsc，或請安裝 Node.js")
         sys.exit(2)
-    r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
     sys.stdout.write(r.stdout)
     sys.stderr.write(r.stderr)
     # jsc 遇到例外時結束碼不一定非 0，用輸出判斷

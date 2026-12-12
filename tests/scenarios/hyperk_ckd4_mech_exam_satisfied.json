@@ -1,0 +1,113 @@
+{
+ "id": "hk_mech_exam_satisfied",
+ "title": "引擎機制：步驟的 satisfied_by 用理學檢查（asked 的 exam:、any_done 的 exam:）；沒做的理學檢查步驟，看正確做法是做理學檢查",
+ "case": "hyperk_ckd4",
+ "case_patch": {
+  "evaluation.steps.15": {
+   "id": "s_test_exam_edema",
+   "class": "required",
+   "label": "檢查下肢水腫（測試用）",
+   "satisfied_by": {
+    "asked": [
+     "exam:extremities.edema"
+    ]
+   },
+   "severity": "major",
+   "points": 5,
+   "explanation": "測試用"
+  },
+  "evaluation.steps.16": {
+   "id": "s_test_exam_gcs",
+   "class": "required",
+   "label": "檢查 GCS（測試用）",
+   "satisfied_by": {
+    "asked": [
+     "exam:gcs"
+    ]
+   },
+   "severity": "major",
+   "points": 5,
+   "explanation": "測試用"
+  },
+  "evaluation.steps.17": {
+   "id": "s_test_reflex_or_mg",
+   "class": "recommended",
+   "label": "反射或 Mg（測試用）",
+   "satisfied_by": {
+    "any_done": [
+     "exam:neuro.reflex",
+     "lab_mg"
+    ]
+   },
+   "points": 2
+  }
+ },
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "12 導程心電圖、接 monitor、重抽 K"
+  },
+  {
+   "input": "10% calcium gluconate 10 mL IV 10 分鐘推完"
+  },
+  {
+   "input": "RI 8 U IV、D50W 40 mL IV",
+   "expect": {
+    "state": {
+     "$.phase": "p4_lowering"
+    }
+   }
+  },
+  {
+   "input": "四肢水腫",
+   "expect": {
+    "counted": 1,
+    "answered": [
+     {
+      "kind": "exam",
+      "id": "extremities.edema"
+     }
+    ]
+   }
+  },
+  {
+   "input": "反射",
+   "expect": {
+    "counted": 1
+   }
+  }
+ ],
+ "expect_final": {
+  "debrief": {
+   "end_checks.required.7.step": "s_test_exam_edema",
+   "end_checks.required.7.done": true,
+   "end_checks.required.8.step": "s_test_exam_gcs",
+   "end_checks.required.8.done": false,
+   "end_checks.recommended.4.step": "s_test_reflex_or_mg",
+   "end_checks.recommended.4.done": true
+  },
+  "findings_exclude": [
+   {
+    "key": "step:s_test_exam_edema"
+   }
+  ],
+  "findings_include": [
+   {
+    "key": "step:s_test_exam_gcs",
+    "severity": "major",
+    "fix": {
+     "keep": 5,
+     "items": [
+      {
+       "kind": "exam",
+       "id": "gcs"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "note": "引擎機制測試（case_patch 加測試用步驟）：理學檢查主題當做到（2026-12-12）"
+}

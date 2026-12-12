@@ -1,14 +1,17 @@
 // 執行醫囑：確認、追問缺的欄位（pending）、劑量和途徑的安全反問、套用效果、排程報告。
 // actions 只管「做了會發生什麼」；對錯和分數之後由 evaluation 讀 state.done 裡記下的事實判斷。
 import { pick, fill, say, formatDose, formatRate } from "./reply.js";
-import { applyEffect, schedule, compare, isDone, advance, takeDue } from "./state.js";
+import { applyEffect, schedule, runEffects, compare, isDone, matches, advance, takeDue } from "./state.js";
 import { labResult, studyResult, formatLab, labFlag, answerExam, noteVitals } from "./answers.js";
 import { fieldPlan, evalDose } from "./levels.js";
-import { onExecute } from "./evaluation.js";
+import { onExecute, onDiscontinue } from "./evaluation.js";
 import { modeSetting } from "./phases.js";
 
 // 病例沒寫回覆時，這些醫囑直接報目前的狀態（量 vital signs 就報數值）
 const STATE_REPORT_ORDERS = { nurse_vital_signs: "vitals" };
+
+/** 病例內不會回來的報告（labs.<id>.turnaround: "never"）排在這個事件數：永遠不會到期，但右邊欄列為「等報告」、可以 DC */
+export const NEVER_DUE = 1e9;
 
 /** 護理師講的名稱：xlsx「口語名稱」欄（Kalimate、K）→ 標準名稱 */
 export const orderName = (ctx, id) => ctx.lex.orderInfo.get(id)?.spoken || ctx.lex.orderInfo.get(id)?.name || id;
@@ -49,7 +52,7 @@ export function rejectPending(ctx, st, out) {
   const p = st.pending;
   st.pending = null;
   out.trace.pending_resolved = { id: p.id, asking: p.asking, kind: p.kind || null, result: "rejected" };
-  const name = orderName(ctx, p.id);
+  const name = p.label || orderName(ctx, p.id); // label：提議的是藥物種類時（opening.offer_class）的名稱
   // 護理師說「劑量偏少，確定嗎？」→「不要」：重新問劑量；途徑同理
   if (p.kind === "below_range") {
     const item = { ...p.item }; delete item.dose;
@@ -67,7 +70,7 @@ export function rejectPending(ctx, st, out) {
  * 停止、取消醫囑（「DC insulin」「取消 K」「EKG 不用了」）。不算一件事。
  * - 還在排隊等追問：拿掉，不會再問
  * - 報告還沒回來的檢驗、影像：取消。紀錄從 state.done 移到 state.discontinued，評分、提示、步驟都當成沒做；
- *   已經靠它完成的搭配、追蹤重新打開
+ *   已經靠它完成的搭配、追蹤重新打開；順序規則的 before 被取消、after 已經做過 → 順序錯誤（evaluation.onDiscontinue）
  * - 已經做完（給了藥、報告出來了）：沒辦法取消，之後不再追加
  * - 沒開過：先不用
  */
@@ -80,6 +83,15 @@ export function discontinue(ctx, st, out, id) {
     return;
   }
   const all = st.done[id] || [];
+  const pre = st.scheduled.find((x) => x.type === "lab" && x.source === id && x.preordered);
+  if (!all.length && pre) {
+    // 開場前已經送出的檢驗（initial_state.pending_labs）：取消報告，沒有執行紀錄要拿掉
+    st.scheduled = st.scheduled.filter((x) => x !== pre);
+    (st.discontinued ||= []).push({ id, turn: st.turn, n: st.n_actions, ordered: { turn: 0, n: 0 }, preordered: true });
+    out.trace.discontinued = [...(out.trace.discontinued || []), id];
+    say(st, out, pick(ctx, st, "dc_cancelled", { name: orderName(ctx, id) }));
+    return;
+  }
   if (!all.length) { say(st, out, pick(ctx, st, "negated", { name: orderName(ctx, id) })); return; }
   const base = all.at(-1).alias_of || id; // 用等同的寫法開的（alias_of）：取消的是它等同的醫囑
   const name = orderName(ctx, base);
@@ -89,13 +101,16 @@ export function discontinue(ctx, st, out, id) {
   st.scheduled = st.scheduled.filter((x) => x !== s);
   const recs = st.done[base] || [];
   const rec = recs.find((r) => r.n === s.rec_n) || recs.at(-1);
+  const removed = [];
   for (const [k, rs] of Object.entries(st.done)) {
     const left = rs.filter((r) => !(k === base ? r === rec : r.alias_of === base && r.n === rec.n));
+    if (left.length < rs.length) removed.push(k);
     if (left.length) st.done[k] = left; else delete st.done[k];
   }
   (st.discontinued ||= []).push({ id: base, turn: st.turn, n: st.n_actions, ordered: { turn: rec.turn, n: rec.n } });
   out.trace.discontinued = [...(out.trace.discontinued || []), base];
   reopenWatches(st, base);
+  for (const k of removed) onDiscontinue(ctx, st, k); // 順序規則：DC 掉的 before 等於沒做，已經做過的 after 重新判斷
   say(st, out, pick(ctx, st, "dc_cancelled", { name }));
 }
 
@@ -150,6 +165,20 @@ export function handleOrder(ctx, st, out, item0) {
     id = target;
     action = ctx.caseData.actions?.[id] || null;
     name = orderName(ctx, id);
+  }
+  // 醫囑的前提（actions.<id>.requires）：例如還沒做關節穿刺就送關節液檢驗。不執行、不算一件事
+  if (action?.requires && !matches(action.requires.when, st)) {
+    out.trace.blocked = [...(out.trace.blocked || []), { id, reason: "requires" }];
+    say(st, out, fill(action.requires.reply, st, { name }));
+    return;
+  }
+  // 開場前已經送出、報告還沒回來的檢驗（initial_state.pending_labs）：再開一次時護理師說已經在跑，不執行
+  const pre = id.startsWith("lab_") && st.scheduled.find((x) => x.type === "lab" && x.source === id && x.preordered);
+  if (pre) {
+    out.trace.blocked = [...(out.trace.blocked || []), { id, reason: "preordered" }];
+    say(st, out, pre.reorder_reply ? fill(pre.reorder_reply, st, { name })
+      : ctx.replies.lab_already_pending ? pick(ctx, st, "lab_already_pending", { name }) : `${name} 已經抽了，報告還在跑。`);
+    return;
   }
   // 危險醫囑：護理師先反問，確認後才執行
   if (action?.confirm_required && !ok("confirm_required")) {
@@ -244,22 +273,22 @@ function execute(ctx, st, out, { id, item, flags, via, action, doseEval, routeEv
 
   // 效果：沒寫 after_actions 立即生效，有寫的排程
   const effects = [...(action?.effects || []), ...(flags.confirmed.includes("confirm_required") ? action?.if_confirmed?.effects || [] : [])];
-  for (const e of effects) {
-    if (e.after_actions) schedule(st, { due: st.n_actions + e.after_actions, type: "effect", effect: e, source: id });
-    else out.trace.changes.push({ source: id, changes: applyEffect(st, e) });
-  }
+  runEffects(st, out, effects, id);
   // 沒有搭配的醫囑時，幾件事之後病情變化（例如 insulin 沒給 D50W → 低血糖）
   const rw = action?.requires_with;
   if (rw && (!rw.condition || compare(rw.condition, st)) && !isDone(st, rw.item)) {
     schedule(st, { due: st.n_actions + rw.if_missing_after_actions, type: "requires_with", item: rw.item, consequence: rw.consequence, nurse: rw.nurse_event, source: id });
   }
   // 檢驗、影像：開單當下取值，報告依事件數回來
+  // turnaround "never"：病例內不會回來（例如 cortisol 明天才發、培養要 1–3 天），不會到期，右邊欄一直列為「等報告」
+  // on_result：報告回來時套用的效果（例如 Gram stain 回來才設旗標換階段），開單時一起存進排程
   if (id.startsWith("lab_")) {
-    const r = labResult(ctx, id, st);
-    schedule(st, { due: st.n_actions + r.delay, type: "lab", result: r, source: id, rec_n: rec.n });
+    const { on_result, ...r } = labResult(ctx, id, st);
+    schedule(st, { due: r.never ? NEVER_DUE : st.n_actions + r.delay, type: "lab", result: r, source: id, rec_n: rec.n,
+      ...(r.never ? { never: true } : {}), ...(on_result ? { on_result } : {}) });
   } else if (id.startsWith("img_")) {
-    const r = studyResult(ctx, id, st);
-    schedule(st, { due: st.n_actions + r.delay, type: "study", result: r, source: id, rec_n: rec.n });
+    const { on_result, ...r } = studyResult(ctx, id, st);
+    schedule(st, { due: st.n_actions + r.delay, type: "study", result: r, source: id, rec_n: rec.n, ...(on_result ? { on_result } : {}) });
   }
 }
 
@@ -267,6 +296,7 @@ function execute(ctx, st, out, { id, item, flags, via, action, doseEval, routeEv
 export function processDue(ctx, st, out) {
   for (const s of takeDue(st)) {
     if (s.type === "effect") {
+      if (!matches(s.effect.when, st)) { out.trace.fired.push({ type: "effect", source: s.source, due: s.due, changes: [], skipped: "when" }); continue; }
       const changes = applyEffect(st, s.effect);
       out.trace.fired.push({ type: "effect", source: s.source, due: s.due, changes });
       if (s.effect.nurse) say(st, out, fill(s.effect.nurse, st));
@@ -282,6 +312,7 @@ export function processDue(ctx, st, out) {
       out.events.push({ type: "lab", id: r.id, name: r.name, value: r.value, unit: r.unit, ref: r.ref, flag: labFlag(r.value, r.ref), text });
       out.trace.fired.push({ type: "lab", source: s.source, due: s.due, value: r.value });
       if (r.delay > 0) say(st, out, pick(ctx, st, "lab_back", { name: r.name, report: text }));
+      runEffects(st, out, s.on_result, `result:${s.source}`);
     } else if (s.type === "study") {
       const r = s.result;
       const report = r.report || pick(ctx, st, "study_normal");
@@ -289,6 +320,7 @@ export function processDue(ctx, st, out) {
       out.events.push({ type: "study", id: r.id, name: r.name, image: r.image, report, choices: r.choices, state: r.state });
       if (r.choices) st.open_choices[r.id] = r.state;
       out.trace.fired.push({ type: "study", source: s.source, due: s.due, state: r.state });
+      runEffects(st, out, s.on_result, `result:${s.source}`);
     }
   }
 }

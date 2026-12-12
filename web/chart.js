@@ -99,7 +99,7 @@ export function buildChart(entries, { ctx, state }) {
   for (const [key, recs] of Object.entries(state.asked || {})) {
     const [kind, topic] = [key.slice(0, key.indexOf(":")), key.slice(key.indexOf(":") + 1)];
     if (kind === "exam" && ctx.examFromState?.has(topic)) continue;
-    const a = kind === "history" ? answerHistory(ctx.caseData, topic) : answerExam(ctx, topic, state);
+    const a = kind === "history" ? answerHistory(ctx.caseData, topic) : answerExam(ctx, topic, state, recs[recs.length - 1].exam_state); // 依狀態回答的理學檢查：顯示最後一次檢查當時的答案
     if (a.answered_by === "_default") continue; // 「病歷上沒有記載」不算已知資料
     const turn = recs[recs.length - 1].turn;
     findings.push({ key, kind, label: ctx.topicLabels.get(key) || topic, text: a.text, turn, first: recs[0].n, isNew: isNew(turn) && recs.length === 1 });

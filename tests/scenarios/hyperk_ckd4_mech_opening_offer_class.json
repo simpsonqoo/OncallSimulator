@@ -1,0 +1,41 @@
+{
+ "id": "hk_mech_opening_offer_class",
+ "title": "引擎機制：開場護理師提議藥物種類（opening.offer_class）：Clerk 回答好 → class_map 的藥；PGY → 問是哪一個，不算只寫種類",
+ "case": "hyperk_ckd4",
+ "case_patch": {
+  "opening.nurse": "醫師，21 床 K 7.1，要不要先給降鉀的結合劑？",
+  "opening.offer_class": "cls_k_binder"
+ },
+ "mode": "formal",
+ "levels": [
+  "clerk",
+  "r"
+ ],
+ "seed": 1,
+ "expect_opening": {
+  "events_include": [
+   {
+    "type": "ask",
+    "asking": "confirm",
+    "id": null
+   }
+  ]
+ },
+ "steps": [
+  {
+   "input": "好",
+   "expect_by_level": {
+    "clerk": {
+     "executed": [
+      "med_cps"
+     ]
+    },
+    "r": {
+     "executed": [],
+     "findings_new": []
+    }
+   }
+  }
+ ],
+ "note": "引擎機制測試（case_patch）：opening.offer_class（2026-12-12）"
+}

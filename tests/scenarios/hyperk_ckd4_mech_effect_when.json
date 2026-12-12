@@ -1,0 +1,148 @@
+{
+ "id": "hk_mech_effect_when",
+ "title": "引擎機制：效果的 when：立即的效果看執行當下的狀態；延後的效果看到期時的狀態，不成立就不套用",
+ "case": "hyperk_ckd4",
+ "case_patch": {
+  "initial_state.flags.test_shock": false,
+  "actions.fluid_normal_saline": {
+   "reply": "normal saline {dose} 開始跑了（測試用）。",
+   "effects": [
+    {
+     "set": {
+      "flags.test_fluid_ok": true
+     },
+     "when": {
+      "flags_false": [
+       "test_shock"
+      ]
+     }
+    },
+    {
+     "set": {
+      "flags.test_fluid_shock": true
+     },
+     "when": {
+      "flags_true": [
+       "test_shock"
+      ]
+     }
+    },
+    {
+     "set": {
+      "flags.test_late": true
+     },
+     "after_actions": 2,
+     "when": {
+      "flags_true": [
+       "test_shock"
+      ]
+     },
+     "nurse": "（測試）休克時輸液的延後效果。"
+    }
+   ]
+  },
+  "rules.1": {
+   "id": "test_set_shock",
+   "when": {
+    "done": [
+     "lab_mg"
+    ]
+   },
+   "once": true,
+   "effects": [
+    {
+     "set": {
+      "flags.test_shock": true
+     }
+    }
+   ]
+  }
+ },
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "12 導程心電圖、接 monitor、重抽 K"
+  },
+  {
+   "input": "10% calcium gluconate 10 mL IV 10 分鐘推完"
+  },
+  {
+   "input": "RI 8 U IV、D50W 40 mL IV",
+   "expect": {
+    "state": {
+     "$.phase": "p4_lowering"
+    }
+   }
+  },
+  {
+   "input": "NS 500 mL IV",
+   "expect": {
+    "executed": [
+     "fluid_normal_saline"
+    ],
+    "state": {
+     "flags.test_fluid_ok": true,
+     "flags.test_shock": false
+    }
+   }
+  },
+  {
+   "input": "抽 Mg",
+   "expect": {
+    "state": {
+     "flags.test_shock": true
+    }
+   }
+  },
+  {
+   "input": "有沒有過敏",
+   "expect": {
+    "say_includes": [
+     "休克時輸液的延後效果"
+    ],
+    "state": {
+     "flags.test_late": true
+    }
+   }
+  },
+  {
+   "input": "NS 500 mL IV",
+   "expect": {
+    "state": {
+     "flags.test_fluid_shock": true
+    }
+   }
+  },
+  {
+   "undo": 3
+  },
+  {
+   "input": "等報告",
+   "expect": {}
+  },
+  {
+   "input": "有沒有過敏",
+   "expect": {
+    "say_excludes": [
+     "休克時輸液的延後效果"
+    ],
+    "fired_include": [
+     {
+      "type": "effect",
+      "source": "fluid_normal_saline",
+      "skipped": "when"
+     }
+    ]
+   }
+  }
+ ],
+ "expect_final": {
+  "state": {
+   "flags.test_shock": false,
+   "flags.test_fluid_ok": true
+  }
+ },
+ "note": "引擎機制測試（case_patch）：effects 的 when（2026-12-12，病例 10 第 4 步提出）"
+}

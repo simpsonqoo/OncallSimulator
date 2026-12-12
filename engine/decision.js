@@ -12,6 +12,7 @@ import { classTarget } from "./levels.js";
 import { refLabel } from "./orders.js";
 import { pick, say } from "./reply.js";
 import { stepFor, stepSatisfied } from "./steps.js";
+import { choiceOptions } from "./rng.js";
 
 /** 提問還沒回答時，這些功能詞照常處理，提問繼續等（提示、退回在 session 那一層處理） */
 export const DECISION_PASS = new Set(["repeat_request", "dose_query", "end_case", "diagnosis", "why", "hint_request", "undo"]);
@@ -19,10 +20,11 @@ export const DECISION_PASS = new Set(["repeat_request", "dose_query", "end_case"
 const questionOf = (ctx, phase) => phaseDef(ctx, phase).decision_question;
 const speakerOf = (q) => q.speaker || "總醫師";
 
-function questionEvent(q, d) {
+/** 選項順序依種子打亂（choiceOptions），不帶 correct */
+function questionEvent(q, d, seed) {
   return {
     type: "decision", phase: d.phase, qtype: q.type, speaker: speakerOf(q), prompt: q.prompt, input: d.input, trigger: d.why,
-    ...(d.input === "choice" ? { choices: q.choices.map((c) => ({ id: c.id, text: c.text })) } : {}),
+    ...(d.input === "choice" ? { choices: choiceOptions(q.choices, seed, `decision:${d.phase}`) } : {}),
   };
 }
 
@@ -41,7 +43,7 @@ const canAsk = (ctx, st) => modeSetting(ctx, st, "decision_questions") && st.pha
 
 function ask(ctx, st, out, q, why) {
   st.decision = { phase: st.phase, qtype: q.type, input: "text", turn: st.turn, texts: [], why };
-  out.events.push(questionEvent(q, st.decision));
+  out.events.push(questionEvent(q, st.decision, st.seed));
   if (out.trace) out.trace.decision_asked = st.phase;
 }
 
@@ -70,7 +72,7 @@ export function askBeforeEnd(ctx, st, out) {
 
 /** 「再說一次」：重講題目 */
 export function reask(ctx, st, out) {
-  out.events.push(questionEvent(questionOf(ctx, st.decision.phase), st.decision));
+  out.events.push(questionEvent(questionOf(ctx, st.decision.phase), st.decision, st.seed));
 }
 
 const toRef = (ctx, c) => (ctx.lex.orderInfo.has(c) ? c : ctx.topicLabels.has(`history:${c}`) ? `history:${c}` : `exam:${c}`);
@@ -115,7 +117,7 @@ export function answerText(ctx, st, out, text, items) {
   if ((!ids.length || (unresolved && !correct)) && q.choices?.length) {
     say(st, out, pick(ctx, st, d.input === "choice" ? "decision_choice_retry" : "decision_choice_intro"), "system");
     d.input = "choice";
-    out.events.push(questionEvent(q, d));
+    out.events.push(questionEvent(q, d, st.seed));
     return;
   }
   finish(ctx, st, out, q, { via: "text", answer: text, recognized: ids });

@@ -1,5 +1,6 @@
 // 回答病史、理學檢查，產生檢驗和影像報告。病例是封閉的：只回病例寫的內容，沒寫的往上找，最後回 _default。
 import { getPath } from "./state.js";
+import { choiceOptions } from "./rng.js";
 
 /** ros.X ↔ hpi.X */
 function swap(id) {
@@ -88,24 +89,47 @@ export function noteVitals(st, out) {
 
 export const vitalsText = (st) => examFromState("vitals", st);
 
-export function answerExam(ctx, id, st) {
+/**
+ * 理學檢查依狀態回答（病例 exam._by_state）：{ state_key, <主題>: { <狀態值>: 文字 } }。
+ * 回傳現在的狀態值（病例沒有 _by_state 時是 undefined）。at 是之前記下的狀態值（右邊欄重畫當時的答案用）
+ */
+export function examStateValue(ctx, st, at) {
+  const bs = ctx.caseData.exam?._by_state;
+  if (!bs?.state_key) return undefined;
+  return at !== undefined ? at : getPath(st.vars, bs.state_key) ?? null;
+}
+
+export function answerExam(ctx, id, st, at) {
   if (ctx.examFromState.has(id)) {
     const t = examFromState(id, st);
     if (t) return { text: t, answered_by: "state" };
   }
   const e = ctx.caseData.exam || {};
-  if (typeof e[id] === "string") return { text: e[id], answered_by: id };
+  const bs = e._by_state || {};
+  const sv = examStateValue(ctx, st, at);
+  // 這個主題現在的答案：_by_state 有寫目前狀態就用它，否則用 exam 的固定文字
+  const text = (k) => {
+    const m = k !== "state_key" ? bs[k] : null;
+    if (m && typeof m === "object" && sv != null && typeof m[sv] === "string") return m[sv];
+    return typeof e[k] === "string" && !k.startsWith("_") ? e[k] : null;
+  };
+  const stateOf = (k) => (bs[k] && typeof bs[k] === "object" && sv != null && typeof bs[k][sv] === "string" ? { by_state: sv } : {});
+  if (text(id) !== null) return { text: text(id), answered_by: id, ...stateOf(id) };
   // 父主題（例如 neuro）病例沒有寫答案：合併病例有寫的子主題，依 exam_topics.json 的順序
-  const kids = Object.keys(e).filter((k) => k.startsWith(id + ".") && typeof e[k] === "string")
+  const keys = [...new Set([...Object.keys(e), ...Object.keys(bs)])];
+  const kids = keys.filter((k) => k.startsWith(id + ".") && text(k) !== null)
     .sort((a, b) => (ctx.examOrder.get(a) ?? 1e9) - (ctx.examOrder.get(b) ?? 1e9) || (a < b ? -1 : 1));
-  if (kids.length) return { text: kids.map((k) => (/[。.!！?？]$/.test(e[k]) ? e[k] : e[k] + "。")).join(""), answered_by: id, merged: kids };
+  if (kids.length) return { text: kids.map((k) => { const t = text(k); return /[。.!！?？]$/.test(t) ? t : t + "。"; }).join(""), answered_by: id, merged: kids };
   for (const c of examCandidates(id).slice(1)) {
-    if (typeof e[c] === "string") return { text: e[c], answered_by: c };
+    if (text(c) !== null) return { text: text(c), answered_by: c, ...stateOf(c) };
   }
   return { text: e._default ?? "這一項沒有明顯異常。", answered_by: "_default" };
 }
 
-/** 檢驗：開單當下取值（抽血的時候），報告依事件數之後才回來 */
+/**
+ * 檢驗：開單當下取值（抽血的時候），報告依事件數之後才回來。
+ * turnaround "never"：病例內不會回來（never: true，delay 是 null）；on_result：報告回來時要套用的效果（病例 labs.<id>.on_result）
+ */
 export function labResult(ctx, id, st) {
   const c = ctx.caseData.labs?.[id];
   const n = ctx.normals.labs?.[id];
@@ -130,8 +154,9 @@ export function labResult(ctx, id, st) {
     turnaround = n.turnaround ?? null;
   } else source = "none";
   turnaround = turnaround || "stat";
+  if (turnaround === "never") return { id, name, value, unit, ref, turnaround, delay: null, source, never: true };
   const delay = ctx.config.pacing.turnaround_actions[turnaround] ?? ctx.config.pacing.turnaround_actions.stat;
-  return { id, name, value, unit, ref, turnaround, delay, source };
+  return { id, name, value, unit, ref, turnaround, delay, source, ...(c?.on_result ? { on_result: c.on_result } : {}) };
 }
 
 /**
@@ -188,8 +213,9 @@ export function studyResult(ctx, id, st) {
     id, name, state,
     image: r.image ?? null,
     report: r.report ?? null,
-    choices: r.choices ? r.choices.map((c) => ({ id: c.id, text: c.text })) : null,
+    choices: r.choices ? choiceOptions(r.choices, st.seed, `study:${id}:${state}`) : null, // 選項順序依種子打亂，不帶 correct
     delay: s.turnaround_actions ?? stat,
     source: "case",
+    ...((r.on_result || s.on_result) ? { on_result: r.on_result || s.on_result } : {}), // 報告回來時的效果：by_state 的結果自己有寫就用它的
   };
 }

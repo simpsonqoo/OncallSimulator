@@ -10,6 +10,11 @@ import sys
 from datetime import date
 from pathlib import Path
 
+# Windows 的主控台和管線預設是 cp950，印 ✅ 這類字元會當掉
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+
 ROOT = Path(__file__).resolve().parent.parent
 CASES = ROOT / "cases"
 

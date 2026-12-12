@@ -1,7 +1,7 @@
 // 結果、分數、debrief。純函式：在複製的 state 上補做結束時才判斷的項目，不改原本的 state，任何時候都可以呼叫。
 // 只讀 state 裡記下的事實（done、asked、phase_log、delays、exhaustions、findings、watches、bonus_log、rule_log、diagnosis……），不重算病情。
 // 規格見 docs/evaluation.md、docs/pacing.md 第六節、config/evaluation.json。
-import { clone, matches, compare } from "./state.js";
+import { clone, matches, compare, topicRef } from "./state.js";
 import { stepFor, stepSatisfied } from "./steps.js";
 import { addFinding, ruleFor, closeWatchesAtEnd, worstSeverity, SEVERITY_RANK } from "./evaluation.js";
 import { phaseDef, modeSetting } from "./phases.js";
@@ -248,14 +248,25 @@ function standardOrder(ctx, id, target = null) {
  * 沒辦法用「多下一個醫囑」改正的（禁忌、只能靠 flag 判斷的步驟）回 null
  */
 function fixItems(ctx, st, f) {
-  const orders = (ids) => ids.map((id) => standardOrder(ctx, id));
+  // 醫囑 id 照標準寫；"history:主題"、"exam:主題" 改成問病史、做理學檢查
+  const refItem = (ref) => {
+    const i = ref.indexOf(":");
+    if (i > 0 && ["history", "exam"].includes(ref.slice(0, i))) { const [kind, id] = topicRef(ref); return { kind, id }; }
+    return standardOrder(ctx, ref);
+  };
+  const orders = (ids) => ids.map(refItem);
   let items = [];
   if (f.kind === "step") {
     const sb = stepFor(ctx, f.ref, st.level).satisfied_by || {};
-    if (sb.any_done?.length) items.push(standardOrder(ctx, sb.any_done[0]));
+    if (sb.any_done?.length) items.push(refItem(sb.any_done[0]));
     items.push(...orders(sb.done || []));
     if (sb.done_target) items.push(standardOrder(ctx, sb.done_target[0], sb.done_target[1]));
-    items.push(...(sb.asked || []).map((t) => ({ kind: "history", id: t })));
+    items.push(...(sb.asked || []).map((t) => { const [kind, id] = topicRef(t); return { kind, id }; }));
+    // 次數：補到 N 次（每一項各執行一次）；頻率：照標準開一次，帶清單裡第一個頻率
+    for (const [id, n] of Object.entries(sb.done_count || {})) {
+      for (let k = (st.done[id] || []).length; k < n; k++) items.push(standardOrder(ctx, id));
+    }
+    for (const [id, fs] of Object.entries(sb.done_freq || {})) items.push({ ...standardOrder(ctx, id), freq: fs[0] });
   } else if (["dose", "route", "rate", "incomplete"].includes(f.kind)) {
     items = [standardOrder(ctx, f.ref)];
   } else if (f.kind === "class_only") {
@@ -268,6 +279,13 @@ function fixItems(ctx, st, f) {
   }
   const keep = returnPoint(ctx, st, f).keep;
   const doneBy = (id) => items.some((it) => it.id === id) || (st.done[id] || []).some((r) => r.turn <= keep);
+  // 醫囑的前提（actions.requires.when 的 any_done／done）在退回點還沒做：先補前提（例如先關節穿刺，再送關節液檢驗）
+  for (const it of [...items]) {
+    const w = it.kind === "order" ? ctx.caseData.actions?.[it.id]?.requires?.when : null;
+    if (!w) continue;
+    const need = [...(w.any_done?.length && !w.any_done.some(doneBy) ? [w.any_done[0]] : []), ...(w.done || []).filter((x) => !doneBy(x))];
+    if (need.length) items.splice(items.indexOf(it), 0, ...need.filter((x) => !x.includes(":")).map((x) => standardOrder(ctx, x)));
+  }
   for (const it of [...items]) {
     if (it.kind !== "order") continue;
     for (const p of ev(ctx).paired || []) {
@@ -339,6 +357,10 @@ export function score(ctx, st0, opts = {}) {
       id, label: name(ctx, id), turn: r.turn, n: r.n, dose: r.dose, dose_standard: r.dose_standard, route: r.route, rate: r.rate,
       target: r.target, dose_eval: r.dose_eval, route_eval: r.route_eval, missing: r.missing, auto: r.auto, from_class: r.from_class,
     }))).sort((a, b) => a.n - b.n),
+    // 病例內不會回來的檢驗（labs.<id>.turnaround: "never"）：抽的時候的數值，只在回饋顯示
+    pending_results: st.scheduled.filter((x) => x.type === "lab" && x.never).map((x) => ({
+      id: x.result.id, name: x.result.name, value: x.result.value, unit: x.result.unit, ref: x.result.ref, turn: (st.done[x.source] || []).find((r) => r.n === x.rec_n)?.turn ?? null,
+    })),
     diagnosis: dx,
     choices: Object.entries(st.choices).map(([ref, c]) => ({ ref, answer: c.answer, correct: c.correct, turn: c.turn })),
     hints: hints,

@@ -401,7 +401,13 @@
     "med_aztreonam",
     "med_levofloxacin",
     "med_metronidazole",
-    "med_erythromycin"
+    "med_erythromycin",
+    "med_ertapenem",
+    "med_imipenem",
+    "med_flomoxef",
+    "med_cefmetazole",
+    "med_amikacin",
+    "med_tmp_smx"
    ],
    "too_vague": true
   },
@@ -415,8 +421,10 @@
    "members": [
     "med_pip_tazo",
     "med_meropenem",
-    "med_cefepime"
-   ]
+    "med_cefepime",
+    "med_imipenem"
+   ],
+   "note": "ertapenem 沒有涵蓋綠膿桿菌，不放進廣效抗生素（fever_obstructive_pyelo review.md 待確認）"
   },
   {
    "id": "cls_cephalosporin",
@@ -447,10 +455,13 @@
    "id": "cls_carbapenem",
    "label": "Carbapenem",
    "terms": [
-    "carbapenem"
+    "carbapenem",
+    "碳青黴烯"
    ],
    "members": [
-    "med_meropenem"
+    "med_meropenem",
+    "med_ertapenem",
+    "med_imipenem"
    ]
   },
   {
@@ -475,6 +486,30 @@
    ],
    "members": [
     "med_levofloxacin"
+   ]
+  },
+  {
+   "id": "cls_cephamycin",
+   "label": "Cephamycin",
+   "terms": [
+    "cephamycin",
+    "頭黴素"
+   ],
+   "members": [
+    "med_flomoxef",
+    "med_cefmetazole"
+   ],
+   "note": "flomoxef 嚴格說是 oxacephem，臨床常和 cephamycin 歸在一起"
+  },
+  {
+   "id": "cls_aminoglycoside",
+   "label": "Aminoglycoside",
+   "terms": [
+    "aminoglycoside",
+    "胺基醣苷"
+   ],
+   "members": [
+    "med_amikacin"
    ]
   },
   {

@@ -1,0 +1,162 @@
+{
+ "id": "hk_mech_on_result",
+ "title": "引擎機制：檢驗、影像報告回來時套用效果（on_result）→ 換階段；rules 的效果可以寫 after_actions 延後生效",
+ "case": "hyperk_ckd4",
+ "case_patch": {
+  "labs.lab_mg": {
+   "value": 2.1,
+   "unit": "mg/dL",
+   "ref": "1.7–2.4",
+   "on_result": [
+    {
+     "set": {
+      "flags.test_mg_back": true
+     }
+    }
+   ]
+  },
+  "studies.img_cxr.on_result": [
+   {
+    "set": {
+     "flags.test_cxr_back": true
+    }
+   }
+  ],
+  "phases.3.next": [
+   {
+    "to": "p5_test",
+    "when": {
+     "flags_true": [
+      "test_mg_back"
+     ]
+    }
+   }
+  ],
+  "phases.4": {
+   "id": "p5_test",
+   "label": "Mg 報告回來（測試用）",
+   "urgency": "routine",
+   "situation": "測試用",
+   "first": [],
+   "within": [],
+   "focused": [],
+   "next": []
+  },
+  "rules.1": {
+   "id": "test_delayed",
+   "when": {
+    "done": [
+     "lab_mg"
+    ]
+   },
+   "nurse": "（測試）Mg 抽了，等一下會有結果。",
+   "once": true,
+   "effects": [
+    {
+     "set": {
+      "flags.test_rule_now": true
+     }
+    },
+    {
+     "set": {
+      "flags.test_rule_delayed": true
+     },
+     "after_actions": 3,
+     "nurse": "（測試）延後的效果生效了。"
+    }
+   ]
+  }
+ },
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "12 導程心電圖、接 monitor、重抽 K"
+  },
+  {
+   "input": "10% calcium gluconate 10 mL IV 10 分鐘推完"
+  },
+  {
+   "input": "RI 8 U IV、D50W 40 mL IV",
+   "expect": {
+    "state": {
+     "$.phase": "p4_lowering"
+    }
+   }
+  },
+  {
+   "input": "抽 Mg",
+   "expect": {
+    "executed": [
+     "lab_mg"
+    ],
+    "say_includes": [
+     "Mg 抽了"
+    ],
+    "state": {
+     "$.phase": "p4_lowering",
+     "flags.test_rule_now": true
+    }
+   }
+  },
+  {
+   "input": "CXR",
+   "expect": {
+    "executed": [
+     "img_cxr"
+    ],
+    "state": {
+     "$.phase": "p4_lowering"
+    }
+   }
+  },
+  {
+   "input": "有沒有過敏",
+   "expect": {
+    "events_include": [
+     {
+      "type": "lab",
+      "id": "lab_mg"
+     }
+    ],
+    "state": {
+     "$.phase": "p5_test",
+     "flags.test_mg_back": true
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "say_includes": [
+     "延後的效果生效了"
+    ],
+    "fired_include": [
+     {
+      "type": "effect",
+      "source": "rule:test_delayed"
+     }
+    ],
+    "state": {
+     "flags.test_rule_delayed": true
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "events_include": [
+     {
+      "type": "study",
+      "id": "img_cxr"
+     }
+    ],
+    "state": {
+     "flags.test_cxr_back": true
+    }
+   }
+  }
+ ],
+ "note": "引擎機制測試（case_patch）：on_result、rules effects 的 after_actions（2026-12-12）"
+}

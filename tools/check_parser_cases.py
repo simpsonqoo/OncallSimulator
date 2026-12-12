@@ -9,6 +9,11 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+# Windows 的主控台和管線預設是 cp950，印 ✅ 這類字元會當掉
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+
 ROOT = Path(__file__).resolve().parent.parent
 LEX = ROOT / "lexicon"
 CASES_DIR = ROOT / "tests" / "parser_cases"

@@ -1,0 +1,85 @@
+{
+ "id": "hk_mech_exam_by_state",
+ "title": "引擎機制：理學檢查依狀態回答（exam._by_state）：狀態變了答案跟著變；沒列的狀態用固定文字；合併回答也用依狀態的文字；記下檢查當時的狀態值",
+ "case": "hyperk_ckd4",
+ "case_patch": {
+  "exam._by_state": {
+   "state_key": "ekg_state",
+   "extremities.edema": {
+    "hyperk_peaked_only": "（測試）水腫比較不明顯。",
+    "normal": "（測試）水腫比較不明顯。"
+   },
+   "neuro.reflex": {
+    "hyperk_peaked_only": "（測試）反射恢復一些。",
+    "normal": "（測試）反射恢復一些。"
+   }
+  }
+ },
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "四肢水腫",
+   "expect": {
+    "say_includes": [
+     "雙下肢輕度凹陷性水腫"
+    ],
+    "answered": [
+     {
+      "kind": "exam",
+      "id": "extremities.edema",
+      "exam_state": "hyperk_wide_qrs"
+     }
+    ]
+   }
+  },
+  {
+   "input": "12 導程心電圖、接 monitor、重抽 K"
+  },
+  {
+   "input": "10% calcium gluconate 10 mL IV 10 分鐘推完"
+  },
+  {
+   "input": "RI 8 U IV、D50W 40 mL IV",
+   "expect": {
+    "state": {
+     "$.phase": "p4_lowering"
+    }
+   }
+  },
+  {
+   "input": "四肢水腫",
+   "expect": {
+    "say_includes": [
+     "（測試）水腫比較不明顯"
+    ],
+    "say_excludes": [
+     "凹陷性水腫"
+    ],
+    "answered": [
+     {
+      "kind": "exam",
+      "id": "extremities.edema",
+      "answered_by": "extremities.edema",
+      "by_state": "hyperk_peaked_only",
+      "exam_state": "hyperk_peaked_only"
+     }
+    ]
+   }
+  },
+  {
+   "input": "神經學檢查",
+   "expect": {
+    "say_includes": [
+     "雙下肢肌力 4/5",
+     "（測試）反射恢復一些"
+    ],
+    "say_excludes": [
+     "深部肌腱反射減弱"
+    ]
+   }
+  }
+ ],
+ "note": "引擎機制測試（case_patch）：exam._by_state（2026-12-12，病例 10 第 4 步提出）"
+}

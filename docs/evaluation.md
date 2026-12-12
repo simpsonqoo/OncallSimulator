@@ -40,7 +40,7 @@
 
 | 類別 | 意思 | 預設嚴重度 | 例子 |
 |---|---|---|---|
-| `order` 順序 | A 必須在 B 之前。先做了 B 才做 A，或做了 B 卻沒做 A，都算錯 | major | **先抽 blood culture 再給抗生素**；先穩定心肌再給 Kalimate |
+| `order` 順序 | A 必須在 B 之前。先做了 B 才做 A，或做了 B 卻沒做 A，都算錯。同一則訊息一起下預設算對，可以逐條改嚴格（`same_message`） | major | **先抽 blood culture 再給抗生素**；先穩定心肌再給 Kalimate |
 | `paired` 搭配 | A 和 B 要一起做：同一則訊息，或之後幾件事內完成，先後不拘 | major | insulin 搭配 D50W |
 | `follow_up` 追蹤 | 做了 A 之後，幾件事之內（或某個階段結束前）要做 B | major | 給 insulin 後追血糖；給 calcium 後重做 EKG |
 | `interval` 間隔 | 同一個處置重複時，間隔要在範圍內。單位是 CPR 循環（ACLS 模組裡每次節律檢查算一個循環）或事件數 | major | ACLS 的 epinephrine 每 2 個循環（相當於 3–5 分鐘） |
@@ -70,7 +70,7 @@
 | immediate、conditional | 該階段（或情況出現後）的延誤額度用完的那一刻；進過這個階段、額度還沒用完就結束的，結束時判斷 |
 | required | 結束時（使用者說結束、時間用完，或達到結束條件）。病例因 critical 或失敗提前結束時不判斷 |
 | contraindicated、inappropriate | 做的那一刻（有確認流程的，確認後才算）；`trigger.at_end` 的在結束時判斷 |
-| order | 做 B 的那一刻，A 還沒做就觸發；A 寫在同一則訊息裡不算錯 |
+| order | 做 B 的那一刻，A 還沒做就觸發；A 寫在同一則訊息裡預設不算錯（`same_message` 可以改，見第六節）。A 報告回來前被 DC、B 已經做過 → DC 的那一刻觸發 |
 | paired、follow_up | 超過允許的事件數的那一刻；結束時還沒做到也算 |
 | interval | 第二次執行太早的那一刻，或間隔已經超過上限的那一刻（引擎還沒實作，見第六節） |
 | 劑量、途徑、速度、醫囑不完整 | 執行的那一刻（護理師反問後堅持才執行，所以是確認後才算） |
@@ -112,7 +112,7 @@
       "explanation": "沒做到時要說明的話"
     }
   ],
-  "order":      [ { "id": "o_…", "before": ["lab_blood_culture"], "after": ["med_ceftriaxone"], "severity": "major", "points": -10, "explanation": "" } ],
+  "order":      [ { "id": "o_…", "before": ["lab_blood_culture"], "after": ["med_ceftriaxone"], "same_message": "ok", "severity": "major", "points": -10, "explanation": "" } ],
   "paired":     [ { "id": "p_…", "items": ["med_regular_insulin", "med_dextrose_50"], "within_actions": 2, "severity": "major", "points": 5, "penalty": -15, "explanation": "" } ],
   "follow_up":  [ { "id": "f_…", "after": "med_regular_insulin", "requires": ["lab_dtx"], "within_actions": 4, "severity": "major", "points": 5, "explanation": "" } ],
   "interval":   [ { "id": "i_…", "item": "med_epinephrine", "unit": "cpr_cycle", "min_interval": 2, "max_interval": 2, "severity": "major", "explanation": "" } ],
@@ -127,13 +127,14 @@
 |---|---|---|
 | id | 全部 | 前綴：`s_` 該做、`o_` 順序、`p_` 搭配、`f_` 追蹤、`i_` 間隔、`x_` 不該做 |
 | class | steps、prohibited | 見第二節 |
-| satisfied_by | steps | 怎樣算做到：`{"any_done": [...]}`、`{"done": [...]}`（全部都要）、`{"flags_true": [...]}`、`{"done_target": ["nurse_hold_med", "losartan"]}`、`{"asked": ["meds.potassium_raising"]}`（問過這個病史主題） |
+| satisfied_by | steps | 怎樣算做到（寫好幾個條件時全部都要成立）：`{"any_done": [...]}`、`{"done": [...]}`（全部都要）：醫囑 id，也可以寫 `history:<主題>`、`exam:<主題>`（例如 `{"any_done": ["exam:extremities.joints"]}`）；`{"flags_true": [...]}`；`{"done_target": ["nurse_hold_med", "losartan"]}`；`{"asked": ["meds.potassium_raising"]}`（問過這些主題，全部都要；沒有前綴是病史，理學檢查寫 `exam:<主題>`）；`{"done_count": {"med_x": 2}}`（至少執行 2 次）；`{"done_freq": {"med_hydrocortisone": ["q6h", "q8h", "continuous"]}}`（至少一次執行時寫了清單裡的頻率，用比對器的寫法：QD、BID、TID、QID、QOD、HS、q6h 這類、continuous＝連續輸注或「/24h」；不分大小寫）。問過、檢查過包含：用這個主題的答案回答、`history._covers`／`exam._covers` 涵蓋、理學檢查父主題合併子主題回答 |
 | active_when | conditional | 情況出現的條件，寫法同 rules.when |
 | deadline | immediate、conditional | immediate：`{"phase": "<階段 id>"}`，這個步驟必須列在該階段的 `first`；conditional：`{"budget": N}`，情況出現後的延誤額度 |
 | within_actions | paired、follow_up | 同一則訊息算 0；之後最多再幾件事內要完成。超過期限的那則訊息裡只要有寫到就算完成 |
 | before_phase_end | follow_up | 可選，改成「某個階段結束前」要完成 |
 | first_bonus | 寫在 phases | 進入階段後第一個處置就做到的加分，見 docs/pacing.md |
 | before / after | order | 都是清單。after 裡任何一個先做了、before 卻一個都還沒做，就觸發 |
+| same_message | order | 可選，before 和 after 寫在同一則訊息時怎麼算：`ok`（預設，算對，不管寫的先後）、`in_order`（照寫的順序，before 寫在前面才算對）、`not_ok`（算錯，before 要在更早的訊息）。不寫用 config/evaluation.json 的 `judging.order_same_message`。見第六節 |
 | items | paired | 要一起做的處置 |
 | applies_if | paired、follow_up | 可選，只有某個條件成立時才要求，例如 `"glucose < 250"` |
 | severity | 全部 | 不寫就用類別的預設值 |
@@ -186,6 +187,7 @@
 | 醫囑不完整 | 執行紀錄的 `missing` 裡的欄位，層級有設 severity 的才記（目前只有 R） |
 | 只寫藥物種類 | PGY、R 寫種類時記在 `state.class_only`；層級有設 severity 的才記錯（目前只有 R 是 minor） |
 | first_bonus | 離開階段時判斷：第一次進入、因為 next（第一優先做到）離開、這段期間沒有任何一筆延誤。free、focused、跟第一優先寫在同一則訊息的事不影響 |
+| 順序 | 做 after 裡的醫囑時，看 before 有沒有一筆「算在它之前」：`ok` 是更早做的，或同一則訊息裡寫的（前後都算）；`in_order` 是更早做的（同一則訊息只算寫在前面的）；`not_ok` 是更早的訊息做的。沒有的話先暫定，訊息結束時再判斷一次才記錯（`ok` 同一則訊息後面寫到 before 就不記）。「同一則訊息」看實際執行的那一則：護理師追問劑量後才執行的醫囑，算回答的那一則。同一條規則只記一次：先給抗生素、之後才補抽培養，記一筆，補抽不會消掉。**DC**：before 的檢驗、影像在報告回來前被 DC，紀錄從 done 拿掉，等於沒做；after 已經做過、剩下的 before 沒有一筆算在它之前，就在 DC 那則訊息結束時記錯（例如抽了培養、給了抗生素，再把培養 DC 掉），退回點是 DC 那則訊息之前；DC 之後才做 after，照一般規則判斷（before 沒做 → 錯）；之後重抽也不會補回 |
 | 搭配 | 第一次做到其中一項時開 watch（另一項還沒做、`applies_if` 當下成立）；期限 = 那則訊息結束時的件數 + `within_actions`；每則訊息處理完才檢查，同一則訊息裡寫的事一起算（例如一次開 9 項檢驗，DTX 寫在第 8 項也算在期限內） |
 | 追蹤 | 第一次做 `after` 時開 watch，`requires` 要在它之後做（同一則訊息先寫的也算）；期限同上，或 `before_phase_end`（離開那個階段時到期） |
 | 診斷 | 看第一次回答；去空白、不分大小寫，包含 `accepted` 任一項就對，`bonus_terms` 每個包含的詞各加分 |
@@ -193,10 +195,10 @@
 
 ### 還沒實作
 
-- **conditional**：設計是「`active_when` 成立後開始用 `deadline.budget` 扣額度，扣點表跟目前階段相同；同一則訊息做到不扣」
+- **conditional**：設計是「`active_when` 成立後開始用 `deadline.budget` 扣額度，扣點表跟目前階段相同；同一則訊息做到不扣」。2026-12-12 評估後先不做：「情況出現後才變成必做、要在額度內做完」可以用階段表達：escalation 或 rules 設旗標 → 階段的 `next` 依旗標進入新的階段 → 新階段的第一優先是 immediate（febrile_neutropenia 的 p3_shock 就是這樣寫），延誤、惡化、決策點提問、first_bonus、回饋的時間軸都是現成的。這樣寫的 immediate 步驟沒進過那個階段也會算進滿分，所以分數設 0（見 decisions.md 2026-12-12）
 - **interval**：需要 CPR 循環（ACLS 模組）
 
-等第一個用到的病例（階段 6）再做。在那之前病例用到這兩類，`tools/validate_case.py` 會報錯。
+在那之前病例用到這兩類，`tools/validate_case.py` 會報錯。
 
 ### 回饋（debrief）的資料
 

@@ -107,7 +107,25 @@
      "id": "pupils",
      "label": "瞳孔",
      "answers": "大小、對光反射、是否對稱",
-     "questions": []
+     "questions": [
+      "瞳孔大小",
+      "瞳孔對光反射",
+      "瞳孔有沒有等大",
+      "瞳孔等大嗎",
+      "看瞳孔",
+      "檢查瞳孔",
+      "瞳孔反射",
+      "pupil size",
+      "pupillary reflex",
+      "light reflex",
+      "pupils"
+     ],
+     "questions_colloquial": [
+      "瞳孔 PE",
+      "PERRL"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "neuro",
@@ -216,13 +234,52 @@
      "id": "neuro.focal",
      "label": "局部神經學徵象",
      "answers": "有沒有偏癱、口齒不清、臉歪",
-     "questions": []
+     "questions": [
+      "局部神經學缺損",
+      "局部神經學徵象",
+      "有沒有局部神經學缺損",
+      "有沒有偏癱",
+      "有沒有單側無力",
+      "focal neurological deficit",
+      "focal neurologic deficit",
+      "focal sign",
+      "focal signs",
+      "lateralizing sign"
+     ],
+     "questions_colloquial": [
+      "有沒有 focal",
+      "focal",
+      "有沒有中風的表現"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "neuro.meningeal",
      "label": "腦膜刺激徵象",
      "answers": "頸部僵硬、Kernig、Brudzinski",
-     "questions": []
+     "questions": [
+      "頸部僵硬",
+      "頸部強直",
+      "有沒有頸部僵硬",
+      "腦膜刺激徵象",
+      "腦膜徵象",
+      "nuchal rigidity",
+      "neck stiffness",
+      "meningeal sign",
+      "meningeal signs",
+      "Kernig sign",
+      "Brudzinski sign",
+      "Kernig",
+      "Brudzinski"
+     ],
+     "questions_colloquial": [
+      "脖子軟不軟",
+      "頸部軟嗎",
+      "neck supple"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "neuro.cranial_nerve",
@@ -246,13 +303,45 @@
      "id": "heent",
      "label": "頭眼耳鼻喉",
      "answers": "結膜蒼白、黃疸、口腔黏膜",
-     "questions": []
+     "questions": [
+      "頭頸部檢查",
+      "頭眼耳鼻喉",
+      "HEENT",
+      "口腔",
+      "看口腔",
+      "口腔檢查",
+      "喉嚨",
+      "看喉嚨",
+      "咽喉",
+      "throat",
+      "oral cavity"
+     ],
+     "questions_colloquial": [
+      "看嘴巴",
+      "喉嚨紅不紅"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "neck.jvp",
      "label": "頸靜脈",
      "answers": "有沒有頸靜脈怒張",
-     "questions": []
+     "questions": [
+      "頸靜脈",
+      "頸靜脈怒張",
+      "有沒有頸靜脈怒張",
+      "JVP",
+      "jugular venous pressure",
+      "jugular venous distension",
+      "JVD"
+     ],
+     "questions_colloquial": [
+      "JVE",
+      "看頸靜脈"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "neck.trachea",
@@ -383,7 +472,18 @@
      "id": "abdomen.bowel_sound",
      "label": "腸音",
      "answers": "腸音",
-     "questions": []
+     "questions": [
+      "腸音",
+      "聽腸音",
+      "腸音正常嗎",
+      "bowel sound",
+      "bowel sounds"
+     ],
+     "questions_colloquial": [
+      "腸蠕動音"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "abdomen.ascites",
@@ -395,7 +495,64 @@
      "id": "abdomen.bladder",
      "label": "膀胱",
      "answers": "恥骨上有沒有脹、膀胱觸診",
-     "questions": []
+     "questions": [
+      "膀胱",
+      "膀胱脹不脹",
+      "膀胱有沒有脹",
+      "恥骨上",
+      "恥骨上壓痛",
+      "恥骨上有沒有脹",
+      "摸膀胱",
+      "bladder distension",
+      "suprapubic tenderness",
+      "palpable bladder"
+     ],
+     "questions_colloquial": [
+      "膀胱漲",
+      "下腹脹不脹"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
+    },
+    {
+     "id": "back.cva",
+     "label": "肋脊角叩痛",
+     "answers": "兩側肋脊角有沒有叩痛",
+     "questions": [
+      "肋脊角叩痛",
+      "肋脊角",
+      "肋脊角壓痛",
+      "肋椎角",
+      "肋椎角敲痛",
+      "肋椎角叩痛",
+      "腎臟叩診",
+      "腎臟敲痛",
+      "腎敲痛",
+      "腰部叩痛",
+      "costovertebral angle tenderness",
+      "CVA tenderness",
+      "CVA knocking pain",
+      "CVA knocking",
+      "knocking pain",
+      "punch tenderness"
+     ],
+     "questions_colloquial": [
+      "敲腰",
+      "叩腰",
+      "敲背",
+      "敲一下腰",
+      "check CVA",
+      "敲 CVA",
+      "叩 CVA",
+      "CVA 有沒有痛",
+      "CVA 叩痛",
+      "CVA 敲痛",
+      "CVAT",
+      "敲一下 CVA"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 新增，待審核",
+     "note": "單獨的「CVA」不放：也是腦中風的縮寫（「CVA 病史」在 pmh.neuro）"
     },
     {
      "id": "rectal",
@@ -449,7 +606,74 @@
      "id": "extremities.perfusion",
      "label": "末梢灌流",
      "answers": "四肢冰冷、CRT、冒冷汗",
-     "questions": []
+     "questions": [
+      "末梢灌流",
+      "末梢循環",
+      "四肢冰冷",
+      "手腳冰冷",
+      "手腳冰不冰",
+      "四肢溫度",
+      "手腳溫度",
+      "微血管回充",
+      "微血管回充時間",
+      "capillary refill",
+      "capillary refill time",
+      "cap refill",
+      "mottling",
+      "花斑",
+      "peripheral perfusion"
+     ],
+     "questions_colloquial": [
+      "摸手腳",
+      "手腳冷不冷",
+      "手腳溫不溫",
+      "四肢冷嗎"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
+    },
+    {
+     "id": "extremities.joints",
+     "label": "關節",
+     "answers": "關節有沒有紅腫熱痛",
+     "questions": [
+      "關節檢查",
+      "看關節",
+      "摸關節",
+      "關節有沒有紅腫熱痛",
+      "joints",
+      "joint exam"
+     ],
+     "questions_colloquial": [
+      "關節 PE"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 新增，待審核",
+     "note": "單獨的「關節」不放：會吃掉途徑「關節內」（hk232）"
+    },
+    {
+     "id": "extremities.calf",
+     "label": "小腿壓痛（DVT 徵象）",
+     "answers": "小腿有沒有壓痛、腫脹（DVT 的理學檢查）",
+     "questions": [
+      "小腿壓痛",
+      "小腿有沒有壓痛",
+      "小腿有沒有腫痛",
+      "calf tenderness",
+      "Homan sign",
+      "Homans sign",
+      "Homan's sign",
+      "DVT 檢查",
+      "DVT 理學檢查",
+      "腓腸肌壓痛"
+     ],
+     "questions_colloquial": [
+      "捏小腿",
+      "壓小腿",
+      "有沒有 DVT 的徵象"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 新增，待審核"
     },
     {
      "id": "skin",
@@ -482,7 +706,46 @@
      "id": "skin.rash",
      "label": "皮疹",
      "answers": "蕁麻疹、紅疹、瘀斑",
-     "questions": []
+     "questions": [
+      "皮疹",
+      "有沒有皮疹",
+      "看皮疹",
+      "紅疹",
+      "疹子",
+      "rash",
+      "skin rash"
+     ],
+     "questions_colloquial": [],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
+    },
+    {
+     "id": "skin.cellulitis",
+     "label": "蜂窩組織炎部位",
+     "answers": "已知蜂窩組織炎部位的範圍、溫度、有沒有擴散或化膿",
+     "questions": [
+      "蜂窩組織炎",
+      "蜂窩性組織炎",
+      "蜂窩組織炎的範圍",
+      "蜂窩組織炎部位",
+      "看蜂窩組織炎",
+      "cellulitis",
+      "cellulitis site",
+      "紅腫範圍",
+      "有沒有超過標記線"
+     ],
+     "questions_colloquial": [
+      "看一下腳",
+      "看腳",
+      "看左腳",
+      "看左小腿",
+      "看一下小腿",
+      "腳的紅腫",
+      "小腿紅腫",
+      "腳有沒有比較紅"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 新增，待審核"
     },
     {
      "id": "volume_status",
@@ -524,13 +787,46 @@
      "id": "lines.site",
      "label": "管路部位",
      "answers": "CVP、IV 置放處有沒有紅腫、出血",
-     "questions": []
+     "questions": [
+      "IV 部位",
+      "注射部位",
+      "打針的地方",
+      "IV 有沒有紅腫",
+      "IV site",
+      "line site",
+      "管路部位",
+      "管路出口",
+      "看 IV",
+      "檢查 IV 部位"
+     ],
+     "questions_colloquial": [
+      "IV 那邊",
+      "看管路",
+      "點滴的地方",
+      "打點滴的地方"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "foley.check",
      "label": "Foley 檢查",
      "answers": "Foley 有沒有折到、血塊、尿袋位置",
-     "questions": []
+     "questions": [
+      "檢查導尿管",
+      "看導尿管",
+      "導尿管通不通",
+      "導尿管的尿",
+      "check Foley",
+      "Foley 通不通",
+      "看 Foley"
+     ],
+     "questions_colloquial": [
+      "Foley 的尿",
+      "尿袋"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "ngt.output",
@@ -548,7 +844,22 @@
      "id": "wound",
      "label": "傷口",
      "answers": "傷口狀況",
-     "questions": []
+     "questions": [
+      "傷口",
+      "看傷口",
+      "傷口狀況",
+      "褥瘡",
+      "有沒有褥瘡",
+      "壓瘡",
+      "wound",
+      "pressure sore",
+      "bedsore"
+     ],
+     "questions_colloquial": [
+      "尾椎有沒有破皮"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     }
    ]
   }

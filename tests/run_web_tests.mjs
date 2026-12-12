@@ -7,7 +7,9 @@ import { makeStore, memoryStorage, drawCase } from "../web/store.js";
 import { buildTranscript, liveHints } from "../web/transcript.js";
 import { toViews, perKg, inputPlaceholder, EVENT_VIEWS } from "../web/views.js";
 import { labFlag } from "../engine/answers.js";
+import { choiceOptions } from "../engine/rng.js";
 import { buildChart } from "../web/chart.js";
+import { setPath } from "../engine/state.js";
 
 let read, args, out;
 if (typeof readFile === "function") {
@@ -26,7 +28,12 @@ const J = (p) => JSON.parse(read(p));
 
 const shared = {};
 for (const [k, p] of Object.entries(DATA_FILES)) shared[k] = J(p);
-const ctxFor = (caseId) => buildContext({ ...shared, caseData: J(`cases/${caseId}/case.json`) });
+// patch：劇本的 case_patch（只改在記憶體裡的病例欄位，見 tests/scenarios/README.md）
+const ctxFor = (caseId, patch = null) => {
+  const caseData = J(`cases/${caseId}/case.json`);
+  for (const [p, v] of Object.entries(patch || {})) setPath(caseData, p, v);
+  return buildContext({ ...shared, caseData });
+};
 const ctx = ctxFor("hyperk_ckd4");
 
 let pass = 0, fail = 0;
@@ -98,6 +105,28 @@ t("「為什麼」護理師回一句", () => {
   const a = createSession(ctx, { caseId: "hyperk_ckd4", mode: "formal", level: "pgy", seed: 3 });
   const r = a.send({ t: "text", text: "為什麼" });
   return eq(r.events.map((e) => e.text), ["醫師，這要你判斷喔"]);
+});
+// 選擇題的選項順序依種子打亂：label 依位置編 A、B、C；同一個種子永遠同一個順序；回答送的是病例的 id
+const ekgChoices = (seed) => {
+  const a = createSession(ctx, { caseId: "hyperk_ckd4", mode: "teaching", level: "pgy", seed });
+  return a.send({ t: "text", text: "EKG" }).events.find((e) => e.type === "study" && e.id === "img_ekg")?.choices;
+};
+t("選擇題：label 依顯示位置編 A、B、C…，不帶 correct", () => {
+  const c = ekgChoices(1);
+  if (!c) return "沒有選項";
+  if (c.some((x) => "correct" in x)) return "帶了 correct";
+  return eq(c.map((x) => x.label), ["A", "B", "C", "D", "E"]);
+});
+t("選擇題：同一個種子每次順序相同", () => eq(ekgChoices(7), ekgChoices(7)));
+t("選擇題：不同種子會打亂（正確答案 a 不會永遠在第一個）", () => {
+  const firsts = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((s) => ekgChoices(s)[0].id));
+  return firsts.size > 1 || `10 個種子的第一個選項都是 ${[...firsts]}`;
+});
+t("選擇題：打亂後照病例的 id 回答，對錯不變", () => {
+  const a = createSession(ctx, { caseId: "hyperk_ckd4", mode: "teaching", level: "pgy", seed: 5 });
+  a.send({ t: "text", text: "EKG" });
+  a.send({ t: "choice", ref: "img_ekg", answer: "a" });
+  return eq(a.state.choices.img_ekg.correct, true);
 });
 t("正式模式的選擇題結果不帶對錯", () => {
   const a = createSession(ctx, { caseId: "hyperk_ckd4", mode: "formal", level: "pgy", seed: 3 });
@@ -197,8 +226,11 @@ t("總醫師的提問放在視窗裡：回答和講解不在對話裡，對話�
   const dg = r.dialogs.find((d) => d.phase === "p1_call");
   const text = (vs) => vs.map((v) => v.text || v.title || "").join("|");
   const summary = r.views.filter((v) => v.tone === "decision");
+  // 選項順序依種子打亂：病例 id 是 a 的選項，顯示的代號不一定是 A
+  const q = ctx.caseData.phases.find((p) => p.id === "p1_call").decision_question;
+  const picked = `選擇 ${choiceOptions(q.choices, 1, "decision:p1_call").find((c) => c.id === "a").label}`;
   return eq([!!dg0 && dg0.done_turn === null, dg.done_turn, summary.length, summary[0].actions[0].label,
-    text(r.views).includes("不知道") || text(r.views).includes("選擇 A"), text(dg.views).includes("選擇 A"), dg.views.some((v) => v.title === "總醫師的講解")],
+    text(r.views).includes("不知道") || text(r.views).includes(picked), text(dg.views).includes(picked), dg.views.some((v) => v.title === "總醫師的講解")],
   [true, 4, 1, "看講解", false, true, true]);
 });
 
@@ -279,7 +311,7 @@ function viewText(v) {
     else if (b.type === "list") lines.push(...b.items.map((x) => `  │ • ${x}`));
     else if (b.type === "image") lines.push(`  │ 〔圖片 ${b.src}〕`);
     else if (b.type === "lab") lines.push(...b.rows.map((r) => `  │ ${r.name}  ${r.value} ${r.unit}${r.flag ? " " + r.flag : ""}  (${r.ref})`));
-    else if (b.type === "choices") lines.push(...b.options.map((o) => `  │ ${b.enabled ? "[ ]" : "   "} ${o.id.toUpperCase()}. ${o.text}${o.mark ? `  ← ${o.mark}` : ""}`));
+    else if (b.type === "choices") lines.push(...b.options.map((o) => `  │ ${b.enabled ? "[ ]" : "   "} ${o.label}. ${o.text}${o.mark ? `  ← ${o.mark}` : ""}`));
     else if (b.type === "table") lines.push(...b.rows.map((r) => `  │ ${r.filter(Boolean).join(" ｜ ")}`));
     else if (b.type === "result") lines.push(`  │ ${b.correct === null ? "•" : b.correct ? "✓" : "✗"} ${b.text}`);
   }
@@ -303,7 +335,7 @@ function play(file, modeOverride) {
   const sc = J(`tests/scenarios/${file}`);
   const level = sc.level || (sc.levels || ["pgy"])[0];
   const mode = modeOverride || sc.mode;
-  const c = ctxFor(sc.case);
+  const c = ctxFor(sc.case, sc.case_patch);
   const s = createSession(c, { caseId: sc.case, mode, level, seed: sc.seed ?? 1 });
   // 換成正式模式時，教學模式裡回答決策點提問的輸入不送（正式模式沒有提問，送了會變成醫囑）
   let skip = new Set();
@@ -341,8 +373,8 @@ for (const file of playFiles) {
     out(`\n== 從頭玩：${r.sc.id}（${r.mode}，${r.level}）`);
     t(`${r.sc.id}／${mode}：沒有介面不會畫的事件`, () => eq(r.unknown, []));
     t(`${r.sc.id}／${mode}：從存檔恢復後畫面一樣`, () => {
-      const b = createSession(ctxFor(r.sc.case), null, JSON.parse(JSON.stringify(r.s.record)));
-      const v2 = toViews(buildTranscript(b), { ctx: ctxFor(r.sc.case), state: b.state, asset: (x) => `cases/${r.sc.case}/${x}` }).views;
+      const b = createSession(ctxFor(r.sc.case, r.sc.case_patch), null, JSON.parse(JSON.stringify(r.s.record)));
+      const v2 = toViews(buildTranscript(b), { ctx: ctxFor(r.sc.case, r.sc.case_patch), state: b.state, asset: (x) => `cases/${r.sc.case}/${x}` }).views;
       return JSON.stringify(v2) === JSON.stringify(r.views) || "畫面不同";
     });
     if (mode === "formal") {

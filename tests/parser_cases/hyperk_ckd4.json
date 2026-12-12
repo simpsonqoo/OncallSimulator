@@ -3817,6 +3817,109 @@
    ],
    "id": "hk230",
    "source": "DC 功能（2026-12-12）"
+  },
+  {
+   "input": "methylprednisolone 40 mg IA",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_methylprednisolone",
+     "dose": {
+      "value": 40,
+      "unit": "mg"
+     },
+     "route": "IA"
+    }
+   ],
+   "tags": [
+    "order",
+    "route"
+   ],
+   "id": "hk231",
+   "source": "引擎機制：途徑 IA、連續輸注（2026-12-12）"
+  },
+  {
+   "input": "methylprednisolone 40 mg 關節內注射",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_methylprednisolone",
+     "dose": {
+      "value": 40,
+      "unit": "mg"
+     },
+     "route": "IA"
+    }
+   ],
+   "tags": [
+    "order",
+    "route"
+   ],
+   "id": "hk232",
+   "source": "引擎機制：途徑 IA、連續輸注（2026-12-12）"
+  },
+  {
+   "input": "hydrocortisone 50 mg IV q6h",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_hydrocortisone",
+     "dose": {
+      "value": 50,
+      "unit": "mg"
+     },
+     "route": "IV",
+     "freq": "q6h"
+    }
+   ],
+   "tags": [
+    "order",
+    "freq"
+   ],
+   "id": "hk233",
+   "source": "引擎機制：途徑 IA、連續輸注（2026-12-12）"
+  },
+  {
+   "input": "hydrocortisone 200 mg/24h IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_hydrocortisone",
+     "dose": {
+      "value": 200,
+      "unit": "mg"
+     },
+     "route": "IV",
+     "freq": "continuous"
+    }
+   ],
+   "tags": [
+    "order",
+    "freq"
+   ],
+   "id": "hk234",
+   "source": "引擎機制：途徑 IA、連續輸注（2026-12-12）"
+  },
+  {
+   "input": "hydrocortisone 200 mg IV 連續輸注",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_hydrocortisone",
+     "dose": {
+      "value": 200,
+      "unit": "mg"
+     },
+     "route": "IV",
+     "freq": "continuous"
+    }
+   ],
+   "tags": [
+    "order",
+    "freq"
+   ],
+   "id": "hk235",
+   "source": "引擎機制：途徑 IA、連續輸注（2026-12-12）"
   }
  ]
 }

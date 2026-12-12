@@ -94,25 +94,70 @@
      "id": "hpi.location",
      "label": "部位",
      "answers": "哪裡不舒服、哪裡痛",
-     "questions": []
+     "questions": [
+      "痛的位置",
+      "疼痛位置",
+      "痛在哪個位置",
+      "location of pain"
+     ],
+     "questions_colloquial": [],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "hpi.quality",
      "label": "性質",
      "answers": "悶、刺、絞、燒灼、壓迫等",
-     "questions": []
+     "questions": [
+      "痛的性質",
+      "疼痛性質",
+      "是絞痛還是悶痛",
+      "是刺痛還是悶痛",
+      "什麼樣的痛",
+      "quality of pain"
+     ],
+     "questions_colloquial": [
+      "哪一種痛"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "hpi.radiation",
      "label": "放射",
      "answers": "有沒有傳到別的地方、傳到哪一側",
-     "questions": []
+     "questions": [
+      "放射到",
+      "有沒有放射",
+      "會不會放射",
+      "放射痛",
+      "會不會傳到別的地方",
+      "radiation of pain",
+      "radiating pain"
+     ],
+     "questions_colloquial": [
+      "會不會痛到別的地方"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "hpi.severity",
      "label": "嚴重度",
      "answers": "0–10 分、能不能忍受",
-     "questions": []
+     "questions": [
+      "痛幾分",
+      "幾分痛",
+      "疼痛指數",
+      "疼痛分數",
+      "pain score",
+      "pain scale"
+     ],
+     "questions_colloquial": [
+      "滿分十分痛幾分"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "hpi.duration",
@@ -124,7 +169,18 @@
      "id": "hpi.pattern",
      "label": "型態",
      "answers": "持續還是一陣一陣、多久發作一次",
-     "questions": []
+     "questions": [
+      "一陣一陣的嗎",
+      "一直痛還是一陣一陣",
+      "持續痛還是間歇痛",
+      "constant or intermittent"
+     ],
+     "questions_colloquial": [
+      "是一直痛嗎",
+      "會一陣一陣的嗎"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "hpi.provoking",
@@ -148,7 +204,24 @@
      "id": "hpi.prior_episodes",
      "label": "過去發作",
      "answers": "以前有沒有發生過類似情況",
-     "questions": []
+     "questions": [
+      "以前有沒有這樣過",
+      "以前也這樣嗎",
+      "之前有發生過嗎",
+      "以前有沒有類似的情況",
+      "第一次這樣嗎",
+      "過去發作",
+      "previous episodes",
+      "prior episodes",
+      "has this happened before"
+     ],
+     "questions_colloquial": [
+      "以前有過嗎",
+      "之前也有這樣嗎",
+      "以前發作過嗎"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     }
    ]
   },
@@ -160,25 +233,92 @@
      "id": "events.admission",
      "label": "住院原因與經過",
      "answers": "這次為什麼住院、住院到現在的經過",
-     "questions": []
+     "questions": [
+      "為什麼住院",
+      "這次為什麼住院",
+      "因為什麼住院",
+      "住院原因",
+      "入院原因",
+      "住院診斷",
+      "入院診斷",
+      "住院經過",
+      "住院後的經過",
+      "reason for admission",
+      "admission diagnosis",
+      "hospital course"
+     ],
+     "questions_colloquial": [
+      "為什麼住進來",
+      "住進來做什麼",
+      "住院第幾天",
+      "住院幾天了",
+      "病人為什麼住院"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "events.recent_procedure",
      "label": "近期處置",
      "answers": "今天或最近做過的處置或檢查（例如放 CVP、洗腎、內視鏡）",
-     "questions": []
+     "questions": [
+      "最近有沒有做什麼處置",
+      "最近有做什麼處置嗎",
+      "最近有沒有開刀",
+      "最近有沒有做侵入性處置",
+      "最近有沒有放管路",
+      "近期處置",
+      "recent procedure",
+      "recent procedures"
+     ],
+     "questions_colloquial": [
+      "今天有做什麼處置",
+      "最近有沒有換管路"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "events.recent_meds",
      "label": "近期新給的藥",
      "answers": "住院後或最近新給的藥（例如剛打的抗生素）",
-     "questions": []
+     "questions": [
+      "今天給了什麼藥",
+      "今天有給什麼藥",
+      "今天新給的藥",
+      "剛剛給了什麼藥",
+      "今天有沒有新給的藥",
+      "最近新給的藥",
+      "recently given medications"
+     ],
+     "questions_colloquial": [
+      "今天打了什麼藥",
+      "給藥紀錄"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "events.last_seen_well",
      "label": "最後正常時間",
      "answers": "最後一次看到病人正常是什麼時候",
-     "questions": []
+     "questions": [
+      "最後一次正常是什麼時候",
+      "最後看到她正常是什麼時候",
+      "什麼時候還好好的",
+      "上次正常是幾點",
+      "last seen well",
+      "last known well",
+      "last known normal"
+     ],
+     "questions_colloquial": [
+      "LKW",
+      "最後正常時間",
+      "之前還好好的嗎",
+      "傍晚還好嗎"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     }
    ]
   },
@@ -281,7 +421,24 @@
      "id": "ros.cough",
      "label": "咳嗽與痰",
      "answers": "有沒有咳嗽、痰的顏色、有沒有咳血",
-     "questions": []
+     "questions": [
+      "咳嗽",
+      "有沒有咳嗽",
+      "會不會咳嗽",
+      "有沒有痰",
+      "咳痰",
+      "痰多不多",
+      "cough",
+      "productive cough",
+      "sputum production"
+     ],
+     "questions_colloquial": [
+      "會咳嗎",
+      "有在咳嗎",
+      "有痰嗎"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "ros.palpitation",
@@ -328,19 +485,73 @@
      "id": "ros.headache",
      "label": "頭痛",
      "answers": "有沒有頭痛",
-     "questions": []
+     "questions": [
+      "頭痛",
+      "有沒有頭痛",
+      "會不會頭痛",
+      "頭會不會痛",
+      "headache"
+     ],
+     "questions_colloquial": [
+      "頭有沒有痛"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "ros.neck_stiffness",
      "label": "脖子僵硬",
      "answers": "脖子會不會硬、轉頭會不會痛",
-     "questions": []
+     "questions": [
+      "脖子會不會硬",
+      "脖子硬不硬",
+      "脖子會僵硬嗎",
+      "脖子會不會痛",
+      "脖子僵硬",
+      "脖子痠痛",
+      "neck pain"
+     ],
+     "questions_colloquial": [
+      "脖子硬嗎",
+      "脖子會痛嗎",
+      "脖子轉得動嗎"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "ros.consciousness_change",
      "label": "意識改變",
      "answers": "有沒有變得嗜睡、混亂、講話奇怪",
-     "questions": []
+     "questions": [
+      "意識有沒有改變",
+      "意識狀態有沒有改變",
+      "意識改變",
+      "跟平常比意識怎麼樣",
+      "有沒有變得混亂",
+      "有沒有比較混亂",
+      "講話有沒有比較亂",
+      "有沒有胡言亂語",
+      "認不認得人",
+      "知不知道自己在哪裡",
+      "change in mental status",
+      "altered mental status",
+      "acute confusion",
+      "confusion"
+     ],
+     "questions_colloquial": [
+      "有沒有亂講話",
+      "人有沒有比較亂",
+      "意識有沒有變差",
+      "有比較混亂嗎",
+      "AMS",
+      "譫妄",
+      "delirium",
+      "有沒有比較嗜睡",
+      "會不會一直想睡"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "ros.seizure",
@@ -464,7 +675,23 @@
      "id": "ros.abdominal_pain",
      "label": "腹痛",
      "answers": "有沒有肚子痛",
-     "questions": []
+     "questions": [
+      "腹痛",
+      "有沒有腹痛",
+      "肚子痛",
+      "肚子會不會痛",
+      "肚子有沒有痛",
+      "胃痛",
+      "abdominal pain",
+      "belly pain"
+     ],
+     "questions_colloquial": [
+      "肚子不舒服",
+      "胃不舒服",
+      "肚子悶痛"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "ros.diarrhea",
@@ -528,13 +755,114 @@
      "id": "ros.urinary",
      "label": "排尿症狀",
      "answers": "有沒有解尿困難、血尿、下腹脹",
-     "questions": []
+     "questions": [
+      "解尿痛",
+      "小便會不會痛",
+      "解尿會不會痛",
+      "尿尿會不會痛",
+      "排尿疼痛",
+      "頻尿",
+      "有沒有頻尿",
+      "尿急",
+      "殘尿感",
+      "有沒有殘尿感",
+      "排尿症狀",
+      "有沒有血尿",
+      "血尿",
+      "dysuria",
+      "urinary frequency",
+      "urinary urgency",
+      "hematuria",
+      "LUTS"
+     ],
+     "questions_colloquial": [
+      "尿尿痛",
+      "小便痛",
+      "尿尿會痛嗎",
+      "一直想尿尿",
+      "小便有沒有不舒服",
+      "尿尿有沒有不舒服",
+      "排尿不舒服"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
+    },
+    {
+     "id": "ros.flank_pain",
+     "label": "腰痛、側腹痛",
+     "answers": "有沒有腰痛或側腹痛（哪一邊）",
+     "questions": [
+      "腰痛",
+      "腰會不會痛",
+      "腰有沒有痛",
+      "腰痠",
+      "腰會不會痠",
+      "側腹痛",
+      "腰側痛",
+      "背痛",
+      "背會不會痛",
+      "哪一邊腰痛",
+      "flank pain",
+      "back pain",
+      "loin pain"
+     ],
+     "questions_colloquial": [
+      "腰痠痛",
+      "腰部痛",
+      "腰不舒服",
+      "背部痛",
+      "腰酸"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 新增，待審核"
+    },
+    {
+     "id": "ros.leg_pain",
+     "label": "腳痛、腿痛",
+     "answers": "腳或腿會不會痛（例如原本的傷口、蜂窩組織炎）",
+     "questions": [
+      "腳痛",
+      "腳會不會痛",
+      "腳還會痛嗎",
+      "腿痛",
+      "腿會不會痛",
+      "小腿痛",
+      "小腿會不會痛",
+      "腳有沒有比較好",
+      "leg pain"
+     ],
+     "questions_colloquial": [
+      "腳還好嗎",
+      "腳好一點了嗎",
+      "腳的情況",
+      "腳怎麼樣"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 新增，待審核"
     },
     {
      "id": "ros.rash_itch",
      "label": "皮疹搔癢",
      "answers": "有沒有起疹子、癢",
-     "questions": []
+     "questions": [
+      "會不會癢",
+      "皮膚癢",
+      "搔癢",
+      "有沒有起疹子",
+      "起疹子",
+      "長疹子",
+      "身上有沒有長東西",
+      "itching",
+      "pruritus"
+     ],
+     "questions_colloquial": [
+      "癢不癢",
+      "有沒有癢",
+      "起紅疹",
+      "有沒有起紅疹"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "ros.angioedema",
@@ -662,13 +990,49 @@
      "id": "pmh.hypertension",
      "label": "高血壓",
      "answers": "有沒有高血壓、控制情況",
-     "questions": []
+     "questions": [
+      "高血壓",
+      "有沒有高血壓",
+      "高血壓多久了",
+      "平常血壓多少",
+      "平常血壓大概多少",
+      "血壓平常控制得怎樣",
+      "hypertension",
+      "HTN"
+     ],
+     "questions_colloquial": [
+      "平常血壓",
+      "血壓平常多少",
+      "平常的血壓",
+      "有吃降血壓藥嗎"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "pmh.diabetes",
      "label": "糖尿病",
      "answers": "有沒有糖尿病、怎麼控制",
-     "questions": []
+     "questions": [
+      "糖尿病",
+      "有沒有糖尿病",
+      "糖尿病多久了",
+      "血糖控制得怎麼樣",
+      "平常血糖多少",
+      "平常怎麼控制血糖",
+      "糖化血色素",
+      "HbA1c",
+      "diabetes",
+      "diabetes mellitus",
+      "DM"
+     ],
+     "questions_colloquial": [
+      "有 DM 嗎",
+      "DM 多久",
+      "血糖平常控制"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "pmh.renal",
@@ -706,10 +1070,60 @@
      ]
     },
     {
+     "id": "pmh.urologic",
+     "label": "泌尿道病史",
+     "answers": "腎結石、泌尿道感染、泌尿科的病史",
+     "questions": [
+      "泌尿道病史",
+      "有沒有腎結石",
+      "腎結石",
+      "有沒有泌尿道結石",
+      "泌尿道結石",
+      "結石",
+      "以前有沒有尿路感染",
+      "以前有沒有泌尿道感染",
+      "尿路感染病史",
+      "泌尿道感染病史",
+      "泌尿科病史",
+      "kidney stone",
+      "renal stone",
+      "urolithiasis",
+      "UTI history"
+     ],
+     "questions_colloquial": [
+      "腎臟有沒有結石",
+      "有結石嗎",
+      "以前有 UTI 嗎",
+      "有看過泌尿科嗎"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 新增，待審核"
+    },
+    {
      "id": "pmh.liver",
      "label": "肝病史",
      "answers": "肝硬化、肝炎、靜脈曲張",
-     "questions": []
+     "questions": [
+      "肝病",
+      "有沒有肝病",
+      "肝臟病史",
+      "有沒有肝硬化",
+      "肝硬化",
+      "有沒有 B 肝",
+      "有沒有 C 肝",
+      "B 型肝炎",
+      "C 型肝炎",
+      "liver disease",
+      "cirrhosis",
+      "hepatitis B",
+      "hepatitis C"
+     ],
+     "questions_colloquial": [
+      "肝不好嗎",
+      "肝功能不好嗎"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "pmh.pulmonary",
@@ -721,7 +1135,20 @@
      "id": "pmh.neuro",
      "label": "神經病史",
      "answers": "中風、癲癇",
-     "questions": []
+     "questions": [
+      "有沒有中風",
+      "中風過嗎",
+      "中風病史",
+      "腦中風",
+      "stroke",
+      "CVA 病史",
+      "以前有沒有 CVA"
+     ],
+     "questions_colloquial": [
+      "有中風過嗎"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "pmh.immune",
@@ -771,7 +1198,62 @@
      "id": "pmh.hospitalization",
      "label": "過去住院",
      "answers": "以前因為什麼住過院",
-     "questions": []
+     "questions": [
+      "以前有沒有住過院",
+      "之前住過院嗎",
+      "過去住院",
+      "上次住院",
+      "上次住院是什麼時候",
+      "以前住院過幾次",
+      "住院史",
+      "previous admission",
+      "previous hospitalization",
+      "prior admission"
+     ],
+     "questions_colloquial": [
+      "之前住院",
+      "以前住院",
+      "最近有沒有住院"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
+    },
+    {
+     "id": "pmh.prior_cultures",
+     "label": "過去培養結果、抗藥性菌",
+     "answers": "以前的培養長過什麼菌、藥敏、有沒有抗藥性菌（ESBL、MRSA 等）",
+     "questions": [
+      "以前培養長什麼菌",
+      "之前培養長什麼菌",
+      "之前的培養結果",
+      "以前的培養結果",
+      "過去培養結果",
+      "培養史",
+      "有沒有抗藥性細菌",
+      "有沒有抗藥性菌",
+      "有沒有多重抗藥菌",
+      "有沒有 ESBL",
+      "ESBL",
+      "MDRO",
+      "有沒有 MRSA",
+      "藥敏結果",
+      "以前的藥敏",
+      "previous culture",
+      "prior culture results",
+      "culture history",
+      "resistant organisms"
+     ],
+     "questions_colloquial": [
+      "之前長什麼菌",
+      "以前長過什麼菌",
+      "有抗藥性嗎",
+      "抗藥性",
+      "上次的菌",
+      "上次培養",
+      "上次的培養"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 新增，待審核"
     }
    ]
   },
@@ -838,6 +1320,44 @@
      ]
     },
     {
+     "id": "meds.recent_antibiotics",
+     "label": "近期抗生素",
+     "answers": "這次住院和最近幾個月用過的抗生素",
+     "questions": [
+      "最近有沒有用抗生素",
+      "最近有沒有打抗生素",
+      "最近用過什麼抗生素",
+      "最近打過什麼抗生素",
+      "最近用什麼抗生素",
+      "現在用什麼抗生素",
+      "現在打什麼抗生素",
+      "目前用什麼抗生素",
+      "目前打什麼抗生素",
+      "這次住院用什麼抗生素",
+      "之前用過哪些抗生素",
+      "以前用過什麼抗生素",
+      "抗生素使用史",
+      "抗生素史",
+      "近期抗生素",
+      "recent antibiotics",
+      "antibiotic history",
+      "prior antibiotics",
+      "previous antibiotics",
+      "antibiotic exposure"
+     ],
+     "questions_colloquial": [
+      "有用抗生素嗎",
+      "有打抗生素嗎",
+      "有在打抗生素嗎",
+      "用了什麼抗生素",
+      "打了什麼抗生素",
+      "抗生素用了幾天",
+      "抗生素打幾天了"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 新增，待審核"
+    },
+    {
      "id": "meds.otc",
      "label": "自行購買的藥",
      "answers": "有沒有自己買藥、吃中藥或保健食品",
@@ -878,7 +1398,28 @@
      "id": "meds.anticoagulant",
      "label": "抗凝血或抗血小板藥",
      "answers": "有沒有吃 warfarin、DOAC、aspirin、clopidogrel",
-     "questions": []
+     "questions": [
+      "有沒有吃抗凝血劑",
+      "有沒有吃抗凝血藥",
+      "有沒有用抗凝血劑",
+      "有沒有吃抗血小板藥",
+      "有沒有吃阿斯匹靈",
+      "有沒有吃 aspirin",
+      "有沒有吃 warfarin",
+      "有沒有吃 Plavix",
+      "有沒有吃血液稀釋劑",
+      "anticoagulant use",
+      "antiplatelet use",
+      "blood thinner"
+     ],
+     "questions_colloquial": [
+      "有吃抗凝血劑嗎",
+      "有沒有吃保栓通",
+      "有沒有吃 NOAC",
+      "有吃抗凝血藥嗎"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "meds.potassium_raising",
@@ -1215,49 +1756,185 @@
      "id": "status.lines",
      "label": "目前管路",
      "answers": "有幾條 IV、有沒有 CVP、Foley、NG",
-     "questions": []
+     "questions": [
+      "身上有哪些管路",
+      "有什麼管路",
+      "目前有哪些管路",
+      "有幾條 IV",
+      "IV 打在哪裡",
+      "有沒有導尿管",
+      "有沒有放導尿管",
+      "有沒有尿管",
+      "有沒有中心靜脈導管",
+      "current lines",
+      "lines and tubes"
+     ],
+     "questions_colloquial": [
+      "管路",
+      "身上的管子",
+      "有哪些管子",
+      "有沒有 Foley",
+      "有 Foley 嗎"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "status.io",
      "label": "輸入輸出",
      "answers": "今天的輸入輸出、水分平衡",
-     "questions": []
+     "questions": [
+      "I/O 多少",
+      "輸入輸出多少",
+      "今天的 I/O",
+      "今天輸入輸出",
+      "有沒有在打點滴",
+      "有在打點滴嗎",
+      "點滴打多少",
+      "intake and output today"
+     ],
+     "questions_colloquial": [
+      "I/O 呢",
+      "有打點滴嗎",
+      "有沒有打點滴"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "status.o2",
      "label": "目前給氧",
      "answers": "有沒有用氧氣、用什麼",
-     "questions": []
+     "questions": [
+      "有沒有用氧氣",
+      "有在用氧氣嗎",
+      "現在用什麼氧氣",
+      "目前給氧",
+      "現在氧氣多少",
+      "有沒有戴氧氣",
+      "current oxygen"
+     ],
+     "questions_colloquial": [
+      "有戴氧氣嗎",
+      "室內空氣嗎"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "status.npo",
      "label": "禁食狀態",
      "answers": "有沒有 NPO",
-     "questions": []
+     "questions": [
+      "有沒有禁食",
+      "有在禁食嗎",
+      "禁食了嗎",
+      "目前有禁食嗎",
+      "是不是空腹",
+      "NPO 了嗎",
+      "有沒有 NPO"
+     ],
+     "questions_colloquial": [
+      "有空腹嗎"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "code_status",
      "label": "急救意願",
      "answers": "有沒有簽 DNR",
-     "questions": []
+     "questions": [
+      "急救意願",
+      "有沒有簽 DNR",
+      "有簽 DNR 嗎",
+      "DNR 狀態",
+      "code status",
+      "要不要急救",
+      "急救要做到什麼程度",
+      "full code"
+     ],
+     "questions_colloquial": [
+      "有 DNR 嗎",
+      "有沒有 DNR",
+      "簽 DNR 了嗎",
+      "有沒有討論過 DNR"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "baseline.function",
      "label": "平常活動能力",
      "answers": "平常能不能自己走、自己照顧",
-     "questions": []
+     "questions": [
+      "平常活動能力",
+      "平常可以自己走嗎",
+      "平常可以下床嗎",
+      "生活能不能自理",
+      "日常生活能自理嗎",
+      "平常行動方便嗎",
+      "日常生活功能",
+      "ADL",
+      "baseline function",
+      "functional status"
+     ],
+     "questions_colloquial": [
+      "平常能走嗎",
+      "平常會自己走嗎",
+      "平常需要人照顧嗎"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "baseline.mental",
      "label": "平常意識",
      "answers": "平常意識、認知狀況",
-     "questions": []
+     "questions": [
+      "平常意識怎麼樣",
+      "平常的意識狀況",
+      "平常意識清楚嗎",
+      "平常認得人嗎",
+      "平常講話正常嗎",
+      "平常會不會混亂",
+      "平常知道日期嗎",
+      "有沒有失智",
+      "baseline mental status"
+     ],
+     "questions_colloquial": [
+      "平常意識",
+      "平常人清楚嗎",
+      "平常也這樣嗎",
+      "平常會亂講話嗎",
+      "有失智嗎"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
      "id": "status.family_present",
      "label": "家屬",
      "answers": "家屬在不在、聯絡得到嗎",
-     "questions": []
+     "questions": [
+      "家屬在嗎",
+      "家屬在不在",
+      "家屬有在旁邊嗎",
+      "有沒有家屬陪",
+      "有家屬陪嗎",
+      "誰在陪病人",
+      "誰陪病人",
+      "家人在嗎",
+      "家屬在哪裡",
+      "family at bedside"
+     ],
+     "questions_colloquial": [
+      "家屬呢",
+      "有人陪嗎",
+      "有沒有人陪"
+     ],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     }
    ]
   }

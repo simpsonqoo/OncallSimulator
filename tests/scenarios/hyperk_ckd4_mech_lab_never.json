@@ -1,0 +1,106 @@
+{
+ "id": "hk_mech_lab_never",
+ "title": "引擎機制：病例內不會回來的檢驗（labs.<id>.turnaround: never）：執行、算一件事，但報告不回來；回饋列抽的時候的數值；可以取消",
+ "case": "hyperk_ckd4",
+ "case_patch": {
+  "labs.lab_mg": {
+   "value": 2.1,
+   "unit": "mg/dL",
+   "ref": "1.7–2.4",
+   "turnaround": "never"
+  }
+ },
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "12 導程心電圖、接 monitor、重抽 K"
+  },
+  {
+   "input": "10% calcium gluconate 10 mL IV 10 分鐘推完"
+  },
+  {
+   "input": "RI 8 U IV、D50W 40 mL IV",
+   "expect": {
+    "state": {
+     "$.phase": "p4_lowering"
+    }
+   }
+  },
+  {
+   "input": "抽 Mg",
+   "expect": {
+    "executed": [
+     "lab_mg"
+    ],
+    "counted": 1
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "events_exclude": [
+     {
+      "type": "lab",
+      "id": "lab_mg"
+     }
+    ]
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "events_exclude": [
+     {
+      "type": "lab",
+      "id": "lab_mg"
+     }
+    ]
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "events_exclude": [
+     {
+      "type": "lab",
+      "id": "lab_mg"
+     }
+    ]
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "events_exclude": [
+     {
+      "type": "lab",
+      "id": "lab_mg"
+     }
+    ]
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "events_exclude": [
+     {
+      "type": "lab",
+      "id": "lab_mg"
+     }
+    ]
+   }
+  }
+ ],
+ "expect_final": {
+  "done_includes": [
+   "lab_mg"
+  ],
+  "debrief": {
+   "pending_results.0.id": "lab_mg",
+   "pending_results.0.value": 2.1
+  }
+ },
+ "note": "引擎機制測試（case_patch）：turnaround never（2026-12-12）"
+}

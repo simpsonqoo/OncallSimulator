@@ -1,6 +1,6 @@
 # 模擬值班專案
 
-規則式的值班模擬網站，概覽見 README.md，規劃見 docs/PLAN.md，已做的決定見 docs/decisions.md，教學／正式模式規格見 docs/modes.md，步驟分類與評分見 docs/evaluation.md，選病例見 docs/case_selection.md，階段與延誤額度見 docs/pacing.md，層級見 docs/levels.md。
+規則式的值班模擬網站，概覽見 README.md，規劃見 docs/PLAN.md，已做的決定見 docs/decisions.md，教學／正式模式規格見 docs/modes.md，步驟分類與評分見 docs/evaluation.md，選病例見 docs/case_selection.md，階段與延誤額度見 docs/pacing.md，層級見 docs/levels.md，新增病例的流程見 docs/new_case.md。
 
 ## 慣例
 

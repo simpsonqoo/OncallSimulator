@@ -1,0 +1,138 @@
+{
+ "id": "hk_order_sm_ok",
+ "title": "順序規則 same_message 預設（ok）：同一則訊息一起下算對；先給抗生素、DC 掉培養算錯",
+ "case": "hyperk_ckd4",
+ "case_patch": {
+  "evaluation.order": [
+   {
+    "id": "o_culture_before_abx",
+    "before": [
+     "lab_blood_culture"
+    ],
+    "after": [
+     "med_ceftriaxone"
+    ],
+    "severity": "major",
+    "points": -10,
+    "explanation": "第一劑抗生素之前要先抽 blood culture（測試用規則）"
+   }
+  ]
+ },
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "EKG、ceftriaxone 2 g IV、blood culture",
+   "expect": {
+    "executed": [
+     "img_ekg",
+     "med_ceftriaxone",
+     "lab_blood_culture"
+    ],
+    "findings_new": []
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "ceftriaxone 2 g IV",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "order:o_culture_before_abx",
+      "severity": "major",
+      "points": -10,
+      "detail": {
+       "after": "med_ceftriaxone",
+       "same_message": "ok"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "input": "blood culture",
+   "expect": {
+    "executed": [
+     "lab_blood_culture"
+    ],
+    "findings_new": []
+   }
+  },
+  {
+   "undo": 2
+  },
+  {
+   "input": "blood culture",
+   "expect": {
+    "findings_new": []
+   }
+  },
+  {
+   "input": "DC blood culture",
+   "expect": {
+    "findings_new": [],
+    "state": {
+     "$.discontinued.0.id": "lab_blood_culture"
+    }
+   }
+  },
+  {
+   "input": "ceftriaxone 2 g IV",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "order:o_culture_before_abx",
+      "severity": "major"
+     }
+    ]
+   }
+  },
+  {
+   "undo": 2
+  },
+  {
+   "input": "ceftriaxone 2 g IV",
+   "expect": {
+    "findings_new": []
+   }
+  },
+  {
+   "input": "DC blood culture",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "order:o_culture_before_abx",
+      "severity": "major",
+      "detail": {
+       "after": "med_ceftriaxone",
+       "same_message": "ok",
+       "discontinued": "lab_blood_culture"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "input": "blood culture",
+   "expect": {
+    "findings_new": []
+   }
+  }
+ ],
+ "note": "引擎機制測試：病例資料用 case_patch 在記憶體裡加一條「blood culture 在 ceftriaxone 之前」的順序規則（hyperk_ckd4 本身沒有）。同一則訊息裡 culture 寫在後面也算對（台灣病房同時開，護理師先抽培養）；先給抗生素 → 順序錯誤，之後補抽不再重複記；culture DC 掉等於沒抽：DC 之後才給抗生素算錯，給完抗生素才 DC 也算錯（DC 那則訊息記），重抽不會補回",
+ "expect_final": {
+  "findings_include": [
+   {
+    "key": "order:o_culture_before_abx",
+    "detail": {
+     "after": "med_ceftriaxone",
+     "same_message": "ok",
+     "discontinued": "lab_blood_culture"
+    }
+   }
+  ]
+ }
+}

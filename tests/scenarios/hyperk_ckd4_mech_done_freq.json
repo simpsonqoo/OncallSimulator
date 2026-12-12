@@ -1,0 +1,125 @@
+{
+ "id": "hk_mech_done_freq",
+ "title": "引擎機制：satisfied_by 看頻率（done_freq）和次數（done_count）：第一劑沒寫頻率不算維持劑量；q6h、/24h（連續輸注）算",
+ "case": "hyperk_ckd4",
+ "case_patch": {
+  "actions.med_methylprednisolone": {
+   "dose": {
+    "unit": "mg",
+    "accept_range": [
+     20,
+     200
+    ]
+   },
+   "route": {
+    "accept": [
+     "IV"
+    ]
+   },
+   "reply": "{name} {dose} {route} 給了（測試用）。"
+  },
+  "evaluation.steps.15": {
+   "id": "s_test_maint",
+   "class": "required",
+   "label": "維持劑量（測試用）",
+   "satisfied_by": {
+    "done_freq": {
+     "med_methylprednisolone": [
+      "q6h",
+      "q8h",
+      "continuous"
+     ]
+    }
+   },
+   "severity": "major",
+   "points": 5,
+   "explanation": "測試用"
+  },
+  "evaluation.steps.16": {
+   "id": "s_test_twice",
+   "class": "recommended",
+   "label": "給兩次（測試用）",
+   "satisfied_by": {
+    "done_count": {
+     "med_methylprednisolone": 2
+    }
+   },
+   "points": 2
+  }
+ },
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "12 導程心電圖、接 monitor、重抽 K"
+  },
+  {
+   "input": "10% calcium gluconate 10 mL IV 10 分鐘推完"
+  },
+  {
+   "input": "RI 8 U IV、D50W 40 mL IV",
+   "expect": {
+    "state": {
+     "$.phase": "p4_lowering"
+    }
+   }
+  },
+  {
+   "input": "methylprednisolone 40 mg IV",
+   "expect": {
+    "executed": [
+     "med_methylprednisolone"
+    ],
+    "done_record": {
+     "med_methylprednisolone": {
+      "freq": null
+     }
+    }
+   }
+  },
+  {
+   "input": "methylprednisolone 160 mg/24h IV",
+   "expect": {
+    "executed": [
+     "med_methylprednisolone"
+    ],
+    "done_record": {
+     "med_methylprednisolone": {
+      "freq": "continuous"
+     }
+    }
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "methylprednisolone 40 mg IV q6h",
+   "expect": {
+    "executed": [
+     "med_methylprednisolone"
+    ],
+    "done_record": {
+     "med_methylprednisolone": {
+      "freq": "q6h"
+     }
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "debrief": {
+   "end_checks.required.7.step": "s_test_maint",
+   "end_checks.required.7.done": true,
+   "end_checks.recommended.4.step": "s_test_twice",
+   "end_checks.recommended.4.done": true
+  },
+  "findings_exclude": [
+   {
+    "key": "step:s_test_maint"
+   }
+  ]
+ },
+ "note": "引擎機制測試（case_patch）：done_freq、done_count（2026-12-12）"
+}

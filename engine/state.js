@@ -8,6 +8,7 @@ export function initialState(caseData, opts) {
   const init = clone(caseData.initial_state);
   const phase = init.phase || null;
   delete init.phase;
+  delete init.pending_labs; // 開場時已經送出、報告還沒回來的檢驗：由 session.start 排程（要 ctx 取值），不是病人狀態
   return {
     case: opts.caseId,
     mode: opts.mode,
@@ -100,6 +101,19 @@ export function schedule(st, item) {
   st.scheduled.push({ ...item, seq: st.seq });
 }
 
+/**
+ * 套用一串效果（醫囑的 effects、rules 的 effects、檢驗和影像的 on_result 共用）：
+ * 沒寫 after_actions 立即生效；有寫的排程，再做 N 件事才生效（生效時的 nurse、narrative 由 orders.processDue 處理）。
+ * when（條件寫法）：生效的那一刻才判斷，不成立就不套用（延後的效果看到期時的狀態，例如休克時輸液的效果不同）
+ */
+export function runEffects(st, out, effects, source) {
+  for (const e of effects || []) {
+    if (e.after_actions) schedule(st, { due: st.n_actions + e.after_actions, type: "effect", effect: e, source });
+    else if (matches(e.when, st)) out.trace.changes.push({ source, changes: applyEffect(st, e) });
+    else out.trace.changes.push({ source, changes: [], skipped: "when" });
+  }
+}
+
 /** 取出已經到期的排程，依到期時間、排入順序 */
 export function takeDue(st) {
   const due = st.scheduled.filter((s) => s.due <= st.n_actions).sort((a, b) => a.due - b.due || a.seq - b.seq);
@@ -109,12 +123,20 @@ export function takeDue(st) {
 
 /**
  * 問過這個主題了嗎：直接問過；問別的主題時用這個主題的答案回答；
- * 或問到的主題的答案涵蓋這個主題（病例的 history._covers，回答時記在紀錄的 covers）
+ * 問到的主題的答案涵蓋這個主題（病例的 history._covers、exam._covers，回答時記在紀錄的 covers）；
+ * 或理學檢查父主題合併子主題回答（紀錄的 merged，例如「神經學檢查」合併肌力、感覺、反射）
  */
 export function asked(st, kind, topic) {
   if (st.asked[`${kind}:${topic}`]) return true;
   return Object.entries(st.asked).some(([k, recs]) => k.startsWith(kind + ":")
-    && recs.some((r) => r.answered_by === topic || (r.covers || []).includes(topic)));
+    && recs.some((r) => r.answered_by === topic || (r.covers || []).includes(topic) || (r.merged || []).includes(topic)));
+}
+
+/** "history:主題"、"exam:主題" → [kind, topic]；沒有前綴的當成病史主題（satisfied_by.asked 原本的寫法） */
+export function topicRef(ref) {
+  const i = ref.indexOf(":");
+  if (i > 0 && ["history", "exam"].includes(ref.slice(0, i))) return [ref.slice(0, i), ref.slice(i + 1)];
+  return ["history", ref];
 }
 
 /** 做過了嗎？可以是醫囑 id 或 "history:主題"、"exam:主題" */

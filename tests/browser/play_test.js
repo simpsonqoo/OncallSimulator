@@ -198,7 +198,7 @@ async function main() {
     else if (inp.t === "choice") {
       const btn = [...document.querySelectorAll(".blk-choices")].filter((b) => b.dataset.ref === String(inp.ref))
         .flatMap((b) => [...b.querySelectorAll("button.choice:not(:disabled)")])
-        .find((b) => b.querySelector(".choice-id").textContent === String(inp.answer).toUpperCase());
+        .find((b) => b.dataset.id === String(inp.answer)); // 顯示的代號依位置重編，用病例的 id 找
       if (!btn) throw new NotAllowed(`畫面上沒有可以按的選項 ${inp.ref} ${inp.answer}`);
       btn.click();
     } else if (inp.t === "button" && inp.id === "continue") click(byText(".card-actions button", /^繼續/).pop(), "繼續");

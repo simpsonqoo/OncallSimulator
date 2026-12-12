@@ -1,5 +1,5 @@
 // 劇情事件（case.rules）和結束條件（case.endpoints）。每則訊息處理完之後檢查。
-import { matches, applyEffect } from "./state.js";
+import { matches, runEffects } from "./state.js";
 import { say, fill } from "./reply.js";
 import { ask } from "./orders.js";
 
@@ -14,7 +14,7 @@ export function runRules(ctx, st, out) {
     st.fired_rules.push(r.id);
     st.rule_log.push({ id: r.id, turn: st.turn, n: st.n_actions, points: r.points ?? null });
     out.trace.rules_fired.push(r.id);
-    for (const e of r.effects || []) out.trace.changes.push({ source: `rule:${r.id}`, changes: applyEffect(st, e) });
+    runEffects(st, out, r.effects, `rule:${r.id}`); // 可以寫 after_actions 延後生效（例如會診泌尿科安排引流，再 3 件事後引流完成）
     const text = r.nurse ?? r.message;
     const speaker = r.nurse ? "nurse" : SPEAKERS[r.speaker] || "nurse";
     if (text) {

@@ -17,6 +17,11 @@ import re
 import sys
 from pathlib import Path
 
+# Windows 的主控台和管線預設是 cp950，印 ✅ 這類字元會當掉
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+
 ROOT = Path(__file__).resolve().parent.parent
 LEX = ROOT / "lexicon"
 CASES = ROOT / "cases"
@@ -24,7 +29,17 @@ CASES = ROOT / "cases"
 REQUIRED = ["schema_version", "meta", "patient", "setting", "opening", "initial_state",
             "phases", "history", "exam", "labs", "actions", "rules", "endpoints", "diagnosis", "evaluation", "hints", "debrief"]
 LEVELS = {"clerk", "pgy", "r"}
-ROUTES = {"IV", "IM", "SC", "PO", "PR", "SL", "neb", "MDI", "IO", "ETT", "NG", "topical", "intrathecal"}
+# 順序規則 same_message：ok 同一則訊息一起下算對（預設）、in_order 照寫的順序、not_ok 同一則訊息也算錯（engine/evaluation.js orderMode）
+ORDER_SAME_MESSAGE = ("ok", "in_order", "not_ok")
+ROUTES = {"IV", "IM", "SC", "PO", "PR", "SL", "neb", "MDI", "IO", "ETT", "NG", "topical", "intrathecal", "IA"}
+# evaluation.steps 的 satisfied_by 可以用的條件（engine/steps.js stepSatisfied）
+SATISFIED_BY_KEYS = {"any_done", "done", "flags_true", "done_target", "asked", "done_count", "done_freq"}
+# 比對器認得的頻率寫法（engine/dose.js）：QD、BID、TID、QID、QOD、HS、q6h 這類、continuous（連續輸注、/24h）
+FREQ_RE = re.compile(r"^(QD|BID|TID|QID|QOD|HS|q\d+(h|min)|continuous)$", re.I)  # 引擎比對不分大小寫
+# 檢驗的 turnaround：config/pacing.json 的 turnaround_actions，外加 never（病例內不會回來）
+TURNAROUND_EXTRA = {"never"}
+# 條件寫法（engine/state.js matches）
+COND_KEYS = {"phase", "actions_gte", "done", "not_done", "any_done", "flags_true", "flags_false", "actions_after_done", "phase_delay_gte"}
 ID_PREFIXES = ("med_", "lab_", "proc_", "consult_", "nurse_", "img_", "resp_", "fluid_", "blood_")
 
 
@@ -51,8 +66,30 @@ def collect_ids(obj, found):
             found.add(m)
 
 
-def validate(case_dir, order_ids, hist_ids, exam_ids, formulary, drug_classes):
+def check_effects(effects, where, errors):
+    """效果清單（actions.effects、rules.effects、labs/studies 的 on_result）：[{set 或 add, after_actions, nurse, narrative}]"""
+    if not isinstance(effects, list):
+        errors.append(f"{where} 要是清單")
+        return
+    for i, e in enumerate(effects, 1):
+        if not isinstance(e, dict) or not (isinstance(e.get("set"), dict) or isinstance(e.get("add"), dict)):
+            errors.append(f"{where} 第 {i} 項要有 set 或 add（{{狀態路徑: 值}}）")
+            continue
+        aa = e.get("after_actions")
+        if aa is not None and not (isinstance(aa, int) and not isinstance(aa, bool) and aa > 0):
+            errors.append(f"{where} 第 {i} 項的 after_actions 要是正整數")
+        if "when" in e:
+            if not isinstance(e["when"], dict) or not e["when"]:
+                errors.append(f"{where} 第 {i} 項的 when 要用條件寫法（flags_true、flags_false、done、not_done……）")
+            else:
+                for k2 in e["when"]:
+                    if k2 not in COND_KEYS:
+                        errors.append(f"{where} 第 {i} 項的 when 的 {k2} 不是條件寫法")
+
+
+def validate(case_dir, order_ids, hist_ids, exam_ids, formulary, drug_classes, turnarounds=None):
     errors, warns = [], []
+    turnarounds = (turnarounds or {"stat", "routine", "poc"}) | TURNAROUND_EXTRA
     path = case_dir / "case.json"
     try:
         c = load(path)
@@ -105,6 +142,38 @@ def validate(case_dir, order_ids, hist_ids, exam_ids, formulary, drug_classes):
     for k in c.get("exam", {}):
         if not k.startswith("_") and k not in exam_ids:
             errors.append(f"exam 的 {k} 不在 lexicon/exam_topics.json")
+    # exam._covers：{檢查的主題: [答案已經涵蓋的子主題]}（例如全身理學檢查的答案已經講到右膝）
+    exam = c.get("exam", {})
+    covers = exam.get("_covers")
+    if covers is not None and not isinstance(covers, dict):
+        errors.append("exam._covers 要是 {主題: [子主題]}")
+        covers = {}
+    # exam._by_state：{state_key: 狀態路徑, <主題>: {<狀態值>: 文字}}，沒列的狀態用 exam 的固定文字
+    ebs = exam.get("_by_state")
+    ebs_topics = set()
+    if ebs is not None:
+        if not isinstance(ebs, dict) or not isinstance(ebs.get("state_key"), str) or not ebs["state_key"]:
+            errors.append("exam._by_state 要寫成 {state_key: 狀態路徑, <主題>: {<狀態值>: 文字}}")
+        else:
+            cur = c.get("initial_state", {})
+            for part in ebs["state_key"].split("."):
+                cur = cur.get(part) if isinstance(cur, dict) else None
+            if cur is None:
+                warns.append(f"exam._by_state.state_key 的 {ebs['state_key']} 在 initial_state 沒有初始值")
+            for k, m in ebs.items():
+                if k == "state_key" or k.startswith(("_", "說明")):
+                    continue
+                ebs_topics.add(k)
+                if k not in exam_ids:
+                    errors.append(f"exam._by_state 的 {k} 不在 lexicon/exam_topics.json")
+                if not isinstance(m, dict) or not all(isinstance(v, str) for kk, v in m.items() if not kk.startswith("_")):
+                    errors.append(f"exam._by_state.{k} 要是 {{狀態值: 文字}}")
+    for k, subs in (covers or {}).items():
+        if not isinstance(exam.get(k), str) and k not in ebs_topics:
+            errors.append(f"exam._covers 的 {k} 在病例 exam 裡沒有答案")
+        for t in subs if isinstance(subs, list) else [subs]:
+            if t not in exam_ids:
+                errors.append(f"exam._covers.{k} 的 {t} 不在 lexicon/exam_topics.json")
 
     # meta：編號與選病例用的欄位
     m = c.get("meta", {})
@@ -142,6 +211,8 @@ def validate(case_dir, order_ids, hist_ids, exam_ids, formulary, drug_classes):
     def ref_ok(ref):
         if ref.startswith("history:"):
             return ref.split(":", 1)[1] in c.get("history", {})
+        if ref.startswith("exam:"):
+            return ref.split(":", 1)[1] in exam_ids
         return ref in order_ids
     STEP_CLASSES = {"immediate", "required", "conditional", "recommended", "neutral"}
     SEVERITIES = {"critical", "major", "minor", "note", None}
@@ -173,9 +244,43 @@ def validate(case_dir, order_ids, hist_ids, exam_ids, formulary, drug_classes):
             errors.append(f"steps {eid} 是 conditional，必須有 active_when")
         if cls in ("immediate", "required", "conditional") and not e.get("explanation"):
             warns.append(f"steps {eid} 沒有 explanation（沒做到時要顯示）")
-        for t in e.get("satisfied_by", {}).get("asked", []):
-            if t not in c.get("history", {}):
+        sb = e.get("satisfied_by", {})
+        for k2 in sb:
+            if k2 not in SATISFIED_BY_KEYS:
+                errors.append(f"steps {eid} 的 satisfied_by.{k2} 引擎不認得（可以用 {sorted(SATISFIED_BY_KEYS)}）")
+        for t in sb.get("asked", []):
+            kind, topic = t.split(":", 1) if t.startswith(("history:", "exam:")) else ("history", t)
+            if kind == "history" and topic not in c.get("history", {}):
                 errors.append(f"steps {eid} 要求問 {t}，但病例 history 沒有這個主題的答案")
+            if kind == "exam" and topic not in exam_ids:
+                errors.append(f"steps {eid} 要求檢查 {t}，但不在 lexicon/exam_topics.json")
+        for k2 in ("any_done", "done"):
+            for ref in sb.get(k2, []):
+                if ref.startswith("history:") and ref.split(":", 1)[1] not in c.get("history", {}):
+                    errors.append(f"steps {eid} 的 satisfied_by.{k2} 有 {ref}，但病例 history 沒有這個主題的答案")
+                elif ref.startswith("exam:") and ref.split(":", 1)[1] not in exam_ids:
+                    errors.append(f"steps {eid} 的 satisfied_by.{k2} 有 {ref}，但不在 lexicon/exam_topics.json")
+                elif ":" not in ref and ref not in order_ids:
+                    errors.append(f"steps {eid} 的 satisfied_by.{k2} 有 {ref}，不在 lexicon/orders.json")
+        for k2 in ("done_count", "done_freq"):
+            v2 = sb.get(k2)
+            if v2 is None:
+                continue
+            if not isinstance(v2, dict) or not v2:
+                errors.append(f"steps {eid} 的 satisfied_by.{k2} 要是 {{醫囑 id: {'次數' if k2 == 'done_count' else '[頻率]'}}}")
+                continue
+            for oid, val in v2.items():
+                if oid not in order_ids:
+                    errors.append(f"steps {eid} 的 satisfied_by.{k2} 的 {oid} 不在 lexicon/orders.json")
+                if k2 == "done_count" and not (isinstance(val, int) and not isinstance(val, bool) and val >= 1):
+                    errors.append(f"steps {eid} 的 satisfied_by.done_count.{oid} 要是正整數")
+                if k2 == "done_freq":
+                    if not isinstance(val, list) or not val:
+                        errors.append(f"steps {eid} 的 satisfied_by.done_freq.{oid} 要是非空的頻率清單")
+                    else:
+                        for fq in val:
+                            if not FREQ_RE.match(str(fq)):
+                                errors.append(f"steps {eid} 的 satisfied_by.done_freq.{oid} 的 {fq!r} 不是比對器的頻率寫法（QD、BID、TID、QID、QOD、HS、q6h、continuous）")
     # 評分引擎（engine/evaluation.js）還沒實作的類別：等有病例用到時再做，先擋下來避免默默被忽略
     if any(e.get("class") == "conditional" or (e.get("by_level") or {}).get("clerk", {}).get("class") == "conditional" for e in ev.get("steps", [])):
         errors.append("evaluation.steps 用到 conditional：評分引擎還沒支援（docs/evaluation.md 第六節），要先實作")
@@ -189,6 +294,9 @@ def validate(case_dir, order_ids, hist_ids, exam_ids, formulary, drug_classes):
             for oid in e.get(k2) or []:
                 if oid not in order_ids:
                     errors.append(f"order {e.get('id')} 的 {oid} 不在 lexicon/orders.json")
+        # 同一則訊息裡一起下怎麼算（docs/evaluation.md 第六節）；不寫用 config/evaluation.json 的 judging.order_same_message
+        if "same_message" in e and e["same_message"] not in ORDER_SAME_MESSAGE:
+            errors.append(f"order {e.get('id')} 的 same_message 要是 {' / '.join(ORDER_SAME_MESSAGE)}，現在是 {e['same_message']!r}")
     for e in ev.get("paired", []):
         if len(e.get("items") or []) < 2:
             errors.append(f"paired {e.get('id')} 的 items 至少要 2 個")
@@ -302,6 +410,19 @@ def validate(case_dir, order_ids, hist_ids, exam_ids, formulary, drug_classes):
                 errors.append(f"actions.{aid}.rate 沒有 standard")
             if not rate.get("source"):
                 warns.append(f"actions.{aid}.rate 沒有 source")
+        if "effects" in a:
+            check_effects(a["effects"], f"actions.{aid}.effects", errors)
+        # 醫囑的前提：{when: 條件, reply: 護理師的話}（engine/orders.js handleOrder）
+        req = a.get("requires")
+        if req is not None:
+            if not isinstance(req, dict) or not isinstance(req.get("when"), dict) or not req["when"]:
+                errors.append(f"actions.{aid}.requires 要寫成 {{when: {{條件}}, reply}}")
+            else:
+                if not str(req.get("reply", "")).strip():
+                    errors.append(f"actions.{aid}.requires 要有 reply（前提不成立時護理師說的話）")
+                for k2 in req["when"]:
+                    if k2 not in COND_KEYS:
+                        errors.append(f"actions.{aid}.requires.when 的 {k2} 不是條件寫法")
 
     for aid in c.get("actions", {}):
         mentioned = aid in json.dumps(ev, ensure_ascii=False)
@@ -417,6 +538,66 @@ def validate(case_dir, order_ids, hist_ids, exam_ids, formulary, drug_classes):
         ph_ref = r.get("when", {}).get("phase")
         if ph_ref and ph_ref not in phase_ids:
             errors.append(f"rules {r.get('id')} 引用不存在的階段 {ph_ref}")
+        if "effects" in r:
+            check_effects(r["effects"], f"rules {r.get('id')}.effects", errors)
+
+    # 檢驗的 turnaround、報告回來時的效果（on_result）
+    labs = c.get("labs", {})
+    for lid, lab in labs.items():
+        if lid.startswith("_") or not isinstance(lab, dict):
+            continue
+        ta = lab.get("turnaround")
+        if ta is not None and ta not in turnarounds:
+            errors.append(f"labs.{lid}.turnaround 要是 {sorted(turnarounds)}，現在是 {ta!r}")
+        if "on_result" in lab:
+            check_effects(lab["on_result"], f"labs.{lid}.on_result", errors)
+            if ta == "never":
+                errors.append(f"labs.{lid} 的 turnaround 是 never（報告不會回來），on_result 永遠不會生效")
+    for sid, sd in c.get("studies", {}).items():
+        if "on_result" in sd:
+            check_effects(sd["on_result"], f"studies.{sid}.on_result", errors)
+        for stk, res in (sd.get("by_state") or {}).items():
+            if isinstance(res, dict) and "on_result" in res:
+                check_effects(res["on_result"], f"studies.{sid}.by_state.{stk}.on_result", errors)
+
+    # 開場時已經送出、報告還沒回來的檢驗（initial_state.pending_labs）
+    pls = c.get("initial_state", {}).get("pending_labs")
+    if pls is not None:
+        if not isinstance(pls, list):
+            errors.append("initial_state.pending_labs 要是 [{id, due_actions, reorder_reply}]")
+            pls = []
+        seen_pl = set()
+        for pl in pls:
+            if not isinstance(pl, dict):
+                errors.append("initial_state.pending_labs 每一項要是 {id, due_actions, reorder_reply}")
+                continue
+            pid = pl.get("id")
+            if not (isinstance(pid, str) and pid.startswith("lab_") and pid in order_ids):
+                errors.append(f"initial_state.pending_labs 的 {pid} 要是 lexicon/orders.json 裡的檢驗（lab_）")
+            if pid in seen_pl:
+                errors.append(f"initial_state.pending_labs 的 {pid} 重複")
+            seen_pl.add(pid)
+            da = pl.get("due_actions")
+            if not (isinstance(da, int) and not isinstance(da, bool) and da > 0):
+                errors.append(f"initial_state.pending_labs 的 {pid}：due_actions 要是正整數（做了幾件事後報告回來）")
+            for k2 in pl:
+                if k2 not in ("id", "due_actions", "reorder_reply", "note"):
+                    errors.append(f"initial_state.pending_labs 的 {pid}：不認得的欄位 {k2}")
+            if (labs.get(pid) or {}).get("turnaround") == "never":
+                errors.append(f"initial_state.pending_labs 的 {pid} 在 labs 是 turnaround never，兩者矛盾")
+
+    # 開場的提議（opening.offer：醫囑 id；opening.offer_class：藥物種類 id）
+    op = c.get("opening", {})
+    if op.get("offer") and op.get("offer_class"):
+        errors.append("opening.offer 和 opening.offer_class 只能寫一個")
+    if op.get("offer") and op["offer"] not in order_ids:
+        errors.append(f"opening.offer 的 {op['offer']} 不在 lexicon/orders.json")
+    if op.get("offer_class"):
+        cl = drug_classes.get(op["offer_class"])
+        if cl is None:
+            errors.append(f"opening.offer_class 的 {op['offer_class']} 不在 lexicon/drug_classes.json")
+        elif cl.get("too_vague"):
+            warns.append(f"opening.offer_class 的 {op['offer_class']} 太籠統（too_vague）：Clerk 回答「好」時護理師只會再問是哪一個")
 
     # hints
     hints = c.get("hints", {})
@@ -503,6 +684,7 @@ def main():
     hist_ids = topic_ids(LEX / "history_topics.json")
     exam_ids = topic_ids(LEX / "exam_topics.json")
     formulary = {d["id"]: d["status"] for d in load(LEX / "formulary.json")["drugs"]}
+    turnarounds = set(load(ROOT / "config" / "pacing.json").get("turnaround_actions", {}))
     bad = sorted(set(formulary) - order_ids)
     if bad:
         print(f"❌ formulary.json 有不在 orders.json 的 ID：{bad}")
@@ -577,7 +759,7 @@ def main():
         if not (d / "case.json").exists():
             print(f"— {name}：還沒有 case.json，略過")
             continue
-        errors, warns = validate(d, order_ids, hist_ids, exam_ids, formulary, drug_classes)
+        errors, warns = validate(d, order_ids, hist_ids, exam_ids, formulary, drug_classes, turnarounds)
         total_err += len(errors)
         status = "✅" if not errors else "❌"
         print(f"{status} {name}：{len(errors)} 個錯誤、{len(warns)} 個提醒")

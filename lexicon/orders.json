@@ -1,7 +1,7 @@
 {
  "_meta": {
-  "generated_from": "lexicon/source/模擬值班醫囑同義詞表.xlsx",
-  "generated_on": "2026-12-11",
+  "generated_from": "lexicon\\source\\模擬值班醫囑同義詞表.xlsx",
+  "generated_on": "2026-12-12",
   "note": "由 tools/xlsx_to_json.py 產生，請改 xlsx 後重跑，不要手動編輯"
  },
  "orders": [
@@ -799,6 +799,38 @@
    "default_route": null
   },
   {
+   "id": "med_ertapenem",
+   "category": "藥物",
+   "name": "ertapenem",
+   "synonyms": [
+    "ertapenem",
+    "Invanz",
+    "ETP"
+   ],
+   "ambiguous": [],
+   "note": "carbapenem，沒有涵蓋綠膿桿菌；腎功能差時要調整劑量",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_imipenem",
+   "category": "藥物",
+   "name": "imipenem-cilastatin",
+   "synonyms": [
+    "imipenem-cilastatin",
+    "imipenem/cilastatin",
+    "imipenem",
+    "Tienam",
+    "IPM"
+   ],
+   "ambiguous": [],
+   "note": "carbapenem",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
    "id": "med_cefazolin",
    "category": "藥物",
    "name": "cefazolin",
@@ -855,6 +887,73 @@
    ],
    "note": "levo 也可能指 norepinephrine（Levophed）",
    "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_flomoxef",
+   "category": "藥物",
+   "name": "flomoxef",
+   "synonyms": [
+    "flomoxef",
+    "Flumarin",
+    "FMOX"
+   ],
+   "ambiguous": [],
+   "note": "oxacephem，臨床常和 cephamycin 歸在一起",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_cefmetazole",
+   "category": "藥物",
+   "name": "cefmetazole",
+   "synonyms": [
+    "cefmetazole",
+    "Cefmetazon",
+    "CMZ"
+   ],
+   "ambiguous": [],
+   "note": "cephamycin",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_amikacin",
+   "category": "藥物",
+   "name": "amikacin",
+   "synonyms": [
+    "amikacin",
+    "Amikin"
+   ],
+   "ambiguous": [],
+   "note": "aminoglycoside；依體重與腎功能調整",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "med_tmp_smx",
+   "category": "藥物",
+   "name": "sulfamethoxazole-trimethoprim",
+   "synonyms": [
+    "sulfamethoxazole-trimethoprim",
+    "trimethoprim-sulfamethoxazole",
+    "TMP-SMX",
+    "TMP/SMX",
+    "SMX-TMP",
+    "SMX/TMP",
+    "co-trimoxazole",
+    "cotrimoxazole",
+    "Baktar",
+    "Bactrim",
+    "trimethoprim"
+   ],
+   "ambiguous": [],
+   "note": "trimethoprim 也是升鉀藥物（病史 meds.potassium_raising 的問句裡有，問句的長寫法優先）",
+   "spoken": "Baktar",
    "default_dose": null,
    "default_route": null
   },
@@ -2716,6 +2815,24 @@
    "default_route": null
   },
   {
+   "id": "lab_urine_gram",
+   "category": "檢驗",
+   "name": "urine Gram stain",
+   "synonyms": [
+    "urine Gram stain",
+    "urine Gram",
+    "尿液革蘭氏染色",
+    "尿液 Gram stain",
+    "尿 Gram stain",
+    "尿液染色"
+   ],
+   "ambiguous": [],
+   "note": "單獨的 Gram stain 不放（痰、腦脊髓液、關節液都有）",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
    "id": "lab_sputum_culture",
    "category": "檢驗",
    "name": "sputum culture",
@@ -3072,7 +3189,13 @@
     "腹部電腦斷層",
     "腹部 CT",
     "CT",
-    "電腦斷層"
+    "電腦斷層",
+    "CT KUB",
+    "stone CT",
+    "stone protocol CT",
+    "non-contrast abdominal CT",
+    "腎臟 CT",
+    "腎臟電腦斷層"
    ],
    "ambiguous": [
     "CT → brain CT (non-contrast)、chest CT\n電腦斷層 → brain CT (non-contrast)、chest CT"
@@ -3176,7 +3299,13 @@
     "renal sono",
     "renal echo",
     "kidney sono",
-    "腎臟超音波"
+    "腎臟超音波",
+    "renal ultrasound",
+    "kidney ultrasound",
+    "kidney echo",
+    "腎臟 echo",
+    "腎臟 sono",
+    "腎超"
    ],
    "ambiguous": [],
    "note": "看 hydronephrosis",
@@ -3770,6 +3899,89 @@
    "default_route": null
   },
   {
+   "id": "proc_pcn",
+   "category": "處置",
+   "name": "percutaneous nephrostomy",
+   "synonyms": [
+    "percutaneous nephrostomy",
+    "PCN",
+    "nephrostomy",
+    "經皮腎造廔",
+    "經皮腎造瘻",
+    "腎造廔",
+    "腎造瘻",
+    "經皮腎臟造口"
+   ],
+   "ambiguous": [],
+   "note": "阻塞腎臟的引流，由泌尿科或介入放射科做。PCN 在美國也是 penicillin 的縮寫，字庫目前沒有 penicillin",
+   "spoken": "PCN",
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_ureteral_stent",
+   "category": "處置",
+   "name": "ureteral stent",
+   "synonyms": [
+    "ureteral stent",
+    "ureteral stenting",
+    "double J",
+    "double-J",
+    "DJ stent",
+    "D-J stent",
+    "DJ",
+    "D-J",
+    "輸尿管支架",
+    "放 DJ",
+    "輸尿管導管",
+    "輸尿管導管置入",
+    "retrograde stent"
+   ],
+   "ambiguous": [],
+   "note": "阻塞腎臟的引流（逆行性放置）",
+   "spoken": "DJ",
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_eswl",
+   "category": "處置",
+   "name": "ESWL",
+   "synonyms": [
+    "ESWL",
+    "SWL",
+    "extracorporeal shock wave lithotripsy",
+    "shock wave lithotripsy",
+    "體外震波碎石",
+    "震波碎石",
+    "體外碎石"
+   ],
+   "ambiguous": [],
+   "note": "結石的根本治療；敗血症時要延後",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
+   "id": "proc_urs",
+   "category": "處置",
+   "name": "ureteroscopy",
+   "synonyms": [
+    "ureteroscopy",
+    "URS",
+    "ureteroscopic lithotripsy",
+    "RIRS",
+    "輸尿管鏡",
+    "輸尿管鏡碎石",
+    "輸尿管鏡取石"
+   ],
+   "ambiguous": [],
+   "note": "結石的根本治療；敗血症時要延後",
+   "spoken": null,
+   "default_dose": null,
+   "default_route": null
+  },
+  {
    "id": "proc_ttm",
    "category": "處置",
    "name": "targeted temperature management",
@@ -4039,7 +4251,12 @@
     "call VS",
     "通知主治",
     "call 主治",
-    "VS"
+    "VS",
+    "call 總醫師",
+    "通知總醫師",
+    "回報總醫師",
+    "通報總醫師",
+    "通知主治醫師"
    ],
    "ambiguous": [
     "VS → vital signs"
@@ -4225,11 +4442,16 @@
     "urology",
     "uro",
     "GU",
-    "泌尿科"
+    "泌尿科",
+    "consult urology",
+    "urology consult",
+    "會診泌尿科",
+    "泌尿科會診",
+    "call 泌尿科"
    ],
    "ambiguous": [],
    "note": null,
-   "spoken": null,
+   "spoken": "泌尿科",
    "default_dose": null,
    "default_route": null
   },

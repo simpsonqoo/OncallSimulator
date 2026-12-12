@@ -1,0 +1,100 @@
+{
+ "id": "hk_mech_requires",
+ "title": "引擎機制：醫囑的前提（actions.<id>.requires）：前提沒做不執行、不算一件事；看正確做法先補前提",
+ "case": "hyperk_ckd4",
+ "case_patch": {
+  "actions.lab_mg": {
+   "requires": {
+    "when": {
+     "any_done": [
+      "lab_ca"
+     ]
+    },
+    "reply": "要先抽 Ca 才能送 {name}（測試用）"
+   }
+  },
+  "evaluation.steps.15": {
+   "id": "s_test_mg",
+   "class": "required",
+   "label": "抽 Mg（測試用）",
+   "satisfied_by": {
+    "any_done": [
+     "lab_mg"
+    ]
+   },
+   "severity": "major",
+   "points": 5,
+   "explanation": "測試用"
+  }
+ },
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "12 導程心電圖、接 monitor、重抽 K"
+  },
+  {
+   "input": "10% calcium gluconate 10 mL IV 10 分鐘推完"
+  },
+  {
+   "input": "RI 8 U IV、D50W 40 mL IV",
+   "expect": {
+    "state": {
+     "$.phase": "p4_lowering"
+    }
+   }
+  },
+  {
+   "input": "抽 Mg",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "say_includes": [
+     "要先抽 Ca 才能送"
+    ]
+   }
+  },
+  {
+   "input": "抽 Ca",
+   "expect": {
+    "executed": [
+     "lab_ca"
+    ]
+   }
+  },
+  {
+   "input": "抽 Mg",
+   "expect": {
+    "executed": [
+     "lab_mg"
+    ],
+    "counted": 1
+   }
+  },
+  {
+   "undo": 2
+  }
+ ],
+ "expect_final": {
+  "findings_include": [
+   {
+    "key": "step:s_test_mg",
+    "fix": {
+     "keep": 4,
+     "items": [
+      {
+       "kind": "order",
+       "id": "lab_ca"
+      },
+      {
+       "kind": "order",
+       "id": "lab_mg"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "note": "引擎機制測試（case_patch）：requires（2026-12-12）"
+}

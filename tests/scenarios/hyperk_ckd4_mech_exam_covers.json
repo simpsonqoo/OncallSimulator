@@ -1,0 +1,108 @@
+{
+ "id": "hk_mech_exam_covers",
+ "title": "引擎機制：理學檢查父主題合併子主題回答算檢查過子主題；exam._covers 涵蓋的子主題算檢查過",
+ "case": "hyperk_ckd4",
+ "case_patch": {
+  "exam._covers": {
+   "general": [
+    "skin"
+   ]
+  },
+  "evaluation.steps.15": {
+   "id": "s_test_reflex",
+   "class": "required",
+   "label": "檢查反射（測試用）",
+   "satisfied_by": {
+    "asked": [
+     "exam:neuro.reflex"
+    ]
+   },
+   "severity": "major",
+   "points": 5,
+   "explanation": "測試用"
+  },
+  "evaluation.steps.16": {
+   "id": "s_test_skin",
+   "class": "required",
+   "label": "看皮膚（測試用）",
+   "satisfied_by": {
+    "asked": [
+     "exam:skin"
+    ]
+   },
+   "severity": "major",
+   "points": 5,
+   "explanation": "測試用"
+  }
+ },
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "12 導程心電圖、接 monitor、重抽 K"
+  },
+  {
+   "input": "10% calcium gluconate 10 mL IV 10 分鐘推完"
+  },
+  {
+   "input": "RI 8 U IV、D50W 40 mL IV",
+   "expect": {
+    "state": {
+     "$.phase": "p4_lowering"
+    }
+   }
+  },
+  {
+   "input": "神經學檢查",
+   "expect": {
+    "answered": [
+     {
+      "kind": "exam",
+      "id": "neuro",
+      "answered_by": "neuro",
+      "merged": [
+       "neuro.motor",
+       "neuro.sensory",
+       "neuro.reflex"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "input": "一般外觀",
+   "expect": {
+    "answered": [
+     {
+      "kind": "exam",
+      "id": "general",
+      "answered_by": "general"
+     }
+    ],
+    "state": {
+     "$.asked.exam:general.0.covers": [
+      "skin"
+     ]
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "debrief": {
+   "end_checks.required.7.step": "s_test_reflex",
+   "end_checks.required.7.done": true,
+   "end_checks.required.8.step": "s_test_skin",
+   "end_checks.required.8.done": true
+  },
+  "findings_exclude": [
+   {
+    "key": "step:s_test_reflex"
+   },
+   {
+    "key": "step:s_test_skin"
+   }
+  ]
+ },
+ "note": "引擎機制測試（case_patch）：合併回答（merged）和 exam._covers 都算檢查過子主題（2026-12-12）"
+}

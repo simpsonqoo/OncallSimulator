@@ -1,0 +1,57 @@
+{
+ "id": "hk_order_sm_in_order",
+ "title": "順序規則 same_message: in_order：同一則訊息照寫的順序判斷",
+ "case": "hyperk_ckd4",
+ "case_patch": {
+  "evaluation.order": [
+   {
+    "id": "o_culture_before_abx",
+    "before": [
+     "lab_blood_culture"
+    ],
+    "after": [
+     "med_ceftriaxone"
+    ],
+    "severity": "major",
+    "points": -10,
+    "explanation": "第一劑抗生素之前要先抽 blood culture（測試用規則）",
+    "same_message": "in_order"
+   }
+  ]
+ },
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "EKG、blood culture、ceftriaxone 2 g IV",
+   "expect": {
+    "findings_new": []
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "EKG、ceftriaxone 2 g IV、blood culture",
+   "expect": {
+    "executed": [
+     "img_ekg",
+     "med_ceftriaxone",
+     "lab_blood_culture"
+    ],
+    "findings_new": [
+     {
+      "key": "order:o_culture_before_abx",
+      "severity": "major",
+      "detail": {
+       "after": "med_ceftriaxone",
+       "same_message": "in_order"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "note": "引擎機制測試（case_patch 加測試用的順序規則）：同一則訊息裡 culture 寫在 ceftriaxone 前面算對、寫在後面算錯"
+}
