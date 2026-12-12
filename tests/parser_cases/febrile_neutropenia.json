@@ -5,116 +5,7 @@
   "檢查": "python -X utf8 tools/check_parser_cases.py",
   "說明": "febrile_neutropenia 的醫囑和問法，重點是撞字：Port-A（培養、檢查、問診、管路）、portable CXR、體溫和肛溫、肛門視診和指診、G-CSF、抗綠膿桿菌抗生素、上次的 CBC 和抽 CBC。預期結果依 progress.md 第 6 步和 review.md 寫，不是照比對器的輸出抄。level 沒寫代表各層級結果相同",
   "case": null,
-  "case 備註": "第 7 步寫好 case.json 後改成 \"febrile_neutropenia\"（讀 nurse_hold_med targets）",
-  "等引擎": {
-   "說明": "比對器現在處理不了的輸入，沒有放進 cases（不計分）。建議做法見 cases/febrile_neutropenia/review.md 待確認。引擎改好之後把這些移進 cases",
-   "題目": [
-    {
-     "input": "不要做肛門指診",
-     "expect": [],
-     "現在": "exam:rectal（照做）"
-    },
-    {
-     "input": "肛門",
-     "expect": [
-      {
-       "kind": "clarify_exam",
-       "part": "肛門"
-      }
-     ],
-     "現在": "unknown（一般的「沒聽懂」）"
-    },
-    {
-     "input": "cefepime 2 g IV、肛門",
-     "expect": [
-      {
-       "kind": "order",
-       "id": "med_cefepime",
-       "dose": {
-        "value": 2,
-        "unit": "g"
-       },
-       "route": "IV"
-      },
-      {
-       "kind": "clarify_exam",
-       "part": "肛門"
-      }
-     ],
-     "現在": "cefepime 的途徑被改成 PR"
-    },
-    {
-     "input": "等 CBC",
-     "expect": [
-      {
-       "kind": "function",
-       "id": "wait"
-      }
-     ],
-     "現在": "condition"
-    },
-    {
-     "input": "周邊、Port-A 血液培養各一套",
-     "expect": [
-      {
-       "kind": "order",
-       "id": "lab_blood_culture"
-      },
-      {
-       "kind": "order",
-       "id": "lab_blood_culture_catheter"
-      }
-     ],
-     "現在": "只有 Port-A"
-    },
-    {
-     "input": "Port-A 的 blood culture",
-     "expect": [
-      {
-       "kind": "order",
-       "id": "lab_blood_culture_catheter"
-      }
-     ],
-     "現在": "只有周邊"
-    },
-    {
-     "input": "blood culture 不要從 Port-A 抽",
-     "expect": [
-      {
-       "kind": "order",
-       "id": "lab_blood_culture_catheter",
-       "negated": true
-      }
-     ],
-     "現在": "取消周邊那套"
-    },
-    {
-     "input": "再加一套 Port-A 血液培養",
-     "expect": [
-      {
-       "kind": "order",
-       "id": "lab_blood_culture_catheter"
-      }
-     ],
-     "現在": "unknown"
-    },
-    {
-     "input": "acetaminophen 塞劑 500 mg",
-     "expect": [
-      {
-       "kind": "order",
-       "id": "med_acetaminophen",
-       "dose": {
-        "value": 500,
-        "unit": "mg"
-       },
-       "route": "PR"
-      }
-     ],
-     "現在": "沒有途徑"
-    }
-   ]
-  }
+  "case 備註": "第 7 步寫好 case.json 後改成 \"febrile_neutropenia\"（讀 nurse_hold_med targets）"
  },
  "cases": [
   {
@@ -3029,6 +2920,895 @@
     "context"
    ],
    "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn176",
+   "input": "不要做肛門指診",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "rectal",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "exam",
+    "negation"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 35 條：理學檢查也看否定"
+  },
+  {
+   "id": "fn177",
+   "input": "不做 DRE",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "rectal",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "exam",
+    "negation"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 35 條：理學檢查也看否定"
+  },
+  {
+   "id": "fn178",
+   "input": "肛門指診先不用",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "rectal",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "exam",
+    "negation"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 35 條：理學檢查也看否定"
+  },
+  {
+   "id": "fn179",
+   "input": "不用看 GCS",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "gcs",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "exam",
+    "negation"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 35 條：理學檢查也看否定"
+  },
+  {
+   "id": "fn180",
+   "input": "不要做肛門指診、看肛門周圍",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "rectal",
+     "negated": true
+    },
+    {
+     "kind": "exam",
+     "id": "perianal"
+    }
+   ],
+   "tags": [
+    "exam",
+    "negation"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 35 條：理學檢查也看否定；後面的檢查有自己的動詞，照做"
+  },
+  {
+   "id": "fn181",
+   "input": "看肛門周圍，不要做 DRE",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "perianal"
+    },
+    {
+     "kind": "exam",
+     "id": "rectal",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "exam",
+    "negation"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 35 條：理學檢查也看否定"
+  },
+  {
+   "id": "fn182",
+   "input": "不要做肛門指診和量肛溫，看口腔黏膜",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "rectal",
+     "negated": true
+    },
+    {
+     "kind": "order",
+     "id": "nurse_rectal_temp",
+     "negated": true
+    },
+    {
+     "kind": "exam",
+     "id": "heent.oral"
+    }
+   ],
+   "tags": [
+    "exam",
+    "negation"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 35 條：理學檢查也看否定"
+  },
+  {
+   "id": "fn183",
+   "input": "有沒有發冷，肛門不會痛嗎",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.fever"
+    },
+    {
+     "kind": "history",
+     "id": "ros.perianal_pain"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "病史不套用否定（守住的反例）"
+  },
+  {
+   "id": "fn184",
+   "input": "cefepime 2 g IV，不加 vancomycin",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_cefepime",
+     "dose": {
+      "value": 2,
+      "unit": "g"
+     },
+     "route": "IV"
+    },
+    {
+     "kind": "order",
+     "id": "med_vancomycin",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "order",
+    "negation"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "「不加」也是否定"
+  },
+  {
+   "id": "fn185",
+   "input": "等 CBC",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "wait"
+    }
+   ],
+   "tags": [
+    "function"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 36 條：只有「等＋檢驗或檢查」是等待"
+  },
+  {
+   "id": "fn186",
+   "input": "先等 CBC 報告",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "wait"
+    }
+   ],
+   "tags": [
+    "function"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 36 條：只有「等＋檢驗或檢查」是等待"
+  },
+  {
+   "id": "fn187",
+   "input": "等傍晚的 CBC 出來",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "wait"
+    }
+   ],
+   "tags": [
+    "function"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 36 條：只有「等＋檢驗或檢查」是等待"
+  },
+  {
+   "id": "fn188",
+   "input": "等 CBC、lactate 報告",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "wait"
+    }
+   ],
+   "tags": [
+    "function"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 36 條：只有「等＋檢驗或檢查」是等待；清單後面的項目也是在等，不能開檢驗"
+  },
+  {
+   "id": "fn189",
+   "input": "等 CBC 報告、抽 blood culture",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "wait"
+    },
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    }
+   ],
+   "tags": [
+    "function",
+    "order"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 36 條：只有「等＋檢驗或檢查」是等待；後面那項有「抽」，是要做的"
+  },
+  {
+   "id": "fn190",
+   "input": "先給 acetaminophen 500 mg PO，等 CBC",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_acetaminophen",
+     "dose": {
+      "value": 500,
+      "unit": "mg"
+     },
+     "route": "PO"
+    },
+    {
+     "kind": "function",
+     "id": "wait"
+    }
+   ],
+   "tags": [
+    "function",
+    "order"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 36 條：只有「等＋檢驗或檢查」是等待"
+  },
+  {
+   "id": "fn191",
+   "input": "等 CBC 回來再決定要不要給抗生素",
+   "expect": [
+    {
+     "kind": "condition"
+    }
+   ],
+   "tags": [
+    "condition"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "後面有「再…」仍然是條件句（守住的反例，同 hk085）"
+  },
+  {
+   "id": "fn192",
+   "input": "等 cefepime 滴完",
+   "expect": [
+    {
+     "kind": "condition"
+    }
+   ],
+   "tags": [
+    "condition"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "等的不是檢驗或檢查，仍然是條件句"
+  },
+  {
+   "id": "fn193",
+   "input": "不等 CBC，直接給 cefepime 2 g IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_cefepime",
+     "dose": {
+      "value": 2,
+      "unit": "g"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "「不等 CBC」不是條件句，也不是開 CBC"
+  },
+  {
+   "id": "fn194",
+   "input": "肛門",
+   "expect": [
+    {
+     "kind": "clarify_exam",
+     "part": "肛門"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 37 條：指診和視診差很多，只說「肛門」要反問"
+  },
+  {
+   "id": "fn195",
+   "input": "檢查肛門",
+   "expect": [
+    {
+     "kind": "clarify_exam",
+     "part": "肛門"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 37 條：指診和視診差很多，只說「肛門」要反問"
+  },
+  {
+   "id": "fn196",
+   "input": "cefepime 2 g IV、肛門",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_cefepime",
+     "dose": {
+      "value": 2,
+      "unit": "g"
+     },
+     "route": "IV"
+    },
+    {
+     "kind": "clarify_exam",
+     "part": "肛門"
+    }
+   ],
+   "tags": [
+    "exam",
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 37 條：指診和視診差很多，只說「肛門」要反問；途徑不能被改成 PR"
+  },
+  {
+   "id": "fn197",
+   "input": "acetaminophen 500 mg，從肛門給",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_acetaminophen",
+     "dose": {
+      "value": 500,
+      "unit": "mg"
+     },
+     "route": "PR"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "後面有「給」，是途徑"
+  },
+  {
+   "id": "fn198",
+   "input": "acetaminophen 500 mg 肛門塞劑",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_acetaminophen",
+     "dose": {
+      "value": 500,
+      "unit": "mg"
+     },
+     "route": "PR"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "守住的反例：仍是 PR"
+  },
+  {
+   "id": "fn199",
+   "input": "acetaminophen 塞劑 500 mg",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_acetaminophen",
+     "dose": {
+      "value": 500,
+      "unit": "mg"
+     },
+     "route": "PR"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 39 條：塞劑就是 PR"
+  },
+  {
+   "id": "fn200",
+   "input": "acetaminophen suppository 500 mg",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_acetaminophen",
+     "dose": {
+      "value": 500,
+      "unit": "mg"
+     },
+     "route": "PR"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 39 條：塞劑就是 PR"
+  },
+  {
+   "id": "fn201",
+   "input": "acetaminophen 500 mg 不要塞劑",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_acetaminophen",
+     "dose": {
+      "value": 500,
+      "unit": "mg"
+     }
+    }
+   ],
+   "tags": [
+    "order",
+    "negation"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "否定的是途徑，不是藥"
+  },
+  {
+   "id": "fn202",
+   "input": "vancomycin 1 g IV 先不要",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_vancomycin",
+     "dose": {
+      "value": 1,
+      "unit": "g"
+     },
+     "route": "IV",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "order",
+    "negation"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "劑量寫完才說不要，也是否定"
+  },
+  {
+   "id": "fn203",
+   "input": "周邊、Port-A 血液培養各一套",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    },
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 38 條：依寫到的部位決定開哪幾套"
+  },
+  {
+   "id": "fn204",
+   "input": "Port-A 的 blood culture",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 38 條：依寫到的部位決定開哪幾套"
+  },
+  {
+   "id": "fn205",
+   "input": "blood culture 不要從 Port-A 抽",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "order",
+    "negation"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 38 條：依寫到的部位決定開哪幾套"
+  },
+  {
+   "id": "fn206",
+   "input": "再加一套 Port-A 血液培養",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 38 條：依寫到的部位決定開哪幾套；「加」不是給藥"
+  },
+  {
+   "id": "fn207",
+   "input": "Port-A 也抽一套",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 38 條：依寫到的部位決定開哪幾套；沒寫培養，「一套」就是血液培養"
+  },
+  {
+   "id": "fn208",
+   "input": "blood culture 兩套，Port-A 一套",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    },
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 38 條：依寫到的部位決定開哪幾套；另一套是周邊"
+  },
+  {
+   "id": "fn209",
+   "input": "抽 blood culture，從 Port-A 抽",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 38 條：依寫到的部位決定開哪幾套"
+  },
+  {
+   "id": "fn210",
+   "input": "blood culture 兩套，不要從 Port-A 抽",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    },
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "order",
+    "negation"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 38 條：依寫到的部位決定開哪幾套"
+  },
+  {
+   "id": "fn211",
+   "input": "不要抽周邊、Port-A 的血液培養",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture",
+     "negated": true
+    },
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "order",
+    "negation"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 38 條：依寫到的部位決定開哪幾套"
+  },
+  {
+   "id": "fn212",
+   "input": "不要從周邊抽，改從 Port-A 抽 blood culture",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture",
+     "negated": true
+    },
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter",
+     "modify": true
+    }
+   ],
+   "tags": [
+    "order",
+    "negation"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 38 條：依寫到的部位決定開哪幾套"
+  },
+  {
+   "id": "fn213",
+   "input": "blood culture from peripheral and Port-A",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    },
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 38 條：依寫到的部位決定開哪幾套"
+  },
+  {
+   "id": "fn214",
+   "input": "看皮膚、Port-A，抽 blood culture",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "skin"
+    },
+    {
+     "kind": "exam",
+     "id": "lines.site"
+    },
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    }
+   ],
+   "tags": [
+    "order",
+    "exam",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "清單裡的 Port-A 是要看的部位，不是培養的部位"
+  },
+  {
+   "id": "fn215",
+   "input": "看 Port-A、抽血液培養",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "lines.site"
+    },
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    }
+   ],
+   "tags": [
+    "order",
+    "exam",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "同上"
+  },
+  {
+   "id": "fn216",
+   "input": "抽 blood culture，cefepime 2 g IV，從 Port-A 給",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    },
+    {
+     "kind": "order",
+     "id": "med_cefepime",
+     "dose": {
+      "value": 2,
+      "unit": "g"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "Port-A 是給藥的管路"
+  },
+  {
+   "id": "fn217",
+   "input": "放 CVC、抽 blood culture",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "proc_cvc"
+    },
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "放管路，不是從 CVC 抽"
+  },
+  {
+   "id": "fn218",
+   "input": "安排心導管，抽 blood culture",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "proc_cardiac_cath"
+    },
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "心導管不是抽血的部位"
+  },
+  {
+   "id": "fn219",
+   "input": "fungal blood culture from Port-A",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_fungal_blood_culture"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "黴菌血液培養是另一項"
+  },
+  {
+   "id": "fn220",
+   "input": "ANC 多少",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_cbc"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 40 條：ANC 在 CBC 裡"
+  },
+  {
+   "id": "fn221",
+   "input": "驗 ANC",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_cbc"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "review.md 第 40 條：ANC 在 CBC 裡"
+  },
+  {
+   "id": "fn222",
+   "input": "看最近的 ANC",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "events.recent_labs"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "問之前的結果，不是開檢驗（守住的反例）"
   }
  ]
 }

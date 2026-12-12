@@ -1,0 +1,55 @@
+{
+ "id": "hk_mech_wait_report",
+ "title": "引擎機制：「等 K」「先等 CXR 報告」是等待（算一件事、不急、扣 2 點，p1 額度用完 → 惡化第 1 段），不開檢驗；「等 K 回來再決定」仍是條件句，不算一件事",
+ "case": "hyperk_ckd4",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "等 K 回來再決定要不要洗腎",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "delays_applied": [],
+    "state": {
+     "$.budget": 2
+    }
+   }
+  },
+  {
+   "input": "先等 K 的報告",
+   "expect": {
+    "executed": [],
+    "counted": 1,
+    "delays_applied": [
+     {
+      "id": "wait",
+      "relevance": "non_urgent",
+      "cost": 2
+     }
+    ],
+    "say_includes": [
+     "心悸越來越明顯"
+    ]
+   }
+  },
+  {
+   "input": "12 lead EKG，等 CXR",
+   "expect": {
+    "executed": [
+     "img_ekg"
+    ],
+    "counted": 2
+   }
+  }
+ ],
+ "expect_final": {
+  "done_excludes": [
+   "lab_k",
+   "img_cxr",
+   "proc_emergent_hd"
+  ]
+ },
+ "note": "病例 11 review.md 第 36 條（2026-12-12）"
+}

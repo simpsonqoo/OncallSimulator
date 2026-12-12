@@ -6,7 +6,7 @@ const ROUTES = [
   [/\bivp\b|\biv\b|靜脈注射|靜注|滴注|drip|滴/, "IV"],
   [/\bsc\b|\bsq\b|皮下/, "SC"],
   [/\bpo\b|口服/, "PO"],
-  [/\bpr\b|灌腸|肛門/, "PR"],
+  [/\bpr\b|灌腸|肛門|塞劑|栓劑|suppositor(y|ies)|\bsupp\b/, "PR"],
   [/\bneb\b|nebuli[sz]ation|吸入/, "neb"],
   [/\bim\b|肌肉注射/, "IM"],
   [/\bio\b|骨內/, "IO"],

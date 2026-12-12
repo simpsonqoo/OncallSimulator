@@ -243,6 +243,10 @@ function handleItem(ctx, st, out, it) {
       return;
     }
     case "exam": {
+      if (it.negated) { // 「不要做肛門指診」：不做、不算一件事
+        say(st, out, pick(ctx, st, "negated", { name: ctx.topicLabels.get(`exam:${it.id}`) || it.id }));
+        return;
+      }
       advance(ctx, st);
       const a = answerExam(ctx, it.id, st);
       const key = `exam:${it.id}`;

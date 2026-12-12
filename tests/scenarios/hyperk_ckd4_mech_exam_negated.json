@@ -1,0 +1,51 @@
+{
+ "id": "hk_mech_exam_negated",
+ "title": "引擎機制：理學檢查被否定（「不要看 GCS」「不做肛門指診」）→ 不做、不算一件事、不扣額度；否定後面另外寫的檢查照做",
+ "case": "hyperk_ckd4",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "不做肛門指診",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "answered": [],
+    "delays_applied": [],
+    "say_includes": [
+     "肛門指診"
+    ]
+   }
+  },
+  {
+   "input": "不用看 GCS",
+   "expect": {
+    "counted": 0,
+    "answered": []
+   }
+  },
+  {
+   "input": "不要做肛門指診、看下肢有沒有水腫",
+   "expect": {
+    "counted": 1,
+    "answered": [
+     {
+      "id": "extremities.edema",
+      "answered_by": "extremities.edema"
+     }
+    ]
+   }
+  }
+ ],
+ "expect_final": {
+  "done_excludes": [
+   "exam:rectal",
+   "exam:gcs"
+  ],
+  "done_includes": [
+   "exam:extremities.edema"
+  ]
+ },
+ "note": "病例 11 review.md 第 35 條（2026-12-12）"
+}

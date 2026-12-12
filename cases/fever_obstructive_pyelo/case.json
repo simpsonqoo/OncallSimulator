@@ -995,6 +995,7 @@
         "cls_antipyretic": "med_acetaminophen",
         "cls_carbapenem": "med_meropenem",
         "cls_broad_spectrum": "med_meropenem",
+        "cls_antipseudomonal": "med_meropenem",
         "cls_third_gen_ceph": "med_ceftriaxone",
         "cls_fluoroquinolone": "med_levofloxacin",
         "cls_cephamycin": "med_flomoxef",

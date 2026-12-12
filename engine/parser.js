@@ -5,11 +5,14 @@ import { normalize, compact, boundaryOk, editDistance } from "./normalize.js";
 import { segment } from "./segment.js";
 import { parseAttributes, UNIT_WORDS } from "./dose.js";
 import { core } from "./lexicon.js";
+import { planCultures } from "./culture.js";
 
 const DOSED_PREFIX = /^(med_|fluid_|blood_)/;
 const DETAIL_WORDS = ["什麼時候", "甚麼時候", "多久", "哪裡", "哪邊", "哪一側", "何時", "幾點", "位置", "部位", "性質", "多嚴重", "幾分", "症狀", "怎麼開始", "開始"];
 const QUESTION_PREFIX = /^(請問)?(有沒有|是否|會不會|有無|是不是)/;
-const BODY_PARTS = ["下肢", "上肢", "小腿", "大腿", "四肢", "手臂", "胸部", "背部", "頭頸", "呼吸"];
+const BODY_PARTS = ["下肢", "上肢", "小腿", "大腿", "四肢", "手臂", "胸部", "背部", "頭頸", "呼吸", "肛門"];
+// 只說了部位（「肛門」「檢查一下肛門」）：去掉這些字之後剛好是部位，就反問要看什麼，不當成前一個醫囑的途徑（「acetaminophen 500 mg，從肛門給」仍是途徑）
+const BARE_PART_FILLER = /檢查|檢|查|看看|看|摸|評估|一下|病人|他的|她的|那邊|那裡|部位|呢|[\s?.!。！()]/g;
 const EXAM_GENERIC = ["pe", "理學檢查", "身體檢查", "physical exam", "physical examination"];
 const SCHEDULE_RE = /(\d+|[一二兩三四五六七八九十半])\s*(分鐘|min|小時|hr)\s*(後|以後|之後)/;
 // 「再給」「之後再」單獨出現多半是順序（先給鈣再給胰島素）或重複（再給一次），要搭配其他條件詞才算條件句
@@ -17,8 +20,10 @@ const WEAK_CONDITION = new Set(["再給", "之後再"]);
 // 改醫囑（「pRBC 改成 2U」「改用 Ca glu」）：醫囑項目加 modify，已經執行過的由引擎回「已經給了，沒辦法改」，不會再開一次
 const STOP_WORDS = new Set(["dc", "d/c"]); // 醫囑寫法裡同時是「停止、取消」的字（比對用的小寫）
 const MODIFY_RE = /改成|改為|改用|改|換成|換用|調成|調為|調整成|調整為/;
+// 理學檢查的動詞：否定詞後面又有自己的動詞（「不要做肛門指診、看肛門周圍」「不用做 CT 看肚子就好」），這個檢查不算否定
+const EXAM_VERB_RE = /看|聽|摸|敲|檢查|評估|確認|check|examine/;
 const NEG_FALSE_FRIENDS = /(特|個|分|區|類|級|性)別|別人/;
-const FUZZY_STOP = new Set(["with", "and", "over", "push", "slow", "bolus", "loading", "dose", "stat", "run", "check", "pulse", "call", "max", "the", "for", "total", "direct", "level", "protocol", "repeat", "portable", "follow", "then", "give", "start", "keep", "please", "consult", "drip", "units", "unit", "amps", "pack", "packs", "hours", "hour", "mins", "minutes"]);
+const FUZZY_STOP = new Set(["with", "and", "over", "push", "slow", "bolus", "loading", "dose", "stat", "run", "check", "pulse", "call", "max", "the", "for", "total", "direct", "level", "protocol", "repeat", "portable", "follow", "then", "give", "start", "keep", "please", "consult", "drip", "units", "unit", "amps", "pack", "packs", "hours", "hour", "mins", "minutes", "one", "two", "from", "set", "sets", "each", "both", "also", "via"]);
 
 function has(text, words) {
   return words.some((w) => {
@@ -80,21 +85,40 @@ function verbCategories(text, spans, lex, { leadingOnly = false } = {}) {
 }
 
 function negationBefore(text, lex) {
-  text = text.replace(/要不要|需不需要|用不用|給不給|做不做/g, " "); // 問句，不是否定
+  text = text.replace(/要不要|需不需要|([用給做加打抽開照量看驗])不\1/g, " "); // 問句，不是否定
   if (NEG_FALSE_FRIENDS.test(text)) text = text.replace(NEG_FALSE_FRIENDS, "");
   return has(text, lex.fw.negation);
 }
 
-/** 醫囑名稱後面接否定詞（「Kalimate 先不用」）。後面還接途徑時，否定的是途徑（「insulin 不要 SC」） */
-function negationAfter(text, lex) {
+/** 醫囑名稱後面接否定詞（「Kalimate 先不用」）。後面還接途徑時，否定的是途徑（「insulin 不要 SC」）。last：這一段最後一個寫法 */
+function negationAfter(text, lex, last = false) {
   const m = text.match(/^\s*(先|就|也|都)?\s*(.*)$/);
   const t = m[2];
   const w = lex.fw.negation.find((n) => t.startsWith(n) && boundaryOk(t, 0, n.length));
-  if (!w) return { negated: false };
+  if (!w) {
+    // 中間隔著劑量（「acetaminophen 500 mg 不要塞劑」）：只看被否定的途徑，不否定整個醫囑
+    for (const n of lex.fw.negation) {
+      const i = t.indexOf(n);
+      if (i <= 0 || !boundaryOk(t, i, i + n.length)) continue;
+      const route = parseAttributes(t.slice(i + n.length)).routes[0]?.route;
+      if (route && !parseAttributes(t.slice(0, i)).routes.some((r) => r.route === route)) return { negated: false, negatedRoute: route };
+    }
+    // 劑量寫完才說不要（「cefepime 2 g IV 先不要」）：後面還有別的醫囑時，否定詞是後面那個的，不算
+    const tail = t.replace(/(了|喔|吧|給|打|用|[.。!！])+$/, "");
+    return { negated: last && lex.fw.negation.some((n) => tail.endsWith(n) && boundaryOk(tail, tail.length - n.length, tail.length)) };
+  }
   const after = t.slice(w.length);
   const attrs = parseAttributes(after);
   if (attrs.routes.length) return { negated: false, negatedRoute: attrs.routes[0].route };
   return { negated: true };
+}
+
+/** 這個理學檢查有沒有被否定。before：前一個寫法到它之間的字；phrase：對到的寫法（「看肛門周圍」自己就有動詞）；first：是這一段的第一個寫法 */
+function examNegated(before, phrase, first, segNegated, carried, negated, lex) {
+  if (negationBefore(before, lex)) return true;
+  // 否定是前面帶過來的（前一段，或同一段的前一個項目），而這個檢查有自己的動詞：另一件事，照做
+  if (segNegated && (carried || !first) && EXAM_VERB_RE.test(before + phrase)) return false;
+  return !!negated;
 }
 
 function resolveOrders(entries, ctx) {
@@ -130,6 +154,29 @@ function orderItem(id, attrs, opts = {}) {
   if (opts.negated) it.negated = true;
   if (opts.confirm) it.confirm = true;
   return it;
+}
+
+// 「等 CBC」：等的對象前後可以有的字（傍晚抽的 CBC、CBC 報告出來、CBC 出來就好）
+const WAIT_HEAD = /^(那|就|先|還是|我們|我|再)*(等等|等一下|等候|等待|等|wait(ing)? for|wait)(一下)?/;
+const NOT_WAIT_HEAD = /^(那|就|先|我們|我)*(不用|不要|不必|不需要|不|別)(再)?等(等|一下)?/;
+const WAIT_FILLER = /port-?\s?a|周邊|傍晚|今天|下午|早上|剛剛|剛才|昨天|抽|送|驗|做|照|檢驗科|病人|那個|這個|他|她|的|報告|結果|數值|數據|data|report|results?|完全|全部|都|出來|回來|出|好了|完|後|了|吧|喔|就好|一下|看看|看|to come|come|be back|back|the|[\s.!。！()]/g;
+
+/**
+ * 等檢驗或檢查的報告（「等 CBC」「先等 CBC 報告」）：回 "wait"；「不等 CBC」回 "no_wait"；其他回 null（仍然是條件句）。
+ * 只有「等＋檢驗或檢查」才算，後面還有「再…」（「等 K 回來再決定要不要洗腎」）是條件句
+ */
+function waitForReport(t, spans, nextText, isList) {
+  const reports = spans.every((s) => s.entries.some((e) => e.kind === "order" && /^(lab|img)_/.test(e.id)));
+  if (!spans.length || !reports) return null;
+  const no = t.match(NOT_WAIT_HEAD), m = no || t.match(WAIT_HEAD);
+  if (!m && !isList) return null;
+  let rest = t;
+  for (const s of [...spans].sort((a, b) => b.start - a.start)) rest = rest.slice(0, s.start) + " " + rest.slice(s.end);
+  if (!m && /抽|送|驗|做|照/.test(rest)) return null; // 「等 CBC、抽 blood culture」：後面那項是要做的
+  rest = rest.slice(m ? m[0].length : 0).replace(WAIT_FILLER, "");
+  if (rest) return null;
+  if (no) return "no_wait";
+  return /^(之後|然後|到時候?)?再/.test(nextText || "") ? null : "wait";
 }
 
 /** 打錯字：英文字詞和字庫英文寫法比編輯距離。找到就標 confirm，請使用者確認 */
@@ -287,6 +334,8 @@ export function parse(input, lex, opts = {}) {
     .flatMap(([name, def]) => [name, ...(def?.aliases || [])].map((term) => ({ term: compact(term), target: name.toLowerCase() })));
   const segInfos = segs.map((s) => ({ ...s, spans: matchSpans(s.text, lex) }));
 
+  planCultures(segInfos, (x) => negationBefore(x, lex)); // 血液培養：整句一起看部位（周邊、Port-A）
+
   // 整句的類別（列清單時用）：沒有歧義的醫囑裡最多的類別
   const catCount = new Map();
   for (const si of segInfos) for (const sp of si.spans) {
@@ -297,8 +346,9 @@ export function parse(input, lex, opts = {}) {
 
   let prev = null; // 前一段的狀態：動詞、否定、問句開頭、最後一個醫囑
   let lastOrder = null;
-  for (const si of segInfos) {
-    const t = si.text;
+  let noWait = false; // 說了「不等 CBC」
+  for (const [idx, si] of segInfos.entries()) {
+    let t = si.text;
     let spans = si.spans;
     const fromList = si.sep === "list" || si.sep === "colon" || si.sep === "comma";
     let verbCats = verbCategories(t, spans, lex);
@@ -308,14 +358,25 @@ export function parse(input, lex, opts = {}) {
     // 條件句、排定之後的醫囑：有醫囑或種類時，整段改成 condition
     const hasOrderish = spans.some((s) => s.entries.some((e) => e.kind === "order" || e.kind === "class"));
     const strongCond = fw.condition.filter((w) => !WEAK_CONDITION.has(w));
-    if (hasOrderish && (has(t, strongCond) || SCHEDULE_RE.test(t))) {
-      push({ kind: "condition" });
-      prev = { verbCats: carry, negated: false, question: null };
+    // 「等 CBC」「先等 CBC、lactate 報告」：等報告（wait），不是條件句。「不等 CBC，直接給…」：沒有要做的事，跳過
+    const waiting = (has(t, strongCond) || /^(先|再)*wait/.test(t) || (prev?.waiting && si.sep === "list"))
+      && waitForReport(t, spans, segInfos[idx + 1]?.text, !!prev?.waiting && si.sep === "list");
+    if (waiting) {
+      if (waiting === "wait") push({ kind: "function", id: "wait" });
+      else noWait = true;
+      prev = { verbCats: carry, negated: false, question: null, waiting: waiting === "wait" };
       continue;
     }
+    if (hasOrderish && (has(t, strongCond) || SCHEDULE_RE.test(t))) {
+      push({ kind: "condition" });
+      prev = { verbCats: carry, negated: false, question: null, condition: true };
+      continue;
+    }
+    // 「血壓掉的話抽 blood culture、Port-A 一套」：只寫部位的段落屬於前面的條件句
+    if (si.culture?.siteOnly && prev?.condition && si.sep === "list") continue;
 
     const isQuestion = has(t, fw.question);
-    const proposal = /要不要|需不需要|用不用|給不給|做不做/.test(t); // 「要不要洗腎?」：當成醫囑，但要先確認
+    const proposal = /要不要|需不需要|([用給做加打抽開照量驗])不\1/.test(t); // 「要不要洗腎?」：當成醫囑，但要先確認
     if (isQuestion && /多少|幾/.test(t)) verbCats = new Set([...verbCats, "檢驗"]);
 
     // 查劑量：有藥名、有查詢詞、沒有數字劑量
@@ -328,6 +389,24 @@ export function parse(input, lex, opts = {}) {
       }
       prev = { verbCats: carry, negated: false, question: null };
       continue;
+    }
+
+    // 血液培養：依整句寫到的部位開（或取消）周邊、Port-A，這一段其他的醫囑照常處理
+    if (si.culture) {
+      for (const c of si.culture.items) {
+        const it = { kind: "order", ...c };
+        if (!c.negated && proposal) it.confirm = true;
+        if (!c.negated && MODIFY_RE.test(t)) it.modify = true;
+        push(it);
+        lastOrder = it;
+      }
+      const negated = negationBefore(t.slice(0, spans.length ? spans[0].start : t.length), lex);
+      t = si.culture.masked;
+      spans = si.culture.spans;
+      if (!spans.length) {
+        spans = fuzzyAscii(t, [], lex);
+        if (!spans.length) { prev = { verbCats: carry, negated, question: null }; continue; }
+      }
     }
 
     // 「neb」「打 IV」同時是醫囑名稱：同一段有別的藥或劑量時，當成途徑
@@ -403,8 +482,9 @@ export function parse(input, lex, opts = {}) {
 
     // 否定
     const firstSpanStart = spans.length ? spans[0].start : t.length;
+    let negCarried = false; // 否定是從清單的前一段沿用來的（「不要做肛門指診、肛溫」）
     let segNegated = holdWordUsed || negationBefore(t.slice(0, Math.min(firstSpanStart, holdHits.length ? holdAt.get(holdHits[0]) : t.length)), lex);
-    if (!segNegated && prev?.negated && si.sep === "list" && !verbCategories(t, spans, lex).size) segNegated = true;
+    if (!segNegated && prev?.negated && si.sep === "list" && !verbCategories(t, spans, lex).size) segNegated = negCarried = true;
 
     // 停藥對象
     for (const h of holdHits) {
@@ -423,7 +503,7 @@ export function parse(input, lex, opts = {}) {
       const winEnd = k + 1 < spans.length ? spans[k + 1].start : t.length;
       const before = t.slice(winStart, s.start), after = t.slice(s.end, winEnd);
       const attrs = parseAttributes(before + " " + after);
-      const neg = segNegated || (k > 0 && negationBefore(before, lex)) ? { negated: true } : negationAfter(after, lex);
+      const neg = segNegated || (k > 0 && negationBefore(before, lex)) ? { negated: true } : negationAfter(after, lex, k + 1 === spans.length);
 
       const topics = s.entries.filter((e) => e.kind === "history" || e.kind === "exam");
       let orders = s.entries.filter((e) => e.kind === "order");
@@ -442,6 +522,8 @@ export function parse(input, lex, opts = {}) {
         if (e.kind === "history" && e.id.startsWith("hpi.") && hasSymptom) continue;
         const it = { kind: e.kind, id: e.id };
         if (detail && e.kind === "history" && e.id.startsWith("ros.")) it.detail = true;
+        // 「不要做肛門指診」「DRE 先不用」：不做。病史不套用（「有沒有」「沒有」容易誤判）
+        if (e.kind === "exam" && examNegated(before, s.phrase, k === 0, segNegated, negCarried, neg.negated, lex)) it.negated = true;
         push(it);
       }
       if (orders.length) {
@@ -475,14 +557,15 @@ export function parse(input, lex, opts = {}) {
     }
 
     // 只有劑量、途徑的段落（「打 IV 10 U」）補給前一段的醫囑
-    const attrsOnly = spans.length ? null : parseAttributes(t);
+    const barePart = spans.length ? null : BODY_PARTS.find((p) => t.replace(BARE_PART_FILLER, "") === p);
+    const attrsOnly = spans.length || barePart ? null : parseAttributes(t);
     if (attrsOnly && lastOrder && DOSED_PREFIX.test(lastOrder.id) && (attrsOnly.dose || attrsOnly.route || attrsOnly.rate)) {
       if (attrsOnly.dose && !lastOrder.dose) lastOrder.dose = attrsOnly.dose;
       if (attrsOnly.route && !lastOrder.negated) lastOrder.route = attrsOnly.route;
       if (attrsOnly.rate && !lastOrder.rate) lastOrder.rate = attrsOnly.rate;
     } else if (!spans.length) {
       // 只說了部位或「PE」：反問要檢查什麼
-      const part = BODY_PARTS.find((p) => t.includes(p));
+      const part = barePart || BODY_PARTS.find((p) => t.includes(p));
       if (part) push({ kind: "clarify_exam", part });
       else if (has(t, EXAM_GENERIC)) push({ kind: "clarify_exam" });
     }
@@ -492,6 +575,7 @@ export function parse(input, lex, opts = {}) {
 
   // ── 三、什麼都沒認出：功能詞、離題、聽不懂
   if (!items.length) {
+    if (noWait) return [{ kind: "condition" }]; // 只說「不等 CBC」：請使用者講要做什麼
     if (fw.vague_lab && has(plain, fw.vague_lab)) return [{ kind: "function", id: "vague_lab" }]; // 「抽血」：護理師問要抽哪些
     if (has(plain, fw.hint_request)) return [{ kind: "function", id: "hint_request" }];
     if (has(plain, fw.repeat_request)) return [{ kind: "function", id: "repeat_request" }];
