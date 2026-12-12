@@ -101,13 +101,14 @@
 
 | 名稱 | 層級／模式 | 內容 |
 |---|---|---|
-| standard_pgy、standard_r、standard_clerk | PGY 教學、R 正式、Clerk 正式 | 標準解法：PGY 81／81、R 84／84、Clerk 70／70（額外加分 10、8、6）；Clerk 那份寫「抗綠膿桿菌抗生素」 |
-| core_only | 三個層級（正式） | 只處理發燒：培養＋cefepime、看 Port-A、口腔、肛門周圍就好轉，不用找別的事做；Clerk、PGY 100%，R 少 Cr 是 96% |
+| standard_pgy、standard_r、standard_clerk | PGY 教學、R 正式、Clerk 正式 | 標準解法：PGY 78／78、R 81／81、Clerk 70／70（額外加分 13、11、6）；Clerk 那份寫「抗綠膿桿菌抗生素」 |
+| playtest_1212 | PGY 正式 | 試玩回報：觀察 Port-A、問肛門會不會痛、「嗜中性球低下造成的發燒」 |
+| core_only | 三個層級（正式） | 只處理發燒：培養＋cefepime、看 Port-A、口腔、聽呼吸音就好轉，不用找別的事做；Clerk、PGY 100%，R 少 Cr 是 96% |
 | delay_abx_formal、delay_abx_teaching | PGY | p1（額度 3）「等 CBC」扣 2、咳嗽扣 1 → s_abx critical：正式結束；教學暫停、提問、繼續 → 休克 → 只給 vancomycin 不算 → 失敗 |
-| delay_wait_cbc_pass | PGY 正式 | 等一次 CBC、沒用完額度 → 沒有 first_bonus，通過 88% |
+| delay_wait_cbc_pass | PGY 正式 | 等一次 CBC、沒用完額度 → 沒有 first_bonus，通過 87% |
 | delay_fluid_teaching | PGY 教學 | p3（額度 2）沒輸液 → 78/42 → 失敗。p3 沒有正式版：正式模式在 p1 第 1 段就結束 |
 | shock_abx_then_fluid、shock_fluid_then_abx、shock_late_fluid、shock_ne_first、shock_early_fluid_not_count、shock_wrong_abx | PGY 教學 | 休克分支：先抗生素後輸液（進 p3）、先輸液後抗生素（直接 p2）、抗生素到期時還沒輸液、只給 norepinephrine（92/52）、休克前的輸液不算、只給 ceftriaxone |
-| abx_wrong_keep、abx_wrong_switch、abx_wrong_due_after_switch | PGY、R 正式 | ceftriaxone 燒不退、護理師不說穩定了（待加強 88%）；換 cefepime 後好轉（100%）；到期前就換藥，不出現燒不退 |
+| abx_wrong_keep、abx_wrong_switch、abx_wrong_due_after_switch | PGY、R 正式 | ceftriaxone 燒不退、護理師不說穩定了（待加強 87%）；換 cefepime 後好轉（100%）；到期前就換藥，不出現燒不退 |
 | abx_alternatives | PGY 正式 | pip/tazo 沒有備註；meropenem、imipenem、ceftazidime 記 note，仍是 100% |
 | order_abx_then_culture、order_same_message_ok、order_dc_culture | R 正式 | 先給抗生素才抽培養 major −10；同一則訊息算對、任一處先抽就不記 major；「blood culture ×2」只算周邊；培養 DC 掉等於沒抽 |
 | prohibited_rectal_exam、prohibited_rectal_temp、prohibited_route | R、PGY 正式 | 肛門指診（否定句不做）、量肛溫（反問，拒絕或堅持）、塞劑和口服 vancomycin（反問後「改口服」「改 IV」不記錯，堅持 major −5） |

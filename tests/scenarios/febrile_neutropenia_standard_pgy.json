@@ -59,7 +59,7 @@
    }
   },
   {
-   "input": "看口腔黏膜、看肛門周圍、聽呼吸音、CXR、尿液常規、尿液培養",
+   "input": "看口腔黏膜、肛門會不會痛、聽呼吸音、CXR、尿液常規、尿液培養",
    "expect": {
     "counted": 6,
     "findings_new": [],
@@ -101,9 +101,9 @@
  "expect_final": {
   "result": "通過",
   "score": 91,
-  "max": 81,
+  "max": 78,
   "percent": 100,
-  "extra": 10,
+  "extra": 13,
   "findings_exact": [],
   "debrief": {
    "phases.0.bonus.got": true,

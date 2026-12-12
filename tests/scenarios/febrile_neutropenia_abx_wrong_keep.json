@@ -1,6 +1,6 @@
 {
  "id": "fn_abx_wrong_keep",
- "title": "ceftriaxone 沒換藥：算及時、不會休克，但燒不退、不問診斷 → 少「選對」10 分，待加強 88%",
+ "title": "ceftriaxone 沒換藥：算及時、不會休克，但燒不退、不問診斷 → 少「選對」10 分，待加強 87%",
  "case": "febrile_neutropenia",
  "mode": "formal",
  "level": "pgy",
@@ -58,9 +58,9 @@
  "expect_final": {
   "result": "待加強",
   "score": 81,
-  "max": 81,
-  "percent": 88,
-  "extra": 10,
+  "max": 78,
+  "percent": 87,
+  "extra": 13,
   "findings_exact": [
    "step:s_abx_antipseudo:major"
   ]

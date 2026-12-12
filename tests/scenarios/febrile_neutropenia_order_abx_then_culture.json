@@ -54,9 +54,9 @@
  "expect_final": {
   "result": "待加強",
   "score": 82,
-  "max": 84,
+  "max": 81,
   "percent": 88,
-  "extra": 8,
+  "extra": 11,
   "findings_exact": [
    "order:o_culture_before_abx:major",
    "order:o_port_culture_before_abx:note"

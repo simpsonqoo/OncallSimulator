@@ -32,7 +32,7 @@
 | actions | `{醫囑 id: 設定}`，見下方說明 | ✓ |
 | rules | 時間或條件觸發的事件，見下方說明 | ✓ |
 | endpoints | `success`（達成後問診斷，使用者可以繼續處理到說「結束」；條件裡的醫囑排程中的效果都生效後才算達成）、`failure`、`max_actions`（安全上限） | ✓ |
-| diagnosis | 診斷提示句、可接受的寫法、完整答案、關鍵詞加分、分數 | ✓ |
+| diagnosis | 診斷提示句、可接受的寫法（`accepted` 整串；`accepted_all` 分組，每組都要出現一個詞）、完整答案、關鍵詞加分、分數 | ✓ |
 | evaluation | **所有對錯和分數**：該做的步驟（立即關鍵、必要、條件觸發、建議、中性）、不該做的事、順序（`same_message` 逐條設定同一則訊息一起下怎麼算：ok／in_order／not_ok）、搭配、追蹤、間隔。每一項可以用 `by_level` 依層級改 class（只限 steps）、severity、points。規格見 docs/evaluation.md、docs/levels.md 第三節 | ✓ |
 | scoring | 只剩 `max_score: "auto"` | |
 | hints | 教學模式的提示：`order`（提示順序）和 `steps`（每一步三層提示）。見下方說明 | ✓ |

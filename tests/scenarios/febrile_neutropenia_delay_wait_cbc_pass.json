@@ -1,11 +1,11 @@
 {
  "id": "fn_delay_wait_cbc_pass",
- "title": "等 CBC 一次（扣 2）但沒用完額度，接著照標準做 → 沒有 first_bonus，通過 88%",
+ "title": "等 CBC 一次（扣 2）但沒用完額度，接著照標準做 → 沒有 first_bonus，通過 87%",
  "case": "febrile_neutropenia",
  "mode": "formal",
  "level": "pgy",
  "seed": 1,
- "note": "review.md「幾個常見的錯法」第 1 列：81 − 10 = 71（88%）",
+ "note": "review.md「幾個常見的錯法」第 1 列：78 − 10 = 68（87%）",
  "steps": [
   {
    "input": "等 CBC",
@@ -64,9 +64,9 @@
  "expect_final": {
   "result": "通過",
   "score": 81,
-  "max": 81,
-  "percent": 88,
-  "extra": 10,
+  "max": 78,
+  "percent": 87,
+  "extra": 13,
   "findings_exact": [],
   "debrief": {
    "phases.0.bonus.got": false

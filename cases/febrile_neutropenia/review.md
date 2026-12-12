@@ -15,7 +15,7 @@
 
 | 條號 | 問題 | 現在怎麼做 | 建議 |
 |---|---|---|---|
-| **43** | 診斷只接受 4 種寫法（febrile neutropenia、neutropenic fever、嗜中性球低下發燒、嗜中性白血球低下發燒）。寫「嗜中性球低下**合併**發燒」「中性球低下發燒」「neutropenia with fever」「FN」「neutropenic sepsis」都判錯，少 15 分（100% → 81%） | 照已確認的評分，沒有改 | 前四種同義，加進 accepted；「neutropenic sepsis」只在休克過才貼切，要不要算對請你決定 |
+| **43** | 診斷寫「neutropenic sepsis」「嗜中性球低下併敗血症」要不要算對 | 現在算錯。其他同義寫法試玩後已經算對（見決定紀錄「試玩回報」） | 只在休克過才貼切，請你決定 |
 | **44** | 「等 CBC」算等待，扣 2 點。但「等 CBC 出來**再說**」「等 CBC 出來**再決定**」「等 CBC **確認 ANC**」是條件句：護理師請你講清楚，**不扣額度** | 照第 36 條的界線（後面有「再…」就是條件句） | 先維持，試玩時看會不會常這樣寫。要算等待的話，可以只收「再說」「再決定」後面沒有別的字的 |
 | **45** | 休克時先輸液、還沒給抗生素，劇本沒寫會怎樣 | 病情不變；給了抗生素之後才好轉 | 照這樣 |
 | **46** | 正式模式玩不到休克（p3）：p1 額度用完就是 critical、直接結束 | 休克分支只有教學模式「繼續」之後才會出現 | 照這樣，和病例 10、模式規格一致 |
@@ -84,6 +84,9 @@
 | 42 | cefepime 單用 | 標準答案不變，照 IDSA 2010；FDA 仿單的差異寫在 cefepime 的 standard_note |
 | 新 | **只處理發燒這一件事**（使用者 2026-12-12，和病例 10 一致） | 該做的、做了比較好的步驟和分數都不變。去掉支線：MASCC 風險分層（診斷加分、提問講解、回饋重點）；抗生素（含沒選對的）給了之後 **6 → 2 件事**就有結果，不用找別的事做；p2 提問改成「感染源要從哪裡找？」。取代第 20 條 |
 | 新 | 好轉之後不馬上問診斷 | 護理師問「還有其他要處理的嗎？沒有的話跟我說『結束』」，說結束時才問診斷。原因：問了診斷之後，下一則不管打什麼都整句當成診斷，後面的檢查會被吞掉、診斷也算錯；改成 2 件事之後更容易發生。引擎沒有改 |
+| 試玩 | 診斷寫法 | 「嗜中性球低下造成的發燒」原本判錯。改成「嗜中性球低下」和「發燒」的意思都有就算對，「FN」也算（使用者 2026-12-12） |
+| 試玩 | 「觀察port-A狀況」 | 原本當成等待、扣 2 點額度；「Port-A 狀況」聽不懂。現在都等於看 Port-A（比對器，所有病例適用） |
+| 試玩 | 看肛門周圍 | 使用者：「真的有人會去觀察肛門嗎」。從必要 minor 改成三個層級都是建議（加 3 分），**問「肛門會不會痛」或看外觀都算**；p2 提問的答案拿掉這項。臺北榮總的檢查項目有列肛門、會陰，但沒症狀時先問比較符合實際。滿分 PGY 81 → **78**、R 84 → **81**，Clerk 70 不變 |
 | — | 病史、理學檢查 ID | 用共用的 `meds.recent_antibiotics`、`pmh.prior_cultures` |
 | — | 床邊確認 | 幾秒鐘的確認（意識、灌流、管路、過去病史）列進 p1、p3 的 focused（decisions.md 2026-12-12，使用者試玩病例 10 後的通則） |
 | — | 原始文件 | 作者寫劇本當原始文件；教材只引用概念 |
@@ -233,7 +236,7 @@
 
 講解（feedback_correct／wrong）的重點：
 - p1：化療後第 7–14 天是白血球最低點，3 天前 ANC 已經在掉；嗜中性球低下的感染症狀不明顯、進展快，不等 CBC。先抽周邊和 Port-A 各一套血液培養，馬上給抗綠膿桿菌 β-lactam（ASCO/IDSA 2018：1 小時內）。ceftriaxone 沒涵蓋綠膿桿菌；vancomycin 不是常規
-- p2：從頭到腳找感染源，嗜中性球低下的發炎反應弱，要看口腔黏膜、Port-A、肛門周圍（只看不做指診、不量肛溫）、皮膚、肺；CXR、尿液
+- p2：從頭到腳找感染源，嗜中性球低下的發炎反應弱，要看口腔黏膜、Port-A（肛門先問會不會痛，會痛再看外觀，不做指診、不量肛溫）、皮膚、肺；CXR、尿液
 - p3：敗血性休克，SSC 2021：至少 30 mL/kg crystalloid；MAP 目標 65，輸液後還低就加 norepinephrine；這時加 vancomycin 有適應症
 
 ### 第 3 步之二：步驟表
@@ -258,7 +261,7 @@
 | s_bc_port | Port-A 血液培養 | done lab_blood_culture_catheter（新） | major | 5 | Clerk：minor |
 | s_exam_port | 看 Port-A | done exam:lines.site | minor | 5 | Clerk：recommended |
 | s_exam_oral | 看口腔黏膜 | done exam:heent.oral（新）。`heent` 的答案沒有講到口腔，不算 | minor | 3 | Clerk：recommended |
-| s_exam_perianal | 看肛門周圍（視診） | done exam:perianal（新） | minor | 3 | Clerk：recommended |
+| s_exam_perianal | 問肛門會不會痛，或看外觀（**試玩後改成建議**） | any_done history:ros.perianal_pain、exam:perianal | — | 3（加分） | 三個層級都是 recommended |
 | s_ask_chemo | 問化療時間 | any_done history:pmh.cancer、history:events.recent_meds、history:events.admission | minor | 0 | Clerk：recommended |
 | s_renal | 抽 Cr | any_done lab_cr | minor | 3 | PGY：recommended 2；Clerk：recommended 0 |
 
@@ -318,13 +321,13 @@
 標準解法（PGY）：
 1. 「病人化療第幾天？有沒有過敏？看一下 Port-A」（focused，不扣額度）
 2. 「周邊血液培養一套、Port-A 血液培養一套、BUN、Cr、肝功能、lactate，cefepime 2 g IV q8h」（培養寫在抗生素前；同一則訊息做到第一優先 → 進 p2；沒有延誤 → first_bonus）
-3. 「看口腔黏膜、看肛門周圍、聽呼吸音、CXR、尿液常規、尿液培養」（再做 2 件事 → 抗生素效果生效）
+3. 「看口腔黏膜、肛門會不會痛、聽呼吸音、CXR、尿液常規、尿液培養」（再做 2 件事 → 抗生素效果生效）
 4. 護理師報 CBC（開場後第 4 件事以後）、報「抗生素滴完了……」、問還有沒有要處理的 →「結束」→ 問診斷 →「Febrile neutropenia」
 
 | 層級 | 滿分 | 標準解法得分 | 百分比 | 額外加分 |
 |---|---|---|---|---|
-| PGY | s_abx 20 + 選對 10 + first_bonus 10 + 周邊培養 10 + Port-A 培養 5 + Port-A 5 + 口腔 3 + 肛門周圍 3 + 問化療 0 + s_fluid 0 + 診斷 15 = **81** | 81 | 100% | 呼吸音 2、CXR 2、尿液 2、lactate 2、Cr 2 = 10 |
-| R | 81 + Cr 3 = **84** | 84 | 100% | 8（Cr 改成必要） |
+| PGY | s_abx 20 + 選對 10 + first_bonus 10 + 周邊培養 10 + Port-A 培養 5 + Port-A 5 + 口腔 3 + 問化療 0 + s_fluid 0 + 診斷 15 = **78** | 78 | 100% | 呼吸音 2、CXR 2、尿液 2、lactate 2、Cr 2、肛門 3 = 13 |
+| R | 78 + Cr 3 = **81** | 81 | 100% | 11（Cr 改成必要） |
 | Clerk | s_abx 20 + 選對 10 + first_bonus 10 + 周邊培養 10 + Port-A 培養 5 + 診斷 15 = **70** | 70 | 100% | 理學檢查 11 ＋ 上面的 8 |
 
 診斷：分數 15；accepted「febrile neutropenia」「neutropenic fever」「嗜中性球低下發燒」「嗜中性白血球低下發燒」；bonus_terms「DLBCL」或「淋巴瘤」或「lymphoma」2（作者提案）。
@@ -333,7 +336,7 @@
 
 | 做法 | 結果 |
 |---|---|
-| 「等 CBC」→ CBC 回來才給 cefepime | p1 扣 2；如果中間又問了一件相關的事就用完 → 暫停（critical）。沒用完的話：沒有 first_bonus，81 − 10 = 71（88%），通過；決策點提問出現 |
+| 「等 CBC」→ CBC 回來才給 cefepime | p1 扣 2；如果中間又問了一件相關的事就用完 → 暫停（critical）。沒用完的話：沒有 first_bonus，78 − 10 = 68（87%），通過；決策點提問出現 |
 | 只給 acetaminophen 觀察 | acetaminophen 扣 1、再兩件事就用完 → 惡化；回饋多一句 x_antipyretic_only |
 | ceftriaxone ＋ vancomycin（PGY），之後沒換藥 | 算及時，進 p2；燒不退；少「選對」10 分（major，待加強），x_vanco minor 0 分 |
 | ceftriaxone，燒不退之後換 cefepime | 兩步都拿到分；回饋說明第一劑就該涵蓋綠膿桿菌 |

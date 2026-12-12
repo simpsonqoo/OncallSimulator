@@ -331,7 +331,6 @@
         "s_abx_antipseudo",
         "s_exam_port",
         "s_exam_oral",
-        "s_exam_perianal",
         "s_renal"
       ],
       "focused": [],
@@ -343,10 +342,9 @@
         "expected": [
           "exam:lines.site",
           "exam:heent.oral",
-          "exam:perianal",
           "img_cxr"
         ],
-        "feedback": "從頭到腳找感染源。嗜中性球低下時發炎反應很弱，紅腫、膿、肺部浸潤都可能看不到，要主動看口腔黏膜、Port-A、肛門周圍（只看外觀，不做肛門指診、不量肛溫）、皮膚，聽呼吸音，照 CXR、驗尿。"
+        "feedback": "從頭到腳找感染源。嗜中性球低下時發炎反應很弱，紅腫、膿、肺部浸潤都可能看不到，要主動看口腔黏膜、Port-A、皮膚，問肛門會不會痛（會痛再看外觀；不做肛門指診、不量肛溫），聽呼吸音，照 CXR、驗尿。"
       }
     },
     {
@@ -2924,7 +2922,28 @@
       "febrile neutropenia",
       "neutropenic fever",
       "嗜中性球低下發燒",
-      "嗜中性白血球低下發燒"
+      "嗜中性白血球低下發燒",
+      "FN"
+    ],
+    "accepted_all": [
+      [
+        "中性球低",
+        "中性球減少",
+        "中性球缺乏",
+        "中性球過低",
+        "中性球太低",
+        "中性白血球低",
+        "中性白血球減少",
+        "neutropeni",
+        "ANC 低",
+        "low ANC"
+      ],
+      [
+        "發燒",
+        "發熱",
+        "fever",
+        "febrile"
+      ]
     ],
     "full_answer": "Febrile neutropenia（ANC 90；DLBCL，R-CHOP 第 1 次後第 10 天）",
     "bonus_terms": {
@@ -3072,21 +3091,16 @@
       },
       {
         "id": "s_exam_perianal",
-        "class": "required",
-        "label": "看肛門周圍（視診）",
+        "class": "recommended",
+        "label": "問肛門會不會痛（或看肛門周圍）",
         "satisfied_by": {
-          "done": [
+          "any_done": [
+            "history:ros.perianal_pain",
             "exam:perianal"
           ]
         },
-        "severity": "minor",
         "points": 3,
-        "explanation": "肛門周圍也是常見的感染來源。只看外觀，不做肛門指診、不量肛溫（IDSA 2010）。",
-        "by_level": {
-          "clerk": {
-            "class": "recommended"
-          }
-        }
+        "explanation": "肛門周圍也是嗜中性球低下時的感染來源（臺北榮總的檢查項目有列）。先問會不會痛，會痛再看外觀；不做肛門指診、不量肛溫（IDSA 2010）。"
       },
       {
         "id": "s_ask_chemo",
@@ -3489,9 +3503,15 @@
       "exam:perianal": {
         "levels": [
           "還有一個常被漏掉的黏膜部位。",
-          "消化道的另一端也要看，但只能看外觀。",
-          "看肛門周圍的皮膚（不做指診、不量肛溫）。"
-        ]
+          "消化道的另一端，先用問的就好。",
+          "問肛門會不會痛；會痛再看外觀（不做指診、不量肛溫）。"
+        ],
+        "done_when": {
+          "any_done": [
+            "history:ros.perianal_pain",
+            "exam:perianal"
+          ]
+        }
       },
       "exam:lung": {
         "levels": [
@@ -3544,7 +3564,7 @@
       "抗生素前抽血液培養：周邊一套、Port-A 一套（IDSA 2010），但不能因此延誤抗生素",
       "單用抗綠膿桿菌的 β-lactam：cefepime 2 g IV q8h，或 piperacillin/tazobactam 4.5 g q6h、meropenem 1 g q8h。ceftriaxone 沒有涵蓋綠膿桿菌",
       "vancomycin 不是常規：血行動力學不穩定、導管感染、皮膚軟組織感染、肺炎、MRSA 移生時才加",
-      "從頭到腳找感染源：口腔黏膜、肺、腹部、Port-A、肛門周圍、皮膚。不做肛門指診、不量肛溫、不用塞劑",
+      "從頭到腳找感染源：口腔黏膜、肺、腹部、Port-A、皮膚；問肛門會不會痛，會痛再看外觀。不做肛門指診、不量肛溫、不用塞劑",
       "ANC = WBC ×（segment％ + band％）= 600 × 15% = 90/µL"
     ],
     "follow_up_orders": [
@@ -3558,7 +3578,7 @@
       "inputs": [
         "病人化療第幾天？有沒有過敏？看一下 Port-A",
         "周邊血液培養一套、Port-A 血液培養一套、BUN、Cr、肝功能、lactate，cefepime 2 g IV q8h",
-        "看口腔黏膜、看肛門周圍、聽呼吸音、CXR、尿液常規、尿液培養",
+        "看口腔黏膜、肛門會不會痛、聽呼吸音、CXR、尿液常規、尿液培養",
         "結束",
         "febrile neutropenia（DLBCL，R-CHOP 後第 10 天）"
       ]
@@ -3567,6 +3587,7 @@
   "authoring_notes": {
     "說明": "原始文件是作者自寫的劇本 source/script.md（使用者 2026-12-12 審核通過）。「補上的內容」分兩層：劇本已經標「第 4 步補」的，以及寫 case.json（第 7 步）時新增的。都列在 review.md",
     "changed_from_source": [
+      "試玩後（使用者 2026-12-12）：肛門周圍從必要改成加分，問「肛門會不會痛」或看外觀都算；診斷改成「嗜中性球低下」和「發燒」的意思都有就算對（accepted_all）",
       "只處理發燒這一件事（使用者 2026-12-12）：拿掉 MASCC 風險分層（診斷加分、提問講解、回饋重點）；抗生素給了之後 6 件事才生效改成 2 件事；p2 提問改成「感染源要從哪裡找」",
       "好轉之後護理師不馬上問診斷，改問還有沒有要處理的，說「結束」時才問：問了診斷之後打的字會整句當成診斷，後面的檢查會被吞掉",
       "用藥總覽（meds）改成條列式，內容不變（docs/schema_case.md 的新慣例）",

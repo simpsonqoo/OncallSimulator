@@ -273,6 +273,25 @@ function fuzzyTopic(text, lex) {
   return best;
 }
 
+const OBSERVE_HEAD = /^(請|幫我|我要|我想|我|先|再|繼續)*觀察(一下)?/;
+const STATUS_TAIL = /的?(狀況|情況|情形|狀態|如何|怎麼樣|怎樣)(如何|怎麼樣|怎樣|好不好|呢)?[?？]?$/;
+
+/**
+ * 「觀察 Port-A 狀況」「Port-A 狀況如何」：後面有要看的東西時，等於「看 Port-A」，不是等待。
+ * 只在原本沒認出東西（或只認成病史）時改寫，而且改寫後要真的對得到；「先觀察」「觀察病人狀況」仍是等待
+ */
+function observeAsLook(si, lex) {
+  const observe = OBSERVE_HEAD.test(si.text);
+  if (si.spans.length && !(observe && si.spans.every((s) => s.entries.every((e) => e.kind === "history")))) return si;
+  const target = si.text.replace(OBSERVE_HEAD, "").replace(STATUS_TAIL, "").trim();
+  if (!target || (!observe && target === si.text)) return si;
+  for (const text of ["看" + target, target]) {
+    const spans = matchSpans(text, lex);
+    if (spans.length) return { ...si, text, spans };
+  }
+  return si;
+}
+
 /**
  * 主程式
  * input：使用者輸入的一句話
@@ -334,7 +353,7 @@ export function parse(input, lex, opts = {}) {
   // 停藥對象和它的別名（targets.<藥>.aliases，例如 ibuprofen 的「NSAID」「止痛藥」）：比對到別名也是停這個藥
   const holdTerms = Object.entries(opts.caseData?.actions?.nurse_hold_med?.targets || {})
     .flatMap(([name, def]) => [name, ...(def?.aliases || [])].map((term) => ({ term: compact(term), target: name.toLowerCase() })));
-  const segInfos = segs.map((s) => ({ ...s, spans: matchSpans(s.text, lex) }));
+  const segInfos = segs.map((s) => observeAsLook({ ...s, spans: matchSpans(s.text, lex) }, lex));
 
   planCultures(segInfos, (x) => negationBefore(x, lex)); // 血液培養：整句一起看部位（周邊、Port-A）
 

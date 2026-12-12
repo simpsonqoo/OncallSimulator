@@ -1,0 +1,79 @@
+{
+ "id": "fn_playtest_1212",
+ "title": "試玩回報：「觀察port-A狀況」是看 Port-A、不是等待；問肛門會不會痛就算；「嗜中性球低下造成的發燒」算對",
+ "case": "febrile_neutropenia",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "觀察port-A狀況",
+   "expect": {
+    "answered": [
+     {
+      "id": "lines.site"
+     }
+    ],
+    "delays_applied": [],
+    "say_includes": [
+     "右前胸 Port-A"
+    ]
+   }
+  },
+  {
+   "input": "化療第幾天",
+   "expect": {
+    "delays_applied": []
+   }
+  },
+  {
+   "input": "周邊血液培養一套、Port-A 血液培養一套、cefepime 2 g IV",
+   "expect": {
+    "findings_new": []
+   }
+  },
+  {
+   "input": "口腔狀況如何、肛門會不會痛",
+   "expect": {
+    "answered": [
+     {
+      "id": "heent.oral"
+     },
+     {
+      "id": "ros.perianal_pain"
+     }
+    ],
+    "say_includes": [
+     "還有其他要處理的嗎"
+    ]
+   }
+  },
+  {
+   "input": "結束",
+   "expect": {
+    "pending": {
+     "asking": "diagnosis"
+    }
+   }
+  },
+  {
+   "input": "嗜中性球低下造成的發燒",
+   "expect": {
+    "state": {
+     "$.ended.reason": "user_end"
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "通過",
+  "score": 81,
+  "max": 78,
+  "percent": 100,
+  "extra": 3,
+  "findings_exact": [],
+  "debrief": {
+   "diagnosis.correct": true
+  }
+ }
+}

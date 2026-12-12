@@ -101,9 +101,9 @@
  "expect_final": {
   "result": "通過",
   "score": 92,
-  "max": 84,
+  "max": 81,
   "percent": 100,
-  "extra": 8,
+  "extra": 11,
   "findings_exact": [],
   "debrief": {
    "phases.0.bonus.got": true,

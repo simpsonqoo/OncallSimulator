@@ -74,16 +74,16 @@
   },
   "pgy": {
    "result": "通過",
-   "max": 81,
+   "max": 78,
    "percent": 100,
-   "extra": 10
+   "extra": 13
   },
   "r": {
    "result": "待加強",
    "score": 87,
-   "max": 84,
+   "max": 81,
    "percent": 94,
-   "extra": 8
+   "extra": 11
   }
  }
 }

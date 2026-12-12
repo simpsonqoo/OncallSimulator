@@ -14,7 +14,7 @@
   "exhaustions"
  ],
  "seed": 1,
- "note": "沒有 first_bonus：Clerk 60/70、PGY 71/81、R 74/84",
+ "note": "沒有 first_bonus：Clerk 60/70、PGY 68/78、R 71/81",
  "steps": [
   {
    "input": "有沒有咳嗽",
@@ -79,13 +79,13 @@
   },
   "pgy": {
    "result": "通過",
-   "max": 81,
-   "percent": 88,
+   "max": 78,
+   "percent": 87,
    "findings_exact": []
   },
   "r": {
    "result": "通過",
-   "max": 84,
+   "max": 81,
    "percent": 88,
    "findings_exact": []
   }

@@ -53,7 +53,10 @@ function judgeDiagnosis(ctx, st) {
   const ans = st.diagnosis[0]?.text ?? null;
   const norm = (s) => String(s).toLowerCase().replace(/\s+/g, "");
   const a = ans === null ? "" : norm(ans);
-  const correct = !!ans && (dx.accepted || []).some((t) => a.includes(norm(t)));
+  // accepted_all：每一組都要出現其中一個詞（「嗜中性球低下」＋「發燒」），中間怎麼接都算
+  const all = dx.accepted_all || [];
+  const correct = !!ans && ((dx.accepted || []).some((t) => a.includes(norm(t)))
+    || (all.length > 0 && all.every((g) => g.some((t) => a.includes(norm(t))))));
   const bonus = ans ? Object.entries(dx.bonus_terms || {}).filter(([t]) => a.includes(norm(t))).map(([term, points]) => ({ term, points })) : [];
   return { answer: ans, correct, points: correct ? dx.points || 0 : 0, max: dx.points || 0, bonus_hit: bonus, full_answer: dx.full_answer || null };
 }

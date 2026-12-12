@@ -1,6 +1,6 @@
 {
  "id": "fn_core_only",
- "title": "只處理發燒：問化療、看 Port-A → 兩處培養＋cefepime → 看口腔和肛門周圍 → 好轉，不用再找別的事做；接著結束、寫診斷",
+ "title": "只處理發燒：問化療、看 Port-A → 兩處培養＋cefepime → 看口腔、聽呼吸音 → 好轉，不用再找別的事做；接著結束、寫診斷",
  "case": "febrile_neutropenia",
  "mode": "formal",
  "levels": [
@@ -27,7 +27,7 @@
    }
   },
   {
-   "input": "看口腔黏膜、看肛門周圍",
+   "input": "看口腔黏膜、聽呼吸音",
    "expect": {
     "counted": 2,
     "say_includes": [
@@ -76,22 +76,22 @@
   },
   "pgy": {
    "result": "通過",
-   "score": 81,
-   "max": 81,
+   "score": 80,
+   "max": 78,
    "percent": 100,
-   "extra": 0,
+   "extra": 2,
    "findings_exact": []
   },
   "r": {
    "result": "通過",
-   "score": 81,
-   "max": 84,
+   "score": 80,
+   "max": 81,
    "percent": 96,
-   "extra": 0,
+   "extra": 2,
    "findings_exact": [
     "step:s_renal:minor"
    ]
   }
  },
- "note": "使用者 2026-12-12：病例只處理發燒這一件事。R 少 Cr 3 分：81／84＝96%"
+ "note": "使用者 2026-12-12：病例只處理發燒這一件事。R 少 Cr 3 分：78／81＝96%"
 }

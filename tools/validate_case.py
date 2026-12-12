@@ -200,6 +200,9 @@ def validate(case_dir, order_ids, hist_ids, exam_ids, formulary, drug_classes, t
         elif isinstance(o, list):
             for v2 in o:
                 find_legacy(v2, path)
+    groups = (c.get("diagnosis") or {}).get("accepted_all", [])
+    if not isinstance(groups, list) or any(not isinstance(g, list) or not g or not all(isinstance(t, str) and t for t in g) for g in groups):
+        errors.append("diagnosis.accepted_all 要是清單的清單，每一組至少一個詞：[[同義詞…], [同義詞…]]")
     find_legacy({k: c.get(k) for k in ("initial_state", "phases", "labs", "studies", "actions", "rules", "endpoints", "evaluation", "hints")})
     if "critical" in c:
         errors.append("critical 區塊已併入 evaluation，請移除")

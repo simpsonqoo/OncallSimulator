@@ -5,7 +5,7 @@
  "mode": "teaching",
  "level": "pgy",
  "seed": 1,
- "note": "得分：選對 10＋周邊 10＋Port-A 培養 5＋口腔 3＋肛門 3＋診斷 15＝46／81（s_abx 額度用完才做到不給分；s_fluid 0 分）",
+ "note": "得分：選對 10＋周邊 10＋Port-A 培養 5＋口腔 3＋診斷 15＝43／78（s_abx 額度用完才做到不給分；s_fluid 0 分）",
  "steps": [
   {
    "input": "等 CBC",
@@ -221,8 +221,8 @@
  ],
  "expect_final": {
   "result": "未通過",
-  "max": 81,
-  "percent": 57,
+  "max": 78,
+  "percent": 55,
   "findings_exact": [
    "step:s_abx:critical",
    "step:s_exam_port:minor",
