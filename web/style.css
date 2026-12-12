@@ -218,7 +218,7 @@ ul.plain { list-style: none; margin: 0; padding: 0; }
 ul.plain li { padding: .2rem .3rem; border-bottom: 1px solid var(--line-soft); }
 .findings-list { margin: 0; }
 .findings-list dt { font-weight: 600; padding: .2rem .3rem 0; }
-.findings-list dd { margin: 0 0 .3rem; padding: 0 .3rem .25rem; color: var(--text-2); border-bottom: 1px solid var(--line-soft); }
+.findings-list dd { white-space: pre-line; margin: 0 0 .3rem; padding: 0 .3rem .25rem; color: var(--text-2); border-bottom: 1px solid var(--line-soft); }
 @media (max-width: 1000px) {
   .chart-toggle, .chart-close { display: inline-block; }
   .play-title .chart-toggle + .btn { margin-left: .4rem; }
@@ -392,8 +392,7 @@ details.card:not([open]) > summary.card-title::after { content: "展開"; }
 .debrief-head h1 { margin: .2rem 0; }
 .result { display: flex; align-items: baseline; gap: .4rem 1rem; flex-wrap: wrap; margin-top: .4rem; }
 .result-main { font-size: 1.6rem; font-weight: 700; }
-.result.pass .result-main { color: var(--ok); }
-.result.fail .result-main { color: var(--bad); }
+.result .result-main { color: var(--tone); }
 .score { font-size: 1.1rem; font-variant-numeric: tabular-nums; color: var(--text-2); }
 .findings { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .7rem; }
 .finding { border-left: 3px solid var(--line-strong); padding: .1rem 0 .1rem .8rem; }
@@ -422,7 +421,6 @@ details[open] > summary.check-line .label::after { content: " ▾"; }
 .check .status { margin-left: .4rem; font-size: .74rem; color: var(--muted); }
 .check-ok .mark { color: var(--ok); }
 .check-bad .mark { color: var(--bad); }
-.check-bad .status { color: var(--text-2); }
 .check-na .label, .check-na .mark { color: var(--muted); }
 .check .pts { font-size: .76rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .check .explain { padding: 0 0 .3rem 1.4rem; font-size: .8rem; color: var(--muted); }
@@ -445,15 +443,40 @@ details[open] > summary.check-line .label::after { content: " ▾"; }
 .finding .explain { font-size: .8rem; color: var(--muted); padding: .1rem 0 .2rem; }
 .debrief .counts { display: flex; flex-wrap: wrap; gap: .1rem 1.2rem; padding: 0; list-style: none; font-size: .84rem; color: var(--text-2); }
 .debrief .finding .show-fix { margin: 0; flex: none; font-size: .76rem; padding: .05rem .45rem; }
-/* 回饋畫面的配色壓低：顏色只用來標「沒做到、做錯」和結果，其他用灰階 */
-.debrief { --ok: #8e9aab; --bad: #c98a86; --bad-soft: rgba(201, 138, 134, .1); --bad-line: rgba(201, 138, 134, .3); }
+/* 回饋畫面的配色：顏色只表示意義，比其他畫面柔和一點。
+   綠＝做到、避開；紅＝沒做到、做錯；黃＝只拿到一部分、超過時限、待加強；藍＝加分；灰＝沒有判斷、加分沒做 */
+.debrief {
+  --ok: #62bd90; --ok-soft: rgba(98, 189, 144, .1); --ok-line: rgba(98, 189, 144, .4);
+  --bad: #ee8a82; --bad-soft: rgba(238, 138, 130, .11); --bad-line: rgba(238, 138, 130, .45);
+  --warn: #e0b061; --warn-soft: rgba(224, 176, 97, .11); --warn-line: rgba(224, 176, 97, .45);
+  --extra: #82aef0;
+}
+.debrief .tone-ok { --tone: var(--ok); --tone-soft: var(--ok-soft); --tone-line: var(--ok-line); }
+.debrief .tone-warn { --tone: var(--warn); --tone-soft: var(--warn-soft); --tone-line: var(--warn-line); }
+.debrief .tone-bad { --tone: var(--bad); --tone-soft: var(--bad-soft); --tone-line: var(--bad-line); }
+.debrief .tone-extra { --tone: var(--extra); }
+.debrief .tone-na { --tone: var(--muted); --tone-soft: transparent; --tone-line: var(--line); }
+.meter { height: 4px; border-radius: 4px; background: var(--surface-3); overflow: hidden; }
+.meter > span { display: block; height: 100%; border-radius: inherit; background: var(--tone); }
+.result .meter { flex: 0 0 100%; height: 6px; margin-top: .15rem; }
+.debrief .panel.result { border-color: var(--tone-line); background: linear-gradient(90deg, var(--tone-soft), transparent 75%), var(--surface); }
+.group-note { color: var(--tone); font-size: .82rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.check-group .meter { margin: .3rem 0 .2rem; }
+.check-group:has(.meter) .group-head { border-bottom: 0; padding-bottom: 0; }
+/* 沒做到、做錯、超過時限的整行上底色，一眼看得到 */
+.check-bad, .check-late { margin: 0 -.35rem; padding: 0 .35rem; border-radius: 5px; border-bottom-color: transparent; }
+.check-bad { background: var(--bad-soft); }
+.check-late { background: var(--warn-soft); }
+.check-bad .label, .check-late .label { font-weight: 600; }
+.check-bad .status, .check-bad .pts { color: var(--bad); }
+.check-late .mark, .check-late .status, .check-late .pts { color: var(--warn); }
+.check-ok .pts { color: var(--text-2); }
+.group-extra .check-ok .mark, .group-extra .check-ok .pts { color: var(--extra); }
 .debrief .debrief-head { background: var(--surface); box-shadow: none; }
 .debrief .panel { box-shadow: none; }
-.debrief .panel.top { background: var(--surface); border-color: var(--bad-line); }
-.debrief .finding { border-left-width: 2px; border-color: var(--line-strong); }
-.debrief .finding.sev-critical { border-color: var(--bad); }
-.debrief .finding .sev { background: var(--surface-3); color: var(--text-2); }
-.debrief .finding.sev-critical .sev { background: var(--bad-soft); color: var(--bad); }
+.debrief .panel.top { border-color: var(--bad-line); background: linear-gradient(180deg, var(--bad-soft), transparent 70%), var(--surface); }
+.debrief .finding.sev-minor { border-color: var(--line-strong); }
+.debrief .finding.sev-minor .sev { background: var(--surface-3); color: var(--text-2); }
 .counts { margin: 0; padding-left: 1.2rem; }
 .counts li::marker { color: var(--muted); }
 

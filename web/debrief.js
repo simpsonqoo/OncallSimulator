@@ -13,7 +13,7 @@ const GROUPS = [
 // [記號, 樣式, 說明]
 const STATUS = {
   done: ["✓", "ok", "有做到"],
-  late: ["✗", "bad", "有做，但超過時限"],
+  late: ["✗", "late", "有做，但超過時限"],
   missed: ["✗", "bad", "沒做到"],
   violated: ["✗", "bad", "做了"],
   avoided: ["✓", "ok", "有避開"],
@@ -30,6 +30,13 @@ const RULES = [
   "加分項目另外計算，不算進百分比，也不能補回沒做到的事。",
   "不該做的事、順序、劑量、途徑等錯誤另外扣分，扣幾分寫在下面的錯誤清單。",
 ];
+
+// 結果 → 樣式（綠、黃、紅）
+const RESULT_TONE = { 通過: "ok", 待加強: "warn", 未通過: "bad" };
+
+/** 得分條：拿到幾成。數字已經寫在旁邊，報讀軟體略過 */
+const meter = (got, max) => h("div", { class: "meter", "aria-hidden": "true" },
+  h("span", { style: `width: ${max > 0 ? Math.max(0, Math.min(100, (got / max) * 100)) : 0}%` }));
 
 /** 清單一項一行；有說明的整行可以點開。有做到、有避開只標 ✓，其他狀況才寫字 */
 function checkRow(x, group) {
@@ -56,8 +63,13 @@ function checkGroup(key, title, items) {
   const note = key === "extra" ? `得到 ${sum("got")} 分`
     : key === "avoid" ? (violated ? `做了 ${violated} 項` : "都避開了")
       : scored.length ? `${sum("got")}／${sum("points")} 分` : "";
-  return h("div", { class: `check-group group-${key}` },
-    h("h3", { class: "group-head" }, h("span", {}, title), h("span", { class: "muted small" }, note)),
+  // 標題右邊的顏色：全部拿到是綠，拿到一部分是黃，都沒拿到或做了不該做的是紅；加分用藍，沒拿到就是灰
+  const tone = key === "extra" ? (sum("got") ? "extra" : "na")
+    : key === "avoid" ? (violated ? "bad" : "ok")
+      : !scored.length ? "na" : sum("got") >= sum("points") ? "ok" : sum("got") > 0 ? "warn" : "bad";
+  return h("div", { class: `check-group group-${key} tone-${tone}` },
+    h("h3", { class: "group-head" }, h("span", {}, title), h("span", { class: "group-note" }, note)),
+    (key === "key" || key === "must") && scored.length ? meter(sum("got"), sum("points")) : null,
     h("ul", { class: "checklist" }, items.map((x) => checkRow(x, key))));
 }
 
@@ -69,7 +81,6 @@ function checkGroup(key, title, items) {
  */
 export function mountDebrief({ root, d, info, nameOf, onAgain, onHome, onShowFix = null, scrollY = 0, onReopen = null, onShowDemo = null }) {
   const sc = d.score;
-  const passed = d.result === "通過";
   // 一筆錯誤一行，點開看說明；致命錯誤的說明直接打開
   const findingRow = (f) => {
     const line = [
@@ -89,11 +100,12 @@ export function mountDebrief({ root, d, info, nameOf, onAgain, onHome, onShowFix
       h("div", { class: "muted" }, `病例 ${info.number}・${d.labels.mode}・${d.labels.level}`),
       h("h1", {}, info.reveal_label || ""),
       info.title ? h("div", { class: "muted" }, info.title) : null),
-    h("section", { class: `panel result ${passed ? "pass" : "fail"}` },
+    h("section", { class: `panel result tone-${RESULT_TONE[d.result] || "na"}` },
       h("div", { class: "result-main" }, d.result),
       h("div", { class: "score" }, `${sc.base}／${sc.max} 分（${sc.percent}%）`, sc.extra ? h("span", { class: "muted" }, `，另有加分 ${sc.extra}`) : null),
       d.labels.score ? h("div", { class: "muted small" }, d.labels.score) : null,
-      d.counts.reopened ? h("div", { class: "muted small" }, `看過回饋後回到醫囑畫面繼續過 ${d.counts.reopened} 次，這是繼續之後的結果`) : null),
+      d.counts.reopened ? h("div", { class: "muted small" }, `看過回饋後回到醫囑畫面繼續過 ${d.counts.reopened} 次，這是繼續之後的結果`) : null,
+      meter(sc.base, sc.max)),
   ];
 
   parts.push(h("section", { class: "panel" }, h("h2", {}, "做到了哪些", h("span", { class: "muted small" }, "點項目看說明")),
