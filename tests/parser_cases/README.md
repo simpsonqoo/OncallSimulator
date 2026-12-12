@@ -4,9 +4,9 @@
 
 | 檔案 | 內容 | 題數 |
 |---|---|---|
-| hyperk_ckd4.json（`_meta.case` 指定病例，比對器會讀病例的 nurse_hold_med targets） | hyperk_ckd4 改寫，加上刻意的難題：否定、條件句、打錯字、一句多個醫囑、問法和醫囑撞字；最後 20 題是比對器寫好後另外測的新句子 | 198 |
-| fever_obstructive_pyelo.json（`_meta.case` 指定病例） | 病例 10：抗生素和輸液的藥名、商品名、縮寫；中英夾雜；打錯字；否定、DC；條件句；一句多個醫囑；Clerk 寫藥物種類；停藥別名；病史、理學檢查；回答護理師追問；review.md 第 56 條列的撞字（CVA、PCN、levo、VS、X光）。預期結果依字庫和 review.md 寫，不是照比對器輸出抄 | 175 |
-| febrile_neutropenia.json | 病例 11：重點是撞字，Port-A（培養、檢查、問診、管路）、portable CXR、體溫和肛溫、肛門視診和指診、G-CSF、抗綠膿桿菌抗生素、上次的 CBC 和抽 CBC。比對器現在處理不了的 9 個輸入列在 `_meta.等引擎`，不計分 | 175 |
+| hyperk_ckd4.json（`_meta.case` 指定病例，比對器會讀病例的 nurse_hold_med targets） | hyperk_ckd4 改寫，加上刻意的難題：否定、條件句、打錯字、一句多個醫囑、問法和醫囑撞字；最後 20 題是比對器寫好後另外測的新句子 | 235 |
+| fever_obstructive_pyelo.json（`_meta.case` 指定病例） | 病例 10：抗生素和輸液的藥名、商品名、縮寫；中英夾雜；打錯字；否定、DC；條件句；一句多個醫囑；Clerk 寫藥物種類；停藥別名；病史、理學檢查；回答護理師追問；review.md 第 56 條列的撞字（CVA、PCN、levo、VS、X光）。預期結果依字庫和 review.md 寫，不是照比對器輸出抄 | 189 |
+| febrile_neutropenia.json（`_meta.case` 指定病例） | 病例 11：重點是撞字，Port-A（培養、檢查、問診、管路）、portable CXR、體溫和肛溫、肛門視診和指診、G-CSF、抗綠膿桿菌抗生素、上次的 CBC 和抽 CBC；否定的理學檢查、「等 CBC」和條件句的分界、血液培養分部位、塞劑、途徑反問後「改口服」 | 227 |
 | drcharming.json | tests/transcripts/ 四份紀錄裡使用者的寫法（去掉重複）。只取寫法，答案依我們的字庫重新標，不照抄那個系統的回覆 | 75 |
 
 檢查格式、列出要等字庫補的題目：`python3 tools/check_parser_cases.py`
@@ -33,7 +33,7 @@
 
 - `level`：可省略，省略代表三個層級的比對結果相同
 - `context.nurse_last`：護理師上一句話（給人看的）
-- `context.pending`：引擎正在等的回答，比對器靠這個解讀簡短回答（「好」「10」「2包」），不去猜護理師那句話的意思。`asking` 是 confirm、dose、route、rate、diagnosis；`id` 是正在追問的醫囑；dose 可以附 `unit`，route 可以附 `proposed`（護理師提議的途徑，回答「對」就採用）
+- `context.pending`：引擎正在等的回答，比對器靠這個解讀簡短回答（「好」「10」「2包」），不去猜護理師那句話的意思。`asking` 是 confirm、dose、route、rate、diagnosis；`id` 是正在追問的醫囑；dose 可以附 `unit`，route 可以附 `proposed`（護理師提議的途徑，回答「對」就採用）；confirm 可以附 `kind`（為什麼要確認，`wrong_route` 時聽得懂「改口服」「改 IV」）
 - `expect`：所有應該認出的項目，順序不拘。**多認出一項也算錯**（誤判）
 
 ## expect 的種類
@@ -43,7 +43,7 @@
 | order | 醫囑 | `id`（orders.json）；句子裡有寫才填：`dose {value, unit}`、`route`、`rate`、`freq`、`target`（nurse_hold_med 要停的藥）、`negated: true`（否定）、`confirm: true`（打錯字，模糊比對到，要先跟使用者確認）、`modify: true`（「改成」「換成」：已經執行過的醫囑不會再開一次） |
 | class | Clerk 寫藥的種類 | `id`（drug_classes.json）、可加 `route`、`negated` |
 | history | 問病史 | `id`（history_topics.json）；`detail: true` 表示問這個症狀的細節（見下面） |
-| exam | 理學檢查 | `id`（exam_topics.json） |
+| exam | 理學檢查 | `id`（exam_topics.json）、可加 `negated: true`（「不要做肛門指診」） |
 | function | 功能 | `id`：dose_query（附 `target`）、hint_request、undo、wait、repeat_request、end_case、why、vague_lab（「抽血」沒講項目）、diagnosis（附 `text`）、confirm_yes、confirm_no |
 | ambiguous | 有歧義，護理師要反問 | `candidates`：候選的醫囑或主題 |
 | condition | 條件句或排定之後的醫囑，第一版請使用者講清楚，不執行 | |

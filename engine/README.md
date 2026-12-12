@@ -20,11 +20,16 @@ parse("Ca glu 30 mL IV 10 分鐘推完", lex, { level, context: { pending }, cas
 | lexicon.js | 把字庫 JSON 整理成索引：所有寫法（醫囑、藥物種類、病史、理學檢查）、問句核心、要保護的寫法、打錯字用的英文寫法 |
 | segment.js | 依分隔符號切段，保護 BUN/Cr、50% G/W、U/kg 這類寫法 |
 | dose.js | 劑量（含單位換算：cc→mL、支→amp、單位→U）、途徑（含 IA 關節內）、速度、頻率（含 continuous：連續輸注、「200 mg/24h」）；括號裡的上限不算劑量 |
+| culture.js | 血液培養分部位：同一句寫到周邊、Port-A／CVC 時決定開（或取消）哪幾項；沒寫部位只開周邊。放管路、從管路給藥、看 Port-A 不算抽血部位 |
 | parser.js | 主程式：長的寫法優先、依劑量／動詞／整句類別解歧義、否定（前後都看，「要不要」不算）、條件句、查劑量、問句裡的藥名改問病史、症狀細節、簡短回答（靠 pending）、打錯字（要確認）、離題 |
 
 比對器的判斷順序和安全規則：
 - 問句裡的藥名不會變成醫囑（「有沒有吃 spironolactone」是問用藥）
 - 否定詞寧寬勿窄：前面有否定詞、後面緊接否定詞、用「和／跟／、」列出的下一個藥都算否定
+- 理學檢查也看否定（項目帶 `negated`，引擎回「好，先不做」，不算一件事）；病史不看，「有沒有」「沒有」容易誤判
+- 整段只有「（先）等＋檢驗或檢查」是等待（wait）；後面還有「再…」是條件句；「不等 CBC，直接給…」照給
+- 只說「肛門」要反問看什麼（clarify_exam），不會當成前一個醫囑的途徑；「塞劑」「suppository」是 PR
+- 反問途徑時（`context.pending` 的 asking 是 confirm、`kind` 是 wrong_route）回答「改口服」「改 IV」就換途徑
 - 條件句（如果、的話、超過、PRN、「三分鐘後」）整段不執行，請使用者講清楚；「再給」單獨出現不算條件
 - 打錯字模糊比對到的醫囑標 `confirm`，引擎要先跟使用者確認
 - 聽不懂就回 unknown，不硬猜
@@ -157,6 +162,7 @@ s.debrief();                                // 結果、分數、回饋（結束
 | 關節內途徑 | 途徑名稱 `IA` | 比對器認得「關節內」「關節腔內」「intra-articular」「IA」 | dose.js |
 | 理學檢查依狀態回答 | `exam._by_state: {state_key, <主題>: {<狀態值>: 文字}}` | 目前狀態有列就用它，沒列用固定文字；合併回答的子主題也套用。asked 紀錄和 trace 記 `exam_state`（檢查當時的狀態值），右邊欄（web/chart.js）用它重畫當時的答案；trace 的 `by_state` 是實際用到依狀態文字的狀態值 | answers.js `answerExam`、`examStateValue`；step.js |
 | 效果的 when | effects（醫囑、rules、on_result）每一項可以寫 `when` | 生效那一刻判斷：立即的看執行當下，延後的看到期時；不成立就不套用（trace 記 `skipped: "when"`） | state.js `runEffects`、orders.js `processDue` |
+| 理學檢查觸發禁忌 | `evaluation.prohibited` 的 trigger 寫 `exam:<主題>` | 做完理學檢查時判斷（一般的禁忌在執行醫囑時判斷），嚴重度、by_level 和醫囑一樣 | evaluation.js `onExam`；step.js |
 | 次數、頻率 | `satisfied_by.done_count: {id: N}`、`done_freq: {id: [頻率]}` | 至少執行 N 次；至少一次寫了清單裡的頻率（不分大小寫）。比對器新增 `continuous`（連續輸注、持續輸注、「mg/24h」；segment.js 不在「/24h」切段） | steps.js、dose.js、segment.js |
 
 沒做的：`conditional` 步驟（用階段表達，docs/evaluation.md 第六節）。理由見 docs/decisions.md 2026-12-12。

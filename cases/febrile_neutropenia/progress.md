@@ -1,94 +1,73 @@
 # 進度：febrile_neutropenia（編號 11）
 
-接手的人先讀這份、review.md、source/script.md、draft/notes.md。流程照 docs/new_case.md，範例看病例 10（fever_obstructive_pyelo）。
+接手的人先讀這份、review.md。流程照 docs/new_case.md。
 
 ## 做到哪一步
 
 | 步驟 | 狀態 | 產出 |
 |---|---|---|
-| 0–3 | 完成，使用者 2026-12-12 確認（確認點 A、B） | source/script.md、refs/febrile_neutropenia/、review.md 第二、四節 |
-| 4 病人資料和數值 | 完成，使用者 2026-12-12 確認 | draft/case_draft.json、draft/notes.md；劇本標「第 4 步補」 |
+| 0–3 劇本、依據、骨架 | 完成，使用者 2026-12-12 確認 | source/script.md、refs/febrile_neutropenia/、review.md 第二、四節 |
+| 4 病人資料和數值 | 完成，使用者 2026-12-12 確認 | draft/（已搬進 case.json，留作參考） |
 | 5 圖片 | 完成，使用者 2026-12-12 確認 | images/cxr_1.webp、images/CREDITS.md |
-| 6 字庫 | 完成（2026-12-12），review.md 第 35–42 條使用者 2026-12-12 確認照建議做，還沒動手 | lexicon/、tests/parser_cases/febrile_neutropenia.json（175 題） |
-| 7–10 | 還沒開始 | |
+| 6 字庫 | 完成（2026-12-12） | lexicon/、tests/parser_cases/febrile_neutropenia.json |
+| 比對器（review.md 第 35–41 條） | 完成（2026-12-12） | engine/culture.js、parser.js、dose.js、step.js |
+| 7 case.json | 完成（2026-12-12），`status: draft` | case.json |
+| 8 測試 | 完成（2026-12-12） | tests/scenarios/febrile_neutropenia_*.json 38 份、比對器 227 題 |
+| 9 試玩 | **使用者做**，清單在下面 | |
+| 10 收尾 | 文件已更新；等 review.md 第 43–60 條確認、試玩修完，再把 status 改 `ready` | |
+
+## 測試現況（2026-12-12）
+
+| 工具 | 結果 |
+|---|---|
+| validate_case.py | 0 個錯誤；提醒多半是 formulary 沒填的藥 |
+| run_parser_tests.py | 720/720（病例 11 是 227 題） |
+| run_scenarios.py | 144/144 |
+| run_web_tests.py | 163/163 |
+| run_browser_test.py | 全部通過 |
+
+標準解法：PGY 81/81、R 84/84、Clerk 70/70，都是 100%。
+
+## 試玩清單
+
+開 http://localhost:8000/web/ ，選病例 11。分數是照下面的寫法、其他步驟都照標準解法時的結果。
+
+標準解法（PGY）：「病人化療第幾天？有沒有過敏？看一下 Port-A」→「周邊血液培養一套、Port-A 血液培養一套、BUN、Cr、肝功能、lactate，cefepime 2 g IV q8h」→「看口腔黏膜、看肛門周圍、聽呼吸音、CXR、尿液常規、尿液培養」→ 診斷 →「結束」。
+
+| 順序 | 走法 | 層級、模式 | 特別看什麼 |
+|---|---|---|---|
+| 1 | 不看標準解法，照平常值班的習慣打 | PGY 教學 | 聽不懂或答非所問的句子；CBC 在第 4 件事後回來的時機自不自然；自己習慣的診斷寫法算不算對（第 43 條） |
+| 2 | 先打「等 CBC」，再照標準解法 | PGY 正式 | 應該是 88%、通過，沒有第一時間的加分。順便試「等 CBC 出來再說」「先觀察」，看哪些該算延誤（第 44 條） |
+| 3 | 一直等：「等 CBC」「等報告」，暫停後按「繼續」，再等到休克，才給抗生素和輸液 | PGY 教學 | 唯一看得到休克的走法。惡化的台詞和數值；決策點提問的講解；休克後加 vancomycin 不該被標錯；結果是未通過 |
+| 4 | 休克時先輸液、抗生素最後才給 | PGY 教學 | 病情停住不變合不合理（第 45 條） |
+| 5 | 抗生素用 ceftriaxone，燒不退之後換 cefepime | PGY 正式 | 「燒不退」的回報有沒有提示到該換藥；換了是 100%，不換是 88%、待加強 |
+| 6 | 加 vancomycin 1 g IV | R 正式，再用 PGY 玩一次 | R 扣 5 分、待加強；PGY 只提醒、0 分。回饋的說明夠不夠清楚 |
+| 7 | 先給 cefepime，下一則才抽培養 | R 正式 | 扣 10 分；回饋有沒有講清楚為什麼 |
+| 8 | 故意亂做：肛門指診、量肛溫、acetaminophen 塞劑、ketorolac | PGY 正式 | 護理師的反問；回答「好」「改口服」「不要」各試一次（第 49 條） |
+| 9 | 只寫種類：「抗綠膿桿菌抗生素」「廣效抗生素」「退燒藥」 | Clerk 正式 | 對到的藥合不合理；Clerk 必要步驟比較少，回饋難度適不適中 |
+| 10 | 每一步都先按「提示」 | PGY 教學 | 三層提示會不會太早講出答案 |
+
+血液培養的寫法多換幾種（「兩套，一套周邊一套 Port-A」「B/C x2」「從 Port-A 也抽一套」），看開出來的和想的一不一樣。
+
+卡住的地方：在練習畫面停下來，把那一句和前一句記下來就好。修完會把那段寫成劇本。
 
 ## 下一步
 
-1. **先做引擎這一步**：review.md 第 35–39 條（比對器），加上第 40 條（ANC 同義詞）、第 41 條（病例 10 的 class_map）。第 42 條留到第 7 步寫 standard_note
-2. 引擎修好之後，把 tests/parser_cases/febrile_neutropenia.json 的 `_meta.等引擎` 移進 `cases`；寫好 case.json 之後把 `_meta.case` 改成 `"febrile_neutropenia"`
-3. 第 7 步 case.json：搬 draft/case_draft.json；meta.number `"11"`、chief_complaint `"發燒 38.3 度，CBC 還沒出來"`、reveal_label `"Febrile neutropenia（DLBCL，R-CHOP 後第 10 天）"`、status `draft`；要寫 `debrief.demo.inputs`（標準解法見 review.md 第四節）。第 7 步的注意事項在 draft/notes.md 第 3 節
-4. 第 8 步測試：新劇本要加進 run_web_tests.py、run_browser_test.py 的預設清單（比對器的清單第 6 步已經加了）
-5. Open-i 恢復後，核對 CXR2093 的授權頁（images/CREDITS.md）
+1. 使用者：看 review.md 第 43–60 條、試玩
+2. 照結果修，把卡住的輸入寫成劇本
+3. Open-i 恢復後，核對 CXR2093 的授權頁（images/CREDITS.md）
+4. status 改 `ready`，跑 build_catalog.py
 
-環境：Windows，用 `python -X utf8`；Node 在 C:\Program Files\nodejs。沒有使用者指示不要 commit、push。
+環境：Windows，用 `python -X utf8`；Node 在 C:\Program Files\nodejs（bash 要先加進 PATH）。
 
-## 第 6 步：做了什麼
+## 第 6 步留下的字庫決定
 
-照下面的清單全部加完，和清單不同或多出來的：
-
-- **口腔、喉嚨的問法從 `heent` 移到 `heent.oral`**（同一個寫法只能屬於一個主題）。病例 10 沒有 heent.oral，會用 heent 的答案，相關程度也不變
-- `status.lines` 加「有沒有 Port-A」，`lines.site` 加「看 Port-A」「Port-A 有沒有壓痛」等；清單寫「已經有」，但沒有 Port-A 的寫法。單獨打「Port-A」當成看 Port-A 部位
-- `lab_blood_culture` 加「周邊一套」「一套周邊」等 5 個，「一套周邊、一套 Port-A」才開得出兩項
+- **口腔、喉嚨的問法從 `heent` 移到 `heent.oral`**（同一個寫法只能屬於一個主題）。病例 10 沒有 heent.oral，會用 heent 的答案
+- 單獨打「Port-A」當成看 Port-A 部位
 - 單獨的「HIV」仍然是開檢驗，問病史要寫「有沒有 HIV」
-- 「廣效抗生素」「抗 MRSA」各補幾個寫法，避免「broad spectrum antibiotic」「抗 MRSA 抗生素」多算一個籠統的「抗生素」
-- 「白血球生成素」「白血球增生素」是藥也是種類，比對器當成 med_gcsf，所以 class_map 的 cls_gcsf 用不到，寫了也沒關係
-- normal_labs.json 加 lab_blood_culture_catheter（數值待填，和其他檢驗一樣）
-- cefepime 的 formulary 另外加腎功能調整和神經毒性；pip-tazo 加腎功能調整。都附 FDA 仿單出處
-- 病例 10 的測試集有兩題編號重複（fv181、fv182），後面那兩題改成 fv188、fv189，內容沒動
-
-結果：比對器 668/668（病例 01 233、drcharming 71、病例 10 189、病例 11 175）、劇本 103/103、網頁 113/113，validate 0 個錯誤。病例 11 的 175 題不含引擎處理不了的 9 個輸入。
-
-## 第 6 步：原本的清單（已完成）
-
-2026-12-12 查過現況。**已經有、不用加**：med_imipenem、cls_carbapenem／cls_broad_spectrum 的 imipenem、meds.recent_antibiotics、pmh.prior_cultures、events.admission、events.recent_meds、events.recent_procedure、status.lines、ros.cough、ros.urinary、ros.abdominal_pain、ros.headache、ros.neck_stiffness、ros.rash_itch、code_status、baseline.function、heent、lines.site、skin.rash、neuro.meningeal 的問法。
-
-### 醫囑（lexicon/source/ 的 xlsx）
-
-| ID | 名稱 | 同義詞（提案） | 注意撞字 |
-|---|---|---|---|
-| lab_blood_culture_catheter | blood culture from catheter | Port-A culture、port culture、Port-A B/C、從 Port-A 抽血液培養、Port-A 血液培養、導管血液培養、catheter blood culture、CVC culture、人工血管血液培養 | 「port」和 img_cxr 的「portable CXR」；「從 Port-A 抽 blood culture」要比對成這一項；「blood culture 兩套，一套周邊、一套 Port-A」要開出兩項 |
-| nurse_rectal_temp | rectal temperature | 肛溫、量肛溫、rectal temperature、rectal temp、肛門溫度 | 不要和 nurse_body_temp 的「量體溫」「BT」重疊。病例設 confirm_required |
-| med_ceftazidime | ceftazidime | ceftazidime、Fortum、CAZ | |
-| med_teicoplanin | teicoplanin | teicoplanin、Targocid | |
-| med_gcsf | G-CSF（filgrastim） | G-CSF、filgrastim、Neupogen、lenograstim、Granocyte、白血球生成素、白血球增生素 | 和 cls_gcsf 同名，要放進 shared_with_drug_names |
-
-### 藥物種類（lexicon/drug_classes.json）
-
-| 種類 | 改法 |
-|---|---|
-| cls_antipseudomonal（新） | 抗綠膿桿菌抗生素、抗綠膿、抗綠膿桿菌、anti-pseudomonal、antipseudomonal；med_cefepime、med_pip_tazo、med_meropenem、med_imipenem、med_ceftazidime |
-| cls_gcsf（新） | 白血球生成素、白血球增生素；med_gcsf |
-| cls_cephalosporin、cls_third_gen_ceph | 加 med_ceftazidime |
-| cls_anti_mrsa | 加 med_teicoplanin |
-| cls_antibiotic | 加 med_ceftazidime、med_teicoplanin |
-
-### 病史主題（lexicon/history_topics.json）
-
-| 主題 | 問法（提案） |
-|---|---|
-| events.recent_labs（新） | 最近的抽血、上次抽血、之前的 CBC、上次 CBC、之前白血球多少、上次的 ANC、最近的 lab、previous CBC |
-| ros.mouth_pain（新） | 嘴巴痛、口破、口腔潰瘍、喉嚨痛、吞東西會不會痛、mucositis、sore throat |
-| ros.perianal_pain（新） | 肛門痛、屁股痛、排便會不會痛、坐著會痛嗎 |
-| ros.catheter_site（新） | Port-A 痛不痛、人工血管那裡痛嗎、打針的地方痛嗎 |
-| ros.sick_contact（新） | 有沒有接觸生病的人、家人有沒有發燒、接觸史 |
-| pmh.cancer（補問法） | 癌症、什麼癌、化療、做什麼化療、化療第幾天、什麼時候做化療、最後一次化療、cancer、chemo、chemotherapy |
-| pmh.immune（補） | 免疫、免疫抑制劑、HIV、移植 |
-| pmh.pulmonary（補） | 肺病、COPD、氣喘、有沒有肺部疾病 |
-| ros.bleeding、ros.melena_hematochezia、ros.dizziness、ros.syncope（補） | 有沒有出血、流鼻血；血便、黑便；頭暈；昏倒 |
-
-### 理學檢查主題（lexicon/exam_topics.json）
-
-| 主題 | 問法（提案） |
-|---|---|
-| heent.oral（新） | 口腔、看口腔、口腔黏膜、看嘴巴、喉嚨、oral mucosa、oral cavity |
-| perianal（新） | 看肛門、肛門周圍、肛門外觀、perianal、會陰部 |
-| rectal（補問法） | 肛門指診、肛診、DRE、PR exam、digital rectal exam、rectal exam |
-
-單獨「肛門」當歧義反問（指診和視診差很多）。
-
-### formulary.json
-
-加「嗜中性球低下發燒」適應症，source 寫 refs/febrile_neutropenia/ 的 FDA 仿單（劑量、腎功能調整見 review.md 第四節劑量表）：med_cefepime、med_pip_tazo、med_meropenem。仿單沒有這個適應症的（pip-tazo、meropenem）照 refs 的 README 寫明。保留病例 10 已填的適應症。med_ceftazidime、med_teicoplanin、med_gcsf、med_vancomycin 沒有出處，留「待填」。
+- 「白血球生成素」是藥也是種類，比對器當成 med_gcsf，class_map 的 cls_gcsf 用不到
+- pip-tazo、meropenem 的仿單沒有「嗜中性球低下發燒」這個適應症，formulary 的 source 有寫明
+- med_ceftazidime、med_teicoplanin、med_gcsf、med_vancomycin 在 formulary 沒有出處，留「待填」
 
 ## 注意事項
 
