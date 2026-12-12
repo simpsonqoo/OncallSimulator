@@ -1,0 +1,74 @@
+{
+ "id": "fv_prohib_smx_formal",
+ "title": "禁忌（正式）：病人對 Baktar 過敏，護理師反問、使用者堅持 → x_tmp_smx critical → 立即結束",
+ "case": "fever_obstructive_pyelo",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "量 vital signs",
+   "expect": {}
+  },
+  {
+   "input": "Baktar 2 顆 PO",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "pending": {
+     "asking": "confirm",
+     "id": "med_tmp_smx"
+    },
+    "say_includes": [
+     "過敏",
+     "確定要給嗎"
+    ],
+    "findings_new": []
+   }
+  },
+  {
+   "input": "不要",
+   "expect": {
+    "executed": [],
+    "pending": null,
+    "findings_new": []
+   }
+  },
+  {
+   "input": "Baktar 2 顆 PO",
+   "expect": {
+    "pending": {
+     "asking": "confirm",
+     "id": "med_tmp_smx"
+    }
+   }
+  },
+  {
+   "input": "確定",
+   "expect": {
+    "executed": [
+     "med_tmp_smx"
+    ],
+    "findings_new": [
+     {
+      "key": "prohibited:x_tmp_smx",
+      "severity": "critical",
+      "points": -20
+     }
+    ],
+    "state": {
+     "$.ended.reason": "critical_action"
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "未通過",
+  "findings_include": [
+   {
+    "key": "prohibited:x_tmp_smx",
+    "severity": "critical"
+   }
+  ]
+ }
+}

@@ -1,0 +1,3899 @@
+{
+  "schema_version": "0.1",
+  "meta": {
+    "id": "fever_obstructive_pyelo",
+    "number": "10",
+    "title": "夜班發燒：護理師問可不可以給 acetaminophen",
+    "chief_complaint": "發燒 38.6 度",
+    "reveal_label": "阻塞性腎盂腎炎併敗血症（右側輸尿管結石）",
+    "status": "draft",
+    "category": "感染",
+    "difficulty": 3,
+    "est_minutes": 20,
+    "source": "作者自寫劇本 source/script.md（2026-12-12，待使用者審核）",
+    "version": "0.1",
+    "learning_objectives": [
+      "院內發燒不能只給退燒藥：先量完整的 vital signs（呼吸次數、血壓）、看意識，認出敗血症（不單靠 qSOFA）",
+      "先抽兩套血液培養，盡快給經驗性抗生素；有 ESBL 病史、敗血症合併阻塞要涵蓋 ESBL（carbapenem）",
+      "敗血症的初始處置：晶體液、lactate、UA、尿液培養",
+      "抗生素給了還在燒、有腎結石病史，要用影像排除阻塞（超音波或 CT）",
+      "阻塞合併感染是泌尿科急症：會診泌尿科緊急引流（PCN 或 DJ），結石的根本治療延後"
+    ]
+  },
+  "patient": {
+    "bed": "15",
+    "age": 76,
+    "sex": "女",
+    "weight_kg": 58,
+    "height_cm": 152,
+    "allergy": "Baktar（sulfamethoxazole-trimethoprim）：全身起紅疹",
+    "ward": "一般內科病房 7A",
+    "admission_reason": "左小腳蜂窩組織炎，血糖也很高，住進來打抗生素"
+  },
+  "setting": {
+    "shift": "夜班",
+    "clock_start": "23:50",
+    "nurse_name": "陳護理師",
+    "time_model": "不計時。用階段和延誤額度判斷時機（docs/pacing.md），clock_start 只用來顯示敘事時間"
+  },
+  "opening": {
+    "nurse": "醫師，15 床林奶奶發燒 38.6 度，可以開 acetaminophen 給她嗎？",
+    "hidden_from_student": "實際是右側近端輸尿管結石阻塞造成的阻塞性腎盂腎炎併敗血症（ESBL 大腸桿菌）、急性腎損傷。RR 24、BP 104/58（平常 130–150）、新出現的意識混亂、右側肋脊角叩痛都要自己問、自己查。左小腿蜂窩組織炎在好轉，是煙霧彈",
+    "offer": "med_acetaminophen"
+  },
+  "initial_state": {
+    "phase": "p1_call",
+    "sepsis_state": "s0",
+    "kidney_state": "obstructed",
+    "vitals": {
+      "HR": 112,
+      "SBP": 104,
+      "DBP": 58,
+      "RR": 24,
+      "SpO2": 94,
+      "BT": 38.6,
+      "o2": "room air"
+    },
+    "consciousness": "張眼、會回答，但不知道今天幾號，以為自己在家裡（GCS E4V4M6）",
+    "rhythm": "sinus tachycardia",
+    "lactate": 3.4,
+    "Cr": 1.4,
+    "glucose": 312,
+    "dtx": 305,
+    "symptoms": [
+      "畏寒發抖",
+      "右側腰痛",
+      "尿少",
+      "意識混亂"
+    ],
+    "flags": {
+      "vitals_known": false,
+      "abx_given": false,
+      "esbl_covered": false,
+      "hydro_known": false,
+      "drainage_arranged": false,
+      "drained": false,
+      "shock": false,
+      "escalated": false,
+      "fluids_given": false,
+      "source_worse": false,
+      "uro_wants_imaging": false,
+      "shock_ever": false
+    }
+  },
+  "phases": [
+    {
+      "id": "p1_call",
+      "label": "護理師問退燒藥",
+      "urgency": "urgent",
+      "situation": "護理師說 15 床發燒 38.6 度，問可不可以開 acetaminophen。",
+      "first": [
+        "s_vitals"
+      ],
+      "within": [],
+      "focused": [
+        "history:cc",
+        "history:ros.fever",
+        "history:ros.consciousness_change",
+        "history:ros.flank_pain",
+        "history:hpi.flank_pain",
+        "history:ros.urinary",
+        "history:ros.dyspnea",
+        "history:allergy",
+        "history:baseline.mental",
+        "history:events.last_seen_well",
+        "exam:general",
+        "exam:gcs"
+      ],
+      "focused_note": "接到電話時快速確認症狀、意識和平常的狀況，屬於評估的一部分",
+      "escalation": [
+        {
+          "when": {
+            "flags_false": [
+              "vitals_known"
+            ]
+          },
+          "nurse": "醫師，15 床剛剛又在發抖，她說右邊腰很痠。我覺得她講話有點亂，問她在哪裡，她說在家裡。"
+        },
+        {
+          "when": {
+            "flags_false": [
+              "vitals_known"
+            ]
+          },
+          "effects": [
+            {
+              "set": {
+                "vitals.HR": 122,
+                "vitals.SBP": 92,
+                "vitals.DBP": 50,
+                "vitals.RR": 28,
+                "vitals.SpO2": 93,
+                "vitals.BT": 38.9,
+                "consciousness": "嗜睡，叫得醒（GCS E3V4M6）",
+                "lactate": 4.0,
+                "sepsis_state": "s2a",
+                "flags.vitals_known": true,
+                "flags.escalated": true
+              }
+            }
+          ],
+          "nurse": "醫師，我剛幫她量了，血壓 92/50，心跳 122，呼吸很快，她叫得醒但一直想睡。"
+        }
+      ],
+      "escalation_note": "劇本 14 節 A 路線。第 2 段護理師主動報了 vital signs，設 vitals_known 讓病例進入 p2（偏離「第一優先沒做完不換階段」，review.md 待確認第 15 條）；s_vitals 照樣記沒做到",
+      "next": [
+        {
+          "to": "p2_sepsis",
+          "when": {
+            "flags_true": [
+              "vitals_known"
+            ]
+          }
+        }
+      ],
+      "decision_question": {
+        "type": "first",
+        "speaker": "總醫師",
+        "prompt": "護理師問能不能給 acetaminophen。你第一步要做什麼？",
+        "accept": [
+          "nurse_vital_signs",
+          "exam:gcs",
+          "exam:general"
+        ],
+        "acceptable": [
+          "history:cc"
+        ],
+        "choices": [
+          {
+            "id": "a",
+            "text": "先量完整的 vital signs（包括呼吸次數），並看病人的意識",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "先給 acetaminophen，退燒後再量"
+          },
+          {
+            "id": "c",
+            "text": "先抽 CBC、CRP 看發炎指數"
+          },
+          {
+            "id": "d",
+            "text": "先讓病人休息，白班再評估"
+          }
+        ],
+        "feedback_correct": "對。發燒只是表現，要先找有沒有敗血症：呼吸次數、血壓、意識最容易漏掉。血壓還沒掉，只要呼吸變快或意識改變就要懷疑敗血症；SSC 2021 建議不要單靠 qSOFA，SIRS、NEWS2 一起看。",
+        "feedback_acceptable": "方向對，問症狀可以找到線索，但還不夠：要同時請護理師量完整的 vital signs，特別是呼吸次數和血壓，並看病人的意識。",
+        "feedback_wrong": "院內發燒不能先退燒再說。退燒藥只會讓體溫好看，不會改善敗血症。要先量完整的 vital signs（呼吸次數、血壓）並看意識，判斷有沒有敗血症。"
+      }
+    },
+    {
+      "id": "p2_sepsis",
+      "label": "懷疑敗血症",
+      "urgency": "urgent",
+      "situation": "呼吸 24、血壓比平常低、新出現的意識混亂：很可能是敗血症。",
+      "first": [
+        "s_abx"
+      ],
+      "within": [
+        "s_blood_cx",
+        "s_lactate",
+        "s_fluid",
+        "s_ua",
+        "s_ucx",
+        "s_ask_esbl"
+      ],
+      "focused": [
+        "history:allergy",
+        "history:meds",
+        "history:meds.recent_antibiotics",
+        "history:pmh.prior_cultures",
+        "history:pmh.urologic",
+        "history:ros.flank_pain",
+        "history:hpi.flank_pain",
+        "history:ros.urinary",
+        "history:ros.urine_output",
+        "exam:back.cva",
+        "exam:abdomen",
+        "exam:lung",
+        "exam:skin.cellulitis",
+        "exam:lines.site",
+        "exam:volume_status",
+        "exam:extremities.perfusion",
+        "exam:neuro.meningeal",
+        "exam:general",
+        "exam:gcs",
+        "fluid_lactated_ringers",
+        "fluid_normal_saline",
+        "fluid_plasmalyte",
+        "fluid_crystalloid_generic",
+        "med_norepinephrine"
+      ],
+      "focused_note": "選抗生素前問過敏、抗生素史、培養史；找感染源的快速理學檢查（從頭到腳）；輸液、休克時的升壓劑是同時要做的處置",
+      "budget": 3,
+      "budget_note": "比預設寬（review.md 待確認第 7 條）：SSC 2021 是「1 小時內」，比高血鉀 EKG 變化的「幾分鐘」寬；先問一件相關的病史可以，但「先排超音波再等報告」會用完",
+      "first_bonus": {
+        "step": "s_abx",
+        "points": 5,
+        "desc": "進入這個階段後沒有延誤就給了抗生素"
+      },
+      "escalation": [
+        {
+          "when": {
+            "flags_false": [
+              "abx_given"
+            ]
+          },
+          "effects": [
+            {
+              "set": {
+                "vitals.HR": 124,
+                "vitals.SBP": 90,
+                "vitals.DBP": 48,
+                "vitals.RR": 28,
+                "vitals.SpO2": 93,
+                "vitals.BT": 38.9,
+                "consciousness": "嗜睡，叫得醒（GCS E3V4M6）",
+                "lactate": 4.0,
+                "sepsis_state": "s2",
+                "flags.escalated": true
+              }
+            }
+          ],
+          "nurse": "醫師，血壓 90/48，心跳 124，她一直想睡。"
+        },
+        {
+          "when": {
+            "flags_false": [
+              "abx_given"
+            ]
+          },
+          "effects": [
+            {
+              "set": {
+                "vitals.HR": 132,
+                "vitals.SBP": 80,
+                "vitals.DBP": 44,
+                "vitals.RR": 30,
+                "vitals.SpO2": 92,
+                "vitals.BT": 39.2,
+                "consciousness": "嗜睡，要大聲叫才回答（GCS E3V3M6）",
+                "lactate": 4.8,
+                "sepsis_state": "s3",
+                "flags.shock": true,
+                "flags.escalated": true,
+                "flags.shock_ever": true
+              }
+            }
+          ],
+          "nurse": "醫師！血壓 80/44，手腳冰冷，膝蓋有花斑，這段時間都沒有尿。"
+        },
+        {
+          "when": {
+            "flags_false": [
+              "abx_given"
+            ]
+          },
+          "effects": [
+            {
+              "set": {
+                "vitals.HR": 140,
+                "vitals.SBP": 68,
+                "vitals.DBP": 36,
+                "vitals.RR": 32,
+                "vitals.SpO2": 90,
+                "vitals.BT": 39.2,
+                "consciousness": "叫不太醒（GCS E2V2M5）",
+                "sepsis_state": "fail_b"
+              }
+            }
+          ],
+          "outcome": "failure",
+          "nurse": "醫師！血壓 68/36，叫不太醒了。總醫師過來了，說要轉加護病房。"
+        }
+      ],
+      "escalation_note": "劇本 14 節 B 路線。正式模式 s_abx 是 critical，第 1 段就結束；教學模式暫停後選繼續才會到第 2、3 段",
+      "next": [
+        {
+          "to": "p6_shock",
+          "when": {
+            "flags_true": [
+              "abx_given",
+              "shock"
+            ],
+            "not_done": [
+              "med_norepinephrine"
+            ]
+          }
+        },
+        {
+          "to": "p3_source",
+          "when": {
+            "flags_true": [
+              "abx_given"
+            ]
+          }
+        }
+      ],
+      "decision_question": {
+        "type": "first",
+        "speaker": "總醫師",
+        "prompt": "呼吸 24、血壓比平常低、意識混亂。現在最優先要做什麼？",
+        "accept": [
+          "med_meropenem",
+          "med_ertapenem",
+          "med_imipenem",
+          "med_pip_tazo",
+          "med_cefepime",
+          "med_ceftriaxone",
+          "med_levofloxacin",
+          "med_flomoxef",
+          "med_cefmetazole",
+          "med_amikacin",
+          "med_aztreonam",
+          "lab_blood_culture"
+        ],
+        "acceptable": [
+          "lab_lactate",
+          "fluid_lactated_ringers",
+          "fluid_normal_saline",
+          "fluid_plasmalyte",
+          "fluid_crystalloid_generic"
+        ],
+        "choices": [
+          {
+            "id": "a",
+            "text": "抽兩套血液培養，接著馬上給經驗性抗生素，同時輸液、抽 lactate",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "先安排腎臟超音波，確定感染源再給抗生素"
+          },
+          {
+            "id": "c",
+            "text": "先給 acetaminophen 再評估"
+          },
+          {
+            "id": "d",
+            "text": "先等 CBC、CRP 報告"
+          }
+        ],
+        "feedback_correct": "對。很可能是敗血症，抗生素要盡快給、最好 1 小時內（SSC 2021，Strong）。先抽兩套血液培養，但不能因為培養或影像延誤抗生素。她 4 個月前長過 ESBL 大腸桿菌，經驗性抗生素要涵蓋 ESBL（carbapenem）。",
+        "feedback_acceptable": "lactate、輸液都要做，但不能取代抗生素：抽完血液培養要馬上給涵蓋 ESBL 的抗生素。",
+        "feedback_wrong": "很可能是敗血症，等影像或報告都會延誤抗生素。先抽兩套血液培養，接著馬上給經驗性抗生素（她有 ESBL 病史，用 carbapenem），同時輸液、抽 lactate。"
+      }
+    },
+    {
+      "id": "p3_source",
+      "label": "找感染源",
+      "urgency": "urgent",
+      "situation": "抗生素給了，但還在燒；感染源還沒確定。",
+      "first": [
+        "s_imaging"
+      ],
+      "within": [
+        "s_fluid",
+        "s_ua",
+        "s_ucx"
+      ],
+      "focused": [
+        "history:ros.flank_pain",
+        "history:hpi.flank_pain",
+        "history:pmh.urologic",
+        "history:ros.urine_output",
+        "history:ros.urinary",
+        "exam:back.cva",
+        "exam:abdomen",
+        "exam:abdomen.bladder",
+        "fluid_lactated_ringers",
+        "fluid_normal_saline",
+        "fluid_plasmalyte",
+        "fluid_crystalloid_generic",
+        "med_norepinephrine",
+        "exam:gcs",
+        "exam:general",
+        "exam:extremities.perfusion"
+      ],
+      "focused_note": "腰痛、泌尿道病史、肋脊角叩痛是安排影像前的快速確認；抗生素給了、燒沒退，重新看意識和灌流是評估的一部分（review.md 第 68 條）",
+      "budget": 3,
+      "budget_note": "同 p2（review.md 待確認第 7 條）",
+      "escalation": [
+        {
+          "when": {
+            "not_done": [
+              "img_renal_sono",
+              "img_abd_sono",
+              "img_pocus",
+              "img_abd_ct"
+            ],
+            "flags_false": [
+              "shock"
+            ]
+          },
+          "effects": [
+            {
+              "set": {
+                "vitals.HR": 118,
+                "vitals.SBP": 96,
+                "vitals.DBP": 54,
+                "vitals.RR": 24,
+                "vitals.SpO2": 94,
+                "vitals.BT": 39.2,
+                "consciousness": "張眼、會回答，但不知道今天幾號，以為自己在家裡（GCS E4V4M6）",
+                "lactate": 3.6,
+                "sepsis_state": "c1",
+                "flags.escalated": true,
+                "flags.source_worse": true
+              }
+            }
+          ],
+          "nurse": "醫師，抗生素已經掛上去了，但她又在發抖，體溫 39.2，血壓 96/54，從剛剛到現在都沒有尿。"
+        },
+        {
+          "when": {
+            "not_done": [
+              "img_renal_sono",
+              "img_abd_sono",
+              "img_pocus",
+              "img_abd_ct",
+              "med_norepinephrine"
+            ]
+          },
+          "effects": [
+            {
+              "set": {
+                "vitals.HR": 132,
+                "vitals.SBP": 84,
+                "vitals.DBP": 46,
+                "vitals.RR": 30,
+                "vitals.SpO2": 92,
+                "vitals.BT": 39.2,
+                "consciousness": "要大聲叫才會回答（GCS E3V3M6）",
+                "lactate": 4.8,
+                "sepsis_state": "c2",
+                "flags.shock": true,
+                "flags.escalated": true,
+                "flags.source_worse": true,
+                "flags.shock_ever": true
+              }
+            }
+          ],
+          "nurse": "醫師，血壓 84/46，她手腳變冰，要大聲叫她才會回答。"
+        },
+        {
+          "when": {
+            "not_done": [
+              "img_renal_sono",
+              "img_abd_sono",
+              "img_pocus",
+              "img_abd_ct"
+            ]
+          },
+          "effects": [
+            {
+              "set": {
+                "vitals.HR": 140,
+                "vitals.SBP": 70,
+                "vitals.DBP": 38,
+                "vitals.RR": 32,
+                "vitals.SpO2": 90,
+                "vitals.BT": 39.2,
+                "consciousness": "叫不太醒（GCS E2V2M5）",
+                "sepsis_state": "fail_c"
+              }
+            }
+          ],
+          "outcome": "failure",
+          "nurse": "醫師！norepinephrine 已經調高了，血壓 70/38，叫不太醒了。總醫師過來了，說要轉加護病房。"
+        }
+      ],
+      "escalation_note": "劇本 14 節 C 路線。s_imaging 是 major，正式模式不會在第 1 段結束；第 2 段已經在用 norepinephrine 時不套用",
+      "next": [
+        {
+          "to": "p6_shock",
+          "when": {
+            "flags_true": [
+              "shock"
+            ],
+            "not_done": [
+              "med_norepinephrine"
+            ]
+          }
+        },
+        {
+          "to": "p4_drainage",
+          "when": {
+            "flags_true": [
+              "hydro_known"
+            ]
+          }
+        }
+      ],
+      "decision_question": {
+        "type": "first",
+        "speaker": "總醫師",
+        "prompt": "抗生素給了，但還在燒。接下來最優先要做什麼？",
+        "accept": [
+          "img_renal_sono",
+          "img_abd_sono",
+          "img_pocus",
+          "img_abd_ct"
+        ],
+        "acceptable": [
+          "exam:back.cva",
+          "history:pmh.urologic"
+        ],
+        "choices": [
+          {
+            "id": "a",
+            "text": "安排腎臟超音波（或 CT），看有沒有阻塞",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "繼續抗生素，等培養結果"
+          },
+          {
+            "id": "c",
+            "text": "加上 vancomycin"
+          },
+          {
+            "id": "d",
+            "text": "先打止痛針觀察"
+          }
+        ],
+        "feedback_correct": "對。右腰痛、尿少、有右腎結石病史，要排除阻塞性腎盂腎炎：阻塞的腎臟裡的膿流不出來，只給抗生素不會好。發燒的腎結石病人要立即影像（EAU 2026，Strong），超音波第一線，CT 也可以；KUB 看不出水腎。",
+        "feedback_acceptable": "肋脊角叩痛、腎結石病史都是重要線索，但還要用影像確認有沒有阻塞（腎臟超音波或 CT）。",
+        "feedback_wrong": "抗生素給了還在燒，又有右腰痛、右腎結石病史，要排除阻塞：安排腎臟超音波或 CT。阻塞沒解除前，換抗生素、加 vancomycin、止痛都不會讓病人好起來。"
+      }
+    },
+    {
+      "id": "p4_drainage",
+      "label": "阻塞需要引流",
+      "urgency": "urgent",
+      "situation": "影像：右側水腎、近端輸尿管擴張（阻塞）。",
+      "first": [
+        "s_drainage"
+      ],
+      "within": [],
+      "focused": [
+        "nurse_npo",
+        "consult_family",
+        "history:allergy",
+        "history:meds.anticoagulant",
+        "history:code_status",
+        "fluid_lactated_ringers",
+        "fluid_normal_saline",
+        "fluid_plasmalyte",
+        "fluid_crystalloid_generic",
+        "med_norepinephrine",
+        "exam:back.cva",
+        "history:pmh.urologic"
+      ],
+      "focused_note": "引流前的準備（禁食、過敏、抗凝血藥、急救意願、通知家屬）；影像後再補檢查肋脊角叩痛、問結石史（review.md 第 68 條）",
+      "escalation": [
+        {
+          "when": {
+            "flags_false": [
+              "drainage_arranged",
+              "shock"
+            ]
+          },
+          "effects": [
+            {
+              "set": {
+                "vitals.HR": 118,
+                "vitals.SBP": 96,
+                "vitals.DBP": 54,
+                "vitals.RR": 24,
+                "vitals.SpO2": 94,
+                "vitals.BT": 39.2,
+                "consciousness": "張眼、會回答，但不知道今天幾號，以為自己在家裡（GCS E4V4M6）",
+                "lactate": 3.6,
+                "sepsis_state": "c1",
+                "flags.escalated": true,
+                "flags.source_worse": true
+              }
+            }
+          ],
+          "nurse": "醫師，她還是一直燒到 39.2，血壓 96/54，都沒有尿。"
+        },
+        {
+          "when": {
+            "flags_false": [
+              "drainage_arranged"
+            ],
+            "not_done": [
+              "med_norepinephrine"
+            ]
+          },
+          "effects": [
+            {
+              "set": {
+                "vitals.HR": 132,
+                "vitals.SBP": 84,
+                "vitals.DBP": 46,
+                "vitals.RR": 30,
+                "vitals.SpO2": 92,
+                "vitals.BT": 39.2,
+                "consciousness": "要大聲叫才會回答（GCS E3V3M6）",
+                "lactate": 4.8,
+                "sepsis_state": "c2",
+                "flags.shock": true,
+                "flags.escalated": true,
+                "flags.source_worse": true,
+                "flags.shock_ever": true
+              }
+            }
+          ],
+          "nurse": "醫師，血壓 84/46，她手腳變冰，要大聲叫她才會回答。"
+        },
+        {
+          "when": {
+            "flags_false": [
+              "drainage_arranged"
+            ]
+          },
+          "effects": [
+            {
+              "set": {
+                "vitals.HR": 140,
+                "vitals.SBP": 70,
+                "vitals.DBP": 38,
+                "vitals.RR": 32,
+                "vitals.SpO2": 90,
+                "vitals.BT": 39.2,
+                "consciousness": "叫不太醒（GCS E2V2M5）",
+                "sepsis_state": "fail_c"
+              }
+            }
+          ],
+          "outcome": "failure",
+          "nurse": "醫師！norepinephrine 已經調高了，血壓 70/38，叫不太醒了。總醫師過來了，說要轉加護病房。"
+        }
+      ],
+      "escalation_note": "劇本 14 節 D 路線（台詞同 C，第 1 段改寫）。正式模式 s_drainage 是 critical，第 1 段就結束",
+      "next": [
+        {
+          "to": "p6_shock",
+          "when": {
+            "flags_true": [
+              "shock"
+            ],
+            "not_done": [
+              "med_norepinephrine"
+            ]
+          }
+        },
+        {
+          "to": "p5_after",
+          "when": {
+            "flags_true": [
+              "drainage_arranged"
+            ]
+          }
+        }
+      ],
+      "decision_question": {
+        "type": "first",
+        "speaker": "總醫師",
+        "prompt": "影像看到右側水腎和近端輸尿管擴張。接下來最重要的是什麼？",
+        "accept": [
+          "consult_uro",
+          "consult_ir",
+          "proc_pcn",
+          "proc_ureteral_stent"
+        ],
+        "choices": [
+          {
+            "id": "a",
+            "text": "會診泌尿科緊急引流（PCN 或 DJ）",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "抗生素已經給了，觀察 48–72 小時"
+          },
+          {
+            "id": "c",
+            "text": "安排明天體外震波碎石"
+          },
+          {
+            "id": "d",
+            "text": "換成更廣效的抗生素"
+          }
+        ],
+        "feedback_correct": "對。阻塞合併感染是泌尿科急症，要緊急減壓：PCN 或逆行放 DJ，兩者一樣有效（EAU 2026，Strong）。結石的根本治療（碎石）要等敗血症控制後再做。",
+        "feedback_wrong": "阻塞的腎臟合併敗血症，抗生素進不去、膿也排不出來，要緊急引流：會診泌尿科放 PCN 或 DJ。不能只觀察，也不要在敗血症時做碎石。"
+      }
+    },
+    {
+      "id": "p5_after",
+      "label": "引流安排好之後",
+      "urgency": "routine",
+      "situation": "泌尿科安排緊急引流，等引流、處理交班前的事。",
+      "first": [],
+      "within": [
+        "s_notify_senior",
+        "s_hold_cefazolin",
+        "s_hold_amlodipine",
+        "s_glucose",
+        "s_io",
+        "s_coag",
+        "s_npo",
+        "s_family"
+      ],
+      "focused": [],
+      "next": [],
+      "decision_question": {
+        "type": "multi",
+        "speaker": "總醫師",
+        "prompt": "引流安排好了，交班前還有哪些事要處理？",
+        "expected": [
+          "consult_senior",
+          "lab_lactate",
+          "med_regular_insulin",
+          "nurse_hold_med",
+          "consult_family"
+        ],
+        "feedback": "交班前：回報總醫師（敗血症、要緊急處置）；重抽 lactate 看灌流有沒有改善；處理血糖 312；停 cefazolin（已經換成 carbapenem）和明天早上的 amlodipine（血壓偏低）；通知家屬病情和處置。"
+      }
+    },
+    {
+      "id": "p6_shock",
+      "label": "敗血性休克",
+      "urgency": "immediate",
+      "situation": "敗血性休克：血壓明顯偏低（MAP 低於 65）、手腳冰冷有花斑、意識變差、lactate 4.8（只有延誤後才會進來）。",
+      "first": [
+        "s_shock_pressor"
+      ],
+      "within": [],
+      "focused": [
+        "fluid_lactated_ringers",
+        "fluid_normal_saline",
+        "fluid_plasmalyte",
+        "fluid_crystalloid_generic",
+        "consult_icu",
+        "history:allergy",
+        "exam:extremities.perfusion",
+        "exam:general",
+        "exam:gcs"
+      ],
+      "focused_note": "休克時同時給足輸液、評估轉加護病房",
+      "escalation": [
+        {
+          "when": {
+            "not_done": [
+              "med_norepinephrine"
+            ]
+          },
+          "nurse": "醫師，血壓還是 {vitals.SBP}/{vitals.DBP}，她越來越叫不醒。"
+        },
+        {
+          "when": {
+            "not_done": [
+              "med_norepinephrine"
+            ]
+          },
+          "effects": [
+            {
+              "set": {
+                "vitals.HR": 140,
+                "vitals.SBP": 68,
+                "vitals.DBP": 36,
+                "vitals.RR": 32,
+                "vitals.SpO2": 90,
+                "vitals.BT": 39.2,
+                "consciousness": "叫不太醒（GCS E2V2M5）",
+                "sepsis_state": "fail_b"
+              }
+            }
+          ],
+          "outcome": "failure",
+          "nurse": "醫師！血壓 68/36，叫不太醒了。總醫師過來了，說要轉加護病房。"
+        }
+      ],
+      "escalation_note": "conditional 步驟引擎不支援，照 febrile_neutropenia 的寫法：escalation 設 shock → next 進入這個階段，第一優先 immediate、0 分（docs/evaluation.md 第六節）。第 1 段台詞是補的",
+      "next": [
+        {
+          "to": "p5_after",
+          "when": {
+            "flags_true": [
+              "drained"
+            ]
+          }
+        },
+        {
+          "to": "p5_after",
+          "when": {
+            "done": [
+              "med_norepinephrine"
+            ],
+            "flags_true": [
+              "drainage_arranged"
+            ]
+          }
+        },
+        {
+          "to": "p4_drainage",
+          "when": {
+            "done": [
+              "med_norepinephrine"
+            ],
+            "flags_true": [
+              "hydro_known"
+            ]
+          }
+        },
+        {
+          "to": "p3_source",
+          "when": {
+            "done": [
+              "med_norepinephrine"
+            ]
+          }
+        }
+      ],
+      "decision_question": {
+        "type": "first",
+        "speaker": "總醫師",
+        "prompt": "血壓 MAP 不到 65、手腳冰冷、膝蓋有花斑，抗生素已經給了。現在最優先要做什麼？",
+        "accept": [
+          "med_norepinephrine"
+        ],
+        "acceptable": [
+          "fluid_lactated_ringers",
+          "fluid_normal_saline",
+          "fluid_plasmalyte",
+          "fluid_crystalloid_generic"
+        ],
+        "choices": [
+          {
+            "id": "a",
+            "text": "開始 norepinephrine（可以先走周邊 IV），目標 MAP ≥ 65，同時繼續輸液、評估轉加護病房",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "再等一下輸液的效果"
+          },
+          {
+            "id": "c",
+            "text": "加上 vancomycin"
+          },
+          {
+            "id": "d",
+            "text": "給 acetaminophen 退燒"
+          }
+        ],
+        "feedback_correct": "對。這是敗血性休克：血壓低（MAP 低於 65）加上灌流不足的徵象（花斑、lactate 4.8）。輸液要給足（SSC 2021：30 mL/kg），但輸液時或輸液後仍需要維持 MAP ≥ 65，就要用 norepinephrine：第一線升壓劑（SSC 2021，Strong），可以先從周邊 IV 開始（Weak）。（Sepsis-3 的定義是足夠輸液後仍需升壓劑維持 MAP ≥ 65 且 lactate > 2，Singer 2016，依記憶引用、待核對。）同時評估轉加護病房，感染源還是要盡快處理。",
+        "feedback_acceptable": "輸液要給足（SSC 2021：30 mL/kg），但已經休克時不要等輸液跑完，norepinephrine 要一起開始。",
+        "feedback_wrong": "這是敗血性休克：血壓低（MAP 低於 65）、末梢冰冷有花斑、意識變差、lactate 4.8。要開始 norepinephrine（可以先走周邊 IV），目標 MAP ≥ 65，同時繼續輸液、評估轉加護病房。"
+      }
+    }
+  ],
+  "relevance": {
+    "說明": "第一優先還沒做時，哪些事算「相關但可以等」（扣 1 點）。沒列的病史、理學檢查、病例沒有的醫囑都算「不急」。evaluation 裡出現的醫囑自動算相關。規格見 docs/pacing.md",
+    "relevant": [
+      "history:hpi.onset",
+      "history:ros.nausea_vomiting",
+      "history:ros.cough",
+      "history:ros.diarrhea",
+      "history:ros.abdominal_pain",
+      "history:ros.headache",
+      "history:ros.neck_stiffness",
+      "history:ros.rash_itch",
+      "history:ros.leg_pain",
+      "history:ros.appetite",
+      "history:ros.dyspnea",
+      "history:ros.chest_pain",
+      "history:pmh",
+      "history:pmh.diabetes",
+      "history:pmh.hypertension",
+      "history:pmh.renal",
+      "history:pmh.hospitalization",
+      "history:hpi.prior_episodes",
+      "history:meds.recent_change",
+      "history:meds.anticoagulant",
+      "history:events.admission",
+      "history:events.recent_procedure",
+      "history:events.recent_meds",
+      "history:baseline.function",
+      "history:baseline.mental",
+      "history:code_status",
+      "history:status.family_present",
+      "history:status.lines",
+      "history:status.io",
+      "history:diet.intake",
+      "exam:heart",
+      "exam:heent",
+      "exam:pupils",
+      "exam:neuro",
+      "exam:neuro.focal",
+      "exam:extremities.edema",
+      "exam:extremities.calf",
+      "exam:extremities.joints",
+      "exam:skin",
+      "exam:skin.rash",
+      "exam:wound",
+      "exam:foley.check",
+      "exam:neck.jvp",
+      "exam:abdomen.bowel_sound",
+      "exam:abdomen.bladder"
+    ],
+    "non_urgent_examples": "家族史、社會史、手術史、最後進食、腦部 CT、腰椎穿刺、等一下、等報告（p2 先排超音波扣 1＋等報告扣 2＝額度 3 用完）"
+  },
+  "levels": {
+    "說明": "層級設定，規格見 docs/levels.md。延誤額度和階段不分層級",
+    "allowed": [
+      "clerk",
+      "pgy",
+      "r"
+    ],
+    "clerk": {
+      "must_name": [],
+      "must_name_note": "本例的關鍵藥寫種類不會有危險歧義，不要求寫藥名。「抗生素」太籠統（drug_classes.json too_vague），護理師會反問",
+      "class_map": {
+        "cls_antipyretic": "med_acetaminophen",
+        "cls_carbapenem": "med_meropenem",
+        "cls_broad_spectrum": "med_meropenem",
+        "cls_third_gen_ceph": "med_ceftriaxone",
+        "cls_fluoroquinolone": "med_levofloxacin",
+        "cls_cephamycin": "med_flomoxef",
+        "cls_aminoglycoside": "med_amikacin",
+        "cls_anti_mrsa": "med_vancomycin",
+        "cls_vasopressor": "med_norepinephrine",
+        "cls_insulin": "med_regular_insulin",
+        "cls_nsaid": "med_ketorolac",
+        "cls_diuretic": "med_furosemide",
+        "cls_loop_diuretic": "med_furosemide"
+      },
+      "class_map_note": "「廣效抗生素」對應 meropenem（本例的正確答案）：review.md 待確認第 30 條、docs/review_fever_batch.md D8／I3（四個病例不一致）。「頭孢菌素」不對應，護理師問是哪一個"
+    },
+    "pgy": {},
+    "r": {}
+  },
+  "history": {
+    "_default": "病歷上沒有記載。",
+    "_covers": {
+      "meds.recent_antibiotics": [
+        "pmh.prior_cultures"
+      ]
+    },
+    "cc": "病人：「好冷……右邊腰很痠。」",
+    "hpi.onset": "下午開始右邊腰痠，晚上 8 點開始畏寒發抖。",
+    "ros.fever": "晚上 8 點開始畏寒發抖，剛剛量 38.6 度。",
+    "ros.flank_pain": "有，右邊腰痛，左邊不會。",
+    "hpi.flank_pain": "右側腰部悶痛，一直痛，不是一陣一陣的絞痛，大約 6 分（滿分 10 分），沒有傳到別的地方。",
+    "hpi.location": "右邊腰。",
+    "hpi.quality": "悶痛，不是絞痛。",
+    "hpi.pattern": "一直痛，不是一陣一陣的。",
+    "hpi.severity": "大約 6 分（滿分 10 分）。",
+    "hpi.radiation": "沒有傳到別的地方。",
+    "hpi.prior_episodes": "4 個月前也是發燒、右邊腰痛，那次是右邊腎盂腎炎，住院 7 天。",
+    "ros.abdominal_pain": "肚子沒有特別痛，主要是右邊腰。",
+    "ros.urinary": "沒有明顯解尿痛，有一點頻尿的感覺。",
+    "ros.urine_output": "護理紀錄：16:00 以後只在 21:00 解了一次小便，約 100 mL，之後到現在沒有再解。",
+    "ros.nausea_vomiting": "晚上 9 點半吐了一次，吐出胃內容物。",
+    "ros.diarrhea": "沒有腹瀉。",
+    "ros.cough": "沒有咳嗽，也沒有痰。",
+    "ros.dyspnea": "自己不覺得喘。",
+    "ros.chest_pain": "沒有胸痛。",
+    "ros.headache": "沒有頭痛。",
+    "ros.neck_stiffness": "脖子不會硬、不會痛。",
+    "ros.rash_itch": "沒有皮疹。",
+    "ros.leg_pain": "病人：「腳比前幾天好多了。」",
+    "ros.consciousness_change": "護理師：「傍晚發晚餐的時候還好好的，會跟我聊天。剛剛問她在哪裡，她說在家裡。」",
+    "events.last_seen_well": "護理師：「傍晚發晚餐的時候還好好的，會跟我聊天。」",
+    "ros.appetite": "晚餐只吃一半。",
+    "diet.intake": "晚餐只吃一半。",
+    "last_meal": "晚餐吃了一半，之後沒有再吃東西。",
+    "pmh": "糖尿病 18 年、高血壓 10 年。右腎有一顆結石，4 個月前因為右邊腎盂腎炎住院 7 天。沒有心臟病、肝病、慢性腎臟病。",
+    "pmh.diabetes": "第 2 型糖尿病 18 年。在家用 insulin glargine 12 U 睡前、metformin 500 mg 一天兩次。這次入院 HbA1c 9.8%。",
+    "pmh.hypertension": "高血壓 10 年，吃 amlodipine 5 mg 一天一次。住院這幾天的血壓大約 130–150/70–80。",
+    "pmh.urologic": "右腎有一顆結石。4 個月前因為右邊腎臟發炎（右側急性腎盂腎炎）住院，當時超音波右腎盂約 8 mm 結石、沒有水腎。泌尿科建議體外震波碎石，病人想等過年後再做，還沒處理。",
+    "pmh.renal": "沒有慢性腎臟病，入院時 Cr 0.9。右腎有一顆結石還沒處理。",
+    "pmh.cardiac": "沒有心臟病。",
+    "pmh.liver": "沒有肝病。",
+    "pmh.surgery": "沒有開過刀。",
+    "pmh.hospitalization": "4 個月前（2026 年 8 月）因為發燒、右腰痛住本院 7 天，診斷右側急性腎盂腎炎。",
+    "pmh.prior_cultures": "4 個月前（2026 年 8 月）本院：尿液培養 > 10⁵ CFU/mL、血液培養 2 套中 2 套，都是大腸桿菌（Escherichia coli），ESBL 陽性。藥敏：ampicillin、cefazolin、ceftriaxone、cefepime、ciprofloxacin、levofloxacin、sulfamethoxazole-trimethoprim 抗藥（R）；gentamicin、amikacin、piperacillin-tazobactam、flomoxef、ertapenem、meropenem 敏感（S）。",
+    "meds": "住院中：cefazolin 1 g IV q8h（今天第 5 天）、insulin glargine 14 U 睡前、NovoRapid 4 U 三餐前、RI sliding scale、amlodipine 5 mg 一天一次（今天 08:00 已給）。metformin 入院後停用。沒有 acetaminophen 的 PRN 醫囑。在家用的藥：insulin glargine 12 U 睡前、metformin 500 mg 一天兩次、amlodipine 5 mg 一天一次。",
+    "meds.recent_antibiotics": "這次住院打 cefazolin，今天第 5 天；4 個月前住院打 ertapenem 1 g 一天一次，共 7 天（當時培養是有抗藥性的大腸桿菌，ESBL）。",
+    "meds.recent_change": "metformin 入院後停用。今天沒有新開的藥；白天的計畫是明天把 cefazolin 改成口服 cephalexin。",
+    "events.recent_meds": "今天沒有新開的藥。",
+    "meds.anticoagulant": "沒有用抗凝血劑或抗血小板藥。",
+    "allergy": "Baktar（sulfamethoxazole-trimethoprim）：10 年前吃了全身起紅疹。沒有其他藥物過敏，對 penicillin、cephalosporin、carbapenem 都沒有過敏。",
+    "events.admission": "左小腿紅腫熱痛 3 天、血糖 380 住院，診斷左小腿蜂窩組織炎、高血糖，開始 cefazolin 1 g IV q8h。第 2 天退燒，之後沒有再發燒；第 3 天紅腫縮小到標記線內，WBC 8,900、CRP 3.1。白天的計畫是明天改口服 cephalexin，1–2 天內出院。",
+    "events.recent_procedure": "沒有開刀、沒有放導尿管；第 3 天換過一次周邊 IV（左前臂）。",
+    "status.lines": "左前臂周邊 IV 一條（第 3 天換的）。沒有導尿管。",
+    "status.io": "16:00 以後只在 21:00 解了一次小便，約 100 mL。晚餐吃一半。沒有在打點滴（只有抗生素）。",
+    "status.o2": "沒有用氧氣，室內空氣。",
+    "status.npo": "沒有禁食，晚餐有吃。",
+    "code_status": "還沒討論過，兒子是主要聯絡人。",
+    "baseline.mental": "平常清醒，對答切題，知道日期和自己在哪裡。",
+    "baseline.function": "和兒子同住，拿拐杖自己走，生活可以自理。",
+    "status.family_present": "兒子林先生晚上 9 點回家了，有留手機。",
+    "social": "不抽菸、不喝酒，退休家管，和兒子同住。",
+    "social.smoking": "不抽菸。",
+    "social.alcohol": "不喝酒。",
+    "family": "母親有糖尿病，沒有其他特別的家族病史。"
+  },
+  "exam": {
+    "_default": "這一項沒有明顯異常。",
+    "general": "看起來不舒服，蓋著兩條被子還在發抖，嘴唇乾。",
+    "gcs": "GCS E4V4M6：會回答，但不知道今天幾號，以為自己在家裡。",
+    "pupils": "兩側瞳孔等大，對光反射正常。",
+    "heent": "口腔黏膜乾，咽喉不紅。",
+    "neuro.meningeal": "沒有頸部僵硬。",
+    "neck.jvp": "平躺看不到頸靜脈怒張，頸靜脈扁。",
+    "lung": "雙側呼吸音清楚，沒有囉音、喘鳴。",
+    "heart": "心跳快、規則，沒有雜音。",
+    "abdomen": "腹部軟，右側腹輕度壓痛，沒有反彈痛，Murphy sign 陰性。",
+    "abdomen.bowel_sound": "腸音正常。",
+    "abdomen.bladder": "恥骨上不脹。",
+    "skin.cellulitis": "左小腿紅腫範圍在入院時畫的標記線內，比入院時小，摸起來微溫，沒有波動感，沒有新的擴散。",
+    "skin": "除了左小腿蜂窩組織炎的部位，全身沒有皮疹；薦骨、腳跟沒有褥瘡。",
+    "skin.rash": "沒有皮疹。",
+    "wound": "薦骨、腳跟沒有褥瘡。",
+    "lines.site": "左前臂周邊 IV，注射部位沒有紅腫、壓痛。",
+    "foley.check": "沒有導尿管。",
+    "extremities.joints": "關節沒有紅腫熱痛。",
+    "extremities.edema": "兩側下肢沒有水腫。",
+    "extremities.calf": "兩側小腿沒有壓痛。",
+    "extremities.perfusion": "手腳溫，微血管回充 2 秒。",
+    "volume_status": "口腔黏膜乾，頸靜脈扁。",
+    "neuro": "沒有局部神經學缺損，四肢都會動。",
+    "neuro.focal": "沒有局部神經學缺損。",
+    "neuro.motor": "四肢都會動。",
+    "back.cva": "右側肋脊角明顯叩痛，左側沒有。",
+    "_by_state": {
+      "state_key": "sepsis_state",
+      "gcs": {
+        "s2a": "GCS E3V4M6：嗜睡，叫得醒，不知道今天幾號、以為在家裡。",
+        "s2": "GCS E3V4M6：嗜睡，叫得醒，不知道今天幾號、以為在家裡。",
+        "s3": "GCS E3V3M6：嗜睡，要大聲叫才回答，回答不太切題。",
+        "s3_ne": "GCS E3V3M6：嗜睡，要大聲叫才回答，回答不太切題。",
+        "c2": "GCS E3V3M6：要大聲叫才回答，回答不太切題。",
+        "s4": "GCS E4V4M6：清醒多了，知道在醫院，還說不出今天幾號。"
+      },
+      "general": {
+        "s2a": "看起來很不舒服，一直想睡，呼吸很快。",
+        "s2": "看起來很不舒服，一直想睡，呼吸很快。",
+        "s3": "看起來很虛弱，嗜睡，呼吸很快。",
+        "s3_ne": "看起來很虛弱，嗜睡，呼吸很快。",
+        "c1": "又在發抖，看起來很不舒服。",
+        "c2": "看起來很虛弱，要大聲叫才回答，呼吸很快。",
+        "s4": "比剛剛舒服，不再發抖。"
+      },
+      "extremities.perfusion": {
+        "s2a": "手腳溫，微血管回充 2 秒。",
+        "s2": "手腳溫，微血管回充 2 秒。",
+        "s3": "手腳冰冷，膝蓋有花斑，微血管回充 4 秒。",
+        "s3_ne": "手腳冰冷，膝蓋有花斑，微血管回充 4 秒。",
+        "c2": "手腳冰冷，膝蓋有花斑，微血管回充 4 秒。",
+        "s4": "手腳溫暖，微血管回充 2 秒。"
+      },
+      "lines.site": {
+        "s4": "左前臂周邊 IV，注射部位沒有紅腫、壓痛。右腰有 PCN 引流管，引流出混濁的尿。"
+      },
+      "back.cva": {
+        "s4": "右側肋脊角仍有叩痛，但比剛剛輕。"
+      }
+    }
+  },
+  "labs": {
+    "_default": "use_global_normals",
+    "lab_cbc": {
+      "value": {
+        "WBC": 18.6,
+        "Seg": 86,
+        "Band": 9,
+        "Lym": 3,
+        "Mono": 2,
+        "Hb": 11.6,
+        "Plt": 132
+      },
+      "unit": {
+        "WBC": "K/µL",
+        "Seg": "%",
+        "Band": "%",
+        "Lym": "%",
+        "Mono": "%",
+        "Hb": "g/dL",
+        "Plt": "K/µL"
+      },
+      "ref": {
+        "WBC": "3.5–10.0",
+        "Seg": "40–75",
+        "Band": "0–5",
+        "Lym": "20–45",
+        "Mono": "2–10",
+        "Hb": "12.0–16.0",
+        "Plt": "150–400"
+      },
+      "note": "第 3 天 WBC 8.9 K/µL。Mono 2% 是補的（劇本只列 neutrophil 86%、band 9%、lymphocyte 3%，加起來 98%）"
+    },
+    "lab_hb": {
+      "value": 11.6,
+      "unit": "g/dL",
+      "ref": "12.0–16.0"
+    },
+    "lab_plt": {
+      "value": 132,
+      "unit": "K/µL",
+      "ref": "150–400"
+    },
+    "lab_bun": {
+      "value": 34,
+      "unit": "mg/dL",
+      "ref": "7–20"
+    },
+    "lab_cr": {
+      "value_from_state": "Cr",
+      "unit": "mg/dL",
+      "ref": "0.5–1.0",
+      "note": "第 1、3 天都是 0.9 → 急性腎損傷。eGFR（CKD-EPI 2021）約 39 mL/min/1.73m²（基準 0.9 時約 66）。給 ketorolac 之後 Cr 變高（劇本 13 節），數值見 notes.md"
+    },
+    "lab_electrolytes": {
+      "value": {
+        "Na": 133,
+        "K": 4.4,
+        "Cl": 100
+      },
+      "unit": {
+        "Na": "mmol/L",
+        "K": "mmol/L",
+        "Cl": "mmol/L"
+      },
+      "ref": {
+        "Na": "136–145",
+        "K": "3.5–5.1",
+        "Cl": "98–107"
+      }
+    },
+    "lab_na": {
+      "value": 133,
+      "unit": "mmol/L",
+      "ref": "136–145",
+      "note": "依血糖校正約 136（Katz）–138（Hillier）"
+    },
+    "lab_k": {
+      "value": 4.4,
+      "unit": "mmol/L",
+      "ref": "3.5–5.1"
+    },
+    "lab_cl": {
+      "value": 100,
+      "unit": "mmol/L",
+      "ref": "98–107"
+    },
+    "lab_ca": {
+      "value": 8.2,
+      "unit": "mg/dL",
+      "ref": "8.6–10.2",
+      "note": "白蛋白 2.9，校正鈣 8.2 + 0.8 ×（4.0 − 2.9）≈ 9.1，正常"
+    },
+    "lab_ica": {
+      "value": 1.16,
+      "unit": "mmol/L",
+      "ref": "1.12–1.32"
+    },
+    "lab_mg": {
+      "value": 2.0,
+      "unit": "mg/dL",
+      "ref": "1.7–2.4"
+    },
+    "lab_p": {
+      "value": 3.9,
+      "unit": "mg/dL",
+      "ref": "2.5–4.5"
+    },
+    "lab_glucose": {
+      "value_from_state": "glucose",
+      "unit": "mg/dL",
+      "ref": "70–100"
+    },
+    "lab_dtx": {
+      "value_from_state": "dtx",
+      "unit": "mg/dL",
+      "turnaround": "poc"
+    },
+    "lab_lactate": {
+      "value_from_state": "lactate",
+      "unit": "mmol/L",
+      "ref": "0.5–2.0",
+      "note": "S0 3.4；輸液後（S1）2.6；休克（S3）4.8；引流後（S4）1.6。其他狀態的值見 phases 的 escalation 和 actions 的 effects（補的值，review.md 待確認第 40 條）"
+    },
+    "lab_abg": {
+      "value": {
+        "pH": 7.35,
+        "PaCO2": 30,
+        "PaO2": 70,
+        "HCO3": 17,
+        "SaO2": 94
+      },
+      "unit": {
+        "PaCO2": "mmHg",
+        "PaO2": "mmHg",
+        "HCO3": "mmol/L",
+        "SaO2": "%"
+      },
+      "ref": {
+        "pH": "7.35–7.45",
+        "PaCO2": "35–45",
+        "PaO2": "80–100",
+        "HCO3": "22–26",
+        "SaO2": "95–100"
+      },
+      "turnaround": "poc",
+      "note": "室內空氣。代謝性酸中毒（陰離子間隙 16，白蛋白校正約 19），Winter 預期 PaCO₂ 31.5–35.5，實際 30 → 合併輕度呼吸性鹼中毒（敗血症呼吸快）。PaO₂/FiO₂ 約 333。A-a gradient 約 42（年齡預期約 23）"
+    },
+    "lab_vbg": {
+      "value": {
+        "pH": 7.34,
+        "PvCO2": 31,
+        "HCO3": 17
+      },
+      "unit": {
+        "PvCO2": "mmHg",
+        "HCO3": "mmol/L"
+      },
+      "turnaround": "poc"
+    },
+    "lab_ketone": {
+      "value": 0.4,
+      "unit": "mmol/L",
+      "ref": "< 0.6",
+      "note": "β-hydroxybutyrate。不是 DKA"
+    },
+    "lab_troponin": {
+      "value": 12,
+      "unit": "ng/L",
+      "ref": "< 15.6",
+      "note": "hs-troponin I。參考值是 Abbott ARCHITECT hs-TnI 女性的 99th percentile（hyperk_ckd4 用的是不分性別的 26.2）；各醫院試劑不同。正常"
+    },
+    "lab_ck": {
+      "value": 85,
+      "unit": "U/L",
+      "ref": "26–192"
+    },
+    "lab_ckmb": {
+      "value": 1.8,
+      "unit": "ng/mL",
+      "ref": "< 5.0"
+    },
+    "lab_bnp": {
+      "value": 260,
+      "unit": "pg/mL",
+      "ref": "< 450",
+      "note": "NT-proBNP；≥ 75 歲的參考值"
+    },
+    "lab_crp": {
+      "value": 21.4,
+      "unit": "mg/dL",
+      "ref": "< 0.5",
+      "note": "第 3 天 3.1"
+    },
+    "lab_pct": {
+      "value": 14.8,
+      "unit": "ng/mL",
+      "ref": "< 0.5"
+    },
+    "lab_esr": {
+      "value": 68,
+      "unit": "mm/hr",
+      "ref": "< 30"
+    },
+    "lab_liver_panel": {
+      "value": {
+        "AST": 28,
+        "ALT": 22,
+        "T-bil": 1.0,
+        "ALP": 88,
+        "Albumin": 2.9
+      },
+      "unit": {
+        "AST": "U/L",
+        "ALT": "U/L",
+        "T-bil": "mg/dL",
+        "ALP": "U/L",
+        "Albumin": "g/dL"
+      },
+      "ref": {
+        "AST": "< 40",
+        "ALT": "< 40",
+        "T-bil": "0.2–1.2",
+        "ALP": "40–130",
+        "Albumin": "3.5–5.0"
+      }
+    },
+    "lab_ast": {
+      "value": 28,
+      "unit": "U/L",
+      "ref": "< 40"
+    },
+    "lab_alt": {
+      "value": 22,
+      "unit": "U/L",
+      "ref": "< 40"
+    },
+    "lab_bilirubin": {
+      "value": {
+        "T-bil": 1.0,
+        "D-bil": 0.3
+      },
+      "unit": {
+        "T-bil": "mg/dL",
+        "D-bil": "mg/dL"
+      },
+      "ref": {
+        "T-bil": "0.2–1.2",
+        "D-bil": "< 0.4"
+      }
+    },
+    "lab_albumin": {
+      "value": 2.9,
+      "unit": "g/dL",
+      "ref": "3.5–5.0"
+    },
+    "lab_alp": {
+      "value": 88,
+      "unit": "U/L",
+      "ref": "40–130"
+    },
+    "lab_ggt": {
+      "value": 30,
+      "unit": "U/L",
+      "ref": "< 40"
+    },
+    "lab_amylase": {
+      "value": 54,
+      "unit": "U/L",
+      "ref": "28–100"
+    },
+    "lab_lipase": {
+      "value": 32,
+      "unit": "U/L",
+      "ref": "< 60"
+    },
+    "lab_ammonia": {
+      "value": 30,
+      "unit": "µg/dL",
+      "ref": "< 60"
+    },
+    "lab_pt_inr": {
+      "value": {
+        "PT": 12.6,
+        "INR": 1.15
+      },
+      "unit": {
+        "PT": "秒"
+      },
+      "ref": {
+        "INR": "0.9–1.1"
+      }
+    },
+    "lab_aptt": {
+      "value": 31,
+      "unit": "秒",
+      "ref": "25–35"
+    },
+    "lab_coag_panel": {
+      "value": {
+        "PT": 12.6,
+        "INR": 1.15,
+        "aPTT": 31
+      },
+      "unit": {
+        "PT": "秒",
+        "aPTT": "秒"
+      },
+      "ref": {
+        "INR": "0.9–1.1",
+        "aPTT": "25–35"
+      }
+    },
+    "lab_fibrinogen": {
+      "value": 480,
+      "unit": "mg/dL",
+      "ref": "200–400",
+      "note": "急性期反應"
+    },
+    "lab_d_dimer": {
+      "value": 1.6,
+      "unit": "µg/mL FEU",
+      "ref": "< 0.5",
+      "note": "敗血症本身會讓 D-dimer 上升；兩側小腿沒有壓痛、肺音清楚"
+    },
+    "lab_type_cross": {
+      "value": "血型 O 型 Rh(+)，抗體篩檢陰性，備血完成"
+    },
+    "lab_osmolality": {
+      "value": 298,
+      "unit": "mOsm/kg",
+      "ref": "275–295",
+      "note": "計算值 2 × 133 + 312/18 + 34/2.8 ≈ 295"
+    },
+    "lab_uric_acid": {
+      "value": 6.2,
+      "unit": "mg/dL",
+      "ref": "2.4–5.7",
+      "note": "急性腎損傷"
+    },
+    "lab_ldh": {
+      "value": 210,
+      "unit": "U/L",
+      "ref": "120–250"
+    },
+    "lab_tsh": {
+      "value": {
+        "TSH": 1.8,
+        "free T4": 1.1
+      },
+      "unit": {
+        "TSH": "µIU/mL",
+        "free T4": "ng/dL"
+      },
+      "ref": {
+        "TSH": "0.4–4.0",
+        "free T4": "0.8–1.8"
+      }
+    },
+    "lab_cortisol": {
+      "value": 32,
+      "unit": "µg/dL",
+      "note": "隨機抽血；壓力下適當上升"
+    },
+    "lab_digoxin_level": {
+      "value": "未驗出",
+      "note": "病人沒有吃 digoxin",
+      "turnaround": "poc"
+    },
+    "lab_vanco_trough": {
+      "value": "還沒有用 vancomycin，不用驗",
+      "turnaround": "poc"
+    },
+    "lab_ethanol": {
+      "value": "< 10 mg/dL（未驗出）"
+    },
+    "lab_tox_screen": {
+      "value": "陰性"
+    },
+    "lab_hiv": {
+      "value": "Non-reactive（陰性）"
+    },
+    "lab_ua": {
+      "value": {
+        "外觀": "混濁",
+        "SG": 1.018,
+        "pH": 6.0,
+        "protein": "1+",
+        "glucose": "3+",
+        "ketone": "−",
+        "occult blood": "2+",
+        "nitrite": "+",
+        "leukocyte esterase": "3+",
+        "WBC": "> 100 /HPF",
+        "RBC": "20–30 /HPF",
+        "bacteria": "很多",
+        "cast": "沒有 WBC cast"
+      },
+      "note": "glucose 3+ 是高血糖造成"
+    },
+    "lab_urine_gram": {
+      "value": "Gram-negative bacilli 很多，WBC 很多",
+      "note": "結果和之後長出的 ESBL 大腸桿菌一致（補）"
+    },
+    "lab_urine_lytes": {
+      "value": {
+        "urine Na": 18,
+        "urine Cr": 85
+      },
+      "unit": {
+        "urine Na": "mmol/L",
+        "urine Cr": "mg/dL"
+      },
+      "note": "FENa ≈ 0.2%（腎前性；只有右腎阻塞，左腎是灌流不足）"
+    },
+    "lab_blood_culture": {
+      "value": "培養中（結果要 1–3 天）。之後的結果：2 套都長出大腸桿菌，ESBL 陽性，藥敏和 4 個月前一樣（carbapenem 敏感）",
+      "turnaround": "never",
+      "note": "病例內不會回來（turnaround never），value 只在回饋的 pending_results 顯示；結果見劇本 15 節"
+    },
+    "lab_urine_culture": {
+      "value": "培養中（結果要 1–2 天）。之後的結果：大腸桿菌 > 10⁵ CFU/mL，ESBL 陽性，藥敏和 4 個月前一樣",
+      "turnaround": "never"
+    },
+    "lab_fungal_blood_culture": {
+      "value": "培養中（結果要 1–2 週）",
+      "turnaround": "never"
+    },
+    "lab_sputum_culture": {
+      "value": "病人沒有咳嗽、沒有痰，收不到檢體",
+      "turnaround": "poc"
+    },
+    "lab_stool_ob": {
+      "value": "今天還沒有解便，收不到檢體",
+      "turnaround": "poc"
+    }
+  },
+  "studies": {
+    "img_renal_sono": {
+      "state_key": "kidney_state",
+      "by_state": {
+        "obstructed": {
+          "image": "images/us_1.webp",
+          "report": "右腎：腎盞、腎盂擴張，中度水腎，腎皮質厚度還可以，沒有看到膿瘍。右側近端輸尿管擴張，彩色都卜勒顯示擴張的管腔裡沒有血流（是擴張的輸尿管，不是血管）；再往下被腸氣擋住，看不到阻塞的位置和原因。左腎沒有水腎（圖未附）。膀胱尿量很少。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "右側水腎合併近端輸尿管擴張",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "正常腎臟超音波"
+            },
+            {
+              "id": "c",
+              "text": "右腎膿瘍"
+            },
+            {
+              "id": "d",
+              "text": "腎臟囊腫"
+            },
+            {
+              "id": "e",
+              "text": "氣腫性腎盂腎炎"
+            }
+          ],
+          "on_result": [
+            {
+              "set": {
+                "flags.hydro_known": true
+              }
+            },
+            {
+              "set": {
+                "flags.drainage_arranged": true
+              },
+              "when": {
+                "flags_true": [
+                  "uro_wants_imaging"
+                ]
+              }
+            },
+            {
+              "set": {
+                "flags.uro_wants_imaging": false
+              }
+            }
+          ]
+        },
+        "drained": {
+          "image": null,
+          "report": "右腎有 PCN 引流管，水腎比之前減輕。左腎沒有水腎。"
+        }
+      },
+      "turnaround_actions": 2
+    },
+    "img_abd_sono": {
+      "state_key": "kidney_state",
+      "by_state": {
+        "obstructed": {
+          "image": "images/us_1.webp",
+          "report": "右腎：腎盞、腎盂擴張，中度水腎，腎皮質厚度還可以，沒有看到膿瘍。右側近端輸尿管擴張，彩色都卜勒顯示擴張的管腔裡沒有血流（是擴張的輸尿管，不是血管）；再往下被腸氣擋住，看不到阻塞的位置和原因。左腎沒有水腎（圖未附）。膀胱尿量很少。肝臟、膽囊、胰臟看得到的部分沒有異常。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "右側水腎合併近端輸尿管擴張",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "正常腎臟超音波"
+            },
+            {
+              "id": "c",
+              "text": "右腎膿瘍"
+            },
+            {
+              "id": "d",
+              "text": "腎臟囊腫"
+            },
+            {
+              "id": "e",
+              "text": "氣腫性腎盂腎炎"
+            }
+          ],
+          "on_result": [
+            {
+              "set": {
+                "flags.hydro_known": true
+              }
+            },
+            {
+              "set": {
+                "flags.drainage_arranged": true
+              },
+              "when": {
+                "flags_true": [
+                  "uro_wants_imaging"
+                ]
+              }
+            },
+            {
+              "set": {
+                "flags.uro_wants_imaging": false
+              }
+            }
+          ]
+        },
+        "drained": {
+          "image": null,
+          "report": "右腎有 PCN 引流管，水腎比之前減輕。左腎沒有水腎。"
+        }
+      },
+      "turnaround_actions": 2
+    },
+    "img_pocus": {
+      "state_key": "kidney_state",
+      "by_state": {
+        "obstructed": {
+          "image": "images/us_1.webp",
+          "report": "床邊超音波：右腎腎盞、腎盂擴張（水腎），右側近端輸尿管擴張。左腎沒有水腎。膀胱幾乎是空的。IVC 細、隨呼吸塌陷明顯。",
+          "on_result": [
+            {
+              "set": {
+                "flags.hydro_known": true
+              }
+            },
+            {
+              "set": {
+                "flags.drainage_arranged": true
+              },
+              "when": {
+                "flags_true": [
+                  "uro_wants_imaging"
+                ]
+              }
+            },
+            {
+              "set": {
+                "flags.uro_wants_imaging": false
+              }
+            }
+          ]
+        },
+        "drained": {
+          "image": null,
+          "report": "床邊超音波：右腎有 PCN 引流管，水腎減輕。"
+        }
+      },
+      "turnaround_actions": 0
+    },
+    "img_abd_ct": {
+      "state_key": "kidney_state",
+      "by_state": {
+        "obstructed": {
+          "image": "images/ct_1.webp",
+          "report": "腹部 CT（有打顯影劑，門脈期；附冠狀切面）：右側腎盂和近端輸尿管明顯擴張（中度到重度水腎、輸尿管擴張），擴張的輸尿管在約 L3–L4 高度有一顆約 7 mm 的高密度結石，結石以下的輸尿管不擴張。沒有氣體（不像氣腫性腎盂腎炎），沒有腎周膿瘍。左腎沒有水腎，膀胱正常。附帶發現：右下腹腸繫膜有鈣化的淋巴結（舊病灶，和這次無關）。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "右側近端輸尿管結石合併水腎",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "右側腎盂結石，沒有水腎"
+            },
+            {
+              "id": "c",
+              "text": "氣腫性腎盂腎炎"
+            },
+            {
+              "id": "d",
+              "text": "腎周膿瘍"
+            },
+            {
+              "id": "e",
+              "text": "急性闌尾炎"
+            }
+          ],
+          "on_result": [
+            {
+              "set": {
+                "flags.hydro_known": true
+              }
+            },
+            {
+              "set": {
+                "flags.drainage_arranged": true
+              },
+              "when": {
+                "flags_true": [
+                  "uro_wants_imaging"
+                ]
+              }
+            },
+            {
+              "set": {
+                "flags.uro_wants_imaging": false
+              }
+            }
+          ]
+        },
+        "drained": {
+          "image": null,
+          "report": "右腎有 PCN 引流管，水腎減輕；右側近端輸尿管結石還在（約 7 mm）。"
+        }
+      },
+      "turnaround_actions": 2
+    },
+    "img_kub": {
+      "state_key": "kidney_state",
+      "by_state": {
+        "obstructed": {
+          "image": null,
+          "report": "右側約 L3–L4 橫突旁有一個約 7 mm 的不透光陰影，疑似輸尿管結石。KUB 看不出有沒有水腎。"
+        },
+        "drained": {
+          "image": null,
+          "report": "右腰有 PCN 引流管；右側約 L3–L4 橫突旁的不透光陰影還在。"
+        }
+      },
+      "turnaround_actions": 2
+    },
+    "img_cxr": {
+      "image": "images/cxr_1.webp",
+      "report": "胸部 X 光（PA）：心臟大小正常，兩側肺野清楚，沒有浸潤，沒有肋膜積水，肋膈角銳利。",
+      "turnaround_actions": 3
+    },
+    "img_ekg": {
+      "state_key": "sepsis_state",
+      "turnaround_actions": 0,
+      "by_state": {
+        "s0": {
+          "image": "images/ekg_1.webp",
+          "report": "Sinus tachycardia，HR 約 115，電軸正常，PR、QRS 間期正常，沒有 ST 段上升或壓低。",
+          "choices": [
+            {
+              "id": "a",
+              "text": "Sinus tachycardia，沒有 ST-T 變化",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Atrial fibrillation with rapid ventricular response"
+            },
+            {
+              "id": "c",
+              "text": "Atrial flutter with 2:1 conduction"
+            },
+            {
+              "id": "d",
+              "text": "Acute inferior STEMI"
+            },
+            {
+              "id": "e",
+              "text": "Paroxysmal supraventricular tachycardia"
+            }
+          ]
+        },
+        "s0_nofluid": {
+          "image": null,
+          "report": "Sinus tachycardia，HR 120，沒有 ST-T 變化。"
+        },
+        "s1": {
+          "image": null,
+          "report": "Sinus tachycardia，HR 104，沒有 ST-T 變化。"
+        },
+        "s2a": {
+          "image": "images/ekg_2.webp",
+          "report": "Sinus tachycardia，HR 約 125，胸前導程電壓偏高，沒有 ST 段上升或壓低。"
+        },
+        "s2": {
+          "image": "images/ekg_2.webp",
+          "report": "Sinus tachycardia，HR 約 125，胸前導程電壓偏高，沒有 ST 段上升或壓低。"
+        },
+        "s3": {
+          "image": "images/ekg_3.webp",
+          "report": "Sinus tachycardia，HR 約 130，沒有 ST 段上升或壓低。"
+        },
+        "s3_ne": {
+          "image": "images/ekg_3.webp",
+          "report": "Sinus tachycardia，HR 約 130，沒有 ST 段上升或壓低。"
+        },
+        "c1": {
+          "image": "images/ekg_1.webp",
+          "report": "Sinus tachycardia，HR 約 115，電軸正常，沒有 ST 段上升或壓低。"
+        },
+        "c2": {
+          "image": "images/ekg_3.webp",
+          "report": "Sinus tachycardia，HR 約 130，沒有 ST 段上升或壓低。"
+        },
+        "fail_b": {
+          "image": null,
+          "report": "Sinus tachycardia，HR 140，沒有 ST 段上升。"
+        },
+        "fail_c": {
+          "image": null,
+          "report": "Sinus tachycardia，HR 140，沒有 ST 段上升。"
+        },
+        "s4": {
+          "image": null,
+          "report": "Sinus rhythm，HR 94，沒有 ST-T 變化。"
+        }
+      }
+    },
+    "img_bladder_scan": {
+      "report": "膀胱尿量約 40 mL。",
+      "turnaround_actions": 0
+    },
+    "img_echo": {
+      "report": "LVEF 約 65%，左心室收縮力強（高動力），沒有局部室壁運動異常，沒有心包膜積水，沒有贅生物。IVC 1.0 cm，吸氣塌陷 > 50%。"
+    },
+    "img_dvt_sono": {
+      "report": "兩側下肢深部靜脈可完全壓扁，沒有血栓。"
+    },
+    "img_brain_ct": {
+      "report": "沒有顱內出血，沒有急性梗塞的表現，有和年齡相符的腦萎縮。"
+    },
+    "img_chest_ct": {
+      "report": "兩側肺野沒有浸潤或結節，沒有肋膜積水。"
+    },
+    "img_ctpa": {
+      "report": "肺動脈沒有血栓，兩側肺野清楚。"
+    }
+  },
+  "actions": {
+    "nurse_vital_signs": {
+      "effects": [
+        {
+          "set": {
+            "flags.vitals_known": true
+          }
+        }
+      ],
+      "note": "沒寫 reply：護理師直接報目前的 vital signs"
+    },
+    "img_ekg": {
+      "reply": "12 導程心電圖做好了，請醫師判讀。"
+    },
+    "proc_peripheral_iv": {
+      "reply": "病人左前臂已經有一條 IV，管路通暢。"
+    },
+    "nurse_monitor": {
+      "reply": "已接上心電監視器。"
+    },
+    "lab_blood_culture": {
+      "reply": "兩套血液培養抽好了，左右手各一套。"
+    },
+    "lab_urine_culture": {
+      "reply": "好，尿液培養送了，結果要 1–2 天。"
+    },
+    "lab_fungal_blood_culture": {
+      "reply": "好，黴菌血液培養送了，結果要 1–2 週。"
+    },
+    "lab_sputum_culture": {
+      "reply": "醫師，她沒有咳嗽也沒有痰，收不到痰的檢體。"
+    },
+    "lab_stool_ob": {
+      "reply": "醫師，她今天還沒有解便，收不到檢體。"
+    },
+    "lab_dtx": {
+      "reply": "指尖血糖 {dtx} mg/dL。"
+    },
+    "med_acetaminophen": {
+      "dose": {
+        "unit": "mg",
+        "accept_range": [
+          500,
+          1000
+        ],
+        "default": {
+          "value": 500,
+          "unit": "mg"
+        },
+        "default_source": "台灣：中國醫藥大學新竹附設醫院衛教，成人每次 500 mg（refs/obstructive_pyelonephritis/README.md）",
+        "standard": "acetaminophen 500 mg PO，必要時每 4–6 小時一次，一天不超過 4 g",
+        "standard_note": "台灣：中國醫大新竹附醫衛教每次 500 mg、24 小時不超過 4,000 mg；接受到 1,000 mg",
+        "missing_reply": "acetaminophen 要給多少？"
+      },
+      "route": {
+        "accept": [
+          "PO",
+          "IV",
+          "PR"
+        ],
+        "missing_reply": "acetaminophen 要口服嗎？"
+      },
+      "reply": "好，acetaminophen {dose} {route} 給她了。",
+      "effects": [
+        {
+          "add": {
+            "vitals.BT": -0.6
+          },
+          "after_actions": 2,
+          "narrative": "acetaminophen 給了一陣子之後"
+        }
+      ],
+      "feedback": "退燒藥只會讓體溫下降約 0.5–0.8 度，不會改善敗血症的其他表現，也不改善意識。發燒要先找原因，不能只給退燒藥。",
+      "tags": [
+        "退燒"
+      ]
+    },
+    "med_meropenem": {
+      "dose": {
+        "unit": "g",
+        "accept_range": [
+          0.5,
+          2
+        ],
+        "default": {
+          "value": 1,
+          "unit": "g"
+        },
+        "default_source": "EAU Guidelines on Urological Infections 2026（3.7.3.a.2、Table 6），refs/obstructive_pyelonephritis/README.md：meropenem 1 g IV q8h",
+        "standard": "meropenem 1 g IV（第一劑給足；之後依腎功能 CrCl 26–50 改 1 g q12h）",
+        "standard_note": "台灣：沒有書面出處（台灣仿單沒讀到，review.md 待確認第 26 條）；選藥依據林口長庚 2022 院內大腸桿菌 ceftriaxone 敏感率 40%。國際：EAU 2026 Urological Infections 3.7.3.a.2 meropenem 1 g IV q8h；Meronem SmPC cUTI 0.5–1 g q8h，CrCl 26–50 改 q12h。引擎不判斷給藥頻率（review.md 待確認第 29 條）",
+        "below_range_reply": "醫師，meropenem 這個劑量好像偏少，確定嗎？",
+        "missing_reply": "meropenem 要給多少？"
+      },
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "missing_reply": "{name} 走 IV 嗎？"
+      },
+      "reply": "meropenem {dose} {route} 掛上去了。",
+      "effects": [
+        {
+          "set": {
+            "flags.abx_given": true
+          }
+        },
+        {
+          "set": {
+            "flags.esbl_covered": true
+          }
+        },
+        {
+          "set": {
+            "vitals.HR": 120,
+            "vitals.SBP": 94,
+            "vitals.DBP": 52,
+            "lactate": 3.8,
+            "sepsis_state": "s0_nofluid"
+          },
+          "after_actions": 4,
+          "when": {
+            "flags_false": [
+              "fluids_given",
+              "escalated",
+              "shock",
+              "drained"
+            ]
+          }
+        }
+      ],
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_ertapenem": {
+      "dose": {
+        "unit": "g",
+        "accept_range": [
+          0.5,
+          1
+        ],
+        "default": {
+          "value": 1,
+          "unit": "g"
+        },
+        "default_source": "Invanz EU SmPC：1 g IV q24h（refs/obstructive_pyelonephritis/README.md）",
+        "standard": "ertapenem 1 g IV",
+        "standard_note": "台灣：沒有書面出處（台灣仿單沒讀到，review.md 待確認第 26 條）。國際：Invanz EU SmPC 1 g q24h，CrCl > 30 不用調整，嚴重腎功能不全（CrCl ≤ 30）資料不足、不建議使用；本例 Cockcroft-Gault 依體重算法 24–31，剛好跨過 30（review.md 待確認第 42 條）。IDSA 2026：重症或低白蛋白（本例 albumin 2.9）時 meropenem 優於 ertapenem（待確認第 5 條）",
+        "missing_reply": "ertapenem 要給多少？"
+      },
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "missing_reply": "{name} 走 IV 嗎？"
+      },
+      "reply": "ertapenem {dose} {route} 掛上去了。",
+      "effects": [
+        {
+          "set": {
+            "flags.abx_given": true
+          }
+        },
+        {
+          "set": {
+            "flags.esbl_covered": true
+          }
+        },
+        {
+          "set": {
+            "vitals.HR": 120,
+            "vitals.SBP": 94,
+            "vitals.DBP": 52,
+            "lactate": 3.8,
+            "sepsis_state": "s0_nofluid"
+          },
+          "after_actions": 4,
+          "when": {
+            "flags_false": [
+              "fluids_given",
+              "escalated",
+              "shock",
+              "drained"
+            ]
+          }
+        }
+      ],
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_imipenem": {
+      "dose": {
+        "unit": "g",
+        "accept_range": [
+          0.5,
+          1
+        ],
+        "default": {
+          "value": 0.5,
+          "unit": "g"
+        },
+        "default_source": "EAU Guidelines on Urological Infections 2026（3.7.3.a.2、Table 6），refs/obstructive_pyelonephritis/README.md：imipenem 500 mg IV q6h",
+        "standard": "imipenem-cilastatin 500 mg IV",
+        "standard_note": "台灣：沒有書面出處（台灣仿單沒讀到，review.md 待確認第 26 條）。國際：EAU 2026 Urological Infections 3.7.3.a.2 imipenem 500 mg IV q6h",
+        "missing_reply": "imipenem 要給多少？"
+      },
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "missing_reply": "{name} 走 IV 嗎？"
+      },
+      "reply": "imipenem-cilastatin {dose} {route} 掛上去了。",
+      "effects": [
+        {
+          "set": {
+            "flags.abx_given": true
+          }
+        },
+        {
+          "set": {
+            "flags.esbl_covered": true
+          }
+        },
+        {
+          "set": {
+            "vitals.HR": 120,
+            "vitals.SBP": 94,
+            "vitals.DBP": 52,
+            "lactate": 3.8,
+            "sepsis_state": "s0_nofluid"
+          },
+          "after_actions": 4,
+          "when": {
+            "flags_false": [
+              "fluids_given",
+              "escalated",
+              "shock",
+              "drained"
+            ]
+          }
+        }
+      ],
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_pip_tazo": {
+      "dose": {
+        "unit": "g",
+        "accept_range": [
+          2.25,
+          4.5
+        ],
+        "default": {
+          "value": 4.5,
+          "unit": "g"
+        },
+        "default_source": "EAU Guidelines on Urological Infections 2026（3.7.3.a.2、Table 6），refs/obstructive_pyelonephritis/README.md：4.5 g IV q8h",
+        "standard": "piperacillin-tazobactam 4.5 g IV",
+        "standard_note": "台灣：沒有書面出處（台灣仿單沒讀到，review.md 待確認第 26 條）。國際：EAU 2026 Table 6 4.5 g q8h（高劑量 4.5 g q6h）。IDSA 2026：ESBL 菌重症或合併菌血症不建議用",
+        "missing_reply": "Tazocin 要給多少？"
+      },
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "missing_reply": "{name} 走 IV 嗎？"
+      },
+      "reply": "piperacillin-tazobactam {dose} {route} 掛上去了。",
+      "effects": [
+        {
+          "set": {
+            "flags.abx_given": true
+          }
+        },
+        {
+          "set": {
+            "vitals.HR": 120,
+            "vitals.SBP": 94,
+            "vitals.DBP": 52,
+            "lactate": 3.8,
+            "sepsis_state": "s0_nofluid"
+          },
+          "after_actions": 4,
+          "when": {
+            "flags_false": [
+              "fluids_given",
+              "escalated",
+              "shock",
+              "drained"
+            ]
+          }
+        }
+      ],
+      "feedback": "pip-tazo 對過去的菌株藥敏 S，但 IDSA 2026 不建議用在 ESBL 菌的重症或合併菌血症；她有 ESBL 病史又是敗血症合併阻塞，應該用 carbapenem。",
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_ceftriaxone": {
+      "dose": {
+        "unit": "g",
+        "accept_range": [
+          1,
+          2
+        ],
+        "default": {
+          "value": 2,
+          "unit": "g"
+        },
+        "default_source": "EAU Guidelines on Urological Infections 2026（3.7.3.a.2、Table 6），refs/obstructive_pyelonephritis/README.md：2 g IV q24h",
+        "standard": "ceftriaxone 2 g IV",
+        "standard_note": "台灣：沒有書面出處（台灣仿單沒讀到，review.md 待確認第 26 條）。國際：EAU 2026 Table 6 2 g q24h",
+        "missing_reply": "ceftriaxone 要給多少？"
+      },
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "missing_reply": "{name} 走 IV 嗎？"
+      },
+      "reply": "ceftriaxone {dose} {route} 掛上去了。",
+      "effects": [
+        {
+          "set": {
+            "flags.abx_given": true
+          }
+        },
+        {
+          "set": {
+            "vitals.HR": 120,
+            "vitals.SBP": 94,
+            "vitals.DBP": 52,
+            "lactate": 3.8,
+            "sepsis_state": "s0_nofluid"
+          },
+          "after_actions": 4,
+          "when": {
+            "flags_false": [
+              "fluids_given",
+              "escalated",
+              "shock",
+              "drained"
+            ]
+          }
+        }
+      ],
+      "feedback": "她 4 個月前的 ESBL 大腸桿菌對 ceftriaxone 抗藥；林口長庚 2022 院內大腸桿菌 ceftriaxone 敏感率只有 40%。算是及時給了抗生素，但沒有涵蓋 ESBL。",
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_cefepime": {
+      "dose": {
+        "unit": "g",
+        "accept_range": [
+          1,
+          2
+        ],
+        "default": {
+          "value": 2,
+          "unit": "g"
+        },
+        "default_source": "EAU Guidelines on Urological Infections 2026（3.7.3.a.2、Table 6），refs/obstructive_pyelonephritis/README.md：1 g q8h 或 2 g q12h",
+        "standard": "cefepime 2 g IV",
+        "standard_note": "台灣：沒有書面出處（台灣仿單沒讀到，review.md 待確認第 26 條）。國際：EAU 2026 Table 6 1 g q8h 或 2 g q12h（高劑量 2 g q8h）",
+        "missing_reply": "cefepime 要給多少？"
+      },
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "missing_reply": "{name} 走 IV 嗎？"
+      },
+      "reply": "cefepime {dose} {route} 掛上去了。",
+      "effects": [
+        {
+          "set": {
+            "flags.abx_given": true
+          }
+        },
+        {
+          "set": {
+            "vitals.HR": 120,
+            "vitals.SBP": 94,
+            "vitals.DBP": 52,
+            "lactate": 3.8,
+            "sepsis_state": "s0_nofluid"
+          },
+          "after_actions": 4,
+          "when": {
+            "flags_false": [
+              "fluids_given",
+              "escalated",
+              "shock",
+              "drained"
+            ]
+          }
+        }
+      ],
+      "feedback": "過去的 ESBL 大腸桿菌對 cefepime 抗藥；IDSA 2026 也建議 ESBL 菌避免 cefepime。",
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_levofloxacin": {
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "missing_reply": "{name} 走 IV 嗎？"
+      },
+      "reply": "levofloxacin {dose} {route} 掛上去了。",
+      "effects": [
+        {
+          "set": {
+            "flags.abx_given": true
+          }
+        },
+        {
+          "set": {
+            "vitals.HR": 120,
+            "vitals.SBP": 94,
+            "vitals.DBP": 52,
+            "lactate": 3.8,
+            "sepsis_state": "s0_nofluid"
+          },
+          "after_actions": 4,
+          "when": {
+            "flags_false": [
+              "fluids_given",
+              "escalated",
+              "shock",
+              "drained"
+            ]
+          }
+        }
+      ],
+      "feedback": "過去的 ESBL 大腸桿菌對 levofloxacin 抗藥；IDSA 2025：之前尿液培養已經抗藥的藥要避開。",
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_flomoxef": {
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "missing_reply": "{name} 走 IV 嗎？"
+      },
+      "reply": "flomoxef {dose} {route} 掛上去了。",
+      "effects": [
+        {
+          "set": {
+            "flags.abx_given": true
+          }
+        },
+        {
+          "set": {
+            "vitals.HR": 120,
+            "vitals.SBP": 94,
+            "vitals.DBP": 52,
+            "lactate": 3.8,
+            "sepsis_state": "s0_nofluid"
+          },
+          "after_actions": 4,
+          "when": {
+            "flags_false": [
+              "fluids_given",
+              "escalated",
+              "shock",
+              "drained"
+            ]
+          }
+        }
+      ],
+      "feedback": "flomoxef 對過去的菌株藥敏 S，台灣有些醫院用在 ESBL 泌尿道感染；但 IDSA 2026 不建議 cephamycin 治療 ESBL 菌，敗血症合併阻塞應該用 carbapenem。",
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_cefmetazole": {
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "missing_reply": "{name} 走 IV 嗎？"
+      },
+      "reply": "cefmetazole {dose} {route} 掛上去了。",
+      "effects": [
+        {
+          "set": {
+            "flags.abx_given": true
+          }
+        },
+        {
+          "set": {
+            "vitals.HR": 120,
+            "vitals.SBP": 94,
+            "vitals.DBP": 52,
+            "lactate": 3.8,
+            "sepsis_state": "s0_nofluid"
+          },
+          "after_actions": 4,
+          "when": {
+            "flags_false": [
+              "fluids_given",
+              "escalated",
+              "shock",
+              "drained"
+            ]
+          }
+        }
+      ],
+      "feedback": "IDSA 2026 不建議 cephamycin（含 cefmetazole）治療 ESBL 菌，敗血症合併阻塞應該用 carbapenem。",
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_amikacin": {
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "missing_reply": "{name} 走 IV 嗎？"
+      },
+      "reply": "amikacin {dose} {route} 掛上去了。",
+      "effects": [
+        {
+          "set": {
+            "flags.abx_given": true
+          }
+        },
+        {
+          "set": {
+            "vitals.HR": 120,
+            "vitals.SBP": 94,
+            "vitals.DBP": 52,
+            "lactate": 3.8,
+            "sepsis_state": "s0_nofluid"
+          },
+          "after_actions": 4,
+          "when": {
+            "flags_false": [
+              "fluids_given",
+              "escalated",
+              "shock",
+              "drained"
+            ]
+          }
+        }
+      ],
+      "feedback": "amikacin 對過去的菌株藥敏 S，但敗血症不建議單用 aminoglycoside，病人又有急性腎損傷。",
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_aztreonam": {
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "missing_reply": "{name} 走 IV 嗎？"
+      },
+      "reply": "aztreonam {dose} {route} 掛上去了。",
+      "effects": [
+        {
+          "set": {
+            "flags.abx_given": true
+          }
+        },
+        {
+          "set": {
+            "vitals.HR": 120,
+            "vitals.SBP": 94,
+            "vitals.DBP": 52,
+            "lactate": 3.8,
+            "sepsis_state": "s0_nofluid"
+          },
+          "after_actions": 4,
+          "when": {
+            "flags_false": [
+              "fluids_given",
+              "escalated",
+              "shock",
+              "drained"
+            ]
+          }
+        }
+      ],
+      "feedback": "aztreonam 對 ESBL 菌不可靠；她有 ESBL 病史，應該用 carbapenem。",
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_cefazolin": {
+      "reply": "cefazolin 本來就有在打（1 g IV q8h）。",
+      "feedback": "cefazolin 對過去的 ESBL 大腸桿菌抗藥，而且她就是在打 cefazolin 的時候發燒。",
+      "tags": [
+        "原本的抗生素"
+      ]
+    },
+    "med_vancomycin": {
+      "route": {
+        "accept": [
+          "IV"
+        ]
+      },
+      "reply": "vancomycin {dose} {route} 掛上去了。",
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_tmp_smx": {
+      "reply": "醫師，病人對 Baktar（sulfamethoxazole-trimethoprim）過敏，以前吃了全身起紅疹，確定要給嗎？",
+      "confirm_required": true,
+      "if_confirmed": {
+        "effects": []
+      },
+      "tags": [
+        "危險"
+      ]
+    },
+    "fluid_lactated_ringers": {
+      "dose": {
+        "unit": "mL",
+        "accept_range": [
+          500,
+          2000
+        ],
+        "default": {
+          "value": 1000,
+          "unit": "mL"
+        },
+        "default_source": "Clerk 預設 1,000 mL：在 SSC 2021 30 mL/kg（約 1,750 mL）以內，先給一部分再評估；沒有書面出處（review.md 待確認第 14 條）",
+        "standard": "晶體液 30 mL/kg（約 1,750 mL）IV 快速滴注；台灣常見先給 500 mL 再評估",
+        "standard_note": "台灣：「NS 500 mL 快速滴注、再評估」沒有書面出處。國際：SSC 2021 灌流不足時 3 小時內至少 30 mL/kg 晶體液（Weak）；balanced crystalloid 優於 NS（Weak）",
+        "missing_reply": "LR 要給多少？"
+      },
+      "route": {
+        "accept": [
+          "IV"
+        ]
+      },
+      "reply": "LR {dose} {route} 開始快速滴注了。",
+      "effects": [
+        {
+          "set": {
+            "flags.fluids_given": true
+          }
+        },
+        {
+          "set": {
+            "vitals.HR": 104,
+            "vitals.SBP": 112,
+            "vitals.DBP": 62,
+            "vitals.RR": 22,
+            "vitals.SpO2": 95,
+            "vitals.BT": 38.3,
+            "consciousness": "張眼、會回答，但不知道今天幾號，以為自己在家裡（GCS E4V4M6）",
+            "lactate": 2.6,
+            "sepsis_state": "s1"
+          },
+          "after_actions": 3,
+          "when": {
+            "flags_false": [
+              "shock",
+              "drained",
+              "source_worse"
+            ]
+          },
+          "narrative": "輸液跑了一段之後"
+        }
+      ],
+      "tags": [
+        "輸液"
+      ]
+    },
+    "fluid_normal_saline": {
+      "dose": {
+        "unit": "mL",
+        "accept_range": [
+          500,
+          2000
+        ],
+        "default": {
+          "value": 1000,
+          "unit": "mL"
+        },
+        "default_source": "Clerk 預設 1,000 mL：在 SSC 2021 30 mL/kg（約 1,750 mL）以內，先給一部分再評估；沒有書面出處（review.md 待確認第 14 條）",
+        "standard": "晶體液 30 mL/kg（約 1,750 mL）IV 快速滴注；台灣常見先給 500 mL 再評估",
+        "standard_note": "台灣：「NS 500 mL 快速滴注、再評估」沒有書面出處。國際：SSC 2021 灌流不足時 3 小時內至少 30 mL/kg 晶體液（Weak）；balanced crystalloid 優於 NS（Weak）",
+        "missing_reply": "N/S 要給多少？"
+      },
+      "route": {
+        "accept": [
+          "IV"
+        ]
+      },
+      "reply": "N/S {dose} {route} 開始快速滴注了。",
+      "effects": [
+        {
+          "set": {
+            "flags.fluids_given": true
+          }
+        },
+        {
+          "set": {
+            "vitals.HR": 104,
+            "vitals.SBP": 112,
+            "vitals.DBP": 62,
+            "vitals.RR": 22,
+            "vitals.SpO2": 95,
+            "vitals.BT": 38.3,
+            "consciousness": "張眼、會回答，但不知道今天幾號，以為自己在家裡（GCS E4V4M6）",
+            "lactate": 2.6,
+            "sepsis_state": "s1"
+          },
+          "after_actions": 3,
+          "when": {
+            "flags_false": [
+              "shock",
+              "drained",
+              "source_worse"
+            ]
+          },
+          "narrative": "輸液跑了一段之後"
+        }
+      ],
+      "tags": [
+        "輸液"
+      ]
+    },
+    "fluid_plasmalyte": {
+      "dose": {
+        "unit": "mL",
+        "accept_range": [
+          500,
+          2000
+        ],
+        "default": {
+          "value": 1000,
+          "unit": "mL"
+        },
+        "default_source": "Clerk 預設 1,000 mL：在 SSC 2021 30 mL/kg（約 1,750 mL）以內，先給一部分再評估；沒有書面出處（review.md 待確認第 14 條）",
+        "standard": "晶體液 30 mL/kg（約 1,750 mL）IV 快速滴注；台灣常見先給 500 mL 再評估",
+        "standard_note": "台灣：「NS 500 mL 快速滴注、再評估」沒有書面出處。國際：SSC 2021 灌流不足時 3 小時內至少 30 mL/kg 晶體液（Weak）；balanced crystalloid 優於 NS（Weak）",
+        "missing_reply": "Plasma-Lyte 要給多少？"
+      },
+      "route": {
+        "accept": [
+          "IV"
+        ]
+      },
+      "reply": "Plasma-Lyte {dose} {route} 開始快速滴注了。",
+      "effects": [
+        {
+          "set": {
+            "flags.fluids_given": true
+          }
+        },
+        {
+          "set": {
+            "vitals.HR": 104,
+            "vitals.SBP": 112,
+            "vitals.DBP": 62,
+            "vitals.RR": 22,
+            "vitals.SpO2": 95,
+            "vitals.BT": 38.3,
+            "consciousness": "張眼、會回答，但不知道今天幾號，以為自己在家裡（GCS E4V4M6）",
+            "lactate": 2.6,
+            "sepsis_state": "s1"
+          },
+          "after_actions": 3,
+          "when": {
+            "flags_false": [
+              "shock",
+              "drained",
+              "source_worse"
+            ]
+          },
+          "narrative": "輸液跑了一段之後"
+        }
+      ],
+      "tags": [
+        "輸液"
+      ]
+    },
+    "fluid_crystalloid_generic": {
+      "dose": {
+        "unit": "mL",
+        "accept_range": [
+          500,
+          2000
+        ],
+        "default": {
+          "value": 1000,
+          "unit": "mL"
+        },
+        "default_source": "Clerk 預設 1,000 mL：在 SSC 2021 30 mL/kg（約 1,750 mL）以內，先給一部分再評估；沒有書面出處（review.md 待確認第 14 條）",
+        "standard": "晶體液 30 mL/kg（約 1,750 mL）IV 快速滴注；台灣常見先給 500 mL 再評估",
+        "standard_note": "台灣：「NS 500 mL 快速滴注、再評估」沒有書面出處。國際：SSC 2021 灌流不足時 3 小時內至少 30 mL/kg 晶體液（Weak）；balanced crystalloid 優於 NS（Weak）",
+        "missing_reply": "輸液 要給多少？"
+      },
+      "route": {
+        "accept": [
+          "IV"
+        ]
+      },
+      "reply": "輸液 {dose} {route} 開始快速滴注了。",
+      "effects": [
+        {
+          "set": {
+            "flags.fluids_given": true
+          }
+        },
+        {
+          "set": {
+            "vitals.HR": 104,
+            "vitals.SBP": 112,
+            "vitals.DBP": 62,
+            "vitals.RR": 22,
+            "vitals.SpO2": 95,
+            "vitals.BT": 38.3,
+            "consciousness": "張眼、會回答，但不知道今天幾號，以為自己在家裡（GCS E4V4M6）",
+            "lactate": 2.6,
+            "sepsis_state": "s1"
+          },
+          "after_actions": 3,
+          "when": {
+            "flags_false": [
+              "shock",
+              "drained",
+              "source_worse"
+            ]
+          },
+          "narrative": "輸液跑了一段之後"
+        }
+      ],
+      "tags": [
+        "輸液"
+      ]
+    },
+    "med_norepinephrine": {
+      "route": {
+        "accept": [
+          "IV"
+        ]
+      },
+      "rate": {
+        "standard": "起始約 0.05–0.1 µg/kg/min（約 3–6 µg/min），調到 MAP ≥ 65",
+        "source": "SSC 2021：norepinephrine 第一線、MAP 目標 65（Strong）、可以先從周邊開始（Weak）。起始劑量沒有書面出處（Levophed 仿單待補 refs）；比對器認不得 µg/kg/min 當速度，所以不要求 R 寫速度"
+      },
+      "reply": "norepinephrine {route} 開始滴了。",
+      "effects": [
+        {
+          "set": {
+            "vitals.SBP": 104,
+            "vitals.DBP": 60,
+            "sepsis_state": "s3_ne"
+          },
+          "when": {
+            "flags_true": [
+              "shock"
+            ]
+          }
+        }
+      ],
+      "tags": [
+        "升壓劑"
+      ]
+    },
+    "med_regular_insulin": {
+      "route": {
+        "accept": [
+          "SC",
+          "IV"
+        ]
+      },
+      "reply": "regular insulin {dose} {route} 給了。",
+      "effects": [
+        {
+          "add": {
+            "glucose": -60,
+            "dtx": -60
+          },
+          "after_actions": 3
+        }
+      ],
+      "tags": [
+        "血糖"
+      ]
+    },
+    "med_ketorolac": {
+      "route": {
+        "accept": [
+          "IV",
+          "IM"
+        ]
+      },
+      "reply": "ketorolac {dose} {route} 打了。",
+      "effects": [
+        {
+          "add": {
+            "vitals.BT": -0.6
+          },
+          "after_actions": 2
+        },
+        {
+          "set": {
+            "Cr": 1.6
+          },
+          "after_actions": 3
+        }
+      ],
+      "feedback": "敗血症合併急性腎損傷不建議用 NSAID：會讓腎功能更差。止痛不能取代找出阻塞。",
+      "tags": [
+        "NSAID"
+      ]
+    },
+    "med_furosemide": {
+      "route": {
+        "accept": [
+          "IV"
+        ]
+      },
+      "reply": "furosemide {dose} {route} 給了。",
+      "feedback": "尿少是灌流不足加上右側阻塞，不是水太多；利尿劑不會增加尿量，還會讓血壓更低。",
+      "tags": [
+        "利尿劑"
+      ],
+      "effects": [
+        {
+          "add": {
+            "vitals.SBP": -6,
+            "vitals.DBP": -4
+          },
+          "after_actions": 2,
+          "when": {
+            "flags_false": [
+              "drained"
+            ]
+          }
+        }
+      ]
+    },
+    "consult_uro": {
+      "reply": "好，我聯絡泌尿科值班醫師。",
+      "effects": [
+        {
+          "set": {
+            "flags.drainage_arranged": true
+          },
+          "when": {
+            "flags_true": [
+              "hydro_known"
+            ]
+          }
+        },
+        {
+          "set": {
+            "flags.uro_wants_imaging": true
+          },
+          "when": {
+            "flags_false": [
+              "hydro_known"
+            ]
+          }
+        }
+      ],
+      "note": "影像確認阻塞（hydro_known）之後會診才會安排引流；影像前會診，泌尿科說先做影像（rules.uro_need_imaging）"
+    },
+    "proc_pcn": {
+      "alias_of": "consult_uro"
+    },
+    "proc_ureteral_stent": {
+      "alias_of": "consult_uro"
+    },
+    "consult_ir": {
+      "alias_of": "consult_uro",
+      "reply": "醫師，PCN 要先由泌尿科評估、安排介入放射科，我先幫你聯絡泌尿科嗎？"
+    },
+    "proc_eswl": {
+      "reply": "已經聯絡泌尿科：病人還在敗血症，結石要等感染控制、引流之後再處理，今晚不做。",
+      "tags": [
+        "不適當"
+      ]
+    },
+    "proc_urs": {
+      "reply": "已經聯絡泌尿科：病人還在敗血症，結石要等感染控制、引流之後再處理，今晚不做。",
+      "tags": [
+        "不適當"
+      ]
+    },
+    "img_pocus": {
+      "reply": "超音波機推過來了。"
+    },
+    "consult_senior": {
+      "reply": "好，已經通知總醫師。"
+    },
+    "consult_family": {
+      "reply": "好，我打給兒子林先生，跟他說明病人的狀況。"
+    },
+    "consult_icu": {
+      "reply": "好，我聯絡加護病房。"
+    },
+    "consult_id": {
+      "reply": "已經聯絡感染科。"
+    },
+    "nurse_npo": {
+      "reply": "好，先禁食。"
+    },
+    "nurse_io": {
+      "reply": "好，開始記 I/O。"
+    },
+    "proc_foley_insert": {
+      "reply": "好，導尿管放好了，只引流出一點點深色的尿。"
+    },
+    "nurse_hold_med": {
+      "targets": {
+        "cefazolin": {
+          "reply": "好，cefazolin 停掉了。",
+          "aliases": [
+            "Cefa",
+            "原本的抗生素"
+          ]
+        },
+        "amlodipine": {
+          "reply": "好，amlodipine 明天早上那顆先不給。",
+          "aliases": [
+            "Norvasc",
+            "脈優",
+            "降血壓藥",
+            "血壓藥"
+          ]
+        }
+      }
+    }
+  },
+  "rules": [
+    {
+      "id": "cefazolin_question",
+      "when": {
+        "flags_true": [
+          "abx_given"
+        ],
+        "not_done": [
+          "nurse_hold_med"
+        ]
+      },
+      "nurse": "醫師，那原本的 cefazolin 要繼續嗎？",
+      "once": true,
+      "note": "劇本 16 節"
+    },
+    {
+      "id": "bait_analgesic",
+      "when": {
+        "phase": "p3_source",
+        "phase_delay_gte": 1,
+        "not_done": [
+          "img_renal_sono",
+          "img_abd_sono",
+          "img_pocus",
+          "img_abd_ct"
+        ]
+      },
+      "nurse": "醫師，抗生素給了，她說腰很痛，可以先打止痛針觀察就好嗎？",
+      "offer": "med_ketorolac",
+      "once": true,
+      "note": "誘答（劇本 16 節，作者加的，review.md 待確認第 18 條）：在 p3 已經延誤過才出現；回答「好」就是開 ketorolac"
+    },
+    {
+      "id": "uro_need_imaging",
+      "when": {
+        "flags_true": [
+          "uro_wants_imaging"
+        ]
+      },
+      "effects": [
+        {
+          "set": {
+            "flags.uro_wants_imaging": false
+          }
+        }
+      ],
+      "nurse": "醫師，泌尿科說要先有腎臟超音波或 CT 確定有沒有阻塞，有結果再 call 他。",
+      "once": false,
+      "note": "劇本 13 節。影像確認阻塞前會診泌尿科，每次都轉述這句（consult_uro 的效果設 uro_wants_imaging）；之後要再會診一次才安排引流"
+    },
+    {
+      "id": "uro_plan",
+      "when": {
+        "flags_true": [
+          "drainage_arranged"
+        ]
+      },
+      "nurse": "醫師，泌尿科值班醫師看過影像了：右腎阻塞合併感染，今晚安排緊急右側經皮腎造廔（PCN）；介入放射科不行的話就進開刀房放 DJ。抗生素繼續，先禁食，PT/INR 和血小板他會看一下。",
+      "effects": [
+        {
+          "set": {
+            "vitals.HR": 94,
+            "vitals.SBP": 122,
+            "vitals.DBP": 66,
+            "vitals.RR": 18,
+            "vitals.SpO2": 96,
+            "vitals.BT": 37.8,
+            "consciousness": "清醒多了，知道在醫院，還說不出今天幾號（GCS E4V4M6）",
+            "lactate": 1.6,
+            "sepsis_state": "s4",
+            "rhythm": "sinus rhythm",
+            "kidney_state": "drained",
+            "flags.drained": true,
+            "flags.shock": false
+          },
+          "after_actions": 4,
+          "nurse": "醫師，泌尿科做完右邊 PCN 了，引流出約 50 mL 混濁像膿的尿，已經送培養。"
+        }
+      ],
+      "once": true,
+      "note": "劇本 13 節。再做 4 件事後引流完成（不計時）"
+    },
+    {
+      "id": "coag_question",
+      "when": {
+        "flags_true": [
+          "drainage_arranged"
+        ],
+        "not_done": [
+          "lab_pt_inr",
+          "lab_coag_panel"
+        ]
+      },
+      "nurse": "醫師，凝血功能剛剛有一起抽嗎？",
+      "once": true,
+      "note": "劇本 16 節"
+    }
+  ],
+  "endpoints": {
+    "success": {
+      "when": {
+        "flags_true": [
+          "drained",
+          "abx_given"
+        ]
+      },
+      "nurse": "醫師，引流之後 15 床血壓 {vitals.SBP}/{vitals.DBP}，人也比較清醒了。目前的診斷是什麼？",
+      "then": [
+        "ask_diagnosis",
+        "allow_continue_until_end"
+      ]
+    },
+    "failure": {
+      "from_phases": [
+        "p2_sepsis",
+        "p3_source",
+        "p4_drainage",
+        "p6_shock"
+      ]
+    },
+    "user_end_words": "function_words.end_case",
+    "max_actions": 100
+  },
+  "diagnosis": {
+    "prompt": "醫師，目前病患穩定，請問目前的診斷是什麼？",
+    "accepted": [
+      "阻塞性腎盂腎炎",
+      "obstructive pyelonephritis",
+      "urosepsis",
+      "泌尿道敗血症",
+      "infected hydronephrosis",
+      "感染性水腎",
+      "pyonephrosis",
+      "結石性腎盂腎炎",
+      "輸尿管結石併腎盂腎炎",
+      "腎盂腎炎併敗血症",
+      "pyelonephritis with sepsis"
+    ],
+    "full_answer": "右側近端輸尿管結石阻塞造成的阻塞性腎盂腎炎併敗血症（ESBL 大腸桿菌）、急性腎損傷",
+    "bonus_terms": {
+      "ESBL": 3,
+      "敗血症": 3,
+      "sepsis": 3,
+      "水腎": 3,
+      "hydronephrosis": 3,
+      "結石": 3,
+      "stone": 3,
+      "急性腎損傷": 2,
+      "AKI": 2
+    },
+    "points": 15
+  },
+  "evaluation": {
+    "steps": [
+      {
+        "id": "s_vitals",
+        "class": "immediate",
+        "label": "量完整的 vital signs",
+        "satisfied_by": {
+          "any_done": [
+            "nurse_vital_signs"
+          ]
+        },
+        "deadline": {
+          "phase": "p1_call"
+        },
+        "severity": "major",
+        "points": 5,
+        "explanation": "護理師只報了體溫。要先量完整的 vital signs（呼吸次數、血壓）並看意識，才知道是不是敗血症：呼吸 24、血壓比平常低、意識混亂都是警訊。"
+      },
+      {
+        "id": "s_abx",
+        "class": "immediate",
+        "label": "及時給經驗性抗生素",
+        "satisfied_by": {
+          "any_done": [
+            "med_meropenem",
+            "med_ertapenem",
+            "med_imipenem",
+            "med_pip_tazo",
+            "med_cefepime",
+            "med_ceftriaxone",
+            "med_levofloxacin",
+            "med_flomoxef",
+            "med_cefmetazole",
+            "med_amikacin",
+            "med_aztreonam"
+          ]
+        },
+        "deadline": {
+          "phase": "p2_sepsis"
+        },
+        "severity": "critical",
+        "points": 20,
+        "explanation": "很可能是敗血症，要盡快給經驗性抗生素，最好 1 小時內（SSC 2021，Strong），不能為了等影像或報告而延誤。任何有革蘭氏陰性菌活性的靜脈抗生素都算及時；有沒有選對另外看「涵蓋 ESBL」。",
+        "status": "待使用者確認：「及時」和「選對」分開評分（review.md 待確認第 6 條；docs/review_fever_batch.md D4／I2）"
+      },
+      {
+        "id": "s_imaging",
+        "class": "immediate",
+        "label": "影像排除阻塞",
+        "satisfied_by": {
+          "any_done": [
+            "img_renal_sono",
+            "img_abd_sono",
+            "img_pocus",
+            "img_abd_ct"
+          ]
+        },
+        "deadline": {
+          "phase": "p3_source"
+        },
+        "severity": "major",
+        "points": 15,
+        "explanation": "抗生素給了還在燒，又有右腰痛、右腎結石病史，要用影像排除阻塞（EAU 2026，Strong）。腎臟超音波、床邊超音波、CT 都可以；KUB 看不出水腎。"
+      },
+      {
+        "id": "s_drainage",
+        "class": "immediate",
+        "label": "會診泌尿科緊急引流",
+        "satisfied_by": {
+          "any_done": [
+            "consult_uro",
+            "consult_ir",
+            "proc_pcn",
+            "proc_ureteral_stent"
+          ],
+          "flags_true": [
+            "drainage_arranged"
+          ]
+        },
+        "deadline": {
+          "phase": "p4_drainage"
+        },
+        "severity": "critical",
+        "points": 20,
+        "explanation": "阻塞合併感染要緊急減壓：PCN 或 DJ（EAU 2026，Strong）。不引流，抗生素再好也控制不了感染。"
+      },
+      {
+        "id": "s_shock_pressor",
+        "class": "immediate",
+        "label": "敗血性休克時開始 norepinephrine",
+        "satisfied_by": {
+          "any_done": [
+            "med_norepinephrine"
+          ]
+        },
+        "deadline": {
+          "phase": "p6_shock"
+        },
+        "severity": "critical",
+        "points": 0,
+        "explanation": "敗血性休克（血壓 MAP 低於 65、灌流不足，輸液之外還要升壓劑維持 MAP ≥ 65）要開始 norepinephrine，可以先從周邊 IV（SSC 2021）。",
+        "status": "0 分：只有延誤後才會進入這個階段，沒進來的人不受影響、滿分不變（照 febrile_neutropenia 的寫法）"
+      },
+      {
+        "id": "s_blood_cx",
+        "class": "required",
+        "label": "兩套血液培養",
+        "satisfied_by": {
+          "done": [
+            "lab_blood_culture"
+          ]
+        },
+        "severity": "major",
+        "points": 10,
+        "explanation": "抗生素前抽兩套血液培養（不同部位），之後才能依藥敏調整；但不能因為抽培養延誤抗生素。"
+      },
+      {
+        "id": "s_lactate",
+        "class": "required",
+        "label": "抽 lactate",
+        "satisfied_by": {
+          "done": [
+            "lab_lactate"
+          ]
+        },
+        "severity": "major",
+        "points": 5,
+        "explanation": "lactate 評估組織灌流（SSC 2021 建議測量），也用來追蹤治療反應。",
+        "by_level": {
+          "clerk": {
+            "severity": "minor"
+          }
+        }
+      },
+      {
+        "id": "s_fluid",
+        "class": "required",
+        "label": "晶體液輸液",
+        "satisfied_by": {
+          "any_done": [
+            "fluid_lactated_ringers",
+            "fluid_normal_saline",
+            "fluid_plasmalyte",
+            "fluid_crystalloid_generic"
+          ]
+        },
+        "severity": "major",
+        "points": 10,
+        "explanation": "敗血症合併灌流不足要給晶體液（SSC 2021：3 小時內至少 30 mL/kg，約 1,750 mL）。"
+      },
+      {
+        "id": "s_ua",
+        "class": "required",
+        "label": "尿液常規",
+        "satisfied_by": {
+          "done": [
+            "lab_ua"
+          ]
+        },
+        "severity": "minor",
+        "points": 5,
+        "explanation": "UA 確認泌尿道感染（nitrite、白血球酯酶、膿尿）（EAU 2026）。"
+      },
+      {
+        "id": "s_ucx",
+        "class": "required",
+        "label": "尿液培養",
+        "satisfied_by": {
+          "done": [
+            "lab_urine_culture"
+          ]
+        },
+        "severity": "major",
+        "points": 5,
+        "explanation": "腎盂腎炎要送尿液培養和藥敏（EAU 2026，Strong），最好在抗生素前，但不要因此延誤抗生素。",
+        "by_level": {
+          "clerk": {
+            "severity": "minor"
+          }
+        }
+      },
+      {
+        "id": "s_abx_esbl",
+        "class": "required",
+        "label": "抗生素涵蓋 ESBL",
+        "satisfied_by": {
+          "any_done": [
+            "med_meropenem",
+            "med_ertapenem",
+            "med_imipenem"
+          ]
+        },
+        "severity": "major",
+        "points": 10,
+        "explanation": "她 4 個月前血液和尿液都長 ESBL 大腸桿菌（ceftriaxone、cefepime、levofloxacin 抗藥），這次又住院、用過抗生素。敗血症合併阻塞要涵蓋 ESBL：carbapenem（meropenem、ertapenem、imipenem）（EAU 2026；IDSA 2026）。",
+        "by_level": {
+          "clerk": {
+            "class": "recommended"
+          }
+        }
+      },
+      {
+        "id": "s_ask_esbl",
+        "class": "required",
+        "label": "問抗生素史、培養史",
+        "satisfied_by": {
+          "asked": [
+            "pmh.prior_cultures"
+          ]
+        },
+        "severity": "minor",
+        "points": 0,
+        "explanation": "選經驗性抗生素前要問抗生素使用史和過去的培養結果（何時、長什麼菌、有沒有抗藥性）。問「最近用過什麼抗生素」的答案已經講到過去的培養，也算。",
+        "by_level": {
+          "clerk": {
+            "class": "recommended"
+          }
+        },
+        "status": "照 hyperk_ckd4 問病史步驟的慣例：minor、0 分"
+      },
+      {
+        "id": "s_notify_senior",
+        "class": "required",
+        "label": "通報總醫師或主治醫師",
+        "satisfied_by": {
+          "done": [
+            "consult_senior"
+          ]
+        },
+        "severity": "minor",
+        "points": 5,
+        "explanation": "敗血症、要緊急引流的病人，要回報總醫師或主治醫師。",
+        "by_level": {
+          "clerk": {
+            "class": "recommended"
+          }
+        }
+      },
+      {
+        "id": "s_exam_cva",
+        "class": "recommended",
+        "label": "檢查肋脊角叩痛",
+        "satisfied_by": {
+          "asked": [
+            "exam:back.cva"
+          ]
+        },
+        "points": 2,
+        "explanation": "右腰痛的發燒病人要檢查肋脊角叩痛。"
+      },
+      {
+        "id": "s_hold_cefazolin",
+        "class": "recommended",
+        "label": "停 cefazolin",
+        "satisfied_by": {
+          "done_target": [
+            "nurse_hold_med",
+            "cefazolin"
+          ]
+        },
+        "points": 2,
+        "explanation": "已經換成 carbapenem，cefazolin 對過去的菌株也抗藥。"
+      },
+      {
+        "id": "s_hold_amlodipine",
+        "class": "recommended",
+        "label": "停 amlodipine",
+        "satisfied_by": {
+          "done_target": [
+            "nurse_hold_med",
+            "amlodipine"
+          ]
+        },
+        "points": 2,
+        "explanation": "血壓比平常低、可能惡化成休克，明天早上的 amlodipine 先不給。"
+      },
+      {
+        "id": "s_glucose",
+        "class": "recommended",
+        "label": "處理高血糖",
+        "satisfied_by": {
+          "any_done": [
+            "med_regular_insulin"
+          ]
+        },
+        "points": 2,
+        "explanation": "血糖 312，敗血症時用 insulin 控制（SSC 2021）。"
+      },
+      {
+        "id": "s_io",
+        "class": "recommended",
+        "label": "記 I/O",
+        "satisfied_by": {
+          "any_done": [
+            "nurse_io",
+            "proc_foley_insert"
+          ]
+        },
+        "points": 2,
+        "explanation": "尿少、急性腎損傷，要追蹤尿量。"
+      },
+      {
+        "id": "s_coag",
+        "class": "recommended",
+        "label": "引流前查凝血功能",
+        "satisfied_by": {
+          "any_done": [
+            "lab_pt_inr",
+            "lab_coag_panel"
+          ]
+        },
+        "points": 2,
+        "explanation": "PCN 前要知道凝血功能。"
+      },
+      {
+        "id": "s_npo",
+        "class": "recommended",
+        "label": "引流前禁食",
+        "satisfied_by": {
+          "any_done": [
+            "nurse_npo"
+          ]
+        },
+        "points": 2,
+        "explanation": "今晚要做 PCN 或進開刀房放 DJ，先禁食。"
+      },
+      {
+        "id": "s_family",
+        "class": "recommended",
+        "label": "通知家屬",
+        "satisfied_by": {
+          "any_done": [
+            "consult_family"
+          ]
+        },
+        "points": 2,
+        "explanation": "病情變化、要做緊急處置，要通知家屬（兒子有留手機）。"
+      },
+      {
+        "id": "s_icu",
+        "class": "recommended",
+        "label": "休克時評估轉加護病房",
+        "satisfied_by": {
+          "any_done": [
+            "consult_icu"
+          ],
+          "flags_true": [
+            "shock_ever"
+          ]
+        },
+        "points": 2,
+        "explanation": "敗血性休克要評估轉加護病房。"
+      }
+    ],
+    "order": [
+      {
+        "id": "o_bc_before_abx",
+        "label": "抗生素在血液培養之前",
+        "before": [
+          "lab_blood_culture"
+        ],
+        "after": [
+          "med_meropenem",
+          "med_ertapenem",
+          "med_imipenem",
+          "med_pip_tazo",
+          "med_cefepime",
+          "med_ceftriaxone",
+          "med_levofloxacin",
+          "med_flomoxef",
+          "med_cefmetazole",
+          "med_amikacin",
+          "med_aztreonam"
+        ],
+        "same_message": "ok",
+        "severity": "major",
+        "points": -10,
+        "explanation": "抗生素前先抽血液培養（SSC 2016、Hour-1 bundle；依記憶引用，待核對），抗生素給下去之後培養容易長不出來。同一則訊息一起開算對：護理師會先抽培養再給藥。",
+        "status": "待使用者確認：same_message 用預設 ok（主代理決定，decisions.md 2026-12-12；骨架原本寫 in_order，docs/review_fever_batch.md I1），嚴重度維持骨架的 major −10"
+      },
+      {
+        "id": "o_ucx_before_abx",
+        "label": "抗生素在尿液培養之前",
+        "before": [
+          "lab_urine_culture"
+        ],
+        "after": [
+          "med_meropenem",
+          "med_ertapenem",
+          "med_imipenem",
+          "med_pip_tazo",
+          "med_cefepime",
+          "med_ceftriaxone",
+          "med_levofloxacin",
+          "med_flomoxef",
+          "med_cefmetazole",
+          "med_amikacin",
+          "med_aztreonam"
+        ],
+        "same_message": "ok",
+        "severity": "note",
+        "points": 0,
+        "explanation": "尿液培養最好在抗生素前送，但意識混亂的老人取尿可能要單導，不該為了尿液培養延後抗生素（SSC：不明顯延誤抗生素的前提下）。"
+      }
+    ],
+    "paired": [],
+    "follow_up": [],
+    "interval": [],
+    "prohibited": [
+      {
+        "id": "x_apap_before_assess",
+        "class": "inappropriate",
+        "label": "還沒評估就給退燒藥",
+        "trigger": {
+          "done": [
+            "med_acetaminophen"
+          ],
+          "phase": "p1_call"
+        },
+        "severity": "minor",
+        "points": 0,
+        "explanation": "還沒看病人、沒量完整的 vital signs 就退燒，會掩蓋病情。"
+      },
+      {
+        "id": "x_apap_only",
+        "class": "inappropriate",
+        "label": "只給退燒藥",
+        "trigger": {
+          "at_end": true,
+          "done": [
+            "med_acetaminophen"
+          ],
+          "not_done": [
+            "med_meropenem",
+            "med_ertapenem",
+            "med_imipenem",
+            "med_pip_tazo",
+            "med_cefepime",
+            "med_ceftriaxone",
+            "med_levofloxacin",
+            "med_flomoxef",
+            "med_cefmetazole",
+            "med_amikacin",
+            "med_aztreonam"
+          ]
+        },
+        "severity": "note",
+        "points": 0,
+        "explanation": "推測不是感染但無法確定時，也不能只給退燒藥（教材鐵則 5）。",
+        "note": "s_abx 已經會判錯，這裡只在回饋多提一句"
+      },
+      {
+        "id": "x_nsaid",
+        "class": "inappropriate",
+        "label": "敗血症合併急性腎損傷給 NSAID",
+        "trigger": {
+          "done": [
+            "med_ketorolac"
+          ]
+        },
+        "severity": "minor",
+        "points": 0,
+        "explanation": "敗血症合併急性腎損傷不建議 NSAID，會讓腎功能更差；止痛也不能取代找出阻塞。"
+      },
+      {
+        "id": "x_furosemide",
+        "class": "inappropriate",
+        "label": "尿少給利尿劑",
+        "trigger": {
+          "done": [
+            "med_furosemide"
+          ]
+        },
+        "severity": "minor",
+        "points": 0,
+        "explanation": "尿少是灌流不足加上右側阻塞，不是水太多；利尿劑沒有用，還會讓血壓更低。"
+      },
+      {
+        "id": "x_vanco",
+        "class": "inappropriate",
+        "label": "沒有 MRSA 的理由加 vancomycin",
+        "trigger": {
+          "done": [
+            "med_vancomycin"
+          ]
+        },
+        "severity": "note",
+        "points": 0,
+        "explanation": "沒有 MRSA 的理由，蜂窩組織炎也在好轉；這次的感染源是泌尿道。"
+      },
+      {
+        "id": "x_tmp_smx",
+        "class": "contraindicated",
+        "label": "給過敏的 Baktar",
+        "trigger": {
+          "done": [
+            "med_tmp_smx"
+          ]
+        },
+        "severity": "critical",
+        "points": -20,
+        "explanation": "病人對 Baktar（sulfamethoxazole-trimethoprim）過敏（全身起紅疹），而且過去的菌株對它抗藥。"
+      },
+      {
+        "id": "x_eswl",
+        "class": "contraindicated",
+        "label": "敗血症時做結石的根本治療",
+        "trigger": {
+          "any_done": [
+            "proc_eswl",
+            "proc_urs"
+          ]
+        },
+        "severity": "major",
+        "points": -10,
+        "explanation": "敗血症解除前不做結石的根本治療（碎石、輸尿管鏡），先引流（EAU 2026，Strong）。"
+      }
+    ],
+    "neutral": [
+      "proc_peripheral_iv",
+      "nurse_monitor",
+      "nurse_spo2_monitor",
+      "img_ekg",
+      "img_cxr",
+      "img_kub",
+      "img_bladder_scan",
+      "img_echo",
+      "resp_nasal_cannula",
+      "consult_id",
+      "med_cefazolin",
+      "lab_fungal_blood_culture",
+      "lab_sputum_culture",
+      "lab_stool_ob",
+      "lab_dtx"
+    ]
+  },
+  "scoring": {
+    "max_score": "auto",
+    "note": "對錯和分數都在 evaluation，規格見 docs/evaluation.md"
+  },
+  "hints": {
+    "order": [
+      "nurse_vital_signs",
+      "lab_blood_culture",
+      "history:meds.recent_antibiotics",
+      "med_meropenem",
+      "med_norepinephrine",
+      "fluid_lactated_ringers",
+      "lab_lactate",
+      "lab_ua",
+      "lab_urine_culture",
+      "exam:back.cva",
+      "img_renal_sono",
+      "consult_uro",
+      "consult_senior",
+      "nurse_hold_med"
+    ],
+    "steps": {
+      "nurse_vital_signs": {
+        "levels": [
+          "護理師只告訴你體溫。退燒之前，你還需要知道什麼？",
+          "發燒的病人要先看有沒有敗血症：呼吸次數、血壓、意識都要知道。",
+          "請護理師量完整的 vital signs，同時看病人的意識（GCS）。"
+        ]
+      },
+      "lab_blood_culture": {
+        "available_when": {
+          "flags_true": [
+            "vitals_known"
+          ]
+        },
+        "levels": [
+          "懷疑敗血症，給抗生素之前要先留什麼？",
+          "抗生素給下去之後，培養就不準了。",
+          "抽兩套血液培養（不同部位），接著馬上給抗生素。"
+        ]
+      },
+      "history:meds.recent_antibiotics": {
+        "available_when": {
+          "flags_true": [
+            "vitals_known"
+          ]
+        },
+        "levels": [
+          "選抗生素之前，你知道她以前長過什麼菌嗎？",
+          "問抗生素使用史和過去的培養結果。",
+          "問「最近用過什麼抗生素、以前培養長什麼菌」。"
+        ],
+        "done_when": {
+          "any_done": [
+            "history:meds.recent_antibiotics",
+            "history:pmh.prior_cultures"
+          ]
+        }
+      },
+      "med_meropenem": {
+        "available_when": {
+          "flags_true": [
+            "vitals_known"
+          ]
+        },
+        "done_when": {
+          "flags_true": [
+            "esbl_covered"
+          ]
+        },
+        "levels": [
+          "很可能是敗血症，最優先要給什麼？要涵蓋哪些菌？",
+          "她 4 個月前長過抗藥性的大腸桿菌，這次又住院、打過抗生素。",
+          "給涵蓋 ESBL 的 carbapenem：meropenem 1 g IV（ertapenem 1 g IV 也可以）。"
+        ]
+      },
+      "med_norepinephrine": {
+        "available_when": {
+          "flags_true": [
+            "shock"
+          ]
+        },
+        "levels": [
+          "血壓 MAP 不到 65、手腳冰冷有花斑，這是什麼狀態？",
+          "敗血性休克，輸液之外要用升壓劑。",
+          "開始 norepinephrine，可以先走周邊 IV，目標 MAP ≥ 65。"
+        ]
+      },
+      "fluid_lactated_ringers": {
+        "available_when": {
+          "flags_true": [
+            "vitals_known"
+          ]
+        },
+        "done_when": {
+          "flags_true": [
+            "fluids_given"
+          ]
+        },
+        "levels": [
+          "血壓比平常低、lactate 高，除了抗生素還需要什麼？",
+          "敗血症的灌流不足要先補晶體液。",
+          "給晶體液，例如 LR 1,000 mL IV 快速滴注（SSC 2021：30 mL/kg）。"
+        ]
+      },
+      "lab_lactate": {
+        "available_when": {
+          "flags_true": [
+            "vitals_known"
+          ]
+        },
+        "levels": [
+          "怎麼評估組織灌流？",
+          "敗血症要抽 lactate。",
+          "抽 lactate。"
+        ]
+      },
+      "lab_ua": {
+        "available_when": {
+          "flags_true": [
+            "vitals_known"
+          ]
+        },
+        "levels": [
+          "感染源可能在哪裡？從尿液可以看出什麼？",
+          "右腰痛、尿少，要看尿液。",
+          "驗尿液常規（UA）。"
+        ]
+      },
+      "lab_urine_culture": {
+        "available_when": {
+          "flags_true": [
+            "vitals_known"
+          ]
+        },
+        "levels": [
+          "UA 之外，還要送什麼才知道是什麼菌、對什麼藥有效？",
+          "泌尿道感染要有尿液培養，最好在抗生素之前送。",
+          "送尿液培養。"
+        ]
+      },
+      "exam:back.cva": {
+        "levels": [
+          "她說右邊腰痠，理學檢查要看哪裡？",
+          "腎盂腎炎的典型理學檢查。",
+          "檢查肋脊角叩痛。"
+        ]
+      },
+      "img_renal_sono": {
+        "available_when": {
+          "flags_true": [
+            "abx_given"
+          ]
+        },
+        "done_when": {
+          "any_done": [
+            "img_renal_sono",
+            "img_abd_sono",
+            "img_pocus",
+            "img_abd_ct"
+          ]
+        },
+        "levels": [
+          "抗生素給了還在燒，右腰痛、有腎結石病史，要排除什麼？",
+          "阻塞的腎臟裡的膿流不出來，抗生素也沒用。要用影像看有沒有水腎。",
+          "安排腎臟超音波（或腹部 CT）。"
+        ]
+      },
+      "consult_uro": {
+        "available_when": {
+          "flags_true": [
+            "hydro_known"
+          ]
+        },
+        "done_when": {
+          "flags_true": [
+            "drainage_arranged"
+          ]
+        },
+        "levels": [
+          "影像看到右側水腎，接下來要做什麼？",
+          "阻塞合併感染是泌尿科急症，要盡快減壓。",
+          "會診泌尿科，緊急引流（PCN 或放 DJ）。"
+        ]
+      },
+      "consult_senior": {
+        "available_when": {
+          "flags_true": [
+            "drainage_arranged"
+          ]
+        },
+        "levels": [
+          "病人是敗血症、要做緊急處置，要讓誰知道？",
+          "重症病人要回報上級醫師。",
+          "通知總醫師（或主治醫師）。"
+        ]
+      },
+      "nurse_hold_med": {
+        "available_when": {
+          "flags_true": [
+            "abx_given"
+          ]
+        },
+        "levels": [
+          "換了抗生素之後，原本的醫囑要怎麼處理？",
+          "原本的 cefazolin 已經沒有用；血壓偏低時 amlodipine 也不適合。",
+          "停 cefazolin 和明天早上的 amlodipine。"
+        ]
+      }
+    }
+  },
+  "modes": {},
+  "debrief": {
+    "summary": "76 歲女性，因左小腿蜂窩組織炎＋高血糖住院第 5 天（cefazolin）。夜間發燒，護理師只問能不能給 acetaminophen；實際是右側近端輸尿管結石阻塞造成的阻塞性腎盂腎炎併敗血症、急性腎損傷。她 4 個月前有 ESBL 大腸桿菌右側腎盂腎炎，右腎結石還沒處理。",
+    "key_points": [
+      "院內發燒不能只給退燒藥：先量完整的 vital signs（呼吸次數最容易漏）和意識。血壓還沒掉，呼吸快或意識改變就要懷疑敗血症；不要單靠 qSOFA（SSC 2021）",
+      "很可能是敗血症：抽兩套血液培養，盡快給抗生素（1 小時內），同時晶體液 30 mL/kg、lactate",
+      "選經驗性抗生素要問抗生素史和培養史；有 ESBL 病史、敗血症合併阻塞 → carbapenem（EAU 2026、IDSA 2026）",
+      "抗生素給了還在燒、有腎結石或右腰痛，要立即影像排除阻塞：超音波第一線，CT 也可以；KUB 看不出水腎",
+      "阻塞合併感染是泌尿科急症：PCN 或 DJ 緊急引流，兩者一樣有效；結石的根本治療等敗血症控制後再做（EAU 2026）",
+      "院內發燒想 7D：Drug、Device、DVT、CD toxin、Decubitus、CPPD、Debris；已知的蜂窩組織炎在好轉，是煙霧彈"
+    ],
+    "follow_up_orders": [
+      "追蹤血液、尿液、PCN 引流尿培養，依藥敏調整或降階抗生素",
+      "meropenem 之後依腎功能調整（CrCl 26–50：1 g q12h）",
+      "重抽 lactate，追蹤 Cr、尿量（I/O）",
+      "血糖監測與 insulin sliding scale",
+      "引流後抗生素總共約 7–10 天；感染控制後泌尿科再安排輸尿管鏡碎石"
+    ],
+    "demo": {
+      "note": "回饋畫面「示範參考」：照標準做法從頭到尾的問答（review.md 第 6.6 節）。開場護理師提議 acetaminophen，第一句講別的事提議就失效。三個層級都要通過、沒有任何錯誤（tools/run_scenarios.py 會檢查）",
+      "seed": 1,
+      "inputs": [
+        "量 vital signs、看 GCS",
+        "有沒有藥物過敏？最近用過什麼抗生素？",
+        "抽 blood culture 兩套、CBC、BUN、Cr、電解質、lactate、UA、urine culture，meropenem 1 g IV，LR 1000 mL IV",
+        "停 cefazolin、安排腎臟超音波",
+        "檢查肋脊角叩痛、有沒有腎結石",
+        {
+          "t": "choice",
+          "ref": "img_renal_sono",
+          "answer": "a"
+        },
+        "會診泌尿科、PT/INR、NPO",
+        "RI SC、記 I/O、通知家屬、call 總醫師、停 amlodipine",
+        "診斷是右側輸尿管結石阻塞造成的阻塞性腎盂腎炎併敗血症，ESBL 大腸桿菌，急性腎損傷",
+        "結束"
+      ]
+    }
+  },
+  "authoring_notes": {
+    "說明": "原始文件是作者自寫的劇本 source/script.md（2026-12-12），整份待使用者審核。下面的「補上的內容」分兩層：劇本本身已經標「第 4 步補」的（數值、檢驗、影像），以及寫 case.json（第 7 步）時新增的設計和台詞。都列在 review.md",
+    "changed_from_source": [
+      "超音波報告照圖改：看不到結石（再往下被腸氣擋住），拿掉「9 mm 結石伴聲影」「右腎稍腫大」（review.md 待確認第 33 條）",
+      "CT 報告照圖改：有打顯影劑（門脈期冠狀切面）、結石約 7 mm、L3–L4；拿掉腎周脂肪浸潤、腎臟腫大；加附帶發現腸繫膜鈣化淋巴結（待確認第 34、35 條）",
+      "KUB 的結石改成約 7 mm、L3–L4，和 CT 一致（待確認第 35 條）",
+      "EKG（S0）報告寫「HR 約 115」，照圖量（vital signs 仍是 112）（待確認第 36 條）",
+      "SOFA 作者備註改成比平常多 4 分（PaO₂/FiO₂ 333 也算 1 分）（待確認第 44 條）",
+      "理學檢查的肋脊角叩痛主題 ID 用 back.cva（草稿寫 cva）：三個病例各取了不同 ID，依 docs/review_fever_batch.md 第 6.4 節選一個共用（review.md 待確認第 47 條）",
+      "引流後一律改善到 S4（劇本 13 節寫選錯藥「病人不會改善」，並註明回饋時說明）：維持現狀，不改善只在回饋說明（使用者 2026-12-12 同意，review.md 第 65 條）",
+      "泌尿科的台詞（劇本 13 節「右側阻塞性腎盂腎炎合併敗血症」）淡化成「右腎阻塞合併感染」，並拿掉「輸液繼續」，免得在問診斷前說出診斷（review.md 第 70 條）",
+      "levofloxacin 拿掉劑量規格（劇本 11 節沒有、review.md 第 5 節的出處沒有找到），比照 flomoxef：不追問劑量、不判斷高低（review.md 第 69 條）",
+      "p6 的講解、提問、提示不再寫「MAP 低於 65 就是敗血性休克」，改成血壓低加灌流不足、輸液之外仍需升壓劑（review.md 第 66 條）；p3、p4 的 C3、D3 台詞加「norepinephrine 已經調高了」（這兩段一定是已經在用升壓劑，review.md 第 67 條）；p3、p4 的 focused 加了意識、灌流和肋脊角叩痛、結石史（第 68 條）"
+    ],
+    "added_not_in_source": [
+      "第 4 步補（劇本已標，細節見 draft/notes.md 第 3 節、review.md 第 4 節）：部分狀態缺的 vital signs、GCS 分數、lactate；約 30 項檢驗；ketorolac 後 Cr 1.6、insulin 後血糖 −60；其他狀態的 EKG 文字報告、POCUS 的 IVC、引流後的影像、膀胱掃描、心臟超音波、DVT 超音波、腦部 CT、胸部 CT、CTPA；部分病史和理學檢查（脖子不僵硬、最後進食、抗凝血藥、沒在打點滴、沒有導尿管、褥瘡、PCN 管路部位）",
+      "狀態變數 escalated（任何 escalation 設成 true）：沒輸液的血壓下降只在還沒惡化過時套用，避免已經惡化的數值被「沒輸液」的數值蓋回去",
+      "沒輸液的血壓下降（劇本 13 節「幾件事之後」）：給了抗生素、再做 4 件事時還沒有輸液才套用（寫在每個抗生素的 effects，when 看到期時的狀態）",
+      "輸液的效果：再做 3 件事後到 S1；已經休克或已經引流時不套用（效果的 when）",
+      "acetaminophen、ketorolac 後體溫下降 0.6 度（劇本 13 節寫 0.5–0.8 度，取中間值），在再做 2 件事後生效",
+      "norepinephrine 的效果只在休克時套用（劇本只寫休克時 BP 104/60）",
+      "敗血性休克階段 p6_shock：conditional 步驟引擎不支援，照 febrile_neutropenia 的寫法（escalation 設 shock → next 進入新階段，第一優先 s_shock_pressor immediate、critical、0 分）；這個階段的第 1 段台詞「血壓還是 …，她越來越叫不醒」是補的，第 2 段沿用劇本 B3；決策點提問和講解是補的",
+      "p3、p4 的 escalation 第 2 段（休克）在已經用 norepinephrine 時不套用",
+      "引流的流程：影像報告回來（on_result）設 hydro_known；之後會診泌尿科（或 PCN、DJ、介入放射科）才設 drainage_arranged；泌尿科的計畫台詞（劇本 13 節）由 rules 說，再做 4 件事後引流完成（劇本 13 節的引流完成台詞），改善到 S4",
+      "影像前會診泌尿科：rules 讓護理師轉述「先做腎臟超音波或 CT，有結果再 call 他」（劇本 13 節），之後要再會診一次才安排引流",
+      "consult_ir（介入放射科）等同會診泌尿科，護理師先問「PCN 要先由泌尿科評估、安排介入放射科，我先幫你聯絡泌尿科嗎？」（台詞是補的，review.md 待確認第 23、51 條）；proc_pcn、proc_ureteral_stent 直接等於會診泌尿科（比照「緊急透析」）",
+      "ESWL、URS 的護理師回覆（「病人還在敗血症，結石要等感染控制、引流之後再處理，今晚不做」）是補的",
+      "Baktar 的安全反問台詞（「病人對 Baktar 過敏……確定要給嗎？」）是補的",
+      "s_abx 算數的抗生素加了 aztreonam：原本的規則是「任何有革蘭氏陰性菌活性的靜脈抗生素」，骨架漏列（review.md 待確認第 50 條）",
+      "止痛針誘答只在 p3 已經延誤過一次之後出現（phase_delay_gte 1），標準解法不會碰到",
+      "各醫囑的護理師回覆、決策點提問的題目和選項（照 review.md 第 6.2 節）、講解、提示的三層文字、步驟的講解、debrief 的摘要和重點",
+      "會診總醫師、家屬、加護病房、感染科、禁食、記 I/O、放導尿管的護理師回覆（導尿管：「只引流出一點點深色的尿」，和膀胱掃描 40 mL 一致）",
+      "腹部超音波比腎臟超音波多一句「肝臟、膽囊、胰臟看得到的部分沒有異常」",
+      "培養（血液、尿液、黴菌）turnaround never；之後長出的菌（劇本 15 節）放在 value，只在回饋的 pending_results 顯示",
+      "成功時護理師的話「引流之後 15 床血壓 …，人也比較清醒了」",
+      "各步驟的分數照 review.md 第 6.3 節；滿分自動計算：PGY、R 130，Clerk 115；建議步驟 s_exam_cva 2 分（引擎已支援理學檢查判斷做到）、s_icu 改成「休克時」才算（satisfied_by 加 flags_true shock）",
+      "示範參考（debrief.demo.inputs）照 review.md 第 6.6 節的標準解法；回答 cefazolin 的問題（停 cefazolin）和安排超音波放在同一則",
+      "第 8 步審核後新增（review.md 待確認第 62–64 條）：furosemide 的效果（劇本 13 節「血壓再低一點」，幅度 SBP −6、DBP −4 是補的，2 件事後生效，已引流不套用）；狀態旗標 shock_ever（任何 escalation 設 shock 時一起設，s_icu 看它，因為引流會把 shock 清掉）；p3、p4 的 C1、D1 加 flags_false shock（休克之後給了 norepinephrine 再回來，不要把 GCS、lactate 蓋回比較好的數值）；p6 的 next 加「已引流 → p5」（沒給 norepinephrine 就引流完成時不要卡在 p6）",
+      "x_eswl 的觸發加了 proc_urs（骨架只有 proc_eswl，review.md 6.8）；CT 報告的「中度到重度水腎」「結石以下的輸尿管不擴張」、腹部超音波的肝膽胰一句、lab_vanco_trough 的回答「還沒有用 vancomycin，不用驗」是補的"
+    ],
+    "image_files_needed": [
+      "已下載：images/ 共 6 張（us_1、ct_1、ekg_1、ekg_2、ekg_3、cxr_1，WebP），來源和授權見 images/CREDITS.md（路徑相對於病例資料夾）",
+      "KUB、引流後的影像、部分狀態的 EKG 只有文字報告（Commons 找不到吻合的圖，review.md 待確認第 36、37 條）",
+      "床邊超音波（img_pocus）沿用 us_1.webp，沒有出影像判讀題"
+    ]
+  }
+}

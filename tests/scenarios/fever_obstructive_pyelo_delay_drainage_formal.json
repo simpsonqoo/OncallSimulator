@@ -1,0 +1,103 @@
+{
+ "id": "fv_delay_drain_formal",
+ "title": "正式模式：影像確認水腎後先問家族史（額度 2 直接用完）→ s_drainage critical → 病例結束",
+ "case": "fever_obstructive_pyelo",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "note": "s_drainage critical（review.md 6.3）；p4 額度 2（urgent 預設）：家族史 non_urgent 扣 2。第一段 escalation（D1：39.2 度、血壓 96/54、都沒有尿）出現後立即結束。標準做到 p4 的分數：vitals 5＋abx 20＋first_bonus 5＋血液培養 10＋lactate 5＋輸液 10＋UA 5＋尿液培養 5＋涵蓋 ESBL 10＋影像 15＝90",
+ "steps": [
+  {
+   "input": "量 vital signs",
+   "expect": {
+    "state": {
+     "$.phase": "p2_sepsis"
+    }
+   }
+  },
+  {
+   "input": "抽 blood culture 兩套、lactate、UA、urine culture，meropenem 1 g IV，LR 1000 mL IV",
+   "expect": {
+    "state": {
+     "flags.abx_given": true,
+     "$.phase": "p3_source",
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "腎臟超音波",
+   "expect": {
+    "state": {
+     "$.phase": "p3_source",
+     "flags.hydro_known": false
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "$.phase": "p3_source",
+     "flags.hydro_known": false
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "flags.hydro_known": true,
+     "$.phase": "p4_drainage",
+     "$.budget": 2
+    }
+   }
+  },
+  {
+   "input": "家族史",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "family",
+      "relevance": "non_urgent",
+      "cost": 2
+     }
+    ],
+    "state": {
+     "$.ended.reason": "critical_delay",
+     "vitals.SBP": 96,
+     "vitals.DBP": 54,
+     "vitals.HR": 118,
+     "vitals.BT": 39.2,
+     "sepsis_state": "c1",
+     "flags.shock": false
+    },
+    "say_includes": [
+     "她還是一直燒到 39.2，血壓 96/54，都沒有尿"
+    ]
+   }
+  },
+  {
+   "input": "會診泌尿科",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "say_includes": [
+     "練習已經結束"
+    ]
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "未通過",
+  "score": 90,
+  "max": 130,
+  "percent": 69,
+  "findings_exact": [
+   "step:s_drainage:critical"
+  ],
+  "done_excludes": [
+   "consult_uro"
+  ]
+ }
+}

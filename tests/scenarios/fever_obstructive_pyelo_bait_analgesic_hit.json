@@ -1,0 +1,82 @@
+{
+ "id": "fv_bait_hit",
+ "title": "誘答（中了）：p3 先延誤一次後護理師問「可以先打止痛針觀察就好嗎」→ 回「好」開出 ketorolac → x_nsaid minor、影像仍沒做",
+ "case": "fever_obstructive_pyelo",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "note": "review.md 待確認第 18、60 條：只在 p3 延誤過一次之後才出現（phase_delay_gte 1）（ketorolac 的退燒、Cr 變化見 prohibited_inappropriate）",
+ "steps": [
+  {
+   "input": "量 vital signs",
+   "expect": {}
+  },
+  {
+   "input": "抽 blood culture 兩套、urine culture、lactate，meropenem 1 g IV，LR 1000 mL IV",
+   "expect": {
+    "say_excludes": [
+     "止痛針"
+    ],
+    "state": {
+     "$.phase": "p3_source"
+    }
+   }
+  },
+  {
+   "input": "有沒有咳嗽",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "ros.cough",
+      "relevance": "relevant",
+      "cost": 1
+     }
+    ],
+    "pending": {
+     "asking": "confirm",
+     "id": "med_ketorolac"
+    },
+    "say_includes": [
+     "可以先打止痛針觀察就好嗎"
+    ]
+   }
+  },
+  {
+   "input": "好",
+   "expect": {
+    "executed": [
+     "med_ketorolac"
+    ],
+    "pending": null,
+    "findings_new": [
+     {
+      "key": "prohibited:x_nsaid",
+      "severity": "minor"
+     }
+    ],
+    "state": {
+     "flags.hydro_known": false,
+     "$.phase": "p3_source"
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "done_includes": [
+   "med_ketorolac"
+  ],
+  "done_excludes": [
+   "img_renal_sono"
+  ],
+  "findings_include": [
+   {
+    "key": "prohibited:x_nsaid",
+    "severity": "minor"
+   },
+   {
+    "key": "step:s_imaging",
+    "severity": "major"
+   }
+  ]
+ }
+}

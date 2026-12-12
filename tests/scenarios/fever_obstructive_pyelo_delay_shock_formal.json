@@ -1,0 +1,123 @@
+{
+ "id": "fv_delay_shock_formal",
+ "title": "正式模式：p3 不做影像 → C1、C2（休克）進 p6 → 先問別的事 → s_shock_pressor critical → 病例結束",
+ "case": "fever_obstructive_pyelo",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "note": "p3 的 s_imaging 是 major，正式模式額度用完只記錯誤、套用 escalation 繼續：第 1 次 → C1（39.2、96/54），第 2 次 → C2（84/46、手腳變冰、設 shock）→ next 進入 p6_shock（immediate、額度 2）；p6 的 s_shock_pressor 是 critical，非急事額度直接歸零 → 結束。分數 75＝90（見 delay_drainage_formal）扣掉沒做的影像 15",
+ "steps": [
+  {
+   "input": "量 vital signs",
+   "expect": {}
+  },
+  {
+   "input": "抽 blood culture 兩套、lactate、UA、urine culture，meropenem 1 g IV，LR 1000 mL IV",
+   "expect": {
+    "state": {
+     "$.phase": "p3_source",
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "家族史",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "family",
+      "relevance": "non_urgent",
+      "cost": 2
+     }
+    ],
+    "state": {
+     "$.budget": 1
+    }
+   }
+  },
+  {
+   "input": "有沒有咳嗽",
+   "expect": {
+    "state": {
+     "vitals.SBP": 96,
+     "vitals.DBP": 54,
+     "sepsis_state": "c1",
+     "flags.source_worse": true,
+     "flags.shock": false,
+     "$.phase": "p3_source",
+     "$.budget": 3
+    },
+    "say_includes": [
+     "抗生素已經掛上去了",
+     "血壓 96/54"
+    ],
+    "findings_new": [
+     {
+      "key": "step:s_imaging",
+      "severity": "major"
+     }
+    ]
+   }
+  },
+  {
+   "input": "社會史",
+   "expect": {
+    "state": {
+     "$.budget": 1
+    }
+   }
+  },
+  {
+   "input": "有沒有腹瀉",
+   "expect": {
+    "state": {
+     "vitals.SBP": 84,
+     "vitals.DBP": 46,
+     "vitals.HR": 132,
+     "sepsis_state": "c2",
+     "flags.shock": true,
+     "$.phase": "p6_shock",
+     "$.budget": 2,
+     "lactate": 4.8
+    },
+    "say_includes": [
+     "手腳變冰"
+    ]
+   }
+  },
+  {
+   "input": "手術史",
+   "expect": {
+    "state": {
+     "$.ended.reason": "critical_delay"
+    },
+    "say_includes": [
+     "血壓還是 84/46，她越來越叫不醒"
+    ]
+   }
+  },
+  {
+   "input": "norepinephrine",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "say_includes": [
+     "練習已經結束"
+    ]
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "未通過",
+  "score": 75,
+  "max": 130,
+  "percent": 58,
+  "findings_exact": [
+   "step:s_shock_pressor:critical",
+   "step:s_imaging:major"
+  ],
+  "done_excludes": [
+   "med_norepinephrine"
+  ]
+ }
+}

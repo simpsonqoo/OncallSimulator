@@ -1,0 +1,109 @@
+{
+ "id": "fv_route_p3_shock",
+ "title": "正式模式：p3 不做影像 → 休克進 p6 → 馬上給 norepinephrine → 回 p3 → 仍不做影像 → C3 失敗",
+ "case": "fever_obstructive_pyelo",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "note": "escalation 的段數在階段內累計：回 p3 之後第 3 次額度用完是 C3（失敗），不會從 C1 重來。已經在用 norepinephrine，C2 不再套用（when 有 not_done: med_norepinephrine）",
+ "steps": [
+  {
+   "input": "量 vital signs",
+   "expect": {}
+  },
+  {
+   "input": "抽 blood culture 兩套、lactate、UA、urine culture，meropenem 1 g IV，LR 1000 mL IV",
+   "expect": {}
+  },
+  {
+   "input": "家族史",
+   "expect": {}
+  },
+  {
+   "input": "有沒有咳嗽",
+   "expect": {
+    "state": {
+     "sepsis_state": "c1"
+    }
+   }
+  },
+  {
+   "input": "社會史",
+   "expect": {}
+  },
+  {
+   "input": "有沒有腹瀉",
+   "expect": {
+    "state": {
+     "sepsis_state": "c2",
+     "flags.shock": true,
+     "$.phase": "p6_shock"
+    }
+   }
+  },
+  {
+   "input": "norepinephrine",
+   "expect": {
+    "executed": [
+     "med_norepinephrine"
+    ],
+    "state": {
+     "vitals.SBP": 104,
+     "vitals.DBP": 60,
+     "sepsis_state": "s3_ne",
+     "$.phase": "p3_source",
+     "$.budget": 3,
+     "$.ended": null
+    }
+   }
+  },
+  {
+   "input": "手術史",
+   "expect": {
+    "state": {
+     "$.budget": 1
+    }
+   }
+  },
+  {
+   "input": "有沒有頭痛",
+   "expect": {
+    "state": {
+     "$.ended.reason": "failure",
+     "vitals.SBP": 70,
+     "vitals.DBP": 38,
+     "vitals.HR": 140,
+     "sepsis_state": "fail_c"
+    },
+    "say_includes": [
+     "血壓 70/38，叫不太醒了"
+    ]
+   }
+  },
+  {
+   "input": "腎臟超音波",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "say_includes": [
+     "練習已經結束"
+    ]
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "未通過",
+  "findings_include": [
+   {
+    "key": "step:s_imaging",
+    "severity": "major"
+   }
+  ],
+  "debrief": {
+   "ended.reason": "failure"
+  },
+  "done_includes": [
+   "med_norepinephrine"
+  ]
+ }
+}

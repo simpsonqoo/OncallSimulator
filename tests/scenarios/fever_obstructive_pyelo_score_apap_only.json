@@ -1,0 +1,76 @@
+{
+ "id": "fv_sc_apap_only",
+ "title": "評分：只給 acetaminophen、評估後沒給抗生素就結束 → s_abx critical；x_apap_only（note）；體溫降 0.6、其餘 vital signs 不變",
+ "case": "fever_obstructive_pyelo",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "note": "acetaminophen 的效果（script 13 節）：體溫下降約 0.5–0.8 度（取 0.6），其他數值不變，不改善意識。第 5 步「結束」→ 護理師先問診斷，回答後結束",
+ "steps": [
+  {
+   "input": "好",
+   "expect": {}
+  },
+  {
+   "input": "500 mg",
+   "expect": {
+    "state": {
+     "vitals.BT": 38.6
+    }
+   }
+  },
+  {
+   "input": "量 vital signs",
+   "expect": {
+    "state": {
+     "$.phase": "p2_sepsis",
+     "vitals.BT": 38.6
+    }
+   }
+  },
+  {
+   "input": "有沒有咳嗽",
+   "expect": {
+    "state": {
+     "vitals.BT": 38,
+     "vitals.HR": 112,
+     "vitals.SBP": 104,
+     "vitals.RR": 24,
+     "sepsis_state": "s0"
+    }
+   }
+  },
+  {
+   "input": "結束",
+   "expect": {
+    "pending": {
+     "asking": "diagnosis"
+    }
+   }
+  },
+  {
+   "input": "發燒，原因還不知道",
+   "expect": {}
+  }
+ ],
+ "expect_final": {
+  "result": "未通過",
+  "findings_include": [
+   {
+    "key": "step:s_abx",
+    "severity": "critical"
+   },
+   {
+    "key": "prohibited:x_apap_only",
+    "severity": "note"
+   },
+   {
+    "key": "prohibited:x_apap_before_assess",
+    "severity": "minor"
+   }
+  ],
+  "done_includes": [
+   "med_acetaminophen"
+  ]
+ }
+}

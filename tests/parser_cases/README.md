@@ -5,6 +5,7 @@
 | 檔案 | 內容 | 題數 |
 |---|---|---|
 | hyperk_ckd4.json（`_meta.case` 指定病例，比對器會讀病例的 nurse_hold_med targets） | hyperk_ckd4 改寫，加上刻意的難題：否定、條件句、打錯字、一句多個醫囑、問法和醫囑撞字；最後 20 題是比對器寫好後另外測的新句子 | 198 |
+| fever_obstructive_pyelo.json（`_meta.case` 指定病例） | 病例 10：抗生素和輸液的藥名、商品名、縮寫；中英夾雜；打錯字；否定、DC；條件句；一句多個醫囑；Clerk 寫藥物種類；停藥別名；病史、理學檢查；回答護理師追問；review.md 第 56 條列的撞字（CVA、PCN、levo、VS、X光）。預期結果依字庫和 review.md 寫，不是照比對器輸出抄 | 175 |
 | drcharming.json | tests/transcripts/ 四份紀錄裡使用者的寫法（去掉重複）。只取寫法，答案依我們的字庫重新標，不照抄那個系統的回覆 | 75 |
 
 檢查格式、列出要等字庫補的題目：`python3 tools/check_parser_cases.py`

@@ -1,0 +1,167 @@
+{
+ "id": "fv_delay_abx_teaching",
+ "title": "教學模式：一直拖不給抗生素 → 總醫師提問 → 暫停 → 選繼續 → 休克 → 繼續 → 病例失敗",
+ "case": "fever_obstructive_pyelo",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "note": "每輪 2 件事（non_urgent 2＋relevant 1＝額度 3）用完額度：第 1 次 escalation 變 S2（B1）、第 2 次休克 S3（B2，設 shock）、第 3 次失敗（B3）。第一次扣額度後總醫師提問（p2），下一則文字是回答、不執行；回答之後才算第二件事",
+ "steps": [
+  {
+   "input": "量 vital signs",
+   "expect": {}
+  },
+  {
+   "input": "家族史",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "family",
+      "relevance": "non_urgent",
+      "cost": 2
+     }
+    ],
+    "state": {
+     "$.budget": 1
+    },
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p2_sepsis"
+     }
+    ]
+   }
+  },
+  {
+   "input": "先抽血液培養，馬上給抗生素",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p2_sepsis",
+      "correct": true
+     }
+    ],
+    "state": {
+     "$.budget": 1
+    }
+   }
+  },
+  {
+   "input": "有沒有咳嗽",
+   "expect": {
+    "state": {
+     "$.paused.reason": "critical_delay",
+     "vitals.SBP": 90,
+     "vitals.HR": 124,
+     "sepsis_state": "s2",
+     "flags.shock": false
+    },
+    "say_includes": [
+     "血壓 90/48，心跳 124"
+    ]
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {
+    "state": {
+     "$.paused": null,
+     "$.budget": 3
+    },
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ]
+   }
+  },
+  {
+   "input": "社會史",
+   "expect": {
+    "state": {
+     "$.budget": 1
+    }
+   }
+  },
+  {
+   "input": "有沒有腹瀉",
+   "expect": {
+    "state": {
+     "$.paused.reason": "critical_delay",
+     "vitals.SBP": 80,
+     "vitals.DBP": 44,
+     "vitals.HR": 132,
+     "sepsis_state": "s3",
+     "flags.shock": true,
+     "lactate": 4.8
+    },
+    "say_includes": [
+     "膝蓋有花斑"
+    ]
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {
+    "state": {
+     "$.paused": null,
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "手術史",
+   "expect": {
+    "state": {
+     "$.budget": 1
+    }
+   }
+  },
+  {
+   "input": "有沒有頭痛",
+   "expect": {
+    "state": {
+     "$.ended.reason": "failure",
+     "vitals.SBP": 68,
+     "sepsis_state": "fail_b"
+    },
+    "say_includes": [
+     "叫不太醒了",
+     "轉加護病房"
+    ]
+   }
+  },
+  {
+   "input": "meropenem 1 g IV",
+   "expect": {
+    "executed": [],
+    "counted": 0
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "未通過",
+  "done_excludes": [
+   "med_meropenem"
+  ],
+  "findings_include": [
+   {
+    "key": "step:s_abx",
+    "severity": "critical"
+   }
+  ],
+  "debrief": {
+   "ended.reason": "failure",
+   "cut_off": true
+  }
+ }
+}

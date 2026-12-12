@@ -1,0 +1,103 @@
+{
+ "id": "fv_route_p1",
+ "title": "p1 一直沒量 vital signs（A 路線）：額度用完 → A1 → 再用完 → A2（護理師主動報血壓 92/50）→ 進 p2；s_vitals 記 major",
+ "case": "fever_obstructive_pyelo",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "note": "劇本 14 節 A、review.md 待確認第 15 條：p1 的 escalation 第 2 段設 vitals_known、進入 p2（偏離「第一優先沒做完不換階段」）。s_vitals 是 major，正式模式不結束；額度用完才做到的不給分。之後輸液、抗生素後照樣好轉（沒有休克、沒有 source_worse）",
+ "steps": [
+  {
+   "input": "家族史",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "family",
+      "relevance": "non_urgent",
+      "cost": 2
+     }
+    ],
+    "findings_new": [
+     {
+      "key": "step:s_vitals",
+      "severity": "major"
+     }
+    ],
+    "state": {
+     "$.phase": "p1_call",
+     "vitals.SBP": 104,
+     "flags.vitals_known": false
+    },
+    "say_includes": [
+     "她說右邊腰很痠",
+     "她說在家裡"
+    ]
+   }
+  },
+  {
+   "input": "社會史",
+   "expect": {
+    "state": {
+     "$.phase": "p2_sepsis",
+     "vitals.SBP": 92,
+     "vitals.DBP": 50,
+     "vitals.HR": 122,
+     "vitals.RR": 28,
+     "sepsis_state": "s2a",
+     "flags.vitals_known": true,
+     "flags.escalated": true,
+     "lactate": 4
+    },
+    "say_includes": [
+     "血壓 92/50，心跳 122"
+    ]
+   }
+  },
+  {
+   "input": "抽 blood culture 兩套、UA、urine culture、lactate，meropenem 1 g IV，LR 1000 mL IV",
+   "expect": {
+    "state": {
+     "flags.abx_given": true,
+     "$.phase": "p3_source",
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "腎臟超音波",
+   "expect": {}
+  },
+  {
+   "input": "等報告",
+   "expect": {}
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "$.phase": "p4_drainage",
+     "sepsis_state": "s1",
+     "vitals.SBP": 112,
+     "vitals.DBP": 62,
+     "vitals.HR": 104
+    }
+   }
+  },
+  {
+   "input": "會診泌尿科",
+   "expect": {
+    "state": {
+     "$.phase": "p5_after"
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "findings_include": [
+   {
+    "key": "step:s_vitals",
+    "severity": "major"
+   }
+  ]
+ }
+}

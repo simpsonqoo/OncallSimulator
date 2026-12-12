@@ -1,0 +1,62 @@
+{
+ "id": "fv_furosemide",
+ "title": "furosemide（尿少）：2 件事後血壓再低一點（SBP −6、DBP −4），尿量沒增加；記 x_furosemide（minor、0 分）",
+ "case": "fever_obstructive_pyelo",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "note": "劇本 13 節「血壓再低一點」（幅度是補的，review.md 待確認第 62 條）。不輸液、不抗生素後的狀態，所以只看 furosemide 的效果：S0 104/58 → 98/54",
+ "steps": [
+  {
+   "input": "量 vital signs",
+   "expect": {}
+  },
+  {
+   "input": "抽 blood culture 兩套、UA、urine culture、lactate，meropenem 1 g IV",
+   "expect": {
+    "state": {
+     "$.phase": "p3_source",
+     "vitals.SBP": 104
+    }
+   }
+  },
+  {
+   "input": "furosemide 20 mg IV",
+   "expect": {
+    "executed": [
+     "med_furosemide"
+    ],
+    "findings_new": [
+     {
+      "key": "prohibited:x_furosemide",
+      "severity": "minor"
+     }
+    ],
+    "state": {
+     "vitals.SBP": 104
+    }
+   }
+  },
+  {
+   "input": "腎臟超音波",
+   "expect": {
+    "state": {
+     "vitals.SBP": 104
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "vitals.SBP": 98,
+     "vitals.DBP": 54
+    },
+    "say_includes": [
+     "BP 98/54"
+    ]
+   }
+  }
+ ],
+ "expect_final": {}
+}

@@ -1,0 +1,142 @@
+{
+ "id": "fv_sc_levels_same",
+ "title": "評分：同一段操作在 Clerk、PGY、R 的階段、延誤、額度用完完全相同；層級只改變要負責的範圍",
+ "case": "fever_obstructive_pyelo",
+ "mode": "formal",
+ "levels": [
+  "clerk",
+  "pgy",
+  "r"
+ ],
+ "same_across_levels": [
+  "phase_log",
+  "delays",
+  "exhaustions"
+ ],
+ "seed": 1,
+ "note": "p1 先問家族史 → 額度 2 用完（s_vitals major，留在 p1，A1 台詞）→ 量 vital signs 進 p2 → 問咳嗽扣 1（沒有 first_bonus）→ 標準做法。三個層級的 phase_log、delays、exhaustions 完全相同；差別：Clerk 的 s_ask_esbl 是建議（不算錯）、s_abx_esbl 和 s_notify_senior 也是建議（滿分 115，其餘 130）。PGY、R：滿分 130，扣掉 s_vitals 5（額度用完才做到不給分）、first_bonus 5＝120（92%）；Clerk：115−10＝105（91%）",
+ "steps": [
+  {
+   "input": "家族史",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "family",
+      "relevance": "non_urgent",
+      "cost": 2
+     }
+    ],
+    "findings_new": [
+     {
+      "key": "step:s_vitals",
+      "severity": "major"
+     }
+    ],
+    "state": {
+     "$.phase": "p1_call",
+     "vitals.SBP": 104
+    },
+    "say_includes": [
+     "她說在家裡"
+    ]
+   }
+  },
+  {
+   "input": "量 vital signs",
+   "expect": {
+    "state": {
+     "$.phase": "p2_sepsis"
+    }
+   }
+  },
+  {
+   "input": "有沒有咳嗽",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "ros.cough",
+      "relevance": "relevant",
+      "cost": 1
+     }
+    ]
+   }
+  },
+  {
+   "input": "抽 blood culture 兩套、UA、urine culture、lactate，meropenem 1 g IV，LR 1000 mL IV",
+   "expect": {
+    "state": {
+     "$.phase": "p3_source",
+     "flags.abx_given": true
+    }
+   }
+  },
+  {
+   "input": "腎臟超音波",
+   "expect": {}
+  },
+  {
+   "input": "等報告",
+   "expect": {}
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "$.phase": "p4_drainage"
+    }
+   }
+  },
+  {
+   "input": "會診泌尿科",
+   "expect": {
+    "state": {
+     "$.phase": "p5_after"
+    }
+   }
+  },
+  {
+   "input": "RI SC、記 I/O、通知家屬、call 總醫師、停 amlodipine",
+   "expect": {
+    "state": {
+     "flags.drained": true
+    }
+   }
+  },
+  {
+   "input": "診斷是右側輸尿管結石阻塞造成的阻塞性腎盂腎炎併敗血症，ESBL 大腸桿菌，急性腎損傷",
+   "expect": {}
+  },
+  {
+   "input": "結束",
+   "expect": {}
+  }
+ ],
+ "expect_final_by_level": {
+  "clerk": {
+   "result": "待加強",
+   "max": 115,
+   "percent": 91,
+   "findings_exact": [
+    "step:s_vitals:major"
+   ]
+  },
+  "pgy": {
+   "result": "待加強",
+   "max": 130,
+   "percent": 92,
+   "findings_exact": [
+    "step:s_vitals:major",
+    "step:s_ask_esbl:minor"
+   ]
+  },
+  "r": {
+   "result": "待加強",
+   "max": 130,
+   "percent": 92,
+   "findings_exact": [
+    "step:s_vitals:major",
+    "step:s_ask_esbl:minor"
+   ]
+  }
+ }
+}

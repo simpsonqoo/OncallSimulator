@@ -1,0 +1,497 @@
+{
+  "_draft": {
+    "說明": "new_case.md 第 4、5 步的草稿（2026-12-12）。給寫 case.json 的人（第 7 步）直接搬。以 _ 開頭的 key 是作者備註，搬進 case.json 時拿掉或改放 authoring_notes。計算、狀態表、補上的內容見 draft/notes.md",
+    "依據": "source/script.md（劇本）。標「補」的內容不在劇本裡，已補進劇本（標「第 4 步補」）並記在 review.md「補上的內容」",
+    "待字庫新增的 key": {
+      "history": ["meds.recent_antibiotics", "pmh.prior_cultures", "pmh.urologic", "ros.flank_pain", "ros.leg_pain"],
+      "exam": ["cva", "skin.cellulitis", "extremities.joints", "extremities.calf"],
+      "labs": ["lab_urine_gram"],
+      "說明": "其他 key 都已經在 lexicon/history_topics.json、exam_topics.json、orders.json。hpi.X 依 history_topics.json 的規則可以由病例自己新增（hpi.flank_pain），不用登記"
+    }
+  },
+
+  "patient": {
+    "bed": "15",
+    "age": 76,
+    "sex": "女",
+    "weight_kg": 58,
+    "height_cm": 152,
+    "allergy": "Baktar（sulfamethoxazole-trimethoprim）：全身起紅疹",
+    "ward": "一般內科病房 7A",
+    "admission_reason": "左小腳蜂窩組織炎，血糖也很高，住進來打抗生素"
+  },
+
+  "setting": {
+    "shift": "夜班",
+    "clock_start": "23:50",
+    "nurse_name": "陳護理師",
+    "time_model": "不計時。用階段和延誤額度判斷時機（docs/pacing.md），clock_start 只用來顯示敘事時間"
+  },
+
+  "opening": {
+    "nurse": "醫師，15 床林奶奶發燒 38.6 度，可以開 acetaminophen 給她嗎？",
+    "hidden_from_student": "實際是右側近端輸尿管結石阻塞造成的阻塞性腎盂腎炎併敗血症（ESBL 大腸桿菌）、急性腎損傷。RR 24、BP 104/58（平常 130–150）、新出現的意識混亂、右側肋脊角叩痛都要自己問、自己查。左小腿蜂窩組織炎在好轉，是煙霧彈"
+  },
+
+  "initial_state": {
+    "phase": "p1_call",
+    "sepsis_state": "s0",
+    "kidney_state": "obstructed",
+    "vitals": { "HR": 112, "SBP": 104, "DBP": 58, "RR": 24, "SpO2": 94, "BT": 38.6, "o2": "room air" },
+    "consciousness": "張眼、會回答，但不知道今天幾號，以為自己在家裡（GCS E4V4M6）",
+    "rhythm": "sinus tachycardia",
+    "lactate": 3.4,
+    "Cr": 1.4,
+    "glucose": 312,
+    "dtx": 305,
+    "symptoms": ["畏寒發抖", "右側腰痛", "尿少", "意識混亂"],
+    "flags": {
+      "vitals_known": false,
+      "abx_given": false,
+      "esbl_covered": false,
+      "fluid_given": false,
+      "hydro_known": false,
+      "drainage_arranged": false,
+      "drained": false,
+      "shock": false
+    },
+    "_note": "旗標名稱照 review.md 第 6.1 節。sepsis_state 給 EKG（studies.img_ekg.by_state）和理學檢查狀態用；kidney_state 給腎臟影像用（引流後改 drained）。lactate、Cr、glucose、dtx 給 labs 的 value_from_state"
+  },
+
+  "_states": {
+    "說明": "每個狀態的 vital signs、意識、lactate。escalation 和處置的 effects 要 set 成這裡的值（sepsis_state 也一起 set）。BT 單位 °C。標「補」的欄位劇本沒寫，見 notes.md 第 3 節",
+    "usual": { "說明": "平常（第 5 天 16:00），不是遊戲狀態，只給病史用", "HR": 84, "SBP": 142, "DBP": 78, "RR": 18, "SpO2": 97, "BT": 36.9, "consciousness": "清醒，對答切題" },
+    "s0": { "說明": "接到電話時（S0）", "HR": 112, "SBP": 104, "DBP": 58, "RR": 24, "SpO2": 94, "BT": 38.6, "consciousness": "張眼、會回答，但不知道今天幾號，以為自己在家裡（GCS E4V4M6）", "lactate": 3.4 },
+    "s0_apap": { "說明": "S0 後給了 acetaminophen：只有體溫降，其他不變（劇本 13 節：降 0.5–0.8 度）。sepsis_state 維持原值，只改 BT", "BT": 38.0 },
+    "s0_nofluid": { "說明": "一直沒有輸液（劇本 13 節）。BT、RR、SpO₂ 沿用 S0（補）", "HR": 120, "SBP": 94, "DBP": 52, "RR": 24, "SpO2": 94, "BT": 38.6, "consciousness": "同 S0", "lactate": 3.8, "_補": ["lactate 3.8", "BT、RR、SpO₂ 沿用 S0"] },
+    "s1": { "說明": "輸液約 1,000 mL 之後、還沒引流（S1）", "HR": 104, "SBP": 112, "DBP": 62, "RR": 22, "SpO2": 95, "BT": 38.3, "consciousness": "同 S0", "lactate": 2.6 },
+    "s2a": { "說明": "惡化路線 A 第 2 段（沒評估）：護理師主動報 vital signs", "HR": 122, "SBP": 92, "DBP": 50, "RR": 28, "SpO2": 93, "BT": 38.9, "consciousness": "嗜睡，叫得醒（GCS E3V4M6）", "lactate": 4.0, "_補": ["RR 28（台詞只說呼吸很快）、SpO₂ 93、BT 38.9 沿用 S2", "lactate 4.0", "GCS E3V4M6"] },
+    "s2": { "說明": "惡化路線 B 第 1 段（沒給抗生素）（S2）", "HR": 124, "SBP": 90, "DBP": 48, "RR": 28, "SpO2": 93, "BT": 38.9, "consciousness": "嗜睡，叫得醒（GCS E3V4M6）", "lactate": 4.0, "_補": ["lactate 4.0", "GCS E3V4M6"] },
+    "s3": { "說明": "惡化路線 B 第 2 段：敗血性休克（S3）", "HR": 132, "SBP": 80, "DBP": 44, "RR": 30, "SpO2": 92, "BT": 39.2, "consciousness": "嗜睡，要大聲叫才回答（GCS E3V3M6）", "lactate": 4.8, "_補": ["GCS E3V3M6"] },
+    "s3_ne": { "說明": "S3 給了 norepinephrine 之後。劇本只寫 BP 104/60，其他沿用 S3（補）", "HR": 132, "SBP": 104, "DBP": 60, "RR": 30, "SpO2": 92, "BT": 39.2, "consciousness": "同 S3", "lactate": 4.8, "_補": ["HR、RR、SpO₂、BT、意識、lactate 沿用 S3"] },
+    "fail_b": { "說明": "惡化路線 B 第 3 段（失敗）", "HR": 140, "SBP": 68, "DBP": 36, "RR": 32, "SpO2": 90, "BT": 39.2, "consciousness": "叫不太醒（GCS E2V2M5）", "_補": ["BT 沿用 S3", "GCS E2V2M5"] },
+    "c1": { "說明": "惡化路線 C、D 第 1 段（抗生素給了，沒影像或沒引流）", "HR": 118, "SBP": 96, "DBP": 54, "RR": 24, "SpO2": 94, "BT": 39.2, "consciousness": "同 S0", "lactate": 3.6, "_補": ["HR 118（review.md 6.1 有寫，劇本台詞沒有）", "RR 24、SpO₂ 94 沿用 S0", "lactate 3.6"] },
+    "c2": { "說明": "惡化路線 C、D 第 2 段（休克）", "HR": 132, "SBP": 84, "DBP": 46, "RR": 30, "SpO2": 92, "BT": 39.2, "consciousness": "要大聲叫才會回答（GCS E3V3M6）", "lactate": 4.8, "_補": ["HR 132、RR 30、SpO₂ 92、BT 39.2、lactate 4.8 沿用 S3", "GCS E3V3M6"] },
+    "fail_c": { "說明": "惡化路線 C、D 第 3 段（失敗）", "HR": 140, "SBP": 70, "DBP": 38, "RR": 32, "SpO2": 90, "BT": 39.2, "consciousness": "叫不太醒（GCS E2V2M5）", "_補": ["HR、RR、SpO₂、BT 沿用路線 B 失敗", "GCS E2V2M5"] },
+    "s4": { "說明": "引流後（S4）", "HR": 94, "SBP": 122, "DBP": 66, "RR": 18, "SpO2": 96, "BT": 37.8, "consciousness": "清醒多了，知道在醫院，還說不出今天幾號（GCS E4V4M6）", "lactate": 1.6, "_補": ["GCS E4V4M6（說不出日期仍是 V4）"] }
+  },
+
+  "history": {
+    "_default": "病歷上沒有記載。",
+    "_covers": {
+      "meds.recent_antibiotics": ["pmh.prior_cultures"]
+    },
+    "_note": "病人有點混亂，部分由護理師依護理紀錄補充（劇本 10 節）。pmh、meds 都不提過去培養結果（s_ask_esbl 要問 pmh.prior_cultures 或 meds.recent_antibiotics 才算）",
+
+    "cc": "病人：「好冷……右邊腰很痠。」",
+    "hpi.onset": "下午開始右邊腰痠，晚上 8 點開始畏寒發抖。",
+    "ros.fever": "晚上 8 點開始畏寒發抖，剛剛量 38.6 度。",
+    "ros.flank_pain": "有，右邊腰痛，左邊不會。",
+    "hpi.flank_pain": "右側腰部悶痛，一直痛，不是一陣一陣的絞痛，大約 6 分（滿分 10 分），沒有傳到別的地方。",
+    "hpi.location": "右邊腰。",
+    "hpi.quality": "悶痛，不是絞痛。",
+    "hpi.pattern": "一直痛，不是一陣一陣的。",
+    "hpi.severity": "大約 6 分（滿分 10 分）。",
+    "hpi.radiation": "沒有傳到別的地方。",
+    "hpi.prior_episodes": "4 個月前也是發燒、右邊腰痛，那次是右邊腎盂腎炎，住院 7 天。",
+    "ros.abdominal_pain": "肚子沒有特別痛，主要是右邊腰。",
+    "ros.urinary": "沒有明顯解尿痛，有一點頻尿的感覺。",
+    "ros.urine_output": "護理紀錄：16:00 以後只在 21:00 解了一次小便，約 100 mL，之後到現在沒有再解。",
+    "ros.nausea_vomiting": "晚上 9 點半吐了一次，吐出胃內容物。",
+    "ros.diarrhea": "沒有腹瀉。",
+    "ros.cough": "沒有咳嗽，也沒有痰。",
+    "ros.dyspnea": "自己不覺得喘。",
+    "ros.chest_pain": "沒有胸痛。",
+    "ros.headache": "沒有頭痛。",
+    "ros.neck_stiffness": "脖子不會硬、不會痛。",
+    "ros.rash_itch": "沒有皮疹。",
+    "ros.leg_pain": "病人：「腳比前幾天好多了。」",
+    "ros.consciousness_change": "護理師：「傍晚發晚餐的時候還好好的，會跟我聊天。剛剛問她在哪裡，她說在家裡。」",
+    "events.last_seen_well": "護理師：「傍晚發晚餐的時候還好好的，會跟我聊天。」",
+    "ros.appetite": "晚餐只吃一半。",
+    "diet.intake": "晚餐只吃一半。",
+    "last_meal": "晚餐吃了一半，之後沒有再吃東西。",
+
+    "pmh": "糖尿病 18 年、高血壓 10 年。右腎有一顆結石，4 個月前因為右邊腎盂腎炎住院 7 天。沒有心臟病、肝病、慢性腎臟病。",
+    "pmh.diabetes": "第 2 型糖尿病 18 年。在家用 insulin glargine 12 U 睡前、metformin 500 mg 一天兩次。這次入院 HbA1c 9.8%。",
+    "pmh.hypertension": "高血壓 10 年，吃 amlodipine 5 mg 一天一次。住院這幾天的血壓大約 130–150/70–80。",
+    "pmh.urologic": "右腎有一顆結石。4 個月前因為右邊腎臟發炎（右側急性腎盂腎炎）住院，當時超音波右腎盂約 8 mm 結石、沒有水腎。泌尿科建議體外震波碎石，病人想等過年後再做，還沒處理。",
+    "pmh.renal": "沒有慢性腎臟病，入院時 Cr 0.9。右腎有一顆結石還沒處理。",
+    "pmh.cardiac": "沒有心臟病。",
+    "pmh.liver": "沒有肝病。",
+    "pmh.surgery": "沒有開過刀。",
+    "pmh.hospitalization": "4 個月前（2026 年 8 月）因為發燒、右腰痛住本院 7 天，診斷右側急性腎盂腎炎。",
+    "pmh.prior_cultures": "4 個月前（2026 年 8 月）本院：尿液培養 > 10⁵ CFU/mL、血液培養 2 套中 2 套，都是大腸桿菌（Escherichia coli），ESBL 陽性。藥敏：ampicillin、cefazolin、ceftriaxone、cefepime、ciprofloxacin、levofloxacin、sulfamethoxazole-trimethoprim 抗藥（R）；gentamicin、amikacin、piperacillin-tazobactam、flomoxef、ertapenem、meropenem 敏感（S）。",
+
+    "meds": "住院中：cefazolin 1 g IV q8h（今天第 5 天）、insulin glargine 14 U 睡前、NovoRapid 4 U 三餐前、RI sliding scale、amlodipine 5 mg 一天一次（今天 08:00 已給）。metformin 入院後停用。沒有 acetaminophen 的 PRN 醫囑。在家用的藥：insulin glargine 12 U 睡前、metformin 500 mg 一天兩次、amlodipine 5 mg 一天一次。",
+    "meds.recent_antibiotics": "這次住院打 cefazolin，今天第 5 天；4 個月前住院打 ertapenem 1 g 一天一次，共 7 天（當時培養是有抗藥性的大腸桿菌，ESBL）。",
+    "meds.recent_change": "metformin 入院後停用。今天沒有新開的藥；白天的計畫是明天把 cefazolin 改成口服 cephalexin。",
+    "events.recent_meds": "今天沒有新開的藥。",
+    "meds.anticoagulant": "沒有用抗凝血劑或抗血小板藥。",
+    "allergy": "Baktar（sulfamethoxazole-trimethoprim）：10 年前吃了全身起紅疹。沒有其他藥物過敏，對 penicillin、cephalosporin、carbapenem 都沒有過敏。",
+
+    "events.admission": "左小腿紅腫熱痛 3 天、血糖 380 住院，診斷左小腿蜂窩組織炎、高血糖，開始 cefazolin 1 g IV q8h。第 2 天退燒，之後沒有再發燒；第 3 天紅腫縮小到標記線內，WBC 8,900、CRP 3.1。白天的計畫是明天改口服 cephalexin，1–2 天內出院。",
+    "events.recent_procedure": "沒有開刀、沒有放導尿管；第 3 天換過一次周邊 IV（左前臂）。",
+    "status.lines": "左前臂周邊 IV 一條（第 3 天換的）。沒有導尿管。",
+    "status.io": "16:00 以後只在 21:00 解了一次小便，約 100 mL。晚餐吃一半。沒有在打點滴（只有抗生素）。",
+    "status.o2": "沒有用氧氣，室內空氣。",
+    "status.npo": "沒有禁食，晚餐有吃。",
+    "code_status": "還沒討論過，兒子是主要聯絡人。",
+    "baseline.mental": "平常清醒，對答切題，知道日期和自己在哪裡。",
+    "baseline.function": "和兒子同住，拿拐杖自己走，生活可以自理。",
+    "status.family_present": "兒子林先生晚上 9 點回家了，有留手機。",
+    "social": "不抽菸、不喝酒，退休家管，和兒子同住。",
+    "social.smoking": "不抽菸。",
+    "social.alcohol": "不喝酒。",
+    "family": "母親有糖尿病，沒有其他特別的家族病史。"
+  },
+
+  "exam": {
+    "_default": "這一項沒有明顯異常。",
+    "_note": "以下是 S0。vitals、monitor、consciousness 從狀態讀（exam_topics.json 的 from_state），不用寫。會隨狀態變的項目（gcs、general、extremities.perfusion、cva）見下方 _exam_by_state：引擎目前的 exam 只能寫固定文字（engine/answers.js answerExam），要支援依狀態回答，或在 escalation 時改寫。見 progress.md「要合併到共用檔案的事」",
+    "general": "看起來不舒服，蓋著兩條被子還在發抖，嘴唇乾。",
+    "gcs": "GCS E4V4M6：會回答，但不知道今天幾號，以為自己在家裡。",
+    "pupils": "兩側瞳孔等大，對光反射正常。",
+    "heent": "口腔黏膜乾，咽喉不紅。",
+    "neuro.meningeal": "沒有頸部僵硬。",
+    "neck.jvp": "平躺看不到頸靜脈怒張，頸靜脈扁。",
+    "lung": "雙側呼吸音清楚，沒有囉音、喘鳴。",
+    "heart": "心跳快、規則，沒有雜音。",
+    "abdomen": "腹部軟，右側腹輕度壓痛，沒有反彈痛，Murphy sign 陰性。",
+    "abdomen.bowel_sound": "腸音正常。",
+    "abdomen.bladder": "恥骨上不脹。",
+    "cva": "右側肋脊角明顯叩痛，左側沒有。",
+    "skin.cellulitis": "左小腿紅腫範圍在入院時畫的標記線內，比入院時小，摸起來微溫，沒有波動感，沒有新的擴散。",
+    "skin": "除了左小腿蜂窩組織炎的部位，全身沒有皮疹；薦骨、腳跟沒有褥瘡。",
+    "skin.rash": "沒有皮疹。",
+    "wound": "薦骨、腳跟沒有褥瘡。",
+    "lines.site": "左前臂周邊 IV，注射部位沒有紅腫、壓痛。",
+    "foley.check": "沒有導尿管。",
+    "extremities.joints": "關節沒有紅腫熱痛。",
+    "extremities.edema": "兩側下肢沒有水腫。",
+    "extremities.calf": "兩側小腿沒有壓痛。",
+    "extremities.perfusion": "手腳溫，微血管回充 2 秒。",
+    "volume_status": "口腔黏膜乾，頸靜脈扁。",
+    "neuro": "沒有局部神經學缺損，四肢都會動。",
+    "neuro.focal": "沒有局部神經學缺損。",
+    "neuro.motor": "四肢都會動。"
+  },
+
+  "_exam_by_state": {
+    "說明": "依 sepsis_state 改變的理學檢查（劇本 8、9 節）。沒列的狀態用 exam 的 S0 文字。標「補」的見 notes.md",
+    "state_key": "sepsis_state",
+    "gcs": {
+      "s2a": "GCS E3V4M6：嗜睡，叫得醒，不知道今天幾號、以為在家裡。",
+      "s2": "GCS E3V4M6：嗜睡，叫得醒，不知道今天幾號、以為在家裡。",
+      "s3": "GCS E3V3M6：嗜睡，要大聲叫才回答，回答不太切題。",
+      "s3_ne": "GCS E3V3M6：嗜睡，要大聲叫才回答，回答不太切題。",
+      "c2": "GCS E3V3M6：要大聲叫才回答，回答不太切題。",
+      "s4": "GCS E4V4M6：清醒多了，知道在醫院，還說不出今天幾號。",
+      "_補": "S2、S3、S4 的 GCS 分數（劇本只有文字描述）；S3「回答不太切題」"
+    },
+    "general": {
+      "s2a": "看起來很不舒服，一直想睡，呼吸很快。",
+      "s2": "看起來很不舒服，一直想睡，呼吸很快。",
+      "s3": "看起來很虛弱，嗜睡，呼吸很快。",
+      "s3_ne": "看起來很虛弱，嗜睡，呼吸很快。",
+      "c1": "又在發抖，看起來很不舒服。",
+      "c2": "看起來很虛弱，要大聲叫才回答，呼吸很快。",
+      "s4": "比剛剛舒服，不再發抖。",
+      "_補": "各狀態的一般外觀文字由劇本 8、14 節的 vital signs 和台詞整理（劇本沒有逐條寫一般外觀）"
+    },
+    "extremities.perfusion": {
+      "s2a": "手腳溫，微血管回充 2 秒。",
+      "s2": "手腳溫，微血管回充 2 秒。",
+      "s3": "手腳冰冷，膝蓋有花斑，微血管回充 4 秒。",
+      "s3_ne": "手腳冰冷，膝蓋有花斑，微血管回充 4 秒。",
+      "c2": "手腳冰冷，膝蓋有花斑，微血管回充 4 秒。",
+      "s4": "手腳溫暖，微血管回充 2 秒。",
+      "_補": "S2 的微血管回充 2 秒（劇本只寫手腳溫）；C2 的花斑、4 秒沿用 S3（台詞只說手腳變冰）；S3 給 norepinephrine 後末梢仍冰沿用 S3；S4 的 2 秒"
+    },
+    "cva": {
+      "s4": "右側肋脊角仍有叩痛，但比剛剛輕。"
+    },
+    "lines.site": {
+      "s4": "左前臂周邊 IV，注射部位沒有紅腫、壓痛。右腰有 PCN 引流管，引流出混濁的尿。",
+      "_補": "PCN 管路的檢查文字由劇本 13 節的護理師台詞整理"
+    }
+  },
+
+  "labs": {
+    "_default": "use_global_normals",
+    "_note": "數值是開單當下抽血的值。依狀態的值用 value_from_state（lactate、Cr、glucose、dtx）。劇本 11 節沒有的項目標 _補（notes.md 第 4 節有理由）。turnaround 沒寫用 stat",
+
+    "lab_cbc": {
+      "value": { "WBC": 18.6, "Seg": 86, "Band": 9, "Lym": 3, "Mono": 2, "Hb": 11.6, "Plt": 132 },
+      "unit": { "WBC": "K/µL", "Seg": "%", "Band": "%", "Lym": "%", "Mono": "%", "Hb": "g/dL", "Plt": "K/µL" },
+      "ref": { "WBC": "3.5–10.0", "Seg": "40–75", "Band": "0–5", "Lym": "20–45", "Mono": "2–10", "Hb": "12.0–16.0", "Plt": "150–400" },
+      "note": "第 3 天 WBC 8.9 K/µL。Mono 2% 是補的（劇本只列 neutrophil 86%、band 9%、lymphocyte 3%，加起來 98%）",
+      "_補": ["Mono 2%", "Seg、Lym、Mono 的參考值"]
+    },
+    "lab_hb": { "value": 11.6, "unit": "g/dL", "ref": "12.0–16.0" },
+    "lab_plt": { "value": 132, "unit": "K/µL", "ref": "150–400" },
+    "lab_bun": { "value": 34, "unit": "mg/dL", "ref": "7–20" },
+    "lab_cr": {
+      "value_from_state": "Cr",
+      "unit": "mg/dL",
+      "ref": "0.5–1.0",
+      "note": "第 1、3 天都是 0.9 → 急性腎損傷。eGFR（CKD-EPI 2021）約 39 mL/min/1.73m²（基準 0.9 時約 66）。給 ketorolac 之後 Cr 變高（劇本 13 節），數值見 notes.md"
+    },
+    "lab_electrolytes": {
+      "value": { "Na": 133, "K": 4.4, "Cl": 100 },
+      "unit": { "Na": "mmol/L", "K": "mmol/L", "Cl": "mmol/L" },
+      "ref": { "Na": "136–145", "K": "3.5–5.1", "Cl": "98–107" }
+    },
+    "lab_na": { "value": 133, "unit": "mmol/L", "ref": "136–145", "note": "依血糖校正約 136（Katz）–138（Hillier）" },
+    "lab_k": { "value": 4.4, "unit": "mmol/L", "ref": "3.5–5.1" },
+    "lab_cl": { "value": 100, "unit": "mmol/L", "ref": "98–107" },
+    "lab_ca": { "value": 8.2, "unit": "mg/dL", "ref": "8.6–10.2", "note": "白蛋白 2.9，校正鈣 8.2 + 0.8 ×（4.0 − 2.9）≈ 9.1，正常", "_補": true },
+    "lab_ica": { "value": 1.16, "unit": "mmol/L", "ref": "1.12–1.32", "_補": true },
+    "lab_mg": { "value": 2.0, "unit": "mg/dL", "ref": "1.7–2.4", "_補": true },
+    "lab_p": { "value": 3.9, "unit": "mg/dL", "ref": "2.5–4.5", "_補": true },
+    "lab_glucose": { "value_from_state": "glucose", "unit": "mg/dL", "ref": "70–100" },
+    "lab_dtx": { "value_from_state": "dtx", "unit": "mg/dL", "turnaround": "poc" },
+    "lab_lactate": {
+      "value_from_state": "lactate",
+      "unit": "mmol/L",
+      "ref": "0.5–2.0",
+      "note": "S0 3.4；輸液後（S1）2.6；休克（S3）4.8；引流後（S4）1.6。其他狀態見 _states（補的值）"
+    },
+    "lab_abg": {
+      "value": { "pH": 7.35, "PaCO2": 30, "PaO2": 70, "HCO3": 17, "SaO2": 94 },
+      "unit": { "PaCO2": "mmHg", "PaO2": "mmHg", "HCO3": "mmol/L", "SaO2": "%" },
+      "ref": { "pH": "7.35–7.45", "PaCO2": "35–45", "PaO2": "80–100", "HCO3": "22–26", "SaO2": "95–100" },
+      "turnaround": "poc",
+      "note": "室內空氣。代謝性酸中毒（陰離子間隙 16，白蛋白校正約 19），Winter 預期 PaCO₂ 31.5–35.5，實際 30 → 合併輕度呼吸性鹼中毒（敗血症呼吸快）。PaO₂/FiO₂ 約 333。A-a gradient 約 42（年齡預期約 23）",
+      "_補": ["參考值"]
+    },
+    "lab_vbg": {
+      "value": { "pH": 7.34, "PvCO2": 31, "HCO3": 17 },
+      "unit": { "PvCO2": "mmHg", "HCO3": "mmol/L" },
+      "turnaround": "poc"
+    },
+    "lab_ketone": { "value": 0.4, "unit": "mmol/L", "ref": "< 0.6", "note": "β-hydroxybutyrate。不是 DKA" },
+    "lab_troponin": {
+      "value": 12,
+      "unit": "ng/L",
+      "ref": "< 15.6",
+      "note": "hs-troponin I。參考值是 Abbott ARCHITECT hs-TnI 女性的 99th percentile（hyperk_ckd4 用的是不分性別的 26.2）；各醫院試劑不同。正常",
+      "_補": ["參考值（劇本寫「依院內試劑」）"]
+    },
+    "lab_ck": { "value": 85, "unit": "U/L", "ref": "26–192", "_補": true },
+    "lab_ckmb": { "value": 1.8, "unit": "ng/mL", "ref": "< 5.0", "_補": true },
+    "lab_bnp": { "value": 260, "unit": "pg/mL", "ref": "< 450", "note": "NT-proBNP；≥ 75 歲的參考值", "_補": true },
+    "lab_crp": { "value": 21.4, "unit": "mg/dL", "ref": "< 0.5", "note": "第 3 天 3.1" },
+    "lab_pct": { "value": 14.8, "unit": "ng/mL", "ref": "< 0.5" },
+    "lab_esr": { "value": 68, "unit": "mm/hr", "ref": "< 30", "_補": true },
+    "lab_liver_panel": {
+      "value": { "AST": 28, "ALT": 22, "T-bil": 1.0, "ALP": 88, "Albumin": 2.9 },
+      "unit": { "AST": "U/L", "ALT": "U/L", "T-bil": "mg/dL", "ALP": "U/L", "Albumin": "g/dL" },
+      "ref": { "AST": "< 40", "ALT": "< 40", "T-bil": "0.2–1.2", "ALP": "40–130", "Albumin": "3.5–5.0" }
+    },
+    "lab_ast": { "value": 28, "unit": "U/L", "ref": "< 40" },
+    "lab_alt": { "value": 22, "unit": "U/L", "ref": "< 40" },
+    "lab_bilirubin": {
+      "value": { "T-bil": 1.0, "D-bil": 0.3 },
+      "unit": { "T-bil": "mg/dL", "D-bil": "mg/dL" },
+      "ref": { "T-bil": "0.2–1.2", "D-bil": "< 0.4" },
+      "_補": ["D-bil 0.3"]
+    },
+    "lab_albumin": { "value": 2.9, "unit": "g/dL", "ref": "3.5–5.0" },
+    "lab_alp": { "value": 88, "unit": "U/L", "ref": "40–130" },
+    "lab_ggt": { "value": 30, "unit": "U/L", "ref": "< 40", "_補": true },
+    "lab_amylase": { "value": 54, "unit": "U/L", "ref": "28–100", "_補": true },
+    "lab_lipase": { "value": 32, "unit": "U/L", "ref": "< 60" },
+    "lab_ammonia": { "value": 30, "unit": "µg/dL", "ref": "< 60", "_補": true },
+    "lab_pt_inr": {
+      "value": { "PT": 12.6, "INR": 1.15 },
+      "unit": { "PT": "秒" },
+      "ref": { "INR": "0.9–1.1" }
+    },
+    "lab_aptt": { "value": 31, "unit": "秒", "ref": "25–35" },
+    "lab_coag_panel": {
+      "value": { "PT": 12.6, "INR": 1.15, "aPTT": 31 },
+      "unit": { "PT": "秒", "aPTT": "秒" },
+      "ref": { "INR": "0.9–1.1", "aPTT": "25–35" }
+    },
+    "lab_fibrinogen": { "value": 480, "unit": "mg/dL", "ref": "200–400", "note": "急性期反應", "_補": true },
+    "lab_d_dimer": { "value": 1.6, "unit": "µg/mL FEU", "ref": "< 0.5", "note": "敗血症本身會讓 D-dimer 上升；兩側小腿沒有壓痛、肺音清楚", "_補": true },
+    "lab_type_cross": { "value": "血型 O 型 Rh(+)，抗體篩檢陰性，備血完成", "_補": true },
+    "lab_osmolality": { "value": 298, "unit": "mOsm/kg", "ref": "275–295", "note": "計算值 2 × 133 + 312/18 + 34/2.8 ≈ 295", "_補": true },
+    "lab_uric_acid": { "value": 6.2, "unit": "mg/dL", "ref": "2.4–5.7", "note": "急性腎損傷", "_補": true },
+    "lab_ldh": { "value": 210, "unit": "U/L", "ref": "120–250", "_補": true },
+    "lab_tsh": {
+      "value": { "TSH": 1.8, "free T4": 1.1 },
+      "unit": { "TSH": "µIU/mL", "free T4": "ng/dL" },
+      "ref": { "TSH": "0.4–4.0", "free T4": "0.8–1.8" },
+      "_補": true
+    },
+    "lab_cortisol": { "value": 32, "unit": "µg/dL", "note": "隨機抽血；壓力下適當上升", "_補": true },
+    "lab_digoxin_level": { "value": "未驗出", "note": "病人沒有吃 digoxin", "_補": true },
+    "lab_vanco_trough": { "value": "還沒有用 vancomycin，不用驗", "_補": true },
+    "lab_ethanol": { "value": "< 10 mg/dL（未驗出）", "_補": true },
+    "lab_tox_screen": { "value": "陰性", "_補": true },
+    "lab_hiv": { "value": "Non-reactive（陰性）", "_補": true },
+
+    "lab_ua": {
+      "value": {
+        "外觀": "混濁",
+        "SG": 1.018,
+        "pH": 6.0,
+        "protein": "1+",
+        "glucose": "3+",
+        "ketone": "−",
+        "occult blood": "2+",
+        "nitrite": "+",
+        "leukocyte esterase": "3+",
+        "WBC": "> 100 /HPF",
+        "RBC": "20–30 /HPF",
+        "bacteria": "很多",
+        "cast": "沒有 WBC cast"
+      },
+      "note": "glucose 3+ 是高血糖造成"
+    },
+    "lab_urine_gram": {
+      "value": "Gram-negative bacilli 很多，WBC 很多",
+      "note": "待字庫新增 lab_urine_gram（選配）。結果和之後長出的 ESBL 大腸桿菌一致",
+      "_補": true
+    },
+    "lab_urine_lytes": {
+      "value": { "urine Na": 18, "urine Cr": 85 },
+      "unit": { "urine Na": "mmol/L", "urine Cr": "mg/dL" },
+      "note": "FENa ≈ 0.2%（腎前性；只有右腎阻塞，左腎是灌流不足）",
+      "_補": true
+    },
+    "lab_blood_culture": {
+      "value": "已送 2 套（左右手各一套），培養中，結果要 1–3 天",
+      "note": "結果（ESBL 大腸桿菌）只在回饋出現，模擬中不會回來（劇本 15 節）"
+    },
+    "lab_urine_culture": {
+      "value": "已送，培養中，結果要 1–2 天"
+    },
+    "lab_fungal_blood_culture": { "value": "已送，培養中，結果要 1–2 週", "_補": true },
+    "lab_sputum_culture": { "value": "病人沒有咳嗽、沒有痰，收不到檢體", "_補": true },
+    "lab_stool_ob": { "value": "今天還沒有解便，收不到檢體", "_補": true },
+    "_不太可能開的檢驗": "lab_tryptase、lab_cd4、lab_viral_load、lab_serum_crag、所有 lab_csf_*、lab_pleural_fluid、lab_ascites_fluid：回 lexicon/normal_labs.json（目前 value 都是 null，回「在正常範圍內」）。腰椎穿刺、胸水、腹水沒有適應症，病例沒有寫這些檢體的結果"
+  },
+
+  "studies": {
+    "_note": "圖片都在 images/，來源和授權見 images/CREDITS.md。報告照圖寫（new_case.md 第 5 步）。腎臟影像依 kidney_state（obstructed／drained）；EKG 依 sepsis_state。turnaround_actions：EKG 0（同 hyperk_ckd4）；超音波、CT 照 review.md 6.1 的 after_actions 決定，要和 hydro_known 的 after_actions 一致",
+
+    "img_renal_sono": {
+      "state_key": "kidney_state",
+      "by_state": {
+        "obstructed": {
+          "image": "images/us_1.webp",
+          "report": "右腎：腎盞、腎盂擴張，中度水腎，腎皮質厚度還可以，沒有看到膿瘍。右側近端輸尿管擴張，彩色都卜勒顯示擴張的管腔裡沒有血流（是擴張的輸尿管，不是血管）；再往下被腸氣擋住，看不到阻塞的位置和原因。左腎沒有水腎（圖未附）。膀胱尿量很少。",
+          "choices": [
+            { "id": "a", "text": "右側水腎合併近端輸尿管擴張", "correct": true },
+            { "id": "b", "text": "正常腎臟超音波" },
+            { "id": "c", "text": "右腎膿瘍" },
+            { "id": "d", "text": "腎臟囊腫" },
+            { "id": "e", "text": "氣腫性腎盂腎炎" }
+          ]
+        },
+        "drained": {
+          "image": null,
+          "report": "右腎有 PCN 引流管，水腎比之前減輕。左腎沒有水腎。",
+          "_補": "引流後的超音波報告（劇本沒寫）"
+        }
+      },
+      "_改": "劇本 12 節寫超音波看得到約 9 mm 結石伴聲影、右腎稍腫大。找到的圖（us_1.webp）看得到水腎和近端輸尿管擴張，看不到結石，所以報告改成「往下被腸氣擋住，看不到阻塞的原因」，不寫腎臟腫大。結石由 CT 看到。見 review.md 待確認"
+    },
+    "img_abd_sono": { "alias_of_study": "img_renal_sono", "_note": "腹部超音波結果同腎臟超音波（劇本 12 節）。case.json 裡直接複製一份 by_state，另外加：肝、膽囊、胰臟看得到的部分沒有異常（補）" },
+    "img_pocus": {
+      "state_key": "kidney_state",
+      "by_state": {
+        "obstructed": {
+          "image": "images/us_1.webp",
+          "report": "床邊超音波：右腎腎盞、腎盂擴張（水腎），右側近端輸尿管擴張。左腎沒有水腎。膀胱幾乎是空的。IVC 細、隨呼吸塌陷明顯。",
+          "_補": "IVC 的描述（劇本沒寫；和容積不足一致）"
+        },
+        "drained": {
+          "image": null,
+          "report": "床邊超音波：右腎有 PCN 引流管，水腎減輕。"
+        }
+      }
+    },
+    "img_abd_ct": {
+      "state_key": "kidney_state",
+      "by_state": {
+        "obstructed": {
+          "image": "images/ct_1.webp",
+          "report": "腹部 CT（有打顯影劑，門脈期；附冠狀切面）：右側腎盂和近端輸尿管明顯擴張（中度到重度水腎、輸尿管擴張），擴張的輸尿管在約 L3–L4 高度有一顆約 7 mm 的高密度結石，結石以下的輸尿管不擴張。沒有氣體（不像氣腫性腎盂腎炎），沒有腎周膿瘍。左腎沒有水腎，膀胱正常。附帶發現：右下腹腸繫膜有鈣化的淋巴結（舊病灶，和這次無關）。",
+          "choices": [
+            { "id": "a", "text": "右側近端輸尿管結石合併水腎", "correct": true },
+            { "id": "b", "text": "右側腎盂結石，沒有水腎" },
+            { "id": "c", "text": "氣腫性腎盂腎炎" },
+            { "id": "d", "text": "腎周膿瘍" },
+            { "id": "e", "text": "急性闌尾炎" }
+          ]
+        },
+        "drained": {
+          "image": null,
+          "report": "右腎有 PCN 引流管，水腎減輕；右側近端輸尿管結石還在（約 7 mm）。",
+          "_補": "引流後的 CT 報告（劇本沒寫）"
+        }
+      },
+      "_改": "劇本 12 節：9 × 7 mm 結石、約 L3 高度、右腎周圍脂肪浸潤、右腎腫大、不打顯影劑或有打都一樣寫。找到的圖（ct_1.webp）是有打顯影劑的冠狀切面，結石估計約 6–7 mm、在 L3–L4，看不出明顯的腎周脂肪浸潤或腎臟腫大，所以報告改成照圖寫。結石大小改 7 mm（KUB 一起改）。見 review.md 待確認"
+    },
+    "img_kub": {
+      "state_key": "kidney_state",
+      "by_state": {
+        "obstructed": {
+          "image": null,
+          "report": "右側約 L3–L4 橫突旁有一個約 7 mm 的不透光陰影，疑似輸尿管結石。KUB 看不出有沒有水腎。"
+        },
+        "drained": {
+          "image": null,
+          "report": "右腰有 PCN 引流管；右側約 L3–L4 橫突旁的不透光陰影還在。"
+        }
+      },
+      "_note": "只有文字報告：Wikimedia Commons 找不到右側近端輸尿管結石的 KUB。要加圖只能用 Radiopaedia（CC BY-NC-SA），列在 review.md 待確認"
+    },
+    "img_cxr": {
+      "image": "images/cxr_1.webp",
+      "report": "胸部 X 光（PA）：心臟大小正常，兩側肺野清楚，沒有浸潤，沒有肋膜積水，肋膈角銳利。",
+      "turnaround_actions": 3
+    },
+    "img_ekg": {
+      "state_key": "sepsis_state",
+      "turnaround_actions": 0,
+      "_note": "圖只接在心跳和狀態差 3 次/分以內的狀態；其他狀態只有文字報告（new_case.md 第 5 步：不合就不要接上）",
+      "by_state": {
+        "s0": {
+          "image": "images/ekg_1.webp",
+          "report": "Sinus tachycardia，HR 約 115，電軸正常，PR、QRS 間期正常，沒有 ST 段上升或壓低。",
+          "choices": [
+            { "id": "a", "text": "Sinus tachycardia，沒有 ST-T 變化", "correct": true },
+            { "id": "b", "text": "Atrial fibrillation with rapid ventricular response" },
+            { "id": "c", "text": "Atrial flutter with 2:1 conduction" },
+            { "id": "d", "text": "Acute inferior STEMI" },
+            { "id": "e", "text": "Paroxysmal supraventricular tachycardia" }
+          ]
+        },
+        "s0_nofluid": { "image": null, "report": "Sinus tachycardia，HR 120，沒有 ST-T 變化。" },
+        "s1": { "image": null, "report": "Sinus tachycardia，HR 104，沒有 ST-T 變化。" },
+        "s2a": { "image": "images/ekg_2.webp", "report": "Sinus tachycardia，HR 約 125，胸前導程電壓偏高，沒有 ST 段上升或壓低。" },
+        "s2": { "image": "images/ekg_2.webp", "report": "Sinus tachycardia，HR 約 125，胸前導程電壓偏高，沒有 ST 段上升或壓低。" },
+        "s3": { "image": "images/ekg_3.webp", "report": "Sinus tachycardia，HR 約 130，沒有 ST 段上升或壓低。" },
+        "s3_ne": { "image": "images/ekg_3.webp", "report": "Sinus tachycardia，HR 約 130，沒有 ST 段上升或壓低。" },
+        "c1": { "image": "images/ekg_1.webp", "report": "Sinus tachycardia，HR 約 115，電軸正常，沒有 ST 段上升或壓低。" },
+        "c2": { "image": "images/ekg_3.webp", "report": "Sinus tachycardia，HR 約 130，沒有 ST 段上升或壓低。" },
+        "fail_b": { "image": null, "report": "Sinus tachycardia，HR 140，沒有 ST 段上升。" },
+        "fail_c": { "image": null, "report": "Sinus tachycardia，HR 140，沒有 ST 段上升。" },
+        "s4": { "image": null, "report": "Sinus rhythm，HR 94，沒有 ST-T 變化。" }
+      },
+      "_改": "劇本 12 節寫「HR 112」。圖（ekg_1.webp）量起來約 115（R-R 0.52 秒），報告照圖寫「約 115」。見 review.md 待確認"
+    },
+    "img_bladder_scan": { "report": "膀胱尿量約 40 mL。", "_補": "劇本只寫「膀胱尿量少」，數字是補的" },
+    "img_echo": { "report": "LVEF 約 65%，左心室收縮力強（高動力），沒有局部室壁運動異常，沒有心包膜積水，沒有贅生物。IVC 1.0 cm，吸氣塌陷 > 50%。", "_補": true },
+    "img_dvt_sono": { "report": "兩側下肢深部靜脈可完全壓扁，沒有血栓。", "_補": true },
+    "img_brain_ct": { "report": "沒有顱內出血，沒有急性梗塞的表現，有和年齡相符的腦萎縮。", "_補": true },
+    "img_chest_ct": { "report": "兩側肺野沒有浸潤或結節，沒有肋膜積水。", "_補": true },
+    "img_ctpa": { "report": "肺動脈沒有血栓，兩側肺野清楚。", "_補": true },
+    "_不太可能開的檢查": "img_eeg、img_brain_mri、img_egd、img_colonoscopy：病例不寫，回「沒有明顯異常」。左小腿不需要影像（劇本 12 節）"
+  }
+}

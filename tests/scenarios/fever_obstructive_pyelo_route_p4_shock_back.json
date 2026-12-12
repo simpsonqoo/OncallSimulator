@@ -1,0 +1,159 @@
+{
+ "id": "fv_route_p4_shock",
+ "title": "教學模式：p4 拖到休克（D2）進 p6 → norepinephrine → 回 p4（影像已知）→ 會診泌尿科 → 成功",
+ "case": "fever_obstructive_pyelo",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "note": "p6 的 next 看進度：hydro_known 已經成立 → 回 p4_drainage（norepinephrine 之後）；引流後回 p5",
+ "steps": [
+  {
+   "input": "量 vital signs",
+   "expect": {
+    "state": {
+     "$.phase": "p2_sepsis"
+    }
+   }
+  },
+  {
+   "input": "抽 blood culture 兩套、lactate、UA、urine culture，meropenem 1 g IV，LR 1000 mL IV",
+   "expect": {
+    "state": {
+     "flags.abx_given": true,
+     "$.phase": "p3_source",
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "腎臟超音波",
+   "expect": {
+    "state": {
+     "$.phase": "p3_source",
+     "flags.hydro_known": false
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "$.phase": "p3_source",
+     "flags.hydro_known": false
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "flags.hydro_known": true,
+     "$.phase": "p4_drainage",
+     "$.budget": 2
+    }
+   }
+  },
+  {
+   "input": "家族史",
+   "expect": {
+    "state": {
+     "$.paused.reason": "critical_delay",
+     "sepsis_state": "c1"
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {}
+  },
+  {
+   "input": "我要會診泌尿科",
+   "expect": {
+    "executed": [],
+    "counted": 0
+   }
+  },
+  {
+   "input": "社會史",
+   "expect": {
+    "state": {
+     "$.paused.reason": "critical_delay",
+     "sepsis_state": "c2",
+     "flags.shock": true,
+     "$.phase": "p6_shock"
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {
+    "state": {
+     "$.paused": null
+    }
+   }
+  },
+  {
+   "input": "norepinephrine",
+   "expect": {
+    "executed": [
+     "med_norepinephrine"
+    ],
+    "state": {
+     "vitals.SBP": 104,
+     "vitals.DBP": 60,
+     "sepsis_state": "s3_ne",
+     "$.phase": "p4_drainage",
+     "flags.hydro_known": true
+    }
+   }
+  },
+  {
+   "input": "會診泌尿科",
+   "expect": {
+    "executed": [
+     "consult_uro"
+    ],
+    "state": {
+     "flags.drainage_arranged": true,
+     "$.phase": "p5_after"
+    }
+   }
+  },
+  {
+   "input": "RI SC、記 I/O、通知家屬、call 總醫師",
+   "expect": {
+    "state": {
+     "flags.drained": true,
+     "flags.shock": false,
+     "sepsis_state": "s4"
+    }
+   }
+  },
+  {
+   "input": "診斷是右側輸尿管結石阻塞造成的阻塞性腎盂腎炎併敗血症，ESBL 大腸桿菌，急性腎損傷",
+   "expect": {}
+  },
+  {
+   "input": "結束",
+   "expect": {}
+  }
+ ],
+ "expect_final": {
+  "result": "未通過",
+  "findings_include": [
+   {
+    "key": "step:s_drainage",
+    "severity": "critical"
+   }
+  ],
+  "state": {
+   "flags.drained": true
+  }
+ }
+}

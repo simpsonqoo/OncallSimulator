@@ -1,0 +1,105 @@
+{
+ "id": "fv_sc_ceftriaxone",
+ "title": "評分：給 ceftriaxone → s_abx（及時）算做到、s_abx_esbl 沒做到（major）；病人照樣引流後好轉，回饋說明抗藥",
+ "case": "fever_obstructive_pyelo",
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "note": "review.md 待確認第 6 條：「及時」和「選對」分開評分。PGY、R：130 扣 s_abx_esbl 10＝120／130（92%）；沒有 critical 所以不會立即結束",
+ "steps": [
+  {
+   "input": "量 vital signs、看 GCS",
+   "expect": {}
+  },
+  {
+   "input": "有沒有藥物過敏？最近用過什麼抗生素？",
+   "expect": {}
+  },
+  {
+   "input": "抽 blood culture 兩套、CBC、BUN、Cr、電解質、lactate、UA、urine culture，LR 1000 mL IV",
+   "expect": {
+    "findings_new": []
+   }
+  },
+  {
+   "input": "ceftriaxone 2 g IV",
+   "expect": {
+    "executed": [
+     "med_ceftriaxone"
+    ],
+    "findings_new": [],
+    "state": {
+     "flags.abx_given": true,
+     "flags.esbl_covered": false,
+     "$.phase": "p3_source",
+     "$.budget": 3
+    },
+    "say_includes": [
+     "ceftriaxone 2 g IV 掛上去了"
+    ]
+   }
+  },
+  {
+   "input": "停 cefazolin、安排腎臟超音波",
+   "expect": {}
+  },
+  {
+   "input": "檢查肋脊角叩痛、有沒有腎結石",
+   "expect": {
+    "state": {
+     "flags.hydro_known": true,
+     "$.phase": "p4_drainage"
+    }
+   }
+  },
+  {
+   "input": "會診泌尿科、PT/INR、NPO",
+   "expect": {
+    "state": {
+     "flags.drainage_arranged": true,
+     "$.phase": "p5_after"
+    }
+   }
+  },
+  {
+   "input": "RI SC、記 I/O、通知家屬、call 總醫師、停 amlodipine",
+   "expect": {
+    "state": {
+     "flags.drained": true
+    }
+   }
+  },
+  {
+   "input": "診斷是右側輸尿管結石阻塞造成的阻塞性腎盂腎炎併敗血症，ESBL 大腸桿菌，急性腎損傷",
+   "expect": {}
+  },
+  {
+   "input": "結束",
+   "expect": {
+    "state": {
+     "$.ended.reason": "user_end"
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "待加強",
+  "score": 147,
+  "max": 130,
+  "percent": 92,
+  "extra": 27,
+  "findings_exact": [
+   "step:s_abx_esbl:major"
+  ],
+  "done_includes": [
+   "med_ceftriaxone"
+  ],
+  "done_excludes": [
+   "med_meropenem"
+  ],
+  "state": {
+   "flags.esbl_covered": false,
+   "flags.drained": true
+  }
+ }
+}

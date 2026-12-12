@@ -1,0 +1,300 @@
+{
+ "id": "fv_workup_state",
+ "title": "依狀態回答（教學）：GCS、末梢灌流、EKG、lactate 隨 S0 → S2 → S3 → S3＋norepinephrine → S4 改變；引流後肋脊角叩痛變輕",
+ "case": "fever_obstructive_pyelo",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "note": "review.md 第 3 節第 8、15 項（value_from_state、exam._by_state）：數值照劇本第 8、9、11 節：S0 lactate 3.4、S2 4.0、S3 4.8、S4 1.6；EKG 的圖依狀態接（S0 ekg_1、S2 ekg_2、S3 和 S3＋norepinephrine ekg_3，待確認第 36 條）；GCS S0 E4V4M6、S2 E3V4M6、S3 E3V3M6、S4 E4V4M6；S3 手腳冰冷、花斑、微血管回充 4 秒。在 p2、p6 檢查 GCS、末梢灌流是 focused，不扣額度；p3 沒列 focused，所以 p3 的檢查放到引流後（p5）",
+ "steps": [
+  {
+   "input": "量 vital signs、看 GCS",
+   "expect": {
+    "say_includes": [
+     "E4V4M6",
+     "不知道今天幾號"
+    ],
+    "state": {
+     "sepsis_state": "s0"
+    }
+   }
+  },
+  {
+   "input": "EKG",
+   "expect": {
+    "executed": [
+     "img_ekg"
+    ],
+    "events_include": [
+     {
+      "type": "study",
+      "id": "img_ekg",
+      "state": "s0",
+      "image": "images/ekg_1.webp"
+     }
+    ]
+   }
+  },
+  {
+   "input": "lactate、Cr、CBC",
+   "expect": {
+    "events_include": [
+     {
+      "type": "lab",
+      "id": "lab_lactate",
+      "value": 3.4
+     }
+    ]
+   }
+  },
+  {
+   "input": "家族史",
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p2_sepsis"
+     }
+    ]
+   }
+  },
+  {
+   "input": "先抽血液培養，馬上給抗生素",
+   "expect": {
+    "executed": [],
+    "counted": 0
+   }
+  },
+  {
+   "input": "有沒有咳嗽",
+   "expect": {
+    "state": {
+     "$.paused.reason": "critical_delay",
+     "sepsis_state": "s2"
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {}
+  },
+  {
+   "input": "看 GCS、末梢灌流",
+   "expect": {
+    "say_includes": [
+     "E3V4M6",
+     "嗜睡",
+     "手腳溫，微血管回充 2 秒"
+    ],
+    "delays_applied": []
+   }
+  },
+  {
+   "input": "EKG",
+   "expect": {
+    "events_include": [
+     {
+      "type": "study",
+      "id": "img_ekg",
+      "state": "s2",
+      "image": "images/ekg_2.webp"
+     }
+    ]
+   }
+  },
+  {
+   "input": "lactate、Cr、CBC",
+   "expect": {
+    "events_include": [
+     {
+      "type": "lab",
+      "id": "lab_lactate",
+      "value": 4
+     }
+    ]
+   }
+  },
+  {
+   "input": "社會史",
+   "expect": {}
+  },
+  {
+   "input": "有沒有腹瀉",
+   "expect": {
+    "state": {
+     "$.paused.reason": "critical_delay",
+     "sepsis_state": "s3",
+     "flags.shock": true
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {}
+  },
+  {
+   "input": "看 GCS、末梢灌流",
+   "expect": {
+    "say_includes": [
+     "E3V3M6",
+     "大聲叫才回答",
+     "膝蓋有花斑，微血管回充 4 秒"
+    ],
+    "delays_applied": []
+   }
+  },
+  {
+   "input": "EKG",
+   "expect": {
+    "events_include": [
+     {
+      "type": "study",
+      "id": "img_ekg",
+      "state": "s3",
+      "image": "images/ekg_3.webp"
+     }
+    ]
+   }
+  },
+  {
+   "input": "lactate、Cr、CBC",
+   "expect": {
+    "events_include": [
+     {
+      "type": "lab",
+      "id": "lab_lactate",
+      "value": 4.8
+     }
+    ]
+   }
+  },
+  {
+   "input": "抽 blood culture 兩套、UA、urine culture、lactate，meropenem 1 g IV，LR 1000 mL IV",
+   "expect": {
+    "state": {
+     "flags.abx_given": true,
+     "$.phase": "p6_shock"
+    }
+   }
+  },
+  {
+   "input": "看 GCS、末梢灌流",
+   "expect": {
+    "say_includes": [
+     "E3V3M6",
+     "膝蓋有花斑"
+    ],
+    "delays_applied": []
+   }
+  },
+  {
+   "input": "norepinephrine IV",
+   "expect": {
+    "executed": [
+     "med_norepinephrine"
+    ],
+    "state": {
+     "sepsis_state": "s3_ne",
+     "vitals.SBP": 104,
+     "vitals.DBP": 60,
+     "$.phase": "p3_source"
+    }
+   }
+  },
+  {
+   "input": "EKG",
+   "expect": {
+    "events_include": [
+     {
+      "type": "study",
+      "id": "img_ekg",
+      "state": "s3_ne",
+      "image": "images/ekg_3.webp"
+     }
+    ]
+   }
+  },
+  {
+   "input": "腎臟超音波",
+   "expect": {}
+  },
+  {
+   "input": "等報告",
+   "expect": {}
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "$.phase": "p4_drainage"
+    }
+   }
+  },
+  {
+   "input": "會診泌尿科",
+   "expect": {
+    "state": {
+     "$.phase": "p5_after"
+    }
+   }
+  },
+  {
+   "input": "RI SC、記 I/O、通知家屬、call 總醫師",
+   "expect": {
+    "state": {
+     "flags.drained": true,
+     "sepsis_state": "s4"
+    },
+    "say_includes": [
+     "目前的診斷是什麼"
+    ]
+   }
+  },
+  {
+   "input": "診斷是右側輸尿管結石阻塞造成的阻塞性腎盂腎炎併敗血症，ESBL 大腸桿菌，急性腎損傷",
+   "expect": {}
+  },
+  {
+   "input": "看 GCS、末梢灌流、檢查肋脊角叩痛",
+   "expect": {
+    "say_includes": [
+     "E4V4M6",
+     "清醒多了，知道在醫院",
+     "手腳溫暖，微血管回充 2 秒",
+     "仍有叩痛，但比剛剛輕"
+    ]
+   }
+  },
+  {
+   "input": "EKG",
+   "expect": {
+    "events_include": [
+     {
+      "type": "study",
+      "id": "img_ekg",
+      "state": "s4"
+     }
+    ]
+   }
+  },
+  {
+   "input": "lactate、Cr、CBC",
+   "expect": {
+    "events_include": [
+     {
+      "type": "lab",
+      "id": "lab_lactate",
+      "value": 1.6
+     }
+    ]
+   }
+  }
+ ],
+ "expect_final": {}
+}

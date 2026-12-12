@@ -1,0 +1,130 @@
+{
+ "id": "fv_dq_p5",
+ "title": "決策點提問 p5（教學，複選）：說「結束」時還有必要步驟沒做 → 先問交班前要處理什麼 → 答到一部分、全部答到；回答不執行醫囑",
+ "case": "fever_obstructive_pyelo",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "note": "review.md 6.2：expected＝consult_senior、lab_lactate（重抽）、med_regular_insulin、nurse_hold_med、consult_family；全部答到才算對。沒有選擇題，直接顯示講解。注意：「停 cefazolin、通知家屬」寫在一起時，「通知家屬」會被停藥的否定帶走（engine 問題，見 progress.md／review.md），所以停藥寫在最後",
+ "steps": [
+  {
+   "input": "量 vital signs",
+   "expect": {
+    "state": {
+     "$.phase": "p2_sepsis"
+    }
+   }
+  },
+  {
+   "input": "抽 blood culture 兩套、lactate、UA、urine culture，meropenem 1 g IV，LR 1000 mL IV",
+   "expect": {
+    "state": {
+     "flags.abx_given": true,
+     "$.phase": "p3_source",
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "腎臟超音波",
+   "expect": {
+    "state": {
+     "$.phase": "p3_source",
+     "flags.hydro_known": false
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "$.phase": "p3_source",
+     "flags.hydro_known": false
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "flags.hydro_known": true,
+     "$.phase": "p4_drainage",
+     "$.budget": 2
+    }
+   }
+  },
+  {
+   "input": "會診泌尿科",
+   "expect": {
+    "state": {
+     "$.phase": "p5_after"
+    }
+   }
+  },
+  {
+   "input": "結束",
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p5_after",
+      "qtype": "multi"
+     }
+    ],
+    "say_includes": [
+     "結束之前"
+    ],
+    "state": {
+     "$.ended": null
+    }
+   }
+  },
+  {
+   "input": "call 總醫師、重抽 lactate",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p5_after",
+      "correct": false
+     }
+    ],
+    "say_includes": [
+     "回報總醫師"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "call 總醫師、重抽 lactate、RI SC、通知家屬、停 cefazolin",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p5_after",
+      "correct": true
+     }
+    ]
+   }
+  },
+  {
+   "input": "結束",
+   "expect": {
+    "pending": {
+     "asking": "diagnosis"
+    }
+   }
+  },
+  {
+   "input": "阻塞性腎盂腎炎併敗血症",
+   "expect": {}
+  }
+ ],
+ "expect_final": {}
+}

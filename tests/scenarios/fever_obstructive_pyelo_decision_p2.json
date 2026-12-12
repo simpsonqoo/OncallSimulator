@@ -1,0 +1,199 @@
+{
+ "id": "fv_dq_p2",
+ "title": "決策點提問 p2（教學）：先問家族史（扣 2）→「現在最優先要做什麼」→ 答對（抗生素、血液培養）、可接受（lactate、輸液）、答錯（先排影像）、選擇題",
+ "case": "fever_obstructive_pyelo",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "note": "review.md 6.2：accept＝各個抗生素、lab_blood_culture；acceptable＝lab_lactate、晶體液（講解：不能取代抗生素）；選擇題的正確答案是「抽兩套血液培養，接著馬上給經驗性抗生素，同時輸液、抽 lactate」",
+ "steps": [
+  {
+   "input": "量 vital signs",
+   "expect": {}
+  },
+  {
+   "input": "家族史",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "family",
+      "relevance": "non_urgent",
+      "cost": 2
+     }
+    ],
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p2_sepsis"
+     }
+    ],
+    "state": {
+     "$.budget": 1
+    }
+   }
+  },
+  {
+   "input": "給 meropenem",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p2_sepsis",
+      "correct": true,
+      "grade": "correct"
+     }
+    ],
+    "say_includes": [
+     "抗生素要盡快給",
+     "涵蓋 ESBL"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "先抽兩套血液培養",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p2_sepsis",
+      "correct": true,
+      "grade": "correct"
+     }
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "抽 lactate",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p2_sepsis",
+      "correct": true,
+      "grade": "acceptable"
+     }
+    ],
+    "say_includes": [
+     "不能取代抗生素"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "LR 1000 mL IV",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p2_sepsis",
+      "correct": true,
+      "grade": "acceptable"
+     }
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "先安排腎臟超音波",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p2_sepsis",
+      "correct": false,
+      "grade": "wrong"
+     }
+    ],
+    "say_includes": [
+     "等影像或報告都會延誤抗生素"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "不知道",
+   "expect": {
+    "say_includes": [
+     "選擇題"
+    ]
+   }
+  },
+  {
+   "raw": {
+    "t": "choice",
+    "ref": "decision:p2_sepsis",
+    "answer": "b"
+   },
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p2_sepsis",
+      "correct": false,
+      "via": "choice",
+      "answer": "b"
+     }
+    ],
+    "state": {
+     "$.decision": null
+    }
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "raw": {
+    "t": "choice",
+    "ref": "decision:p2_sepsis",
+    "answer": "a"
+   },
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p2_sepsis",
+      "correct": true,
+      "via": "choice",
+      "answer": "a"
+     }
+    ],
+    "state": {
+     "$.decision": null
+    }
+   }
+  },
+  {
+   "input": "抽 blood culture 兩套、urine culture、lactate，meropenem 1 g IV，LR 1000 mL IV",
+   "expect": {
+    "state": {
+     "$.phase": "p3_source",
+     "flags.abx_given": true
+    }
+   }
+  }
+ ],
+ "expect_final": {}
+}

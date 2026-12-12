@@ -11,7 +11,7 @@ cases/<病例 id>/
 └── source/       原始文件
 ```
 
-新增病例時，把 `_template/case.json` 複製過去，填好 meta 的 number、chief_complaint、reveal_label、status，再執行：
+新增病例的完整流程（含之前踩過的坑）見 docs/new_case.md。寫 case.json 時，把 `_template/case.json` 複製過去，填好 meta 的 number、chief_complaint、reveal_label、status，再執行：
 
 ```
 python3 tools/validate_case.py <病例 id>
@@ -33,6 +33,10 @@ catalog.json 是自動產生的病例清單，不要手動改。
 | 07 | vf_arrest | VF 心跳停止 ACLS 處置紀錄 | 等待原始文件，先做 ACLS 模組 |
 | 08 | hemorrhagic_shock_asystole | Cardiac Arrest from Hemorrhagic Shock：ACLS 正確流程紀錄 | 等待原始文件，共用 ACLS 模組 |
 | 09 | crypto_meningitis | Cryptococcal Meningitis 處置步驟紀錄 | 等待原始文件 |
+| 10 | fever_obstructive_pyelo | 自寫劇本（依《新內科住院醫師鐵則》發燒章，source/script.md） | case.json、測試（比對器 175 題、劇本 47 份）、收尾都完成，status `draft`；**等你審核 review.md（待確認放最前面）、第 9 步試玩由你做** |
+| 11 | febrile_neutropenia | 自寫劇本（同上） | 第 0–3 步完成，停在確認點 B |
+| 12 | cppd_pseudogout | 自寫劇本（同上） | 第 0–3 步完成，停在確認點 B |
+| 13 | adrenal_crisis_steroid | 自寫劇本（同上） | 第 0–3 步完成，停在確認點 B |
 
 編號就是對外顯示的「病例 XX」，不透露診斷，給了就不要改。編號順序也是轉換順序。
 

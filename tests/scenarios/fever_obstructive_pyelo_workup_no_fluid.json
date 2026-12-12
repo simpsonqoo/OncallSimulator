@@ -1,0 +1,68 @@
+{
+ "id": "fv_no_fluid",
+ "title": "給了抗生素、一直沒輸液：再做 4 件事後血壓降到 94/52、心跳 120、lactate 3.8（S0 沒輸液）",
+ "case": "fever_obstructive_pyelo",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "note": "劇本 13 節「沒有輸液」；review.md 第 55 條：已經惡化過（escalated）或休克就不套用，免得把較差的數值蓋回去。劇本沒有這時護理師的台詞，由引擎的「vital signs 變了主動回報」表現",
+ "steps": [
+  {
+   "input": "量 vital signs",
+   "expect": {}
+  },
+  {
+   "input": "抽 blood culture 兩套、UA、urine culture、lactate，meropenem 1 g IV",
+   "expect": {
+    "state": {
+     "flags.abx_given": true,
+     "flags.fluids_given": false,
+     "$.phase": "p3_source",
+     "vitals.SBP": 104
+    }
+   }
+  },
+  {
+   "input": "腎臟超音波",
+   "expect": {
+    "state": {
+     "vitals.SBP": 104
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "vitals.SBP": 104
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "vitals.SBP": 104,
+     "$.phase": "p4_drainage"
+    }
+   }
+  },
+  {
+   "input": "會診泌尿科",
+   "expect": {
+    "state": {
+     "vitals.SBP": 94,
+     "vitals.DBP": 52,
+     "vitals.HR": 120,
+     "lactate": 3.8,
+     "sepsis_state": "s0_nofluid",
+     "flags.escalated": false
+    },
+    "say_includes": [
+     "BP 94/52"
+    ]
+   }
+  }
+ ],
+ "expect_final": {}
+}

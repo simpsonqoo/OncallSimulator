@@ -1,0 +1,146 @@
+{
+ "id": "fv_prohib_inapp",
+ "title": "禁忌與不適當：ketorolac（minor）、furosemide（minor）、vancomycin（note）各記一次，分數都是 0；ketorolac 3 件事之後 Cr 1.6",
+ "case": "fever_obstructive_pyelo",
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "note": "x_nsaid、x_furosemide：不適當 minor、0 分；x_vanco：note、0 分（review.md 待確認第 58 條 I5、I6）。放在 p5（routine，不扣額度），避免在 p3 把額度用完。ketorolac 的效果（script 13 節）：退燒，Cr 1.6（3 件事後）。furosemide：本例沒有設效果，只有 feedback（尿量沒增加、血壓更低）——劇本寫「血壓再低一點」，這點 case.json 沒做，見 review.md",
+ "steps": [
+  {
+   "input": "量 vital signs",
+   "expect": {
+    "state": {
+     "$.phase": "p2_sepsis"
+    }
+   }
+  },
+  {
+   "input": "抽 blood culture 兩套、lactate、UA、urine culture，meropenem 1 g IV，LR 1000 mL IV",
+   "expect": {
+    "state": {
+     "flags.abx_given": true,
+     "$.phase": "p3_source",
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "腎臟超音波",
+   "expect": {
+    "state": {
+     "$.phase": "p3_source",
+     "flags.hydro_known": false
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "$.phase": "p3_source",
+     "flags.hydro_known": false
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "flags.hydro_known": true,
+     "$.phase": "p4_drainage",
+     "$.budget": 2
+    }
+   }
+  },
+  {
+   "input": "會診泌尿科",
+   "expect": {
+    "state": {
+     "$.phase": "p5_after"
+    }
+   }
+  },
+  {
+   "input": "ketorolac 30 mg IV",
+   "expect": {
+    "executed": [
+     "med_ketorolac"
+    ],
+    "findings_new": [
+     {
+      "key": "prohibited:x_nsaid",
+      "severity": "minor"
+     }
+    ],
+    "delays_applied": [],
+    "state": {
+     "Cr": 1.4
+    }
+   }
+  },
+  {
+   "input": "furosemide 20 mg IV",
+   "expect": {
+    "executed": [
+     "med_furosemide"
+    ],
+    "findings_new": [
+     {
+      "key": "prohibited:x_furosemide",
+      "severity": "minor"
+     }
+    ],
+    "state": {
+     "Cr": 1.4
+    }
+   }
+  },
+  {
+   "input": "vancomycin 1 g IV",
+   "expect": {
+    "executed": [
+     "med_vancomycin"
+    ],
+    "findings_new": [
+     {
+      "key": "prohibited:x_vanco",
+      "severity": "note"
+     }
+    ],
+    "state": {
+     "Cr": 1.4
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "Cr": 1.6
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "findings_include": [
+   {
+    "key": "prohibited:x_nsaid",
+    "severity": "minor"
+   },
+   {
+    "key": "prohibited:x_furosemide",
+    "severity": "minor"
+   },
+   {
+    "key": "prohibited:x_vanco",
+    "severity": "note"
+   }
+  ],
+  "done_includes": [
+   "med_ketorolac",
+   "med_furosemide",
+   "med_vancomycin"
+  ]
+ }
+}

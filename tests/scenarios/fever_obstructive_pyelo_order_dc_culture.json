@@ -1,0 +1,103 @@
+{
+ "id": "fv_order_dc",
+ "title": "順序：血液培養被 DC 等於沒抽：DC 之後才給抗生素 → 錯；給完抗生素才 DC → DC 那則記錯；之後重抽不會補回",
+ "case": "fever_obstructive_pyelo",
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "note": "第一段：先抽培養、DC、才給 meropenem → 錯記在給藥那則；退回 5 步後第二段：同一則訊息一起開算對，給完抗生素才 DC → 錯記在 DC 那則，重抽不補回（引擎機制見 decisions.md 2026-12-12，這裡是本例的情境）",
+ "steps": [
+  {
+   "input": "量 vital signs、看 GCS",
+   "expect": {}
+  },
+  {
+   "input": "抽 blood culture 兩套",
+   "expect": {
+    "executed": [
+     "lab_blood_culture"
+    ]
+   }
+  },
+  {
+   "input": "DC blood culture",
+   "expect": {
+    "findings_new": [],
+    "state": {
+     "$.discontinued.0.id": "lab_blood_culture"
+    }
+   }
+  },
+  {
+   "input": "meropenem 1 g IV",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "order:o_bc_before_abx",
+      "severity": "major",
+      "detail": {
+       "after": "med_meropenem",
+       "same_message": "ok"
+      }
+     },
+     {
+      "key": "order:o_ucx_before_abx",
+      "severity": "note"
+     }
+    ]
+   }
+  },
+  {
+   "input": "抽 blood culture 兩套",
+   "expect": {
+    "executed": [
+     "lab_blood_culture"
+    ],
+    "findings_new": []
+   }
+  },
+  {
+   "undo": 5
+  },
+  {
+   "input": "量 vital signs、看 GCS",
+   "expect": {}
+  },
+  {
+   "input": "抽 blood culture 兩套、urine culture、meropenem 1 g IV",
+   "expect": {
+    "findings_new": []
+   }
+  },
+  {
+   "input": "DC blood culture",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "order:o_bc_before_abx",
+      "severity": "major",
+      "detail": {
+       "after": "med_meropenem",
+       "same_message": "ok",
+       "discontinued": "lab_blood_culture"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "input": "抽 blood culture 兩套",
+   "expect": {
+    "findings_new": []
+   }
+  }
+ ],
+ "expect_final": {
+  "findings_include": [
+   {
+    "key": "order:o_bc_before_abx",
+    "severity": "major"
+   }
+  ]
+ }
+}

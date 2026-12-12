@@ -1,0 +1,167 @@
+{
+ "id": "fv_hints",
+ "title": "教學模式：提示依 hints.order 一步一步來；做完換下一步從第 1 層；給了 ceftriaxone 沒涵蓋 ESBL，meropenem 那一步還沒做完、提示接著第 2 層",
+ "case": "fever_obstructive_pyelo",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "note": "hints.order（review.md 第 7 步）：nurse_vital_signs → lab_blood_culture → meds.recent_antibiotics → med_meropenem（done_when: esbl_covered）→ …；lab_blood_culture 等要 vitals_known 才出現。提示不放進輸入清單、不改 state",
+ "steps": [
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "nurse_vital_signs",
+      "level": 1,
+      "max_level": 3
+     }
+    ],
+    "state": {
+     "$.n_actions": 0
+    }
+   }
+  },
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "nurse_vital_signs",
+      "level": 2,
+      "max_level": 3
+     }
+    ]
+   }
+  },
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "nurse_vital_signs",
+      "level": 3,
+      "max_level": 3,
+      "text": "請護理師量完整的 vital signs，同時看病人的意識（GCS）。"
+     }
+    ]
+   }
+  },
+  {
+   "input": "量 vital signs",
+   "expect": {
+    "executed": [
+     "nurse_vital_signs"
+    ]
+   }
+  },
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "lab_blood_culture",
+      "level": 1,
+      "max_level": 3
+     }
+    ]
+   }
+  },
+  {
+   "input": "抽 blood culture 兩套",
+   "expect": {
+    "executed": [
+     "lab_blood_culture"
+    ]
+   }
+  },
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "history:meds.recent_antibiotics",
+      "level": 1,
+      "max_level": 3
+     }
+    ]
+   }
+  },
+  {
+   "input": "最近用過什麼抗生素",
+   "expect": {}
+  },
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "med_meropenem",
+      "level": 1,
+      "max_level": 3
+     }
+    ]
+   }
+  },
+  {
+   "input": "ceftriaxone 2 g IV",
+   "expect": {
+    "executed": [
+     "med_ceftriaxone"
+    ],
+    "state": {
+     "flags.abx_given": true,
+     "flags.esbl_covered": false
+    }
+   }
+  },
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "med_meropenem",
+      "level": 2,
+      "max_level": 3
+     }
+    ]
+   }
+  },
+  {
+   "input": "meropenem 1 g IV",
+   "expect": {
+    "executed": [
+     "med_meropenem"
+    ],
+    "state": {
+     "flags.esbl_covered": true
+    }
+   }
+  },
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "fluid_lactated_ringers",
+      "level": 1,
+      "max_level": 3
+     }
+    ]
+   }
+  }
+ ],
+ "expect_final": {
+  "debrief": {
+   "hints.used": 8
+  }
+ }
+}

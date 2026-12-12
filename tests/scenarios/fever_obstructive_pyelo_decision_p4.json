@@ -1,0 +1,211 @@
+{
+ "id": "fv_dq_p4",
+ "title": "決策點提問 p4（教學）：影像後先問家族史 → 暫停、繼續 → 總醫師問「接下來最重要的是什麼」→ 答對（會診泌尿科、PCN）、答錯（ESWL、觀察）、選擇題",
+ "case": "fever_obstructive_pyelo",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "note": "review.md 6.2：p4 沒有 acceptable。p4 額度 2，家族史 non_urgent 扣 2 直接用完（critical）→ 暫停；選繼續後才問",
+ "steps": [
+  {
+   "input": "量 vital signs",
+   "expect": {
+    "state": {
+     "$.phase": "p2_sepsis"
+    }
+   }
+  },
+  {
+   "input": "抽 blood culture 兩套、lactate、UA、urine culture，meropenem 1 g IV，LR 1000 mL IV",
+   "expect": {
+    "state": {
+     "flags.abx_given": true,
+     "$.phase": "p3_source",
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "腎臟超音波",
+   "expect": {
+    "state": {
+     "$.phase": "p3_source",
+     "flags.hydro_known": false
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "$.phase": "p3_source",
+     "flags.hydro_known": false
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "flags.hydro_known": true,
+     "$.phase": "p4_drainage",
+     "$.budget": 2
+    }
+   }
+  },
+  {
+   "input": "家族史",
+   "expect": {
+    "state": {
+     "$.paused.reason": "critical_delay"
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p4_drainage"
+     }
+    ]
+   }
+  },
+  {
+   "input": "緊急 PCN",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p4_drainage",
+      "correct": true,
+      "grade": "correct"
+     }
+    ],
+    "say_includes": [
+     "阻塞合併感染是泌尿科急症"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "會診泌尿科",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p4_drainage",
+      "correct": true,
+      "grade": "correct"
+     }
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "安排明天體外震波碎石",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p4_drainage",
+      "correct": false,
+      "grade": "wrong"
+     }
+    ],
+    "say_includes": [
+     "不要在敗血症時做碎石"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "換成 pip-tazo",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p4_drainage",
+      "correct": false,
+      "grade": "wrong"
+     }
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "不知道",
+   "expect": {
+    "say_includes": [
+     "選擇題"
+    ]
+   }
+  },
+  {
+   "raw": {
+    "t": "choice",
+    "ref": "decision:p4_drainage",
+    "answer": "b"
+   },
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p4_drainage",
+      "correct": false,
+      "via": "choice",
+      "answer": "b"
+     }
+    ],
+    "state": {
+     "$.decision": null
+    }
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "raw": {
+    "t": "choice",
+    "ref": "decision:p4_drainage",
+    "answer": "a"
+   },
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p4_drainage",
+      "correct": true,
+      "via": "choice",
+      "answer": "a"
+     }
+    ],
+    "state": {
+     "$.decision": null
+    }
+   }
+  }
+ ],
+ "expect_final": {}
+}

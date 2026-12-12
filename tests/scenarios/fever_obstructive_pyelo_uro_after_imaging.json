@@ -1,0 +1,105 @@
+{
+ "id": "fv_uro_after_img",
+ "title": "會診泌尿科：影像確認水腎之後才會診 → 直接安排引流；「PCN」「DJ」等於會診；會診介入放射科要先由泌尿科評估",
+ "case": "fever_obstructive_pyelo",
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "note": "review.md 待確認第 23、51 條：consult_ir 護理師先問「我先幫你聯絡泌尿科嗎？」，回「好」才等於會診泌尿科；PCN、DJ 的說法直接等於會診（比照「緊急透析」）",
+ "steps": [
+  {
+   "input": "量 vital signs",
+   "expect": {}
+  },
+  {
+   "input": "抽 blood culture 兩套、urine culture、lactate，meropenem 1 g IV，LR 1000 mL IV",
+   "expect": {}
+  },
+  {
+   "input": "腎臟超音波",
+   "expect": {}
+  },
+  {
+   "input": "等報告",
+   "expect": {}
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "flags.hydro_known": true,
+     "$.phase": "p4_drainage"
+    }
+   }
+  },
+  {
+   "input": "會診介入放射科",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "pending": {
+     "asking": "confirm",
+     "id": "consult_uro"
+    },
+    "say_includes": [
+     "PCN 要先由泌尿科評估",
+     "我先幫你聯絡泌尿科嗎"
+    ]
+   }
+  },
+  {
+   "input": "好",
+   "expect": {
+    "executed": [
+     "consult_uro"
+    ],
+    "state": {
+     "flags.drainage_arranged": true,
+     "$.phase": "p5_after"
+    },
+    "say_includes": [
+     "右腎阻塞合併感染，今晚安排緊急右側經皮腎造廔",
+     "凝血功能剛剛有一起抽嗎"
+    ]
+   }
+  },
+  {
+   "undo": 2
+  },
+  {
+   "input": "緊急 PCN",
+   "expect": {
+    "executed": [
+     "consult_uro"
+    ],
+    "state": {
+     "flags.drainage_arranged": true,
+     "$.phase": "p5_after"
+    },
+    "say_includes": [
+     "右腎阻塞合併感染，今晚安排緊急右側經皮腎造廔"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "安排放 DJ",
+   "expect": {
+    "executed": [
+     "consult_uro"
+    ],
+    "state": {
+     "flags.drainage_arranged": true,
+     "$.phase": "p5_after"
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "done_includes": [
+   "consult_uro"
+  ]
+ }
+}

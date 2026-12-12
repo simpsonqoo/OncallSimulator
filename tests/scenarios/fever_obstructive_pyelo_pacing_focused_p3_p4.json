@@ -1,0 +1,81 @@
+{
+ "id": "fv_focused_p3_p4",
+ "title": "p3、p4 的 focused：抗生素後重新看意識、末梢灌流不扣額度；影像後補檢查肋脊角叩痛、問結石史不扣額度",
+ "case": "fever_obstructive_pyelo",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "note": "review.md 第 68 條（使用者 2026-12-12 同意）：p3 加 exam:gcs、exam:general、exam:extremities.perfusion；p4 加 exam:back.cva、history:pmh.urologic。對照 p4 沒列的主題（家族史）一件就用完額度結束（delay_drainage_formal）",
+ "steps": [
+  {
+   "input": "量 vital signs",
+   "expect": {}
+  },
+  {
+   "input": "抽 blood culture 兩套、UA、urine culture、lactate，meropenem 1 g IV，LR 1000 mL IV",
+   "expect": {
+    "state": {
+     "$.phase": "p3_source",
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "看 GCS、看一般外觀、末梢灌流",
+   "expect": {
+    "delays_applied": [],
+    "state": {
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "腎臟超音波",
+   "expect": {
+    "delays_applied": []
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {}
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "$.phase": "p4_drainage",
+     "$.budget": 2
+    }
+   }
+  },
+  {
+   "input": "檢查肋脊角叩痛",
+   "expect": {
+    "delays_applied": [],
+    "state": {
+     "$.budget": 2,
+     "$.ended": null
+    }
+   }
+  },
+  {
+   "input": "有沒有腎結石",
+   "expect": {
+    "delays_applied": [],
+    "state": {
+     "$.budget": 2,
+     "$.ended": null
+    }
+   }
+  },
+  {
+   "input": "會診泌尿科",
+   "expect": {
+    "state": {
+     "$.phase": "p5_after"
+    }
+   }
+  }
+ ],
+ "expect_final": {}
+}

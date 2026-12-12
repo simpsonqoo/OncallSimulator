@@ -1,0 +1,122 @@
+{
+ "id": "fv_route_p3_recover",
+ "title": "正式模式：p3 休克（C2）→ norepinephrine → 回 p3 → 影像 → p4 → 引流 → 成功",
+ "case": "fever_obstructive_pyelo",
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "note": "休克之後給 norepinephrine，回到 p3 照樣做影像、會診泌尿科，引流後 shock 旗標清掉（S4）；s_icu（建議 2 分）看 shock_ever，引流清掉 shock 之後仍然算（額外加分 19＝s_icu 2＋insulin、I/O、家屬各 2＋診斷關鍵詞 11）；結果待加強（p3 的 s_imaging 延誤是 major）",
+ "steps": [
+  {
+   "input": "量 vital signs",
+   "expect": {}
+  },
+  {
+   "input": "最近用過什麼抗生素",
+   "expect": {
+    "delays_applied": []
+   }
+  },
+  {
+   "input": "抽 blood culture 兩套、lactate、UA、urine culture，meropenem 1 g IV，LR 1000 mL IV",
+   "expect": {}
+  },
+  {
+   "input": "家族史",
+   "expect": {}
+  },
+  {
+   "input": "有沒有咳嗽",
+   "expect": {
+    "state": {
+     "sepsis_state": "c1"
+    }
+   }
+  },
+  {
+   "input": "社會史",
+   "expect": {}
+  },
+  {
+   "input": "有沒有腹瀉",
+   "expect": {
+    "state": {
+     "sepsis_state": "c2",
+     "flags.shock": true,
+     "$.phase": "p6_shock"
+    }
+   }
+  },
+  {
+   "input": "norepinephrine IV、轉 ICU",
+   "expect": {
+    "executed": [
+     "med_norepinephrine",
+     "consult_icu"
+    ],
+    "state": {
+     "$.phase": "p3_source",
+     "sepsis_state": "s3_ne"
+    }
+   }
+  },
+  {
+   "input": "腎臟超音波",
+   "expect": {}
+  },
+  {
+   "input": "等報告",
+   "expect": {}
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "flags.hydro_known": true,
+     "$.phase": "p4_drainage"
+    }
+   }
+  },
+  {
+   "input": "會診泌尿科",
+   "expect": {
+    "state": {
+     "flags.drainage_arranged": true,
+     "$.phase": "p5_after",
+     "flags.shock": true
+    }
+   }
+  },
+  {
+   "input": "RI SC、記 I/O、通知家屬、call 總醫師",
+   "expect": {
+    "state": {
+     "flags.drained": true,
+     "flags.shock": false,
+     "sepsis_state": "s4",
+     "vitals.SBP": 122
+    }
+   }
+  },
+  {
+   "input": "診斷是右側輸尿管結石阻塞造成的阻塞性腎盂腎炎併敗血症，ESBL 大腸桿菌，急性腎損傷",
+   "expect": {}
+  },
+  {
+   "input": "結束",
+   "expect": {}
+  }
+ ],
+ "expect_final": {
+  "result": "待加強",
+  "extra": 19,
+  "findings_exact": [
+   "step:s_imaging:major"
+  ],
+  "state": {
+   "flags.drained": true,
+   "flags.shock": false,
+   "flags.shock_ever": true
+  }
+ }
+}

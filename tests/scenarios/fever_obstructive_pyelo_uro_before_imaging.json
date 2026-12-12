@@ -1,0 +1,112 @@
+{
+ "id": "fv_uro_before_img",
+ "title": "會診泌尿科：影像前會診 → 泌尿科說先做影像、不算引流；影像後要再會診一次（引擎先問要不要再聯絡）",
+ "case": "fever_obstructive_pyelo",
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "note": "review.md 待確認第 52 條（劇本 13 節）：影像前會診，泌尿科：「先做腎臟超音波或 CT，有結果再 call 我」；s_drainage 要「會診而且 drainage_arranged」，所以影像前的會診不算。「會診 PCN」「緊急 PCN」也是同一個意思",
+ "steps": [
+  {
+   "input": "量 vital signs",
+   "expect": {}
+  },
+  {
+   "input": "抽 blood culture 兩套、urine culture、lactate，meropenem 1 g IV，LR 1000 mL IV",
+   "expect": {
+    "state": {
+     "$.phase": "p3_source"
+    }
+   }
+  },
+  {
+   "input": "會診泌尿科",
+   "expect": {
+    "executed": [
+     "consult_uro"
+    ],
+    "state": {
+     "flags.drainage_arranged": false,
+     "flags.uro_wants_imaging": false,
+     "$.phase": "p3_source"
+    },
+    "say_includes": [
+     "先有腎臟超音波或 CT 確定有沒有阻塞",
+     "有結果再 call 他"
+    ],
+    "say_excludes": [
+     "今晚安排緊急"
+    ]
+   }
+  },
+  {
+   "input": "腎臟超音波",
+   "expect": {}
+  },
+  {
+   "input": "等報告",
+   "expect": {}
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "flags.hydro_known": true,
+     "$.phase": "p4_drainage",
+     "flags.drainage_arranged": false
+    }
+   }
+  },
+  {
+   "input": "會診 PCN",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "pending": {
+     "asking": "confirm",
+     "id": "consult_uro"
+    },
+    "say_includes": [
+     "泌尿科剛剛已經聯絡過了"
+    ]
+   }
+  },
+  {
+   "input": "不用",
+   "expect": {
+    "pending": null,
+    "executed": [],
+    "counted": 0
+   }
+  },
+  {
+   "input": "會診泌尿科",
+   "expect": {
+    "pending": {
+     "asking": "confirm",
+     "id": "consult_uro"
+    }
+   }
+  },
+  {
+   "input": "要",
+   "expect": {
+    "executed": [
+     "consult_uro"
+    ],
+    "state": {
+     "flags.drainage_arranged": true,
+     "$.phase": "p5_after"
+    },
+    "say_includes": [
+     "右腎阻塞合併感染，今晚安排緊急右側經皮腎造廔"
+    ]
+   }
+  }
+ ],
+ "expect_final": {
+  "done_includes": [
+   "consult_uro"
+  ]
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "id": "fv_mech_clerk",
+ "title": "Clerk（正式）：寫藥物種類 → class_map 對到本例的藥；「抗生素」太籠統、「頭孢菌素」沒有對應 → 護理師反問、不執行、不算一件事",
+ "case": "fever_obstructive_pyelo",
+ "mode": "formal",
+ "level": "clerk",
+ "seed": 1,
+ "note": "levels.clerk.class_map（review.md 6.4、待確認第 30 條）：廣效抗生素＝meropenem；第三代頭孢＝ceftriaxone；fluoroquinolone＝levofloxacin；cephamycin＝flomoxef；aminoglycoside＝amikacin；退燒藥＝acetaminophen；升壓劑＝norepinephrine；胰島素＝regular insulin；NSAID＝ketorolac；利尿劑＝furosemide",
+ "steps": [
+  {
+   "input": "量 vital signs",
+   "expect": {}
+  },
+  {
+   "input": "抽 blood culture 兩套、urine culture",
+   "expect": {}
+  },
+  {
+   "input": "給抗生素",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "say_includes": [
+     "要開什麼藥"
+    ],
+    "state": {
+     "flags.abx_given": false
+    }
+   }
+  },
+  {
+   "input": "頭孢菌素",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "say_includes": [
+     "頭孢菌素要開哪一個"
+    ]
+   }
+  },
+  {
+   "input": "給廣效抗生素",
+   "expect": {
+    "executed": [
+     "med_meropenem"
+    ],
+    "state": {
+     "flags.abx_given": true,
+     "flags.esbl_covered": true,
+     "$.phase": "p3_source"
+    },
+    "done_record": {
+     "med_meropenem": {
+      "dose": {
+       "value": 1,
+       "unit": "g"
+      },
+      "route": "IV"
+     }
+    },
+    "findings_new": []
+   }
+  },
+  {
+   "input": "腎臟超音波",
+   "expect": {}
+  },
+  {
+   "input": "等報告",
+   "expect": {}
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "$.phase": "p4_drainage"
+    }
+   }
+  },
+  {
+   "input": "會診泌尿科",
+   "expect": {
+    "state": {
+     "$.phase": "p5_after"
+    }
+   }
+  },
+  {
+   "input": "第三代頭孢",
+   "expect": {
+    "executed": [
+     "med_ceftriaxone"
+    ]
+   }
+  },
+  {
+   "input": "fluoroquinolone",
+   "expect": {
+    "executed": [
+     "med_levofloxacin"
+    ]
+   }
+  },
+  {
+   "input": "頭黴素",
+   "expect": {
+    "executed": [
+     "med_flomoxef"
+    ]
+   }
+  },
+  {
+   "input": "aminoglycoside",
+   "expect": {
+    "executed": [
+     "med_amikacin"
+    ],
+    "state": {
+     "flags.drained": true
+    },
+    "say_includes": [
+     "目前的診斷是什麼"
+    ]
+   }
+  },
+  {
+   "input": "診斷是右側輸尿管結石阻塞造成的阻塞性腎盂腎炎併敗血症，ESBL 大腸桿菌，急性腎損傷",
+   "expect": {
+    "executed": [],
+    "counted": 0
+   }
+  },
+  {
+   "input": "退燒藥",
+   "expect": {
+    "executed": [
+     "med_acetaminophen"
+    ],
+    "findings_new": []
+   }
+  },
+  {
+   "input": "給升壓劑",
+   "expect": {
+    "executed": [
+     "med_norepinephrine"
+    ]
+   }
+  },
+  {
+   "input": "給胰島素 SC",
+   "expect": {
+    "executed": [
+     "med_regular_insulin"
+    ]
+   }
+  },
+  {
+   "input": "NSAID",
+   "expect": {
+    "executed": [
+     "med_ketorolac"
+    ],
+    "findings_new": [
+     {
+      "key": "prohibited:x_nsaid",
+      "severity": "minor"
+     }
+    ]
+   }
+  },
+  {
+   "input": "利尿劑",
+   "expect": {
+    "executed": [
+     "med_furosemide"
+    ],
+    "findings_new": [
+     {
+      "key": "prohibited:x_furosemide",
+      "severity": "minor"
+     }
+    ]
+   }
+  }
+ ],
+ "expect_final": {
+  "done_includes": [
+   "med_meropenem",
+   "med_ceftriaxone",
+   "med_levofloxacin",
+   "med_flomoxef",
+   "med_amikacin"
+  ],
+  "findings_include": [
+   {
+    "key": "prohibited:x_nsaid",
+    "severity": "minor"
+   }
+  ]
+ }
+}

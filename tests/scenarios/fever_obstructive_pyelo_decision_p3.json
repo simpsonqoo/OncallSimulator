@@ -1,0 +1,194 @@
+{
+ "id": "fv_dq_p3",
+ "title": "決策點提問 p3（教學）：抗生素給了、先問家族史 → 答對（影像）、可接受（肋脊角叩痛、腎結石病史）、答錯（加 vancomycin）、選擇題",
+ "case": "fever_obstructive_pyelo",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "note": "review.md 6.2：accept＝腎臟超音波、腹部超音波、床邊超音波、CT；acceptable＝exam:back.cva、history:pmh.urologic（講解：找到線索了，還要用影像確認）。回答時的檢查不執行、也不扣額度",
+ "steps": [
+  {
+   "input": "量 vital signs",
+   "expect": {}
+  },
+  {
+   "input": "抽 blood culture 兩套、urine culture、lactate，meropenem 1 g IV，LR 1000 mL IV",
+   "expect": {}
+  },
+  {
+   "input": "家族史",
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p3_source"
+     }
+    ],
+    "state": {
+     "$.budget": 1
+    }
+   }
+  },
+  {
+   "input": "安排腎臟超音波",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p3_source",
+      "correct": true,
+      "grade": "correct"
+     }
+    ],
+    "say_includes": [
+     "超音波第一線"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "做腹部 CT",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p3_source",
+      "correct": true,
+      "grade": "correct"
+     }
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "檢查肋脊角叩痛",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p3_source",
+      "correct": true,
+      "grade": "acceptable"
+     }
+    ],
+    "say_includes": [
+     "還要用影像確認有沒有阻塞"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "有沒有腎結石",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p3_source",
+      "correct": true,
+      "grade": "acceptable"
+     }
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "加 vancomycin",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p3_source",
+      "correct": false,
+      "grade": "wrong"
+     }
+    ],
+    "say_includes": [
+     "阻塞沒解除前"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "不知道",
+   "expect": {
+    "say_includes": [
+     "選擇題"
+    ]
+   }
+  },
+  {
+   "raw": {
+    "t": "choice",
+    "ref": "decision:p3_source",
+    "answer": "d"
+   },
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p3_source",
+      "correct": false,
+      "via": "choice",
+      "answer": "d"
+     }
+    ],
+    "state": {
+     "$.decision": null
+    }
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "raw": {
+    "t": "choice",
+    "ref": "decision:p3_source",
+    "answer": "a"
+   },
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p3_source",
+      "correct": true,
+      "via": "choice",
+      "answer": "a"
+     }
+    ],
+    "state": {
+     "$.decision": null
+    }
+   }
+  },
+  {
+   "input": "腎臟超音波",
+   "expect": {
+    "executed": [
+     "img_renal_sono"
+    ]
+   }
+  }
+ ],
+ "expect_final": {}
+}

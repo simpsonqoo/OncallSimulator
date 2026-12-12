@@ -1,0 +1,99 @@
+{
+ "id": "fv_mech_pgy_class",
+ "title": "PGY（教學）：寫藥物種類（carbapenem、廣效抗生素、NSAID）→ 護理師問是哪一個藥，不執行；寫藥名才執行",
+ "case": "fever_obstructive_pyelo",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "量 vital signs",
+   "expect": {}
+  },
+  {
+   "input": "給抗生素",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "say_includes": [
+     "要開什麼藥"
+    ]
+   }
+  },
+  {
+   "input": "給廣效抗生素",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "say_includes": [
+     "廣效抗生素要開哪一個"
+    ]
+   }
+  },
+  {
+   "input": "carbapenem",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "say_includes": [
+     "要用哪一個藥"
+    ]
+   }
+  },
+  {
+   "input": "NSAID",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "say_includes": [
+     "NSAID要開哪一個"
+    ]
+   }
+  },
+  {
+   "input": "meropenem",
+   "expect": {
+    "executed": [],
+    "pending": {
+     "asking": "dose",
+     "id": "med_meropenem"
+    },
+    "say_includes": [
+     "meropenem 要給多少？"
+    ]
+   }
+  },
+  {
+   "input": "1 g",
+   "expect": {
+    "executed": [
+     "med_meropenem"
+    ],
+    "pending": null,
+    "state": {
+     "flags.abx_given": true
+    },
+    "done_record": {
+     "med_meropenem": {
+      "dose": {
+       "value": 1,
+       "unit": "g"
+      },
+      "route": "IV",
+      "missing": [
+       "dose"
+      ],
+      "auto": [
+       "route"
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "done_includes": [
+   "med_meropenem"
+  ]
+ }
+}

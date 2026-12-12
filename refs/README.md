@@ -9,6 +9,10 @@
 | hyperkalemia/ | 臺灣藥學雜誌_低血鉀症與高血鉀症_25卷4期.pdf（台灣藥學會《臺灣藥學雜誌》第 25 卷第 4 期／101 期，竹山秀傳醫院藥劑科劉秀雯、葉柏顯、李宗穎、醫師蔡鴻義）。表三：calcium 1 g 靜脈注射 5–10 分鐘以上；RI 5–10 U；D50W 50 mL；albuterol 10–20 mg neb。來源 https://www.taiwan-pharma.org.tw/magazine/101/082-086.pdf | hyperk_ckd4（calcium 1 amp 的台灣依據）。表三沒有寫是哪一種鈣鹽；年代較早 |
 | hyperkalemia/ | Kalimate散_PMDA添付文書.pdf（日本原廠仿單）：PO 一天 15–30 g 分 2–3 次；PR 每次 30 g | hyperk_ckd4（Kalimate 劑量）。台灣仿單還沒找到，找到後替換 |
 | history_physical/ | README.md：問法的依據（Open RN 開放教科書、UKKA、食藥署、臺大醫院），附網址和摘錄 | lexicon 的病史、理學檢查問法 |
+| obstructive_pyelonephritis/ | README.md（SSC 2021、EAU、IDSA cUTI／AMR 摘錄）；臺大醫院〈敗血症：與時間賽跑的生存戰〉2026-07；長庚醫院抗生素敏感性統計 2022；台灣感染症醫學會泌尿道感染指引（JMII 2000，年代早）；Chao 2023 台灣 ESBL 回顧（CC BY） | fever_obstructive_pyelo |
+| febrile_neutropenia/ | README.md（IDSA 2010、ASCO/IDSA 2018、SSC 2021、ESMO 摘錄）；FDA 仿單 cefepime、pip/tazo、meropenem；臺北榮總〈低嗜中性球病人合併發燒〉；慈濟醫學雜誌 2011 東台灣 FN 菌血症 | febrile_neutropenia |
+| cppd/ | README.md（EULAR 2011、BSR 2006 等摘錄）；2023 ACR/EULAR CPPD 分類標準；Colcrys 仿單；北醫附醫 colchicine 藥品安全資訊（轉述食藥署）；Voulgari 2024 CPPD 治療（CC BY 全文）；SSC 2021 全文 | cppd_pseudogout |
+| adrenal_crisis/ | README.md；臺北市立聯合醫院藥訊（hydrocortisone 100 mg IV、之後 200 mg/day）；舒爾體爽 100 mg 台灣仿單；SfE 腎上腺危象與 AI 指引；UCLH 單張（圖片檔，內容未核對）；ESE/ES 2024 GC-induced AI 指引全文；SSC 2021 全文 | adrenal_crisis_steroid |
 
 ## 預計需要（還沒下載）
 

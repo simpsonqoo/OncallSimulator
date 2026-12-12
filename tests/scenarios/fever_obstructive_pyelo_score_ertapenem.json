@@ -1,0 +1,88 @@
+{
+ "id": "fv_sc_ertapenem",
+ "title": "評分：ertapenem 1 g 也算涵蓋 ESBL（和 meropenem 同分，待確認第 5 條）",
+ "case": "fever_obstructive_pyelo",
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "量 vital signs、看 GCS",
+   "expect": {}
+  },
+  {
+   "input": "有沒有藥物過敏？最近用過什麼抗生素？",
+   "expect": {}
+  },
+  {
+   "input": "抽 blood culture 兩套、CBC、BUN、Cr、電解質、lactate、UA、urine culture，LR 1000 mL IV，ertapenem 1 g IV",
+   "expect": {
+    "executed": [
+     "lab_blood_culture",
+     "lab_cbc",
+     "lab_bun",
+     "lab_cr",
+     "lab_electrolytes",
+     "lab_lactate",
+     "lab_ua",
+     "lab_urine_culture",
+     "fluid_lactated_ringers",
+     "med_ertapenem"
+    ],
+    "state": {
+     "flags.esbl_covered": true,
+     "flags.abx_given": true
+    }
+   }
+  },
+  {
+   "input": "停 cefazolin、安排腎臟超音波",
+   "expect": {}
+  },
+  {
+   "input": "檢查肋脊角叩痛、有沒有腎結石",
+   "expect": {
+    "state": {
+     "flags.hydro_known": true,
+     "$.phase": "p4_drainage"
+    }
+   }
+  },
+  {
+   "input": "會診泌尿科、PT/INR、NPO",
+   "expect": {
+    "state": {
+     "flags.drainage_arranged": true,
+     "$.phase": "p5_after"
+    }
+   }
+  },
+  {
+   "input": "RI SC、記 I/O、通知家屬、call 總醫師、停 amlodipine",
+   "expect": {
+    "state": {
+     "flags.drained": true
+    }
+   }
+  },
+  {
+   "input": "診斷是右側輸尿管結石阻塞造成的阻塞性腎盂腎炎併敗血症，ESBL 大腸桿菌，急性腎損傷",
+   "expect": {}
+  },
+  {
+   "input": "結束",
+   "expect": {
+    "state": {
+     "$.ended.reason": "user_end"
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "通過",
+  "score": 157,
+  "max": 130,
+  "percent": 100,
+  "findings_exact": []
+ }
+}

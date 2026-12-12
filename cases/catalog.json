@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated_on": "2026-12-11",
+  "generated_on": "2026-12-12",
   "note": "由 tools/build_catalog.py 產生，請改病例的 meta 後重跑，不要手動編輯",
   "spoiler_fields": [
    "chief_complaint",
@@ -19,6 +19,16 @@
    "difficulty": 2,
    "est_minutes": 15,
    "category": "電解質"
+  },
+  {
+   "number": "10",
+   "case_id": "fever_obstructive_pyelo",
+   "chief_complaint": "發燒 38.6 度",
+   "reveal_label": "阻塞性腎盂腎炎併敗血症（右側輸尿管結石）",
+   "status": "draft",
+   "difficulty": 3,
+   "est_minutes": 20,
+   "category": "感染"
   }
  ]
 }

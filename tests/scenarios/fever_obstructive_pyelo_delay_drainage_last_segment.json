@@ -1,0 +1,156 @@
+{
+ "id": "fv_delay_drain_last",
+ "title": "教學模式：p4 拖到休克（D2）進 p6 → 馬上給 norepinephrine → 回 p4 → 又拖 → D3 失敗（最後一段）",
+ "case": "fever_obstructive_pyelo",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "note": "escalation 的段數在階段內累計：回 p4 之後的第 3 次額度用完是 D3（failure），不會從 D1 重來；已經在用 norepinephrine，不會再套用 D2",
+ "steps": [
+  {
+   "input": "量 vital signs",
+   "expect": {
+    "state": {
+     "$.phase": "p2_sepsis"
+    }
+   }
+  },
+  {
+   "input": "抽 blood culture 兩套、lactate、UA、urine culture，meropenem 1 g IV，LR 1000 mL IV",
+   "expect": {
+    "state": {
+     "flags.abx_given": true,
+     "$.phase": "p3_source",
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "腎臟超音波",
+   "expect": {
+    "state": {
+     "$.phase": "p3_source",
+     "flags.hydro_known": false
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "$.phase": "p3_source",
+     "flags.hydro_known": false
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "flags.hydro_known": true,
+     "$.phase": "p4_drainage",
+     "$.budget": 2
+    }
+   }
+  },
+  {
+   "input": "家族史",
+   "expect": {
+    "state": {
+     "$.paused.reason": "critical_delay",
+     "sepsis_state": "c1"
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {}
+  },
+  {
+   "input": "我要會診泌尿科",
+   "expect": {
+    "executed": [],
+    "counted": 0
+   }
+  },
+  {
+   "input": "社會史",
+   "expect": {
+    "state": {
+     "$.paused.reason": "critical_delay",
+     "sepsis_state": "c2",
+     "flags.shock": true,
+     "$.phase": "p6_shock"
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {}
+  },
+  {
+   "input": "norepinephrine IV",
+   "expect": {
+    "executed": [
+     "med_norepinephrine"
+    ],
+    "state": {
+     "$.phase": "p4_drainage",
+     "sepsis_state": "s3_ne",
+     "vitals.SBP": 104,
+     "flags.hydro_known": true
+    }
+   }
+  },
+  {
+   "input": "手術史",
+   "expect": {
+    "state": {
+     "$.ended.reason": "failure",
+     "sepsis_state": "fail_c",
+     "vitals.SBP": 70,
+     "vitals.DBP": 38,
+     "vitals.HR": 140
+    },
+    "say_includes": [
+     "血壓 70/38，叫不太醒了",
+     "轉加護病房"
+    ]
+   }
+  },
+  {
+   "input": "會診泌尿科",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "say_includes": [
+     "練習已經結束"
+    ]
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "未通過",
+  "findings_include": [
+   {
+    "key": "step:s_drainage",
+    "severity": "critical"
+   }
+  ],
+  "debrief": {
+   "ended.reason": "failure"
+  },
+  "done_includes": [
+   "med_norepinephrine"
+  ],
+  "done_excludes": [
+   "consult_uro"
+  ]
+ }
+}

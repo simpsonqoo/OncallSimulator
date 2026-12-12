@@ -1,0 +1,217 @@
+{
+ "id": "fv_route_p2_shock",
+ "title": "教學模式：p2 拖到休克（B2）→ 才給抗生素 → 進 p6 → norepinephrine → 回 p3 → 影像 → 引流 → 成功",
+ "case": "fever_obstructive_pyelo",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "note": "休克之後給了 norepinephrine 回 p3：第一次額度用完不再套用 C1（C1 的 when 加了 flags_false shock），GCS、lactate、末梢灌流不會變回比較好的數值。p2 的 next：抗生素給了而且休克、還沒用 norepinephrine → p6_shock；norepinephrine 之後依進度回 p3（影像還沒做）。休克時輸液的效果不套用（BP 不會回到 112/62），norepinephrine 只在休克時有效（BP 104/60）",
+ "steps": [
+  {
+   "input": "量 vital signs",
+   "expect": {}
+  },
+  {
+   "input": "最近用過什麼抗生素",
+   "expect": {
+    "delays_applied": []
+   }
+  },
+  {
+   "input": "家族史",
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p2_sepsis"
+     }
+    ]
+   }
+  },
+  {
+   "input": "先抽血液培養，馬上給抗生素",
+   "expect": {
+    "executed": [],
+    "counted": 0
+   }
+  },
+  {
+   "input": "有沒有咳嗽",
+   "expect": {
+    "state": {
+     "$.paused.reason": "critical_delay",
+     "sepsis_state": "s2",
+     "flags.shock": false
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {}
+  },
+  {
+   "input": "社會史",
+   "expect": {}
+  },
+  {
+   "input": "有沒有腹瀉",
+   "expect": {
+    "state": {
+     "$.paused.reason": "critical_delay",
+     "sepsis_state": "s3",
+     "flags.shock": true,
+     "vitals.SBP": 80,
+     "vitals.DBP": 44,
+     "$.phase": "p2_sepsis"
+    },
+    "say_includes": [
+     "膝蓋有花斑"
+    ]
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {
+    "state": {
+     "$.paused": null,
+     "$.phase": "p2_sepsis"
+    }
+   }
+  },
+  {
+   "input": "抽 blood culture 兩套、lactate、UA、urine culture，meropenem 1 g IV，LR 1000 mL IV",
+   "expect": {
+    "state": {
+     "flags.abx_given": true,
+     "$.phase": "p6_shock",
+     "$.budget": 2,
+     "vitals.SBP": 80,
+     "sepsis_state": "s3"
+    }
+   }
+  },
+  {
+   "input": "norepinephrine",
+   "expect": {
+    "executed": [
+     "med_norepinephrine"
+    ],
+    "state": {
+     "vitals.SBP": 104,
+     "vitals.DBP": 60,
+     "sepsis_state": "s3_ne",
+     "$.phase": "p3_source",
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "家族史",
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p3_source"
+     }
+    ]
+   }
+  },
+  {
+   "input": "安排腎臟超音波",
+   "expect": {
+    "executed": [],
+    "counted": 0
+   }
+  },
+  {
+   "input": "有沒有咳嗽",
+   "expect": {
+    "state": {
+     "sepsis_state": "s3_ne",
+     "vitals.SBP": 104,
+     "vitals.DBP": 60,
+     "flags.shock": true,
+     "lactate": 4.8,
+     "$.phase": "p3_source"
+    },
+    "say_excludes": [
+     "她又在發抖"
+    ]
+   }
+  },
+  {
+   "input": "腎臟超音波",
+   "expect": {
+    "state": {
+     "$.phase": "p3_source"
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {}
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "flags.hydro_known": true,
+     "$.phase": "p4_drainage"
+    }
+   }
+  },
+  {
+   "input": "會診泌尿科",
+   "expect": {
+    "state": {
+     "flags.drainage_arranged": true,
+     "$.phase": "p5_after"
+    }
+   }
+  },
+  {
+   "input": "RI SC、記 I/O、通知家屬、call 總醫師",
+   "expect": {
+    "state": {
+     "flags.drained": true,
+     "sepsis_state": "s4"
+    }
+   }
+  },
+  {
+   "input": "診斷是右側輸尿管結石阻塞造成的阻塞性腎盂腎炎併敗血症，ESBL 大腸桿菌，急性腎損傷",
+   "expect": {}
+  },
+  {
+   "input": "結束",
+   "expect": {
+    "state": {
+     "$.ended.reason": "user_end"
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "未通過",
+  "findings_include": [
+   {
+    "key": "step:s_abx",
+    "severity": "critical"
+   }
+  ],
+  "done_includes": [
+   "med_meropenem",
+   "med_norepinephrine",
+   "consult_uro"
+  ],
+  "state": {
+   "flags.drained": true
+  }
+ }
+}

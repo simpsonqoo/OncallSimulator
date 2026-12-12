@@ -1,0 +1,109 @@
+{
+ "id": "fv_sc_dose_route",
+ "title": "評分：抗生素寫 PO 護理師反問、劑量偏低（0.2 g）反問後堅持 → PGY minor、R major（docs/levels.md）",
+ "case": "fever_obstructive_pyelo",
+ "mode": "formal",
+ "levels": [
+  "pgy",
+  "r"
+ ],
+ "seed": 1,
+ "note": "meropenem 的接受範圍 0.5–2 g（review.md 第 5 節）、途徑只接受 IV。護理師反問不扣額度；堅持後才記劑量錯誤：偏低 PGY minor、R major（docs/levels.md 第二節）",
+ "steps": [
+  {
+   "input": "量 vital signs",
+   "expect": {}
+  },
+  {
+   "input": "抽 blood culture 兩套、urine culture",
+   "expect": {
+    "executed": [
+     "lab_blood_culture",
+     "lab_urine_culture"
+    ]
+   }
+  },
+  {
+   "input": "meropenem 1 g PO",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "pending": {
+     "asking": "confirm",
+     "id": "med_meropenem"
+    },
+    "say_includes": [
+     "我們平常是 IV",
+     "確定嗎"
+    ],
+    "findings_new": []
+   }
+  },
+  {
+   "input": "不要",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "pending": {
+     "asking": "route",
+     "id": "med_meropenem"
+    }
+   }
+  },
+  {
+   "input": "meropenem 0.2 g IV",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "pending": {
+     "asking": "confirm",
+     "id": "med_meropenem"
+    },
+    "say_includes": [
+     "這個劑量好像偏少"
+    ],
+    "findings_new": []
+   }
+  },
+  {
+   "input": "確定",
+   "expect": {
+    "executed": [
+     "med_meropenem"
+    ],
+    "pending": null,
+    "state": {
+     "flags.abx_given": true,
+     "$.phase": "p3_source"
+    },
+    "done_record": {
+     "med_meropenem": {
+      "dose": {
+       "value": 0.2,
+       "unit": "g"
+      },
+      "route": "IV"
+     }
+    }
+   }
+  }
+ ],
+ "expect_final_by_level": {
+  "pgy": {
+   "findings_include": [
+    {
+     "key": "dose:med_meropenem:below",
+     "severity": "minor"
+    }
+   ]
+  },
+  "r": {
+   "findings_include": [
+    {
+     "key": "dose:med_meropenem:below",
+     "severity": "major"
+    }
+   ]
+  }
+ }
+}

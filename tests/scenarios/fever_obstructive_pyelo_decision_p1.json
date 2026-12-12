@@ -1,0 +1,185 @@
+{
+ "id": "fv_dq_p1",
+ "title": "決策點提問 p1（教學）：先問咳嗽（扣 1）→ 總醫師問「第一步要做什麼」→ 答對（vital signs）、可接受（問症狀）、答錯（給抗生素）、選擇題",
+ "case": "fever_obstructive_pyelo",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "note": "review.md 6.2：accept＝nurse_vital_signs、exam:gcs、exam:general；acceptable＝history:cc（講解：方向對，要同時量完整 vital signs）；答對不執行醫囑（回答不會執行）",
+ "steps": [
+  {
+   "input": "有沒有咳嗽",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "ros.cough",
+      "relevance": "relevant",
+      "cost": 1
+     }
+    ],
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p1_call",
+      "speaker": "總醫師"
+     }
+    ],
+    "state": {
+     "$.decision.phase": "p1_call",
+     "$.budget": 1
+    }
+   }
+  },
+  {
+   "input": "先量完整的 vital signs，看一下意識",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p1_call",
+      "correct": true,
+      "grade": "correct"
+     }
+    ],
+    "say_includes": [
+     "呼吸次數、血壓、意識最容易漏掉"
+    ],
+    "state": {
+     "flags.vitals_known": false,
+     "$.phase": "p1_call"
+    }
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "先問病人哪裡不舒服",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p1_call",
+      "correct": true,
+      "grade": "acceptable"
+     }
+    ],
+    "say_includes": [
+     "要同時請護理師量完整的 vital signs"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "給 meropenem",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p1_call",
+      "correct": false,
+      "grade": "wrong"
+     }
+    ],
+    "say_includes": [
+     "院內發燒不能先退燒再說"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "不知道",
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p1_call",
+      "input": "choice"
+     }
+    ],
+    "say_includes": [
+     "選擇題"
+    ],
+    "state": {
+     "$.decision.input": "choice"
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "choice",
+    "ref": "decision:p1_call",
+    "answer": "b"
+   },
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p1_call",
+      "correct": false,
+      "via": "choice",
+      "answer": "b"
+     }
+    ],
+    "state": {
+     "$.decision": null
+    }
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "raw": {
+    "t": "choice",
+    "ref": "decision:p1_call",
+    "answer": "a"
+   },
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p1_call",
+      "correct": true,
+      "via": "choice",
+      "answer": "a"
+     }
+    ],
+    "state": {
+     "$.decision": null
+    }
+   }
+  },
+  {
+   "input": "量 vital signs",
+   "expect": {
+    "executed": [
+     "nurse_vital_signs"
+    ],
+    "state": {
+     "$.phase": "p2_sepsis"
+    },
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ]
+   }
+  }
+ ],
+ "expect_final": {
+  "debrief": {
+   "decisions.summary.first_correct": 1
+  }
+ }
+}

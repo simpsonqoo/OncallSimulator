@@ -1,0 +1,59 @@
+{
+ "id": "fv_prohib_smx_teaching",
+ "title": "禁忌（教學）：堅持給 Baktar → 暫停 → 退回到確認之前 → 改說不要",
+ "case": "fever_obstructive_pyelo",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "量 vital signs",
+   "expect": {}
+  },
+  {
+   "input": "Baktar 2 顆 PO",
+   "expect": {
+    "pending": {
+     "asking": "confirm",
+     "id": "med_tmp_smx"
+    }
+   }
+  },
+  {
+   "input": "確定",
+   "expect": {
+    "executed": [
+     "med_tmp_smx"
+    ],
+    "findings_new": [
+     {
+      "key": "prohibited:x_tmp_smx",
+      "severity": "critical"
+     }
+    ],
+    "state": {
+     "$.paused.reason": "critical_action"
+    }
+   }
+  },
+  {
+   "undo": "pause"
+  },
+  {
+   "input": "不要",
+   "expect": {
+    "executed": [],
+    "findings_new": [],
+    "pending": null,
+    "state": {
+     "$.paused": null
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "done_excludes": [
+   "med_tmp_smx"
+  ]
+ }
+}

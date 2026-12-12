@@ -1,0 +1,2931 @@
+{
+ "_meta": {
+  "updated": "2026-12-12",
+  "格式": "見 tests/parser_cases/README.md",
+  "檢查": "python -X utf8 tools/check_parser_cases.py",
+  "說明": "fever_obstructive_pyelo 的醫囑和問法：縮寫、商品名、中英夾雜、打錯字、否定、條件句、一句多個醫囑、Clerk 寫藥物種類、停藥別名、review.md 第 56 條列的撞字。預期結果依字庫的同義詞和 review.md 寫，不是照比對器的輸出抄。level 沒寫代表各層級結果相同",
+  "case": "fever_obstructive_pyelo"
+ },
+ "cases": [
+  {
+   "id": "fv001",
+   "input": "meropenem 1 g IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_meropenem",
+     "dose": {
+      "value": 1,
+      "unit": "g"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv002",
+   "input": "Mepem 1 g IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_meropenem",
+     "dose": {
+      "value": 1,
+      "unit": "g"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12",
+   "note": "台灣商品名"
+  },
+  {
+   "id": "fv003",
+   "input": "mero 1 g",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_meropenem",
+     "dose": {
+      "value": 1,
+      "unit": "g"
+     }
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv004",
+   "input": "meropenem 1 g IV q8h",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_meropenem",
+     "dose": {
+      "value": 1,
+      "unit": "g"
+     },
+     "route": "IV",
+     "freq": "q8h"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose",
+    "freq"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv005",
+   "input": "Invanz 1 g IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_ertapenem",
+     "dose": {
+      "value": 1,
+      "unit": "g"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv006",
+   "input": "ertapenem 1 g IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_ertapenem",
+     "dose": {
+      "value": 1,
+      "unit": "g"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv007",
+   "input": "Tienam 500 mg IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_imipenem",
+     "dose": {
+      "value": 500,
+      "unit": "mg"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv008",
+   "input": "Tazocin 4.5 g IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_pip_tazo",
+     "dose": {
+      "value": 4.5,
+      "unit": "g"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv009",
+   "input": "pip/tazo 4.5 g IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_pip_tazo",
+     "dose": {
+      "value": 4.5,
+      "unit": "g"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv010",
+   "input": "CTRX 2 g IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_ceftriaxone",
+     "dose": {
+      "value": 2,
+      "unit": "g"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv011",
+   "input": "Rocephin 2 g",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_ceftriaxone",
+     "dose": {
+      "value": 2,
+      "unit": "g"
+     }
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv012",
+   "input": "Maxipime 2 g IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_cefepime",
+     "dose": {
+      "value": 2,
+      "unit": "g"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv013",
+   "input": "Cravit 750 mg IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_levofloxacin",
+     "dose": {
+      "value": 750,
+      "unit": "mg"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv014",
+   "input": "levo 750 mg IV",
+   "expect": [
+    {
+     "kind": "ambiguous",
+     "candidates": [
+      "med_levofloxacin",
+      "med_norepinephrine"
+     ]
+    }
+   ],
+   "tags": [
+    "ambiguous",
+    "hard"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12",
+   "note": "「levo」是 levofloxacin 也是 Levophed 的縮寫（字庫的易混淆寫法欄），護理師反問"
+  },
+  {
+   "id": "fv015",
+   "input": "Flumarin 1 g IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_flomoxef",
+     "dose": {
+      "value": 1,
+      "unit": "g"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv016",
+   "input": "Amikin 500 mg IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_amikacin",
+     "dose": {
+      "value": 500,
+      "unit": "mg"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv017",
+   "input": "Azactam 1 g IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_aztreonam",
+     "dose": {
+      "value": 1,
+      "unit": "g"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv018",
+   "input": "vanco 1 g IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_vancomycin",
+     "dose": {
+      "value": 1,
+      "unit": "g"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv019",
+   "input": "Baktar PO",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_tmp_smx",
+     "route": "PO"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12",
+   "note": "病人對 Baktar 過敏，引擎要反問"
+  },
+  {
+   "id": "fv020",
+   "input": "Bactrim PO",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_tmp_smx",
+     "route": "PO"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv021",
+   "input": "acetaminophen 500 mg PO",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_acetaminophen",
+     "dose": {
+      "value": 500,
+      "unit": "mg"
+     },
+     "route": "PO"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv022",
+   "input": "Panadol 500 mg PO",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_acetaminophen",
+     "dose": {
+      "value": 500,
+      "unit": "mg"
+     },
+     "route": "PO"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv023",
+   "input": "APAP 1 g IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_acetaminophen",
+     "dose": {
+      "value": 1,
+      "unit": "g"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv024",
+   "input": "RI 4 U SC",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_regular_insulin",
+     "dose": {
+      "value": 4,
+      "unit": "U"
+     },
+     "route": "SC"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv025",
+   "input": "ketorolac 30 mg IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_ketorolac",
+     "dose": {
+      "value": 30,
+      "unit": "mg"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv026",
+   "input": "Lasix 20 mg IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_furosemide",
+     "dose": {
+      "value": 20,
+      "unit": "mg"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv027",
+   "input": "Levophed",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_norepinephrine"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv028",
+   "input": "norepi 5 mL/hr",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_norepinephrine",
+     "rate": {
+      "value": 5,
+      "unit": "mL/hr"
+     }
+    }
+   ],
+   "tags": [
+    "order",
+    "rate"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv029",
+   "input": "LR 1000 mL IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "fluid_lactated_ringers",
+     "dose": {
+      "value": 1000,
+      "unit": "mL"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv030",
+   "input": "LR 500 cc",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "fluid_lactated_ringers",
+     "dose": {
+      "value": 500,
+      "unit": "mL"
+     }
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12",
+   "note": "cc 算 mL"
+  },
+  {
+   "id": "fv031",
+   "input": "N/S 500 mL IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "fluid_normal_saline",
+     "dose": {
+      "value": 500,
+      "unit": "mL"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv032",
+   "input": "Plasma-Lyte 1000 mL",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "fluid_plasmalyte",
+     "dose": {
+      "value": 1000,
+      "unit": "mL"
+     }
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv033",
+   "input": "打水 1000 cc",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "fluid_crystalloid_generic",
+     "dose": {
+      "value": 1000,
+      "unit": "mL"
+     }
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv034",
+   "input": "輸液 500 mL IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "fluid_crystalloid_generic",
+     "dose": {
+      "value": 500,
+      "unit": "mL"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv035",
+   "input": "抽 blood culture 兩套",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv036",
+   "input": "B/C",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv037",
+   "input": "血培養",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv038",
+   "input": "urine culture",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_urine_culture"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv039",
+   "input": "U/C",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_urine_culture"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv040",
+   "input": "UA",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_ua"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv041",
+   "input": "驗尿",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_ua"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv042",
+   "input": "lactate",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_lactate"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv043",
+   "input": "乳酸",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_lactate"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv044",
+   "input": "PCT、CRP",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_pct"
+    },
+    {
+     "kind": "order",
+     "id": "lab_crp"
+    }
+   ],
+   "tags": [
+    "order",
+    "list"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv045",
+   "input": "PT/INR",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_pt_inr"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv046",
+   "input": "D-dimer",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_d_dimer"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv047",
+   "input": "urine Gram stain",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_urine_gram"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv048",
+   "input": "腎超",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "img_renal_sono"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv049",
+   "input": "renal sono",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "img_renal_sono"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv050",
+   "input": "腹部超音波",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "img_abd_sono"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv051",
+   "input": "床邊超音波",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "img_pocus"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv052",
+   "input": "bedside echo",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "img_pocus"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv053",
+   "input": "CT KUB",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "img_abd_ct"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12",
+   "note": "「CT KUB」要比 img_kub 的「KUB」優先（最長比對）"
+  },
+  {
+   "id": "fv054",
+   "input": "stone CT",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "img_abd_ct"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv055",
+   "input": "腹部 CT",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "img_abd_ct"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv056",
+   "input": "KUB",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "img_kub"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv057",
+   "input": "EKG",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "img_ekg"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv058",
+   "input": "CXR",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "img_cxr"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv059",
+   "input": "X光",
+   "expect": [
+    {
+     "kind": "ambiguous",
+     "candidates": [
+      "img_cxr",
+      "img_kub"
+     ]
+    }
+   ],
+   "tags": [
+    "ambiguous"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv060",
+   "input": "CT",
+   "expect": [
+    {
+     "kind": "ambiguous",
+     "candidates": [
+      "img_abd_ct",
+      "img_brain_ct",
+      "img_chest_ct"
+     ]
+    }
+   ],
+   "tags": [
+    "ambiguous"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv061",
+   "input": "會診泌尿科",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "consult_uro"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv062",
+   "input": "call 泌尿科",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "consult_uro"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv063",
+   "input": "請 GU 看一下",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "consult_uro"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv064",
+   "input": "PCN",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "proc_pcn"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12",
+   "note": "PCN 在美國也是 penicillin 的縮寫；字庫目前沒有 penicillin（review.md 第 56 條）"
+  },
+  {
+   "id": "fv065",
+   "input": "經皮腎造瘻",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "proc_pcn"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv066",
+   "input": "放 DJ",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "proc_ureteral_stent"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv067",
+   "input": "double J",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "proc_ureteral_stent"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv068",
+   "input": "ESWL",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "proc_eswl"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv069",
+   "input": "輸尿管鏡碎石",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "proc_urs"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv070",
+   "input": "會診泌尿科緊急放 DJ",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "consult_uro"
+    },
+    {
+     "kind": "order",
+     "id": "proc_ureteral_stent"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi",
+    "hard"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12",
+   "note": "會診和處置都算醫囑，引擎都轉成會診泌尿科"
+  },
+  {
+   "id": "fv071",
+   "input": "會診介入放射科",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "consult_ir"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv072",
+   "input": "通知家屬",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "consult_family"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv073",
+   "input": "call 總醫師",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "consult_senior"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv074",
+   "input": "轉 ICU",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "consult_icu"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv075",
+   "input": "會診感染科",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "consult_id"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv076",
+   "input": "NPO",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_npo"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv077",
+   "input": "記 I/O",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_io"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv078",
+   "input": "放 Foley",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "proc_foley_insert"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv079",
+   "input": "量 vital signs",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_vital_signs"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv080",
+   "input": "VS",
+   "expect": [
+    {
+     "kind": "ambiguous",
+     "candidates": [
+      "nurse_vital_signs",
+      "consult_senior"
+     ]
+    }
+   ],
+   "tags": [
+    "ambiguous"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv081",
+   "input": "停 cefazolin",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_hold_med",
+     "target": "cefazolin"
+    }
+   ],
+   "tags": [
+    "order",
+    "negation"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv082",
+   "input": "Cefa 先停",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_hold_med",
+     "target": "cefazolin"
+    }
+   ],
+   "tags": [
+    "order",
+    "negation",
+    "hard"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv083",
+   "input": "停用原本的抗生素",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_hold_med",
+     "target": "cefazolin"
+    }
+   ],
+   "tags": [
+    "order",
+    "negation",
+    "hard"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12",
+   "note": "「原本的抗生素」是 cefazolin 的別名（停藥對象）"
+  },
+  {
+   "id": "fv084",
+   "input": "amlodipine 明天先不要給",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_hold_med",
+     "target": "amlodipine"
+    }
+   ],
+   "tags": [
+    "order",
+    "negation",
+    "hard"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv085",
+   "input": "降血壓藥先停",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_hold_med",
+     "target": "amlodipine"
+    }
+   ],
+   "tags": [
+    "order",
+    "negation"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12",
+   "note": "「降血壓藥」是 amlodipine 的別名"
+  },
+  {
+   "id": "fv086",
+   "input": "Norvasc 先 hold",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_hold_med",
+     "target": "amlodipine"
+    }
+   ],
+   "tags": [
+    "order",
+    "negation"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv087",
+   "input": "停 cefazolin、安排腎臟超音波",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_hold_med",
+     "target": "cefazolin"
+    },
+    {
+     "kind": "order",
+     "id": "img_renal_sono"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi",
+    "negation",
+    "hard"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12",
+   "note": "停藥的否定不能帶到後面的醫囑（停藥放前面）"
+  },
+  {
+   "id": "fv088",
+   "input": "先不要給 acetaminophen",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_acetaminophen",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "negation"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv089",
+   "input": "acetaminophen 先不用",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_acetaminophen",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "negation",
+    "hard"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12",
+   "note": "否定詞在後面"
+  },
+  {
+   "id": "fv090",
+   "input": "不要打 ketorolac",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_ketorolac",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "negation"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv091",
+   "input": "不用抽血液培養了",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "negation"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv092",
+   "input": "取消 ceftriaxone",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_ceftriaxone",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "negation"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv093",
+   "input": "DC urine culture",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_urine_culture",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "negation"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv094",
+   "input": "meropenem 先不要",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_meropenem",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "negation",
+    "hard"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv095",
+   "input": "ceftriaxone 不要，改 meropenem 1 g IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_ceftriaxone",
+     "negated": true
+    },
+    {
+     "kind": "order",
+     "id": "med_meropenem",
+     "dose": {
+      "value": 1,
+      "unit": "g"
+     },
+     "route": "IV",
+     "modify": true
+    }
+   ],
+   "tags": [
+    "negation",
+    "multi",
+    "hard"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12",
+   "note": "否定只管前一段；「改」帶 modify"
+  },
+  {
+   "id": "fv096",
+   "input": "不要給 NSAID 也不要給利尿劑",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_nsaid",
+     "negated": true
+    },
+    {
+     "kind": "class",
+     "id": "cls_diuretic",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "negation",
+    "class",
+    "multi"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv097",
+   "input": "如果血壓再掉就開 norepinephrine",
+   "expect": [
+    {
+     "kind": "condition"
+    }
+   ],
+   "tags": [
+    "condition"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv098",
+   "input": "休克的話再給 norepinephrine",
+   "expect": [
+    {
+     "kind": "condition"
+    }
+   ],
+   "tags": [
+    "condition"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv099",
+   "input": "等培養結果再調整抗生素",
+   "expect": [
+    {
+     "kind": "condition"
+    }
+   ],
+   "tags": [
+    "condition",
+    "hard"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv100",
+   "input": "如果有水腎再 call 泌尿科",
+   "expect": [
+    {
+     "kind": "condition"
+    }
+   ],
+   "tags": [
+    "condition"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv101",
+   "input": "發燒的話再給 acetaminophen",
+   "expect": [
+    {
+     "kind": "condition"
+    }
+   ],
+   "tags": [
+    "condition"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv102",
+   "input": "PRN acetaminophen",
+   "expect": [
+    {
+     "kind": "condition"
+    }
+   ],
+   "tags": [
+    "condition"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv103",
+   "input": "抽 blood culture 兩套、lactate、UA，meropenem 1 g IV，LR 1000 mL IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    },
+    {
+     "kind": "order",
+     "id": "lab_lactate"
+    },
+    {
+     "kind": "order",
+     "id": "lab_ua"
+    },
+    {
+     "kind": "order",
+     "id": "med_meropenem",
+     "dose": {
+      "value": 1,
+      "unit": "g"
+     },
+     "route": "IV"
+    },
+    {
+     "kind": "order",
+     "id": "fluid_lactated_ringers",
+     "dose": {
+      "value": 1000,
+      "unit": "mL"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "multi",
+    "list",
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv104",
+   "input": "腎超、PT/INR、NPO",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "img_renal_sono"
+    },
+    {
+     "kind": "order",
+     "id": "lab_pt_inr"
+    },
+    {
+     "kind": "order",
+     "id": "nurse_npo"
+    }
+   ],
+   "tags": [
+    "multi",
+    "list",
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv105",
+   "input": "RI 4 U SC、記 I/O、通知家屬、call 總醫師",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_regular_insulin",
+     "dose": {
+      "value": 4,
+      "unit": "U"
+     },
+     "route": "SC"
+    },
+    {
+     "kind": "order",
+     "id": "nurse_io"
+    },
+    {
+     "kind": "order",
+     "id": "consult_family"
+    },
+    {
+     "kind": "order",
+     "id": "consult_senior"
+    }
+   ],
+   "tags": [
+    "multi",
+    "list",
+    "order"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv106",
+   "input": "量 vital signs、看 GCS",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_vital_signs"
+    },
+    {
+     "kind": "exam",
+     "id": "gcs"
+    }
+   ],
+   "tags": [
+    "multi",
+    "order",
+    "exam"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv107",
+   "input": "meropnem 1 g IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_meropenem",
+     "dose": {
+      "value": 1,
+      "unit": "g"
+     },
+     "route": "IV",
+     "confirm": true
+    }
+   ],
+   "tags": [
+    "typo"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv108",
+   "input": "ceftriaxon 2 g IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_ceftriaxone",
+     "dose": {
+      "value": 2,
+      "unit": "g"
+     },
+     "route": "IV",
+     "confirm": true
+    }
+   ],
+   "tags": [
+    "typo"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv109",
+   "input": "vancomycn 1 g IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_vancomycin",
+     "dose": {
+      "value": 1,
+      "unit": "g"
+     },
+     "route": "IV",
+     "confirm": true
+    }
+   ],
+   "tags": [
+    "typo"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv110",
+   "input": "ertapnem 1 g IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_ertapenem",
+     "dose": {
+      "value": 1,
+      "unit": "g"
+     },
+     "route": "IV",
+     "confirm": true
+    }
+   ],
+   "tags": [
+    "typo"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv111",
+   "input": "acetominophen 500 mg PO",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_acetaminophen",
+     "dose": {
+      "value": 500,
+      "unit": "mg"
+     },
+     "route": "PO",
+     "confirm": true
+    }
+   ],
+   "tags": [
+    "typo"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv112",
+   "input": "norepinepherine",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_norepinephrine",
+     "confirm": true
+    }
+   ],
+   "tags": [
+    "typo"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv113",
+   "input": "最近用過什麼抗生素",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "meds.recent_antibiotics"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv114",
+   "input": "以前培養長什麼菌",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh.prior_cultures"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv115",
+   "input": "有沒有抗藥性",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh.prior_cultures"
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv116",
+   "input": "有沒有腎結石",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh.urologic"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv117",
+   "input": "腰會不會痛",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.flank_pain"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv118",
+   "input": "腰痛多久了",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.flank_pain",
+     "detail": true
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12",
+   "note": "症狀詞＋細節詞 → 這個症狀的細節（hpi.flank_pain）"
+  },
+  {
+   "id": "fv119",
+   "input": "腳還好嗎",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.leg_pain"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv120",
+   "input": "有沒有藥物過敏",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "allergy"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv121",
+   "input": "有沒有解尿痛",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.urinary"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv122",
+   "input": "有沒有變得混亂",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.consciousness_change"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv123",
+   "input": "平常意識清楚嗎",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "baseline.mental"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv124",
+   "input": "有沒有吐",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.nausea_vomiting"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv125",
+   "input": "有沒有咳嗽",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.cough"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv126",
+   "input": "脖子會不會硬",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.neck_stiffness"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv127",
+   "input": "有沒有糖尿病",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh.diabetes"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv128",
+   "input": "有沒有吃抗凝血藥",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "meds.anticoagulant"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv129",
+   "input": "急救意願",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "code_status"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv130",
+   "input": "住進來做什麼",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "events.admission"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv131",
+   "input": "最後一餐",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "last_meal"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv132",
+   "input": "尿量",
+   "expect": [
+    {
+     "kind": "ambiguous",
+     "candidates": [
+      "ros.urine_output",
+      "nurse_io"
+     ]
+    }
+   ],
+   "tags": [
+    "ambiguous"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv133",
+   "input": "有沒有 CVA 病史",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh.neuro"
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12",
+   "note": "「CVA 病史」是中風（review.md 第 56 條）"
+  },
+  {
+   "id": "fv134",
+   "input": "檢查肋脊角叩痛",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "back.cva"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv135",
+   "input": "CVA knocking pain",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "back.cva"
+    }
+   ],
+   "tags": [
+    "exam",
+    "hard"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12",
+   "note": "「CVA knocking pain」是肋脊角叩痛"
+  },
+  {
+   "id": "fv136",
+   "input": "敲腰",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "back.cva"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv137",
+   "input": "CVA",
+   "expect": [
+    {
+     "kind": "unknown"
+    }
+   ],
+   "tags": [
+    "unknown",
+    "hard"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12",
+   "note": "單獨的「CVA」也是腦中風的縮寫，不放進字庫：護理師會說聽不懂（review.md 第 56 條）"
+  },
+  {
+   "id": "fv138",
+   "input": "看 GCS",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "gcs"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv139",
+   "input": "蜂窩組織炎的範圍",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "skin.cellulitis"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv140",
+   "input": "小腿壓痛",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "extremities.calf"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv141",
+   "input": "摸手腳冰不冰",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "extremities.perfusion"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv142",
+   "input": "聽肺音",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "lung"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv143",
+   "input": "膀胱脹不脹",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "abdomen.bladder"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv144",
+   "input": "IV 部位",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "lines.site"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv145",
+   "input": "頸部僵硬",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "neuro.meningeal"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv146",
+   "input": "看關節",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "extremities.joints"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv147",
+   "input": "給 carbapenem",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_carbapenem"
+    }
+   ],
+   "tags": [
+    "class"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv148",
+   "input": "給碳青黴烯",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_carbapenem"
+    }
+   ],
+   "tags": [
+    "class"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv149",
+   "input": "給廣效抗生素",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_broad_spectrum"
+    }
+   ],
+   "tags": [
+    "class"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv150",
+   "input": "給抗生素",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_antibiotic"
+    }
+   ],
+   "tags": [
+    "class"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12",
+   "note": "太籠統，護理師反問是哪一類"
+  },
+  {
+   "id": "fv151",
+   "input": "給第三代頭孢",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_third_gen_ceph"
+    }
+   ],
+   "tags": [
+    "class"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv152",
+   "input": "給頭孢菌素",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_cephalosporin"
+    }
+   ],
+   "tags": [
+    "class"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv153",
+   "input": "給 fluoroquinolone",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_fluoroquinolone"
+    }
+   ],
+   "tags": [
+    "class"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv154",
+   "input": "給退燒藥",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_antipyretic"
+    }
+   ],
+   "tags": [
+    "class"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv155",
+   "input": "給升壓劑",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_vasopressor"
+    }
+   ],
+   "tags": [
+    "class"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv156",
+   "input": "打胰島素",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_insulin"
+    }
+   ],
+   "tags": [
+    "class"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv157",
+   "input": "提示",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "hint_request"
+    }
+   ],
+   "tags": [
+    "function"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv158",
+   "input": "退回",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "undo"
+    }
+   ],
+   "tags": [
+    "function"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv159",
+   "input": "等報告",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "wait"
+    }
+   ],
+   "tags": [
+    "function"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv160",
+   "input": "再說一次",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "repeat_request"
+    }
+   ],
+   "tags": [
+    "function"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv161",
+   "input": "meropenem 劑量",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "dose_query",
+     "target": "med_meropenem"
+    }
+   ],
+   "tags": [
+    "dose_query"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv162",
+   "input": "ertapenem 要給多少",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "dose_query",
+     "target": "med_ertapenem"
+    }
+   ],
+   "tags": [
+    "dose_query"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv163",
+   "input": "診斷是阻塞性腎盂腎炎併敗血症",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "diagnosis",
+     "text": "阻塞性腎盂腎炎併敗血症"
+    }
+   ],
+   "tags": [
+    "function"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv164",
+   "input": "為什麼要給 meropenem",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "why"
+    }
+   ],
+   "tags": [
+    "function",
+    "hard"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12",
+   "note": "有藥名和「給」，但這是問理由，不能執行"
+  },
+  {
+   "id": "fv165",
+   "input": "結束",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "end_case"
+    }
+   ],
+   "tags": [
+    "function"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv166",
+   "input": "好",
+   "context": {
+    "nurse_last": "醫師，15 床林奶奶發燒 38.6 度，可以開 acetaminophen 給她嗎？",
+    "pending": {
+     "asking": "confirm",
+     "id": "med_acetaminophen"
+    }
+   },
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_acetaminophen"
+    }
+   ],
+   "tags": [
+    "context"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12",
+   "note": "開場護理師的提議"
+  },
+  {
+   "id": "fv167",
+   "input": "不要",
+   "context": {
+    "nurse_last": "醫師，15 床林奶奶發燒 38.6 度，可以開 acetaminophen 給她嗎？",
+    "pending": {
+     "asking": "confirm",
+     "id": "med_acetaminophen"
+    }
+   },
+   "expect": [
+    {
+     "kind": "function",
+     "id": "confirm_no"
+    }
+   ],
+   "tags": [
+    "context"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12",
+   "note": "護理師的提議不做，不是否定某個醫囑"
+  },
+  {
+   "id": "fv168",
+   "input": "500 mg",
+   "context": {
+    "nurse_last": "acetaminophen 要給多少？",
+    "pending": {
+     "asking": "dose",
+     "id": "med_acetaminophen",
+     "unit": "mg"
+    }
+   },
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_acetaminophen",
+     "dose": {
+      "value": 500,
+      "unit": "mg"
+     }
+    }
+   ],
+   "tags": [
+    "context"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv169",
+   "input": "1",
+   "context": {
+    "nurse_last": "meropenem 要給多少？",
+    "pending": {
+     "asking": "dose",
+     "id": "med_meropenem",
+     "unit": "g"
+    }
+   },
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_meropenem",
+     "dose": {
+      "value": 1,
+      "unit": "g"
+     }
+    }
+   ],
+   "tags": [
+    "context"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12",
+   "note": "只寫數字：用護理師問的單位（g）"
+  },
+  {
+   "id": "fv170",
+   "input": "對",
+   "context": {
+    "nurse_last": "醫師，抗生素給了，她說腰很痛，可以先打止痛針觀察就好嗎？",
+    "pending": {
+     "asking": "confirm",
+     "id": "med_ketorolac"
+    }
+   },
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_ketorolac"
+    }
+   ],
+   "tags": [
+    "context"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12",
+   "note": "止痛針誘答：回答「好」就是開 ketorolac"
+  },
+  {
+   "id": "fv171",
+   "input": "要",
+   "context": {
+    "nurse_last": "泌尿科剛剛已經聯絡過了喔，還要再聯絡一次嗎？",
+    "pending": {
+     "asking": "confirm",
+     "id": "consult_uro"
+    }
+   },
+   "expect": [
+    {
+     "kind": "order",
+     "id": "consult_uro"
+    }
+   ],
+   "tags": [
+    "context"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12",
+   "note": "泌尿科剛剛已經聯絡過，要再聯絡一次嗎"
+  },
+  {
+   "id": "fv172",
+   "input": "不用",
+   "context": {
+    "nurse_last": "泌尿科剛剛已經聯絡過了喔，還要再聯絡一次嗎？",
+    "pending": {
+     "asking": "confirm",
+     "id": "consult_uro"
+    }
+   },
+   "expect": [
+    {
+     "kind": "function",
+     "id": "confirm_no"
+    }
+   ],
+   "tags": [
+    "context"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv173",
+   "input": "好",
+   "context": {
+    "nurse_last": "醫師，PCN 要先由泌尿科評估、安排介入放射科，我先幫你聯絡泌尿科嗎？",
+    "pending": {
+     "asking": "confirm",
+     "id": "consult_uro"
+    }
+   },
+   "expect": [
+    {
+     "kind": "order",
+     "id": "consult_uro"
+    }
+   ],
+   "tags": [
+    "context"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12",
+   "note": "會診介入放射科：PCN 要先由泌尿科評估，我先幫你聯絡泌尿科嗎"
+  },
+  {
+   "id": "fv174",
+   "input": "確定",
+   "context": {
+    "nurse_last": "醫師，病人對 Baktar（sulfamethoxazole-trimethoprim）過敏，以前吃了全身起紅疹，確定要給嗎？",
+    "pending": {
+     "asking": "confirm",
+     "id": "med_tmp_smx"
+    }
+   },
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_tmp_smx"
+    }
+   ],
+   "tags": [
+    "context"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12",
+   "note": "過敏藥的反問"
+  },
+  {
+   "id": "fv175",
+   "input": "今天天氣好冷",
+   "expect": [
+    {
+     "kind": "offtopic",
+     "id": "chit_chat"
+    }
+   ],
+   "tags": [
+    "unknown"
+   ],
+   "source": "fever_obstructive_pyelo 2026-12-12"
+  }
+ ]
+}

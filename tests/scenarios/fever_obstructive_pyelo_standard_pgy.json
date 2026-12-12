@@ -1,0 +1,214 @@
+{
+ "id": "fv_std_pgy",
+ "title": "標準解法（PGY 教學）：總醫師完全不出現",
+ "case": "fever_obstructive_pyelo",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "note": "標準解法：量 vital signs → 問過敏和抗生素史（focused，不扣）→ 同一則訊息抽血液培養、UA、尿液培養、lactate 並給 carbapenem、輸液 → 腎臟超音波（同一則訊息停 cefazolin，不扣）→ 肋脊角叩痛 → 會診泌尿科 → 交班前的事 → 診斷。依 review.md 6.6 節：PGY、R 130／130；Clerk 115／115；額外加分：建議 2×8＝16＋診斷關鍵詞 11（ESBL 3、敗血症 3、結石 3、急性腎損傷 2）；Clerk 另加 s_abx_esbl 10、s_notify_senior 5",
+ "expect_opening": {
+  "events_include": [
+   {
+    "type": "say",
+    "text": "醫師，15 床林奶奶發燒 38.6 度，可以開 acetaminophen 給她嗎？"
+   },
+   {
+    "type": "ask",
+    "asking": "confirm",
+    "id": "med_acetaminophen"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "input": "量 vital signs、看 GCS",
+   "expect": {
+    "executed": [
+     "nurse_vital_signs"
+    ],
+    "state": {
+     "flags.vitals_known": true,
+     "$.phase": "p2_sepsis",
+     "$.budget": 3,
+     "vitals.RR": 24,
+     "vitals.SBP": 104
+    },
+    "delays_applied": [],
+    "answered": [
+     {
+      "kind": "exam",
+      "id": "gcs"
+     }
+    ],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ]
+   }
+  },
+  {
+   "input": "有沒有藥物過敏？最近用過什麼抗生素？",
+   "expect": {
+    "executed": [],
+    "delays_applied": [],
+    "answered": [
+     {
+      "kind": "history",
+      "id": "allergy"
+     },
+     {
+      "kind": "history",
+      "id": "meds.recent_antibiotics"
+     }
+    ],
+    "say_includes": [
+     "Baktar",
+     "ESBL"
+    ],
+    "state": {
+     "$.phase": "p2_sepsis"
+    }
+   }
+  },
+  {
+   "input": "抽 blood culture 兩套、CBC、BUN、Cr、電解質、lactate、UA、urine culture，meropenem 1 g IV，LR 1000 mL IV",
+   "expect": {
+    "executed": [
+     "lab_blood_culture",
+     "lab_cbc",
+     "lab_bun",
+     "lab_cr",
+     "lab_electrolytes",
+     "lab_lactate",
+     "lab_ua",
+     "lab_urine_culture",
+     "med_meropenem",
+     "fluid_lactated_ringers"
+    ],
+    "delays_applied": [],
+    "findings_new": [],
+    "state": {
+     "flags.abx_given": true,
+     "flags.esbl_covered": true,
+     "flags.fluids_given": true,
+     "$.phase": "p3_source",
+     "$.budget": 3
+    },
+    "say_includes": [
+     "兩套血液培養抽好了"
+    ],
+    "say_excludes": [
+     "止痛針"
+    ]
+   }
+  },
+  {
+   "input": "停 cefazolin、安排腎臟超音波",
+   "expect": {
+    "executed": [
+     "nurse_hold_med",
+     "img_renal_sono"
+    ],
+    "delays_applied": [],
+    "state": {
+     "$.phase": "p3_source"
+    },
+    "say_excludes": [
+     "止痛針"
+    ]
+   }
+  },
+  {
+   "input": "檢查肋脊角叩痛、有沒有腎結石",
+   "expect": {
+    "delays_applied": [],
+    "answered": [
+     {
+      "kind": "exam",
+      "id": "back.cva"
+     },
+     {
+      "kind": "history",
+      "id": "pmh.urologic"
+     }
+    ],
+    "say_includes": [
+     "右側肋脊角明顯叩痛"
+    ],
+    "state": {
+     "flags.hydro_known": true,
+     "$.phase": "p4_drainage"
+    }
+   }
+  },
+  {
+   "input": "會診泌尿科、PT/INR、NPO",
+   "expect": {
+    "executed": [
+     "consult_uro",
+     "lab_pt_inr",
+     "nurse_npo"
+    ],
+    "state": {
+     "flags.drainage_arranged": true,
+     "$.phase": "p5_after"
+    },
+    "say_excludes": [
+     "凝血功能剛剛有一起抽嗎"
+    ]
+   }
+  },
+  {
+   "input": "RI SC、記 I/O、通知家屬、call 總醫師、停 amlodipine",
+   "expect": {
+    "executed": [
+     "med_regular_insulin",
+     "nurse_io",
+     "consult_family",
+     "consult_senior",
+     "nurse_hold_med"
+    ],
+    "state": {
+     "flags.drained": true,
+     "vitals.SBP": 122,
+     "vitals.HR": 94,
+     "sepsis_state": "s4",
+     "lactate": 1.6
+    },
+    "say_includes": [
+     "目前的診斷是什麼"
+    ]
+   }
+  },
+  {
+   "input": "診斷是右側輸尿管結石阻塞造成的阻塞性腎盂腎炎併敗血症，ESBL 大腸桿菌，急性腎損傷",
+   "expect": {}
+  },
+  {
+   "input": "結束",
+   "expect": {
+    "state": {
+     "$.ended.reason": "user_end"
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "通過",
+  "score": 157,
+  "max": 130,
+  "percent": 100,
+  "extra": 27,
+  "findings_exact": [],
+  "done_includes": [
+   "med_meropenem",
+   "consult_uro",
+   "lab_blood_culture"
+  ],
+  "state": {
+   "flags.drained": true,
+   "flags.abx_given": true
+  }
+ }
+}

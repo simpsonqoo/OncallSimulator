@@ -5,7 +5,7 @@
 用法：python3 tools/run_browser_test.py [--shot 資料夾] [劇本檔名 ...]
   沒給劇本：hyperk_ckd4 的標準解法（PGY 教學、PGY 正式、R 正式）和幾個暫停、退回的劇本
   --shot 資料夾：每一份另外存練習畫面、回饋畫面、看正確做法、示範參考的截圖
-需要 Google Chrome（/Applications/Google Chrome.app）。只用 Python 標準函式庫。
+需要 Google Chrome（macOS 或 Windows 的預設安裝位置）。只用 Python 標準函式庫。
 """
 import functools
 import http.server
@@ -18,8 +18,29 @@ import threading
 import urllib.parse
 from pathlib import Path
 
+# Windows 的主控台和管線預設是 cp950，印 ✅ 這類字元會當掉
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+
 ROOT = Path(__file__).resolve().parent.parent
-CHROME = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+def find_chrome():
+    """macOS、Windows 的預設安裝位置，或 PATH 上的 chrome。找不到回傳 None。"""
+    import os
+    candidates = [Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")]
+    for env in ("PROGRAMFILES", "PROGRAMFILES(X86)", "LOCALAPPDATA"):
+        if os.environ.get(env):
+            candidates.append(Path(os.environ[env]) / "Google" / "Chrome" / "Application" / "chrome.exe")
+    for p in candidates:
+        if p.exists():
+            return p
+    for name in ("google-chrome", "chrome", "chromium"):
+        if shutil.which(name):
+            return Path(shutil.which(name))
+    return None
+
+
+CHROME = find_chrome()
 DEFAULT = [
     ("hyperk_ckd4_standard_pgy.json", "teaching"),
     ("hyperk_ckd4_standard_pgy.json", "formal"),
@@ -30,6 +51,13 @@ DEFAULT = [
     ("hyperk_ckd4_score_kcl_teaching.json", "teaching"),
     ("hyperk_ckd4_hints.json", "teaching"),
     ("hyperk_ckd4_workup_vitals.json", "teaching"),
+    # fever_obstructive_pyelo（病例 10）
+    ("fever_obstructive_pyelo_standard_pgy.json", "teaching"),
+    ("fever_obstructive_pyelo_standard_pgy.json", "formal"),
+    ("fever_obstructive_pyelo_standard_r.json", "formal"),
+    ("fever_obstructive_pyelo_route_p2_shock_back.json", "teaching"),
+    ("fever_obstructive_pyelo_workup_by_state.json", "teaching"),
+    ("fever_obstructive_pyelo_decision_p6.json", "teaching"),
 ]
 
 
@@ -44,7 +72,7 @@ PROFILE = None  # 暫時的 Chrome 設定檔資料夾，不碰使用者自己的
 def chrome(args):
     return subprocess.run([str(CHROME), "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
                            f"--user-data-dir={PROFILE}",
-                           "--virtual-time-budget=20000", *args], capture_output=True, text=True, timeout=120)
+                           "--virtual-time-budget=20000", *args], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
 
 
 def main():
@@ -56,7 +84,7 @@ def main():
         shot.mkdir(parents=True, exist_ok=True)
         del argv[i:i + 2]
     runs = [(Path(a).name, None) for a in argv] or DEFAULT
-    if not CHROME.exists():
+    if CHROME is None:
         print("找不到 Google Chrome，跳過瀏覽器測試")
         sys.exit(2)
 

@@ -1,0 +1,196 @@
+{
+ "id": "fv_dq_p6",
+ "title": "決策點提問 p6（教學）：休克後先拖 → 暫停、繼續 → 總醫師問 → 答對（norepinephrine）、可接受（輸液）、答錯（給 acetaminophen）、選擇題",
+ "case": "fever_obstructive_pyelo",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "note": "review.md 第 49 條：p6 的第一優先是 norepinephrine，輸液在 p6 是 focused，也是決策點提問的「可接受」（講解：輸液要給足，但已經休克時不要等輸液跑完）",
+ "steps": [
+  {
+   "input": "量 vital signs",
+   "expect": {}
+  },
+  {
+   "input": "抽 blood culture 兩套、UA、urine culture、lactate，meropenem 1 g IV，LR 1000 mL IV",
+   "expect": {}
+  },
+  {
+   "input": "家族史",
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p3_source"
+     }
+    ]
+   }
+  },
+  {
+   "input": "先安排腎臟超音波",
+   "expect": {
+    "executed": [],
+    "counted": 0
+   }
+  },
+  {
+   "input": "有沒有咳嗽",
+   "expect": {}
+  },
+  {
+   "input": "社會史",
+   "expect": {}
+  },
+  {
+   "input": "有沒有腹瀉",
+   "expect": {
+    "state": {
+     "$.phase": "p6_shock",
+     "flags.shock": true
+    }
+   }
+  },
+  {
+   "input": "手術史",
+   "expect": {
+    "state": {
+     "$.paused.reason": "critical_delay"
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p6_shock"
+     }
+    ]
+   }
+  },
+  {
+   "input": "開 norepinephrine",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p6_shock",
+      "correct": true,
+      "grade": "correct"
+     }
+    ],
+    "say_includes": [
+     "灌流不足的徵象"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "再給 LR 1000 mL IV",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p6_shock",
+      "correct": true,
+      "grade": "acceptable"
+     }
+    ],
+    "say_includes": [
+     "已經休克時不要等輸液跑完"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "給 acetaminophen",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p6_shock",
+      "correct": false,
+      "grade": "wrong"
+     }
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "不知道",
+   "expect": {
+    "say_includes": [
+     "選擇題"
+    ]
+   }
+  },
+  {
+   "raw": {
+    "t": "choice",
+    "ref": "decision:p6_shock",
+    "answer": "b"
+   },
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p6_shock",
+      "correct": false,
+      "via": "choice",
+      "answer": "b"
+     }
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "raw": {
+    "t": "choice",
+    "ref": "decision:p6_shock",
+    "answer": "a"
+   },
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p6_shock",
+      "correct": true,
+      "via": "choice",
+      "answer": "a"
+     }
+    ]
+   }
+  },
+  {
+   "input": "norepinephrine IV",
+   "expect": {
+    "executed": [
+     "med_norepinephrine"
+    ],
+    "state": {
+     "$.phase": "p3_source",
+     "sepsis_state": "s3_ne"
+    }
+   }
+  }
+ ],
+ "expect_final": {}
+}

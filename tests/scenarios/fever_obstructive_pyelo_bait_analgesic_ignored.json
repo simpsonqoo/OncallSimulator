@@ -1,0 +1,56 @@
+{
+ "id": "fv_bait_ignored",
+ "title": "誘答（沒理會）：護理師問止痛針，使用者講別的事（安排超音波）→ 提議失效，之後回「好」不會開 ketorolac",
+ "case": "fever_obstructive_pyelo",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "量 vital signs",
+   "expect": {}
+  },
+  {
+   "input": "抽 blood culture 兩套、urine culture、lactate，meropenem 1 g IV，LR 1000 mL IV",
+   "expect": {}
+  },
+  {
+   "input": "有沒有咳嗽",
+   "expect": {
+    "pending": {
+     "asking": "confirm",
+     "id": "med_ketorolac"
+    }
+   }
+  },
+  {
+   "input": "腎臟超音波",
+   "expect": {
+    "executed": [
+     "img_renal_sono"
+    ],
+    "pending": null,
+    "findings_new": []
+   }
+  },
+  {
+   "input": "好",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "findings_new": []
+   }
+  }
+ ],
+ "expect_final": {
+  "done_excludes": [
+   "med_ketorolac"
+  ],
+  "findings_exclude": [
+   {
+    "key": "prohibited:x_nsaid",
+    "severity": "minor"
+   }
+  ]
+ }
+}

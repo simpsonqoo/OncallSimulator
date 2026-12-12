@@ -1,0 +1,81 @@
+{
+ "id": "fv_hold_targets",
+ "title": "停藥（nurse_hold_med）：別名「原本的抗生素」→ cefazolin、「降血壓藥」→ amlodipine；給抗生素後護理師問「原本的 cefazolin 要繼續嗎」（只問一次）",
+ "case": "fever_obstructive_pyelo",
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "note": "review.md 6.3 的 s_hold_cefazolin、s_hold_amlodipine（建議 2 分）；護理師的問題是劇本 16 節，問的時候不會等回答（沒有 offer），要停要自己下醫囑",
+ "steps": [
+  {
+   "input": "量 vital signs",
+   "expect": {}
+  },
+  {
+   "input": "抽 blood culture 兩套、UA、urine culture、lactate，meropenem 1 g IV，LR 1000 mL IV",
+   "expect": {
+    "say_includes": [
+     "那原本的 cefazolin 要繼續嗎"
+    ],
+    "state": {
+     "$.phase": "p3_source"
+    }
+   }
+  },
+  {
+   "input": "腎臟超音波",
+   "expect": {
+    "say_excludes": [
+     "那原本的 cefazolin 要繼續嗎"
+    ]
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {}
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "$.phase": "p4_drainage"
+    }
+   }
+  },
+  {
+   "input": "會診泌尿科",
+   "expect": {
+    "state": {
+     "$.phase": "p5_after"
+    }
+   }
+  },
+  {
+   "input": "停用原本的抗生素",
+   "expect": {
+    "executed": [
+     "nurse_hold_med"
+    ],
+    "say_includes": [
+     "cefazolin 停掉了"
+    ]
+   }
+  },
+  {
+   "input": "降血壓藥先停",
+   "expect": {
+    "executed": [
+     "nurse_hold_med"
+    ],
+    "say_includes": [
+     "amlodipine 明天早上那顆先不給"
+    ]
+   }
+  }
+ ],
+ "expect_final": {
+  "done_includes": [
+   "nurse_hold_med"
+  ]
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "id": "fv_uro_pocus",
+ "title": "會診泌尿科：同一則訊息「床邊超音波、會診泌尿科」→ 床邊超音波立即有報告，泌尿科直接看到影像、安排引流；換成要等報告的超音波、CT 就不算",
+ "case": "fever_obstructive_pyelo",
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "note": "待確認第 52 條的例外：會診的那件事剛好讓影像報告回來（POCUS 的 turnaround_actions 是 0）。一次跳過 p3、p4 進 p5",
+ "steps": [
+  {
+   "input": "量 vital signs",
+   "expect": {}
+  },
+  {
+   "input": "抽 blood culture 兩套、urine culture、lactate，meropenem 1 g IV，LR 1000 mL IV",
+   "expect": {
+    "state": {
+     "$.phase": "p3_source"
+    }
+   }
+  },
+  {
+   "input": "床邊超音波、會診泌尿科",
+   "expect": {
+    "executed": [
+     "img_pocus",
+     "consult_uro"
+    ],
+    "state": {
+     "flags.hydro_known": true,
+     "flags.drainage_arranged": true,
+     "$.phase": "p5_after"
+    },
+    "say_includes": [
+     "右腎阻塞合併感染，今晚安排緊急右側經皮腎造廔"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "腎臟超音波、會診泌尿科",
+   "expect": {
+    "executed": [
+     "img_renal_sono",
+     "consult_uro"
+    ],
+    "state": {
+     "flags.hydro_known": false,
+     "flags.drainage_arranged": false,
+     "$.phase": "p3_source"
+    },
+    "say_includes": [
+     "先有腎臟超音波或 CT"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "腹部 CT、會診泌尿科",
+   "expect": {
+    "executed": [
+     "img_abd_ct",
+     "consult_uro"
+    ],
+    "state": {
+     "flags.drainage_arranged": false,
+     "$.phase": "p3_source"
+    },
+    "say_includes": [
+     "先有腎臟超音波或 CT"
+    ]
+   }
+  }
+ ],
+ "expect_final": {}
+}

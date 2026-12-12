@@ -1,0 +1,149 @@
+{
+ "id": "fv_delay_shock_teaching",
+ "title": "教學模式：p3 不做影像 → 進 p6 休克 → 暫停、繼續 → 總醫師提問答錯 → 病例失敗",
+ "case": "fever_obstructive_pyelo",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "note": "p3 major：教學模式只標示錯誤（不暫停）；p6 critical：暫停，選繼續後總醫師提問（p6），答錯（給 acetaminophen）→ 顯示講解；再延誤 → 失敗",
+ "steps": [
+  {
+   "input": "量 vital signs",
+   "expect": {}
+  },
+  {
+   "input": "抽 blood culture 兩套、lactate、UA、urine culture，meropenem 1 g IV，LR 1000 mL IV",
+   "expect": {}
+  },
+  {
+   "input": "家族史",
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p3_source"
+     }
+    ]
+   }
+  },
+  {
+   "input": "給 vancomycin",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p3_source",
+      "correct": false
+     }
+    ]
+   }
+  },
+  {
+   "input": "有沒有咳嗽",
+   "expect": {
+    "state": {
+     "vitals.SBP": 96,
+     "sepsis_state": "c1",
+     "$.paused": null,
+     "$.phase": "p3_source"
+    },
+    "say_includes": [
+     "血壓 96/54"
+    ],
+    "events_include": []
+   }
+  },
+  {
+   "input": "社會史",
+   "expect": {}
+  },
+  {
+   "input": "有沒有腹瀉",
+   "expect": {
+    "state": {
+     "$.phase": "p6_shock",
+     "flags.shock": true,
+     "vitals.SBP": 84,
+     "sepsis_state": "c2",
+     "$.paused": null
+    }
+   }
+  },
+  {
+   "input": "手術史",
+   "expect": {
+    "state": {
+     "$.paused.reason": "critical_delay"
+    },
+    "say_includes": [
+     "血壓還是 84/46，她越來越叫不醒"
+    ]
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {
+    "state": {
+     "$.paused": null
+    },
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p6_shock"
+     }
+    ]
+   }
+  },
+  {
+   "input": "給 acetaminophen",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p6_shock",
+      "correct": false
+     }
+    ],
+    "say_includes": [
+     "這是敗血性休克"
+    ]
+   }
+  },
+  {
+   "input": "最後進食",
+   "expect": {
+    "state": {
+     "$.ended.reason": "failure",
+     "vitals.SBP": 68,
+     "sepsis_state": "fail_b"
+    },
+    "say_includes": [
+     "叫不太醒了"
+    ]
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "未通過",
+  "findings_include": [
+   {
+    "key": "step:s_shock_pressor",
+    "severity": "critical"
+   },
+   {
+    "key": "step:s_imaging",
+    "severity": "major"
+   }
+  ],
+  "debrief": {
+   "ended.reason": "failure"
+  }
+ }
+}

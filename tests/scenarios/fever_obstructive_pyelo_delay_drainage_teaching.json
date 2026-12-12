@@ -1,0 +1,212 @@
+{
+ "id": "fv_delay_drain_teaching",
+ "title": "教學模式：影像後一直拖不引流 → 暫停 → 繼續 → 休克進 p6 → 繼續 → 還是不給升壓劑 → 病例失敗",
+ "case": "fever_obstructive_pyelo",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "note": "p4 第 1 次額度用完 → D1；選繼續後總醫師提問（p4）；第 2 次 → D2（休克，進 p6_shock）；p6 第一優先 norepinephrine immediate，額度用完 → 第 1 段台詞；繼續後總醫師提問（p6）；再延誤 → 最後一段失敗",
+ "steps": [
+  {
+   "input": "量 vital signs",
+   "expect": {
+    "state": {
+     "$.phase": "p2_sepsis"
+    }
+   }
+  },
+  {
+   "input": "抽 blood culture 兩套、lactate、UA、urine culture，meropenem 1 g IV，LR 1000 mL IV",
+   "expect": {
+    "state": {
+     "flags.abx_given": true,
+     "$.phase": "p3_source",
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "腎臟超音波",
+   "expect": {
+    "state": {
+     "$.phase": "p3_source",
+     "flags.hydro_known": false
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "$.phase": "p3_source",
+     "flags.hydro_known": false
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "flags.hydro_known": true,
+     "$.phase": "p4_drainage",
+     "$.budget": 2
+    }
+   }
+  },
+  {
+   "input": "家族史",
+   "expect": {
+    "state": {
+     "$.paused.reason": "critical_delay",
+     "vitals.SBP": 96,
+     "sepsis_state": "c1",
+     "$.phase": "p4_drainage"
+    },
+    "say_includes": [
+     "她還是一直燒到 39.2"
+    ]
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {
+    "state": {
+     "$.paused": null,
+     "$.budget": 2
+    },
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p4_drainage"
+     }
+    ]
+   }
+  },
+  {
+   "input": "我要會診泌尿科",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p4_drainage",
+      "correct": true
+     }
+    ]
+   }
+  },
+  {
+   "input": "社會史",
+   "expect": {
+    "state": {
+     "$.paused.reason": "critical_delay",
+     "vitals.SBP": 84,
+     "vitals.DBP": 46,
+     "vitals.HR": 132,
+     "sepsis_state": "c2",
+     "flags.shock": true,
+     "$.phase": "p6_shock",
+     "lactate": 4.8
+    },
+    "say_includes": [
+     "手腳變冰"
+    ]
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {
+    "state": {
+     "$.paused": null,
+     "$.phase": "p6_shock",
+     "$.budget": 2
+    }
+   }
+  },
+  {
+   "input": "手術史",
+   "expect": {
+    "state": {
+     "$.paused.reason": "critical_delay",
+     "$.phase": "p6_shock"
+    },
+    "say_includes": [
+     "血壓還是 84/46，她越來越叫不醒"
+    ]
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {
+    "state": {
+     "$.paused": null
+    },
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p6_shock"
+     }
+    ]
+   }
+  },
+  {
+   "input": "norepinephrine",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p6_shock",
+      "correct": true
+     }
+    ]
+   }
+  },
+  {
+   "input": "最後進食",
+   "expect": {
+    "state": {
+     "$.ended.reason": "failure",
+     "vitals.SBP": 68,
+     "vitals.DBP": 36,
+     "sepsis_state": "fail_b"
+    },
+    "say_includes": [
+     "血壓 68/36，叫不太醒了",
+     "轉加護病房"
+    ]
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "未通過",
+  "done_excludes": [
+   "consult_uro",
+   "med_norepinephrine"
+  ],
+  "findings_include": [
+   {
+    "key": "step:s_drainage",
+    "severity": "critical"
+   },
+   {
+    "key": "step:s_shock_pressor",
+    "severity": "critical"
+   }
+  ],
+  "debrief": {
+   "ended.reason": "failure"
+  }
+ }
+}
