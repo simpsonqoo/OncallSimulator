@@ -2678,6 +2678,36 @@
    "source": "fever_obstructive_pyelo 2026-12-12"
   },
   {
+   "id": "fv181",
+   "input": "為什麼住院",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "events.admission"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "使用者試玩 2026-12-12",
+   "note": "有「為什麼／原因」但是問病歷上的事實"
+  },
+  {
+   "id": "fv182",
+   "input": "住院原因是什麼",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "events.admission"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "使用者試玩 2026-12-12",
+   "note": "有「為什麼／原因」但是問病歷上的事實"
+  },
+  {
    "id": "fv164",
    "input": "為什麼要給 meropenem",
    "expect": [

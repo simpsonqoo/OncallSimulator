@@ -107,7 +107,7 @@
 | 一個答案裡放了兩個主題的資訊（肌力的答案裡有反射） | 一個主題一個事實；另一半移到自己的主題 | review.md 第 8 節 |
 | 父主題的答案已經講到評分用的子主題，問了卻還算沒問 | 寫 `history._covers` | review.md 第 11 節 |
 | 籠統的問法把評分步驟的答案送出去 | 父主題的答案不要包含要評分的子主題（例如「病史」不合併用藥） | decisions.md 2026-12-11 |
-| 病人資料列透露病史 | `patient.admission_reason` 不會顯示，但不要依賴這點；入院原因寫成護理師會說的版本 | decisions.md 2026-12-11 |
+| 病人資料列透露病史或診斷 | `patient.admission_dx`（入院診斷）會顯示：只寫這次住院的問題，不寫過去病史和值班時才發生的診斷；本身會洩漏答案時改用症狀描述。`admission_reason` 不顯示 | decisions.md 2026-12-12 |
 | `chief_complaint` 透露診斷 | 用 opening 裡的字（「K 7.1 危急值」），不寫診斷 | docs/case_selection.md |
 
 ## 5. 圖片

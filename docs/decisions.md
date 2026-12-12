@@ -149,6 +149,7 @@
 | 2026-12-12 | **廣效抗生素等 Clerk 種類寫法，對應該病例的正確答案**（病例 10 meropenem）；對到本例不適當的藥的病例（12）要改 | 使用者 2026-12-12 同意（docs/review_fever_batch.md D8） |
 | 2026-12-12 | **發燒病例共用的字庫 ID**：肋脊角叩痛 `exam:back.cva`、關節 `exam:extremities.joints`、近期抗生素 `history:meds.recent_antibiotics`、過去培養 `history:pmh.prior_cultures`；11、12、13 寫 case.json 時改用這幾個 | 使用者 2026-12-12 同意（fever_obstructive_pyelo review.md 第 47 條） |
 | 2026-12-12 | **escalation 的段數在同一個階段內累計**，去別的階段（例如 p6 休克）再回來不會從第 1 段重來；某一段的 `when` 不成立就略過（段數仍然前進）。寫病例時：回來後可能直接走到最後一段（失敗），台詞要考慮已經處理過的事 | 病例 10 第 8 步測試確認（`route_p3_shock_back_fail`、`delay_drainage_last_segment`）；規則本來就是這樣，記下來避免新病例踩到 |
+| 2026-12-12 | **練習畫面的病人資料列加「入院診斷」**（`patient.admission_dx`），所有層級和模式都顯示，取代 2026-12-11「不顯示入院原因」的決定。只寫這次住院的問題：過去病史仍然要自己問；不寫值班時才發生的診斷，入院診斷本身會洩漏答案時改用症狀描述。病房和 `admission_reason` 仍然不顯示 | 使用者提出：真實值班看得到入院診斷；hyperk_ckd4 不是因為高血鉀入院，寫出來不會洩漏答案 |
 
 ## 還沒決定
 

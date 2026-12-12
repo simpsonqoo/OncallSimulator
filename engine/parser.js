@@ -197,6 +197,17 @@ function absorbIntoFuzzy(text, spans, lex) {
   return out;
 }
 
+/** 「為什麼住院」「住院原因」：問理由的詞全部落在病史問法裡，是問病歷上的事實，照病史回答 */
+function whyIsHistory(text, lex) {
+  const spans = matchSpans(text, lex).filter((s) => s.entries.some((e) => e.kind === "history"));
+  return lex.fw.why.every((w) => {
+    for (let i = text.indexOf(w); i !== -1; i = text.indexOf(w, i + 1)) {
+      if (!spans.some((s) => s.start <= i && i + w.length <= s.end)) return false;
+    }
+    return true;
+  });
+}
+
 /** 整段都沒對到時，比對病史、理學檢查問法的「核心」，允許差一個字 */
 function fuzzyTopic(text, lex) {
   const c = core(text);
@@ -235,7 +246,7 @@ export function parse(input, lex, opts = {}) {
   // ── 一、整句層級的功能
   if (pending?.asking === "diagnosis") return [{ kind: "function", id: "diagnosis", text: raw }];
   if (fw.undo.some((w) => plain === w) || /退回|取消上一|undo|復原/.test(plain)) return [{ kind: "function", id: "undo" }];
-  if (has(text, fw.why)) return [{ kind: "function", id: "why" }];
+  if (has(text, fw.why) && !whyIsHistory(text, lex)) return [{ kind: "function", id: "why" }];
   const dx = findWord(text, fw.diagnosis_trigger);
   if (dx) {
     const after = raw.slice(raw.toLowerCase().indexOf(dx.word) + dx.word.length).replace(/^\s*(是|為|:|：)\s*/, "").trim();

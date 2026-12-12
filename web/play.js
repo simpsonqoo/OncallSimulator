@@ -24,6 +24,7 @@ function patientLine(p) {
     [p.age ? `${p.age} 歲` : null, p.sex].filter(Boolean).join(""),
     p.weight_kg ? `${p.weight_kg} kg` : null,
     p.allergy ? `過敏：${p.allergy}` : null,
+    p.admission_dx ? `入院診斷：${p.admission_dx}` : null,
   ].filter(Boolean).join("・");
 }
 
@@ -59,7 +60,7 @@ export function mountPlay({ root, ctx, orders, quickOrders = null, session, meta
       preview
         ? h("button", { type: "button", class: "btn ghost small", onclick: () => preview.onBack() }, "回到檢討")
         : h("button", { type: "button", class: "btn ghost small", onclick: () => onLeave() }, "離開")),
-    // 只顯示床號和基本資料；病房、入院原因會直接透露病史，要自己問（patient.ward、admission_reason 留在病例裡，不顯示）
+    // 床號、基本資料和入院診斷（交班單上看得到的）；病房、過去病史要自己問（patient.ward、admission_reason 不顯示）
     h("div", { class: "chart" }, h("span", {}, patientLine(cd.patient))));
   const chat = h("div", { class: "chat", "aria-live": "polite" });
   const transientBox = h("div", { class: "transient" });

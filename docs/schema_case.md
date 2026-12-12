@@ -18,7 +18,7 @@
 |---|---|---|
 | schema_version | 格式版本 | ✓ |
 | meta | id、**number**（對外編號）、標題、**chief_complaint**（打開「顯示主訴」時列表顯示）、**reveal_label**（回饋顯示的診斷）、**status**（draft／ready）、類別、難度、預估時間、原始文件、學習目標。見 docs/case_selection.md | ✓ |
-| patient | 床號、年齡、性別、體重、身高、過敏、病房、入院原因。體重用來換算 mg/kg 劑量 | ✓ |
+| patient | 床號、年齡、性別、體重、身高、過敏、病房、入院原因、入院診斷（`admission_dx`，顯示在病人資料列）。體重用來換算 mg/kg 劑量 | ✓ |
 | setting | 班別、敘事用的開始時間、護理師名字 | ✓ |
 | opening | `nurse`：護理師打來的第一句話。`hidden_from_student`：作者備註，不會顯示。`offer`（選填，醫囑 id）或 `offer_class`（選填，藥物種類 id，兩個只能寫一個）：開場這句話是在提議（「可以開 acetaminophen 嗎？」），規則同 rules 的 `offer`：回答「好」就是開這個醫囑，直接下這個醫囑也算，說「不要」就取消，講別的事提議就失效；`offer_class` 回答「好」時 Clerk 用 `levels.clerk.class_map` 對應的藥，PGY、R 護理師問是哪一個（不算「只寫藥物種類」） | ✓ |
 | initial_state | 起始階段（`phase`）、vitals、意識、節律、症狀、旗標，以及病例專屬的狀態變數（例如 K、glucose、ekg_state）。`pending_labs`（選填）：開場時已經送出、報告還沒回來的檢驗 `[{id, due_actions, reorder_reply}]`：開場時取值，做了 `due_actions` 件事後報告回來（右邊欄列為「等報告」）；報告回來前再開同一項，護理師回 `reorder_reply`（可以用 `{name}`），不執行、不算一件事；可以取消。不算使用者做過（不在 `done` 裡），報告回來後再開就是重抽 | ✓ |

@@ -24,7 +24,8 @@
     "height_cm": null,
     "allergy": "",
     "ward": "",
-    "admission_reason": ""
+    "admission_reason": "",
+    "admission_dx": ""
   },
 
   "setting": {

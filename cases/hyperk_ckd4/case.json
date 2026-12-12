@@ -28,7 +28,8 @@
     "height_cm": 165,
     "allergy": "無已知藥物過敏",
     "ward": "腎臟內科病房",
-    "admission_reason": "CKD stage 4 合併食慾差、全身倦怠，入院評估"
+    "admission_reason": "CKD stage 4 合併食慾差、全身倦怠，入院評估",
+    "admission_dx": "CKD stage 4、食慾差合併全身倦怠"
   },
   "setting": {
     "shift": "夜班",
