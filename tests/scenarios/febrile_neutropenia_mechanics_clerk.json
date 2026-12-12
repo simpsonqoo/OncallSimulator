@@ -101,7 +101,7 @@
      "med_norepinephrine"
     ],
     "state": {
-     "vitals.SBP": 118
+     "vitals.SBP": 120
     }
    }
   },
@@ -111,14 +111,8 @@
     "executed": [
      "med_gcsf"
     ],
-    "pending": {
-     "asking": "diagnosis"
-    }
+    "pending": null
    }
-  },
-  {
-   "input": "febrile neutropenia",
-   "expect": {}
   },
   {
    "input": "fluoroquinolone",

@@ -28,32 +28,35 @@
   {
    "input": "周邊血液培養、Port-A 血液培養",
    "expect": {
-    "findings_new": []
-   }
-  },
-  {
-   "input": "看口腔黏膜、看肛門周圍、聽呼吸音、CXR、尿液常規、Cr、lactate",
-   "expect": {
+    "findings_new": [],
     "say_includes": [
      "12 床抗生素滴完了，病人說比較不冷了"
     ]
    }
   },
   {
-   "input": "febrile neutropenia，MASCC 23 分",
+   "input": "看口腔黏膜、看肛門周圍、聽呼吸音、CXR、尿液常規、Cr、lactate",
    "expect": {}
   },
   {
    "input": "結束",
+   "expect": {
+    "pending": {
+     "asking": "diagnosis"
+    }
+   }
+  },
+  {
+   "input": "febrile neutropenia",
    "expect": {}
   }
  ],
  "expect_final": {
   "result": "待加強",
-  "score": 85,
+  "score": 82,
   "max": 84,
   "percent": 88,
-  "extra": 11,
+  "extra": 8,
   "findings_exact": [
    "order:o_culture_before_abx:major",
    "order:o_port_culture_before_abx:note"

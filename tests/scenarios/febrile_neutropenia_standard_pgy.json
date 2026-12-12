@@ -70,11 +70,9 @@
     ],
     "say_includes": [
      "12 床抗生素滴完了，病人說比較不冷了",
-     "目前的診斷是什麼"
+     "還有其他要處理的嗎"
     ],
-    "pending": {
-     "asking": "diagnosis"
-    },
+    "pending": null,
     "state": {
      "fever_state": "ok",
      "flags.abx_effect": true,
@@ -84,11 +82,15 @@
    }
   },
   {
-   "input": "febrile neutropenia，MASCC 23 分",
-   "expect": {}
+   "input": "結束",
+   "expect": {
+    "pending": {
+     "asking": "diagnosis"
+    }
+   }
   },
   {
-   "input": "結束",
+   "input": "febrile neutropenia",
    "expect": {
     "state": {
      "$.ended.reason": "user_end"
@@ -98,10 +100,10 @@
  ],
  "expect_final": {
   "result": "通過",
-  "score": 94,
+  "score": 91,
   "max": 81,
   "percent": 100,
-  "extra": 13,
+  "extra": 10,
   "findings_exact": [],
   "debrief": {
    "phases.0.bonus.got": true,

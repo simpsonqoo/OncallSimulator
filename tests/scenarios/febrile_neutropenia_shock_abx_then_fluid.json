@@ -167,7 +167,7 @@
    "expect": {
     "say_includes": [
      "血壓穩住了，110/66，耳溫 37.9，人也清醒了",
-     "目前的診斷是什麼"
+     "還有其他要處理的嗎"
     ],
     "say_excludes": [
      "12 床抗生素滴完了，病人說比較不冷了"
@@ -181,11 +181,41 @@
    }
   },
   {
-   "input": "febrile neutropenia，MASCC 23 分",
-   "expect": {}
+   "input": "結束",
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p2_workup"
+     }
+    ],
+    "state": {
+     "$.ended": null
+    }
+   }
+  },
+  {
+   "input": "看口腔、看肛門周圍、看 Port-A",
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p2_workup"
+     }
+    ],
+    "executed": []
+   }
   },
   {
    "input": "結束",
+   "expect": {
+    "pending": {
+     "asking": "diagnosis"
+    }
+   }
+  },
+  {
+   "input": "febrile neutropenia",
    "expect": {}
   }
  ],

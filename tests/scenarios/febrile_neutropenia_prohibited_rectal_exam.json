@@ -99,20 +99,24 @@
    "expect": {}
   },
   {
-   "input": "febrile neutropenia，MASCC 23 分",
-   "expect": {}
+   "input": "結束",
+   "expect": {
+    "pending": {
+     "asking": "diagnosis"
+    }
+   }
   },
   {
-   "input": "結束",
+   "input": "febrile neutropenia",
    "expect": {}
   }
  ],
  "expect_final": {
   "result": "待加強",
-  "score": 85,
+  "score": 82,
   "max": 84,
   "percent": 88,
-  "extra": 11,
+  "extra": 8,
   "findings_exact": [
    "prohibited:x_rectal_exam:major"
   ]

@@ -16,8 +16,7 @@
       "化療後發燒，CBC 還沒出來也要先當成嗜中性球低下發燒處理",
       "抗生素前抽周邊和 Port-A 血液培養，馬上給抗綠膿桿菌的 β-lactam",
       "知道什麼時候才需要加 vancomycin",
-      "從頭到腳找感染源，避免肛門指診、肛溫、塞劑",
-      "用 MASCC 評估風險，知道它的限制"
+      "從頭到腳找感染源，避免肛門指診、肛溫、塞劑"
     ]
   },
   "patient": {
@@ -326,7 +325,7 @@
       "id": "p2_workup",
       "label": "抗生素開始後",
       "urgency": "routine",
-      "situation": "抗生素已經開始。從頭到腳找感染源，評估風險。",
+      "situation": "抗生素已經開始。從頭到腳找感染源。",
       "first": [],
       "within": [
         "s_abx_antipseudo",
@@ -340,14 +339,14 @@
       "decision_question": {
         "type": "multi",
         "speaker": "總醫師",
-        "prompt": "抗生素開始了，接下來還要做哪些事？",
+        "prompt": "抗生素開始了，感染源要從哪裡找？",
         "expected": [
           "exam:lines.site",
           "exam:heent.oral",
           "exam:perianal",
           "img_cxr"
         ],
-        "feedback": "從頭到腳找感染源。嗜中性球低下時發炎反應很弱，紅腫、膿、肺部浸潤都可能看不到，要主動看口腔黏膜、Port-A、肛門周圍（只看外觀，不做肛門指診、不量肛溫）、皮膚，聽呼吸音，照 CXR、驗尿。風險用 MASCC 評估：她 23 分，但住院中發燒、有 Port-A，照樣住院用靜脈抗生素，不考慮改口服回家。"
+        "feedback": "從頭到腳找感染源。嗜中性球低下時發炎反應很弱，紅腫、膿、肺部浸潤都可能看不到，要主動看口腔黏膜、Port-A、肛門周圍（只看外觀，不做肛門指診、不量肛溫）、皮膚，聽呼吸音，照 CXR、驗尿。"
       }
     },
     {
@@ -1332,7 +1331,7 @@
           "set": {
             "flags.antipseudo_due": true
           },
-          "after_actions": 6
+          "after_actions": 2
         }
       ],
       "tags": [
@@ -1412,7 +1411,7 @@
           "set": {
             "flags.antipseudo_due": true
           },
-          "after_actions": 6
+          "after_actions": 2
         }
       ],
       "tags": [
@@ -1492,7 +1491,7 @@
           "set": {
             "flags.antipseudo_due": true
           },
-          "after_actions": 6
+          "after_actions": 2
         }
       ],
       "tags": [
@@ -1572,7 +1571,7 @@
           "set": {
             "flags.antipseudo_due": true
           },
-          "after_actions": 6
+          "after_actions": 2
         }
       ],
       "tags": [
@@ -1647,7 +1646,7 @@
           "set": {
             "flags.antipseudo_due": true
           },
-          "after_actions": 6
+          "after_actions": 2
         }
       ],
       "tags": [
@@ -1717,7 +1716,7 @@
           "set": {
             "flags.wrong_abx_due": true
           },
-          "after_actions": 6
+          "after_actions": 2
         }
       ],
       "feedback": "ceftriaxone 沒有涵蓋綠膿桿菌。嗜中性球低下發燒的第一劑就要涵蓋綠膿桿菌（IDSA 2010，A-I）：cefepime、piperacillin/tazobactam 或 carbapenem（meropenem、imipenem）。",
@@ -1777,7 +1776,7 @@
           "set": {
             "flags.wrong_abx_due": true
           },
-          "after_actions": 6
+          "after_actions": 2
         }
       ],
       "feedback": "ertapenem 是 carbapenem，但沒有涵蓋綠膿桿菌。嗜中性球低下發燒要用涵蓋綠膿桿菌的 β-lactam（IDSA 2010，A-I）。",
@@ -1837,7 +1836,7 @@
           "set": {
             "flags.wrong_abx_due": true
           },
-          "after_actions": 6
+          "after_actions": 2
         }
       ],
       "feedback": "flomoxef 沒有涵蓋綠膿桿菌。嗜中性球低下發燒要用涵蓋綠膿桿菌的 β-lactam（IDSA 2010，A-I）。",
@@ -1897,7 +1896,7 @@
           "set": {
             "flags.wrong_abx_due": true
           },
-          "after_actions": 6
+          "after_actions": 2
         }
       ],
       "feedback": "cefmetazole 沒有涵蓋綠膿桿菌。嗜中性球低下發燒要用涵蓋綠膿桿菌的 β-lactam（IDSA 2010，A-I）。",
@@ -1957,7 +1956,7 @@
           "set": {
             "flags.wrong_abx_due": true
           },
-          "after_actions": 6
+          "after_actions": 2
         }
       ],
       "feedback": "單用 levofloxacin 不是嗜中性球低下發燒的標準初始治療。住院的高風險病人要用抗綠膿桿菌的 β-lactam（cefepime、piperacillin/tazobactam、meropenem 或 imipenem；IDSA 2010，A-I）。",
@@ -2017,7 +2016,7 @@
           "set": {
             "flags.wrong_abx_due": true
           },
-          "after_actions": 6
+          "after_actions": 2
         }
       ],
       "feedback": "單用 amikacin 不是嗜中性球低下發燒的標準初始治療。住院的高風險病人要用抗綠膿桿菌的 β-lactam（cefepime、piperacillin/tazobactam、meropenem 或 imipenem；IDSA 2010，A-I）。",
@@ -2077,7 +2076,7 @@
           "set": {
             "flags.wrong_abx_due": true
           },
-          "after_actions": 6
+          "after_actions": 2
         }
       ],
       "feedback": "單用 aztreonam 不是嗜中性球低下發燒的標準初始治療。住院的高風險病人要用抗綠膿桿菌的 β-lactam（cefepime、piperacillin/tazobactam、meropenem 或 imipenem；IDSA 2010，A-I）。",
@@ -2782,7 +2781,7 @@
       ],
       "nurse": "醫師，12 床抗生素滴完了，病人說比較不冷了，耳溫 37.8、心跳 92、血壓 120/72。",
       "once": true,
-      "note": "抗綠膿桿菌 β-lactam 給了、再 6 件事（antipseudo_due），沒休克過"
+      "note": "抗綠膿桿菌 β-lactam 給了、再 2 件事（antipseudo_due），沒休克過"
     },
     {
       "id": "abx_effect_shock",
@@ -2905,9 +2904,8 @@
           "abx_effect"
         ]
       },
-      "nurse": "醫師，請問 12 床目前的診斷是什麼？",
+      "nurse": "醫師，12 床目前穩定，還有其他要處理的嗎？沒有的話跟我說「結束」。",
       "then": [
-        "ask_diagnosis",
         "allow_continue_until_end"
       ]
     },
@@ -2928,9 +2926,8 @@
       "嗜中性球低下發燒",
       "嗜中性白血球低下發燒"
     ],
-    "full_answer": "Febrile neutropenia（ANC 90；DLBCL，R-CHOP 第 1 次後第 10 天），MASCC 23 分",
+    "full_answer": "Febrile neutropenia（ANC 90；DLBCL，R-CHOP 第 1 次後第 10 天）",
     "bonus_terms": {
-      "MASCC": 3,
       "DLBCL": 2,
       "淋巴瘤": 2,
       "lymphoma": 2
@@ -3548,8 +3545,7 @@
       "單用抗綠膿桿菌的 β-lactam：cefepime 2 g IV q8h，或 piperacillin/tazobactam 4.5 g q6h、meropenem 1 g q8h。ceftriaxone 沒有涵蓋綠膿桿菌",
       "vancomycin 不是常規：血行動力學不穩定、導管感染、皮膚軟組織感染、肺炎、MRSA 移生時才加",
       "從頭到腳找感染源：口腔黏膜、肺、腹部、Port-A、肛門周圍、皮膚。不做肛門指診、不量肛溫、不用塞劑",
-      "ANC = WBC ×（segment％ + band％）= 600 × 15% = 90/µL",
-      "MASCC 23 分（≥ 21 低風險），但住院中發燒、有 Port-A，照樣住院用靜脈抗生素；延誤到休克時只剩約 10 分"
+      "ANC = WBC ×（segment％ + band％）= 600 × 15% = 90/µL"
     ],
     "follow_up_orders": [
       "隔天兩套血液培養（周邊、Port-A）都長出 Pseudomonas aeruginosa，對 cefepime、piperacillin/tazobactam、ceftazidime、meropenem 有感受性；兩套差不多同時變陽性，不像導管相關感染",
@@ -3563,14 +3559,16 @@
         "病人化療第幾天？有沒有過敏？看一下 Port-A",
         "周邊血液培養一套、Port-A 血液培養一套、BUN、Cr、肝功能、lactate，cefepime 2 g IV q8h",
         "看口腔黏膜、看肛門周圍、聽呼吸音、CXR、尿液常規、尿液培養",
-        "febrile neutropenia（DLBCL，R-CHOP 後第 10 天），MASCC 23 分",
-        "結束"
+        "結束",
+        "febrile neutropenia（DLBCL，R-CHOP 後第 10 天）"
       ]
     }
   },
   "authoring_notes": {
     "說明": "原始文件是作者自寫的劇本 source/script.md（使用者 2026-12-12 審核通過）。「補上的內容」分兩層：劇本已經標「第 4 步補」的，以及寫 case.json（第 7 步）時新增的。都列在 review.md",
     "changed_from_source": [
+      "只處理發燒這一件事（使用者 2026-12-12）：拿掉 MASCC 風險分層（診斷加分、提問講解、回饋重點）；抗生素給了之後 6 件事才生效改成 2 件事；p2 提問改成「感染源要從哪裡找」",
+      "好轉之後護理師不馬上問診斷，改問還有沒有要處理的，說「結束」時才問：問了診斷之後打的字會整句當成診斷，後面的檢查會被吞掉",
       "用藥總覽（meds）改成條列式，內容不變（docs/schema_case.md 的新慣例）",
       "塞劑的反問「要改口服嗎？」改成「確定要用塞劑嗎？」；口服 vancomycin 的反問同樣改成「確定要口服嗎？」：原本的問法回答「好」（同意改）會被當成堅持原本的途徑（review.md 待確認）",
       "p3 決策點提問「血壓 86/48」改成「血壓還是很低」：再延誤一次之後血壓是 78/42，數字會對不上",
@@ -3578,7 +3576,7 @@
     ],
     "added_not_in_source": [
       "第 4 步補（劇本已標，review.md 第三節）：部分病史、5 個狀態的 vital signs 和意識、各狀態的 lactate、約 30 項檢驗、EKG／超音波／CT 的文字報告、20:30、林護理師",
-      "技術旗標：antipseudo_due、wrong_abx_due（給藥再 6 件事後設，好轉和燒不退由 rules 判斷）；shock_fluid_worked（休克後輸液再 2 件事後設，輸液比抗生素晚很多才給時，不會在同一則訊息就完全好轉）",
+      "技術旗標：antipseudo_due、wrong_abx_due（給藥再 2 件事後設，好轉和燒不退由 rules 判斷）；shock_fluid_worked（休克後輸液再 2 件事後設，輸液比抗生素晚很多才給時，不會在同一則訊息就完全好轉）",
       "休克過、抗生素又沒選對時，護理師回報還在發燒（台詞照「燒不退」改寫，數值用當時的）",
       "量了肛溫之後，護理師回報「和耳溫差不多」，不給新數值",
       "休克時先輸液、還沒給抗生素：病情不變；這時再加 norepinephrine 也到 92/52（和只給 norepinephrine 相同）",

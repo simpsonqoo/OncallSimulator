@@ -58,11 +58,15 @@
    "expect": {}
   },
   {
-   "input": "febrile neutropenia，MASCC 23 分",
-   "expect": {}
+   "input": "結束",
+   "expect": {
+    "pending": {
+     "asking": "diagnosis"
+    }
+   }
   },
   {
-   "input": "結束",
+   "input": "febrile neutropenia",
    "expect": {}
   }
  ],

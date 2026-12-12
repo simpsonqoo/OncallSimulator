@@ -15,7 +15,7 @@
    "expect": {}
   },
   {
-   "input": "看口腔、看肛門、聽呼吸音、CXR、尿液常規",
+   "input": "看口腔",
    "expect": {
     "say_excludes": [
      "還是在發燒"

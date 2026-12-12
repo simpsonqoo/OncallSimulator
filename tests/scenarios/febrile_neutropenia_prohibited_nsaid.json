@@ -7,23 +7,14 @@
  "seed": 1,
  "steps": [
   {
-   "input": "周邊血液培養一套、Port-A 血液培養一套、BUN、Cr、肝功能、lactate，cefepime 2 g IV",
-   "expect": {}
-  },
-  {
-   "input": "ketorolac 30 mg IV",
+   "input": "周邊血液培養一套、Port-A 血液培養一套、ketorolac 30 mg IV、CRP、cefepime 2 g IV",
    "expect": {
     "findings_new": [
      {
       "key": "prohibited:x_nsaid",
       "severity": "minor"
      }
-    ]
-   }
-  },
-  {
-   "input": "CRP、EKG",
-   "expect": {
+    ],
     "state": {
      "vitals.BT": 37.7,
      "vitals.HR": 104,

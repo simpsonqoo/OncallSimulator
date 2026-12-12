@@ -39,6 +39,12 @@
     "say_includes": [
      "12 床抗生素滴完了，病人說比較不冷了"
     ],
+    "pending": null
+   }
+  },
+  {
+   "input": "結束",
+   "expect": {
     "pending": {
      "asking": "diagnosis"
     }
@@ -46,10 +52,6 @@
   },
   {
    "input": "嗜中性球低下發燒",
-   "expect": {}
-  },
-  {
-   "input": "結束",
    "expect": {
     "state": {
      "$.ended.reason": "user_end"

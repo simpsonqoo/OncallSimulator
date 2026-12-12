@@ -49,20 +49,24 @@
    }
   },
   {
-   "input": "febrile neutropenia，MASCC 23 分",
-   "expect": {}
+   "input": "結束",
+   "expect": {
+    "pending": {
+     "asking": "diagnosis"
+    }
+   }
   },
   {
-   "input": "結束",
+   "input": "febrile neutropenia",
    "expect": {}
   }
  ],
  "expect_final": {
   "result": "通過",
-  "score": 84,
+  "score": 81,
   "max": 81,
   "percent": 88,
-  "extra": 13,
+  "extra": 10,
   "findings_exact": [],
   "debrief": {
    "phases.0.bonus.got": false

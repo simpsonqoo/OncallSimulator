@@ -178,7 +178,7 @@
    "expect": {
     "say_includes": [
      "血壓穩住了，110/66",
-     "目前的診斷是什麼"
+     "還有其他要處理的嗎"
     ],
     "state": {
      "fever_state": "shock_ok",

@@ -15,12 +15,12 @@
 - 先抽血液培養（周邊、Port-A 各一套），盡快給抗綠膿桿菌的 β-lactam（cefepime、piperacillin/tazobactam；meropenem 看情況）
 - 不做肛門指診、不量肛溫、不用塞劑
 - vancomycin 只在有適應症時加
-- 從頭到腳找感染源（Port-A、口腔黏膜、肛門周圍外觀）；MASCC 風險分層
+- 從頭到腳找感染源（Port-A、口腔黏膜、肛門周圍外觀）
 - 延誤會惡化成敗血性休克
 
 ## 階段
 
-p1 護理師打來說發燒（第一優先：抗生素，critical）→ p2 找感染源、等抗生素生效 → 問診斷。延誤到休克、給了抗生素但還沒輸液時，先進 p3_shock（輸液，0 分）再回 p2；休克只有教學模式「繼續」之後才會出現。
+p1 護理師打來說發燒（第一優先：抗生素，critical）→ p2 找感染源、等抗生素生效 → 說「結束」時問診斷。延誤到休克、給了抗生素但還沒輸液時，先進 p3_shock（輸液，0 分）再回 p2；休克只有教學模式「繼續」之後才會出現。
 
 滿分：PGY 81、R 84、Clerk 70。標準解法都是 100%。
 
@@ -35,7 +35,7 @@ p1 護理師打來說發燒（第一優先：抗生素，critical）→ p2 找�
 | review.md | 待確認（第 43–60 條，放最前面）、決定紀錄、原文件的事實、劑量表、階段表、步驟表、相關程度 |
 | progress.md | 做到哪一步、測試現況、**試玩清單**、字庫的決定 |
 | tests/parser_cases/febrile_neutropenia.json | 比對器測試集 227 題（在專案根目錄的 tests/） |
-| tests/scenarios/febrile_neutropenia_*.json | 劇本 38 份（說明見 tests/scenarios/README.md） |
+| tests/scenarios/febrile_neutropenia_*.json | 劇本 39 份（說明見 tests/scenarios/README.md） |
 
 ## 待辦
 

@@ -28,7 +28,7 @@
      "還是在發燒，耳溫 38.9，心跳 112，她說還是很冷"
     ],
     "say_excludes": [
-     "目前的診斷是什麼"
+     "還有其他要處理的嗎"
     ],
     "pending": null,
     "state": {
@@ -47,7 +47,7 @@
    }
   },
   {
-   "input": "febrile neutropenia，MASCC 23 分",
+   "input": "febrile neutropenia",
    "expect": {
     "state": {
      "$.ended.reason": "user_end"
@@ -57,10 +57,10 @@
  ],
  "expect_final": {
   "result": "待加強",
-  "score": 84,
+  "score": 81,
   "max": 81,
   "percent": 88,
-  "extra": 13,
+  "extra": 10,
   "findings_exact": [
    "step:s_abx_antipseudo:major"
   ]

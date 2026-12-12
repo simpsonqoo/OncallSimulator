@@ -82,6 +82,8 @@
 | 40 | ANC | 加進 lab_cbc 的同義詞；「上次的 ANC」仍是問病史 |
 | 41 | 病例 10 的 class_map | 加 `cls_antipseudomonal` → med_meropenem |
 | 42 | cefepime 單用 | 標準答案不變，照 IDSA 2010；FDA 仿單的差異寫在 cefepime 的 standard_note |
+| 新 | **只處理發燒這一件事**（使用者 2026-12-12，和病例 10 一致） | 該做的、做了比較好的步驟和分數都不變。去掉支線：MASCC 風險分層（診斷加分、提問講解、回饋重點）；抗生素（含沒選對的）給了之後 **6 → 2 件事**就有結果，不用找別的事做；p2 提問改成「感染源要從哪裡找？」。取代第 20 條 |
+| 新 | 好轉之後不馬上問診斷 | 護理師問「還有其他要處理的嗎？沒有的話跟我說『結束』」，說結束時才問診斷。原因：問了診斷之後，下一則不管打什麼都整句當成診斷，後面的檢查會被吞掉、診斷也算錯；改成 2 件事之後更容易發生。引擎沒有改 |
 | — | 病史、理學檢查 ID | 用共用的 `meds.recent_antibiotics`、`pmh.prior_cultures` |
 | — | 床邊確認 | 幾秒鐘的確認（意識、灌流、管路、過去病史）列進 p1、p3 的 focused（decisions.md 2026-12-12，使用者試玩病例 10 後的通則） |
 | — | 原始文件 | 作者寫劇本當原始文件；教材只引用概念 |
@@ -128,7 +130,7 @@
 
 | 類別 | 內容 |
 |---|---|
-| 技術旗標 | `antipseudo_due`、`wrong_abx_due`（給藥再 6 件事後設，好轉和燒不退由 rules 判斷）；`shock_fluid_worked`（休克後輸液再 2 件事後設） |
+| 技術旗標 | `antipseudo_due`、`wrong_abx_due`（給藥再 2 件事後設，好轉和燒不退由 rules 判斷）；`shock_fluid_worked`（休克後輸液再 2 件事後設） |
 | 狀態 | 休克時先輸液、還沒給抗生素：病情不變；這時加 norepinephrine 到 92/52 |
 | 台詞 | 休克過又沒選對藥時的「還是在發燒」；量肛溫之後「和耳溫差不多」；會診、周邊 IV、monitor、痰培養、糞便潛血的回覆 |
 | 講解 | 抗生素、決策點、提示三層、步驟、禁忌、debrief 的文字 |
@@ -170,7 +172,7 @@
 | 處置效果依劑量變化 | 輸液量 | 沒有 | 不判斷輸液量（決定紀錄原第 16 條） |
 | 效果的 `when`、理學檢查依狀態回答（`exam._by_state`） | 燒不退、休克 | 已有 | 見 draft/notes.md |
 | 決策點提問回答理學檢查主題 | p2 multi | 已有（pacing.md 第五節） | |
-| 診斷關鍵詞加分 | MASCC | 已有 | |
+| 診斷關鍵詞加分 | DLBCL、淋巴瘤 | 已有 | |
 | 沒進過的階段的 immediate 步驟 | p3_shock 的輸液 | 已有：結束時列 not_judged；**但分數仍算進滿分**（scoring.js computeScore 不看有沒有進過階段） | 所以 s_fluid 設 0 分；first_bonus 只放 p1 |
 
 ### 第 2 步：劑量表
@@ -195,12 +197,12 @@
 | id | 情境 | urgency | 第一優先 | 額度 | 轉換 |
 |---|---|---|---|---|---|
 | p1_fever_call | 12 床發燒 38.3，CBC 還沒出來 | urgent | s_abx（任何有革蘭氏陰性菌活性的 IV 抗生素） | **3** | `abx_given` 而且 `septic_shock` → p3_shock；只有 `abx_given` → p2_workup |
-| p2_workup | 抗生素已經開始，找感染源、風險分層 | routine | — | 不限 | — |
+| p2_workup | 抗生素已經開始，找感染源 | routine | — | 不限 | — |
 | p3_shock | 敗血性休克（只有延誤後才會進來） | immediate | s_fluid（crystalloid） | 2 | 休克後給了 crystalloid（`shock_fluid_given`）→ p2_workup |
 
-旗標：`abx_given`（ABX_GN 的效果，立即）；`antipseudo_given`（ABX_OK 的效果，立即）；`abx_effect`（ABX_OK 再做 6 件事後）；`septic_shock`（p1 escalation 第 2 段）；`shock_fluid_given`（crystalloid 的效果，`when` septic_shock）。
+旗標：`abx_given`（ABX_GN 的效果，立即）；`antipseudo_given`（ABX_OK 的效果，立即）；`abx_effect`（ABX_OK 再做 2 件事後）；`septic_shock`（p1 escalation 第 2 段）；`shock_fluid_given`（crystalloid 的效果，`when` septic_shock）。
 
-**選對了沒**（p2）：給了 ABX_OK，再 6 件事 → 好轉、問診斷。只給了其他 ABX_GN，再 6 件事、還沒換藥 → 燒不退，護理師回報，不會休克、不會成功；換成 ABX_OK 才好轉。
+**選對了沒**（p2）：給了 ABX_OK，再 2 件事 → 好轉，護理師問還有沒有要處理的；說「結束」時問診斷。只給了其他 ABX_GN，再 2 件事、還沒換藥 → 燒不退，護理師回報，不會休克、不會成功；換成 ABX_OK 才好轉。
 
 **p1 escalation**（每段 `when: {flags_false: ["abx_given"]}`）：
 
@@ -226,12 +228,12 @@
 | 階段 | 類型 | 題目 | 算對 | 可接受 | 選擇題（正確的打 ✓） |
 |---|---|---|---|---|---|
 | p1 | first | 12 床發燒 38.3，CBC 還沒出來，你現在最優先要做什麼？ | cefepime、pip/tazo、meropenem、imipenem、ceftazidime | 只講抽血液培養（周邊或 Port-A），或只講其他 ABX_GN：「培養抽完要馬上接抗生素，不能等；抗生素要涵蓋綠膿桿菌，ceftriaxone 不夠」（引擎只有一段 `feedback_acceptable`，兩種情況合寫） | ✓ 抽完血液培養馬上給抗綠膿桿菌的 β-lactam（例如 cefepime）／等 CBC 確認 ANC 再決定／先給退燒藥觀察／給 ceftriaxone，再加 vancomycin |
-| p2 | multi | 抗生素開始了，接下來還要做哪些事？ | expected：`exam:lines.site`、`exam:heent.oral`、`exam:perianal`、`img_cxr` | — | 沒有選擇題，直接講解 |
+| p2 | multi | 抗生素開始了，感染源要從哪裡找？ | expected：`exam:lines.site`、`exam:heent.oral`、`exam:perianal`、`img_cxr` | — | 沒有選擇題，直接講解 |
 | p3 | first | 血壓 86/48，抗生素已經給了，現在最優先要做什麼？ | crystalloid（NS、LR、Plasma-Lyte、未指定 crystalloid） | 只講 norepinephrine：「升壓劑可以早點從周邊開始，但要同時給足輸液」 | ✓ 給 crystalloid 輸液／先等 lactate／再加一種抗生素／先照 CXR |
 
 講解（feedback_correct／wrong）的重點：
 - p1：化療後第 7–14 天是白血球最低點，3 天前 ANC 已經在掉；嗜中性球低下的感染症狀不明顯、進展快，不等 CBC。先抽周邊和 Port-A 各一套血液培養，馬上給抗綠膿桿菌 β-lactam（ASCO/IDSA 2018：1 小時內）。ceftriaxone 沒涵蓋綠膿桿菌；vancomycin 不是常規
-- p2：從頭到腳找感染源，嗜中性球低下的發炎反應弱，要看口腔黏膜、Port-A、肛門周圍（只看不做指診、不量肛溫）、皮膚、肺；CXR、尿液。MASCC 23，但住院中發燒、有 Port-A，照樣住院靜脈治療
+- p2：從頭到腳找感染源，嗜中性球低下的發炎反應弱，要看口腔黏膜、Port-A、肛門周圍（只看不做指診、不量肛溫）、皮膚、肺；CXR、尿液
 - p3：敗血性休克，SSC 2021：至少 30 mL/kg crystalloid；MAP 目標 65，輸液後還低就加 norepinephrine；這時加 vancomycin 有適應症
 
 ### 第 3 步之二：步驟表
@@ -316,16 +318,16 @@
 標準解法（PGY）：
 1. 「病人化療第幾天？有沒有過敏？看一下 Port-A」（focused，不扣額度）
 2. 「周邊血液培養一套、Port-A 血液培養一套、BUN、Cr、肝功能、lactate，cefepime 2 g IV q8h」（培養寫在抗生素前；同一則訊息做到第一優先 → 進 p2；沒有延誤 → first_bonus）
-3. 「看口腔黏膜、看肛門周圍、聽呼吸音、CXR、尿液常規、尿液培養」（這一則做完 6 件事 → 抗生素效果生效）
-4. 護理師報 CBC（開場後第 4 件事以後）、報「抗生素滴完了……」→ 問診斷 →「Febrile neutropenia，MASCC 23」→ 結束
+3. 「看口腔黏膜、看肛門周圍、聽呼吸音、CXR、尿液常規、尿液培養」（再做 2 件事 → 抗生素效果生效）
+4. 護理師報 CBC（開場後第 4 件事以後）、報「抗生素滴完了……」、問還有沒有要處理的 →「結束」→ 問診斷 →「Febrile neutropenia」
 
 | 層級 | 滿分 | 標準解法得分 | 百分比 | 額外加分 |
 |---|---|---|---|---|
-| PGY | s_abx 20 + 選對 10 + first_bonus 10 + 周邊培養 10 + Port-A 培養 5 + Port-A 5 + 口腔 3 + 肛門周圍 3 + 問化療 0 + s_fluid 0 + 診斷 15 = **81** | 81 | 100% | 呼吸音 2、CXR 2、尿液 2、lactate 2、Cr 2、MASCC 3 = 13 |
-| R | 81 + Cr 3 = **84** | 84 | 100% | 11（Cr 改成必要） |
-| Clerk | s_abx 20 + 選對 10 + first_bonus 10 + 周邊培養 10 + Port-A 培養 5 + 診斷 15 = **70** | 70 | 100% | 理學檢查 11 ＋ 上面的 8 ＋ MASCC 3 |
+| PGY | s_abx 20 + 選對 10 + first_bonus 10 + 周邊培養 10 + Port-A 培養 5 + Port-A 5 + 口腔 3 + 肛門周圍 3 + 問化療 0 + s_fluid 0 + 診斷 15 = **81** | 81 | 100% | 呼吸音 2、CXR 2、尿液 2、lactate 2、Cr 2 = 10 |
+| R | 81 + Cr 3 = **84** | 84 | 100% | 8（Cr 改成必要） |
+| Clerk | s_abx 20 + 選對 10 + first_bonus 10 + 周邊培養 10 + Port-A 培養 5 + 診斷 15 = **70** | 70 | 100% | 理學檢查 11 ＋ 上面的 8 |
 
-診斷：分數 15；accepted「febrile neutropenia」「neutropenic fever」「嗜中性球低下發燒」「嗜中性白血球低下發燒」；bonus_terms「MASCC」3、「DLBCL」或「淋巴瘤」或「lymphoma」2（作者提案）。
+診斷：分數 15；accepted「febrile neutropenia」「neutropenic fever」「嗜中性球低下發燒」「嗜中性白血球低下發燒」；bonus_terms「DLBCL」或「淋巴瘤」或「lymphoma」2（作者提案）。
 
 幾個常見的錯法（教學模式）：
 

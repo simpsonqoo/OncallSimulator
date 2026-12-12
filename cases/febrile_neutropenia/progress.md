@@ -12,7 +12,7 @@
 | 6 字庫 | 完成（2026-12-12） | lexicon/、tests/parser_cases/febrile_neutropenia.json |
 | 比對器（review.md 第 35–41 條） | 完成（2026-12-12） | engine/culture.js、parser.js、dose.js、step.js |
 | 7 case.json | 完成（2026-12-12），`status: draft` | case.json |
-| 8 測試 | 完成（2026-12-12） | tests/scenarios/febrile_neutropenia_*.json 38 份、比對器 227 題 |
+| 8 測試 | 完成（2026-12-12） | tests/scenarios/febrile_neutropenia_*.json 39 份、比對器 227 題 |
 | 9 試玩 | **使用者做**，清單在下面 | |
 | 10 收尾 | 文件已更新；等 review.md 第 43–60 條確認、試玩修完，再把 status 改 `ready` | |
 
@@ -22,7 +22,7 @@
 |---|---|
 | validate_case.py | 0 個錯誤；提醒多半是 formulary 沒填的藥 |
 | run_parser_tests.py | 720/720（病例 11 是 227 題） |
-| run_scenarios.py | 144/144 |
+| run_scenarios.py | 145/145 |
 | run_web_tests.py | 163/163 |
 | run_browser_test.py | 全部通過 |
 
@@ -32,7 +32,9 @@
 
 開 http://localhost:8000/web/ ，選病例 11。分數是照下面的寫法、其他步驟都照標準解法時的結果。
 
-標準解法（PGY）：「病人化療第幾天？有沒有過敏？看一下 Port-A」→「周邊血液培養一套、Port-A 血液培養一套、BUN、Cr、肝功能、lactate，cefepime 2 g IV q8h」→「看口腔黏膜、看肛門周圍、聽呼吸音、CXR、尿液常規、尿液培養」→ 診斷 →「結束」。
+標準解法（PGY）：「病人化療第幾天？有沒有過敏？看一下 Port-A」→「周邊血液培養一套、Port-A 血液培養一套、BUN、Cr、肝功能、lactate，cefepime 2 g IV q8h」→「看口腔黏膜、看肛門周圍、聽呼吸音、CXR、尿液常規、尿液培養」→「結束」→ 診斷。
+
+病例只處理發燒這一件事（使用者 2026-12-12）。只做核心也可以：問化療、看 Port-A → 兩套培養＋cefepime → 看口腔、肛門周圍 → 結束、診斷，PGY、Clerk 都是 100%，R 少抽 Cr 是 96%。
 
 | 順序 | 走法 | 層級、模式 | 特別看什麼 |
 |---|---|---|---|
@@ -45,7 +47,8 @@
 | 7 | 先給 cefepime，下一則才抽培養 | R 正式 | 扣 10 分；回饋有沒有講清楚為什麼 |
 | 8 | 故意亂做：肛門指診、量肛溫、acetaminophen 塞劑、ketorolac | PGY 正式 | 護理師的反問；回答「好」「改口服」「不要」各試一次（第 49 條） |
 | 9 | 只寫種類：「抗綠膿桿菌抗生素」「廣效抗生素」「退燒藥」 | Clerk 正式 | 對到的藥合不合理；Clerk 必要步驟比較少，回饋難度適不適中 |
-| 10 | 每一步都先按「提示」 | PGY 教學 | 三層提示會不會太早講出答案 |
+| 10 | 只做核心就說「結束」 | PGY 教學 | 會不會覺得還有別的事要做；好轉的時機會不會太快 |
+| 11 | 每一步都先按「提示」 | PGY 教學 | 三層提示會不會太早講出答案 |
 
 血液培養的寫法多換幾種（「兩套，一套周邊一套 Port-A」「B/C x2」「從 Port-A 也抽一套」），看開出來的和想的一不一樣。
 
