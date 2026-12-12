@@ -2926,6 +2926,94 @@
     "unknown"
    ],
    "source": "fever_obstructive_pyelo 2026-12-12"
+  },
+  {
+   "id": "fv176",
+   "input": "lactate ringer",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "fluid_lactated_ringers"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "試玩回報 2026-12-12",
+   "note": "lactate ringer 是輸液，不能拆成檢驗 lactate"
+  },
+  {
+   "id": "fv177",
+   "input": "給 lactate Ringer's 500 mL",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "fluid_lactated_ringers",
+     "dose": {
+      "value": 500,
+      "unit": "mL"
+     }
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "試玩回報 2026-12-12",
+   "note": "lactate ringer 是輸液，不能拆成檢驗 lactate"
+  },
+  {
+   "id": "fv178",
+   "input": "Ringer's lactate 1000 mL IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "fluid_lactated_ringers",
+     "dose": {
+      "value": 1000,
+      "unit": "mL"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "試玩回報 2026-12-12",
+   "note": "lactate ringer 是輸液，不能拆成檢驗 lactate"
+  },
+  {
+   "id": "fv179",
+   "input": "乳酸林格氏液",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "fluid_lactated_ringers"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "試玩回報 2026-12-12",
+   "note": "lactate ringer 是輸液，不能拆成檢驗 lactate"
+  },
+  {
+   "id": "fv180",
+   "input": "驗 lactate，給 lactate ringer",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_lactate"
+    },
+    {
+     "kind": "order",
+     "id": "fluid_lactated_ringers"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "試玩回報 2026-12-12",
+   "note": "lactate ringer 是輸液，不能拆成檢驗 lactate"
   }
  ]
 }

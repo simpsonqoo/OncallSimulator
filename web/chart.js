@@ -6,11 +6,11 @@ import { answerHistory, answerExam } from "../engine/answers.js";
 import { formatDose, formatRate } from "../engine/reply.js";
 
 export const VITAL_ROWS = [
+  { key: "BT", label: "BT", unit: "°C", get: (v) => v.BT },
   { key: "HR", label: "HR", unit: "/min", get: (v) => v.HR },
   { key: "BP", label: "BP", unit: "mmHg", get: (v) => (v.SBP != null ? `${v.SBP}/${v.DBP ?? "?"}` : null), num: (v) => v.SBP },
   { key: "RR", label: "RR", unit: "/min", get: (v) => v.RR },
   { key: "SpO2", label: "SpO₂", unit: "%", get: (v) => v.SpO2, note: (v) => v.o2 || null },
-  { key: "BT", label: "BT", unit: "°C", get: (v) => v.BT },
 ];
 
 const orderLabel = (ctx, id) => ctx.lex.orderInfo.get(id)?.name || id;

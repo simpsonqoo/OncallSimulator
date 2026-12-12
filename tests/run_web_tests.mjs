@@ -263,7 +263,7 @@ t("開場：什麼都還沒有", () => {
 });
 t("量 vital signs：數值、標新", () => {
   const { c } = chartOf(["vital sign"]);
-  return eq([c.vitals.rows.map((r) => `${r.key}=${r.value}`).join(" "), c.vitals.rows.every((r) => r.isNew)], ["HR=108 BP=108/66 RR=20 SpO2=96 BT=36.6", true]);
+  return eq([c.vitals.rows.map((r) => `${r.key}=${r.value}`).join(" "), c.vitals.rows.every((r) => r.isNew)], ["BT=36.6 HR=108 BP=108/66 RR=20 SpO2=96", true]);
 });
 t("給 calcium：護理師主動報 vital signs，變的那一項標新、有前一次的值", () => {
   const { c } = chartOf(["vital sign", "EKG、monitor", "Ca glu 30 mL"]);
