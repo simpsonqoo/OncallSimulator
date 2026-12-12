@@ -1,11 +1,11 @@
 {
  "id": "fv_sc_ceftriaxone",
- "title": "評分：給 ceftriaxone → s_abx（及時）算做到、s_abx_esbl 沒做到（major）；病人照樣引流後好轉，回饋說明抗藥",
+ "title": "評分：給 ceftriaxone → s_abx（及時）算做到；沒涵蓋 ESBL 不扣分，只是拿不到加分；回饋說明抗藥",
  "case": "fever_obstructive_pyelo",
  "mode": "formal",
  "level": "r",
  "seed": 1,
- "note": "review.md 待確認第 6 條：「及時」和「選對」分開評分。PGY、R：130 扣 s_abx_esbl 10＝120／130（92%）；沒有 critical 所以不會立即結束",
+ "note": "「及時」和「選對」分開評分；本例涵蓋 ESBL 是建議（加分 10），沒涵蓋不扣分（使用者 2026-12-12）",
  "steps": [
   {
    "input": "量 vital signs、看 GCS",
@@ -83,14 +83,12 @@
   }
  ],
  "expect_final": {
-  "result": "待加強",
-  "score": 147,
-  "max": 130,
-  "percent": 92,
-  "extra": 27,
-  "findings_exact": [
-   "step:s_abx_esbl:major"
-  ],
+  "result": "通過",
+  "score": 127,
+  "max": 115,
+  "percent": 100,
+  "extra": 12,
+  "findings_exact": [],
   "done_includes": [
    "med_ceftriaxone"
   ],

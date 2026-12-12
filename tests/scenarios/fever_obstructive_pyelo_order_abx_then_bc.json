@@ -102,10 +102,10 @@
  ],
  "expect_final": {
   "result": "待加強",
-  "score": 147,
-  "max": 130,
-  "percent": 92,
-  "extra": 27,
+  "score": 127,
+  "max": 115,
+  "percent": 91,
+  "extra": 22,
   "findings_exact": [
    "order:o_bc_before_abx:major",
    "order:o_ucx_before_abx:note"

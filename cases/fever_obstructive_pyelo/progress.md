@@ -37,7 +37,7 @@
 
 - 病人：76 歲女性 58 kg，左小腿蜂窩組織炎＋高血糖住院第 5 天（cefazolin），4 個月前 ESBL 大腸桿菌右側腎盂腎炎、右腎結石未處理。實際：右側近端輸尿管 7 mm 結石阻塞（照圖改，劇本原本 9 mm）→ 阻塞性腎盂腎炎併敗血症、急性腎損傷
 - 階段：p1 護理師問退燒藥（第一優先 s_vitals）→ p2 懷疑敗血症（s_abx critical，額度 3）→ p3 找感染源（s_imaging major，額度 3）→ p4 引流（s_drainage critical）→ p5 收尾；p6_shock 只有延誤到休克才進（s_shock_pressor critical、0 分），給 norepinephrine 後依進度回 p3／p4／p5
-- 評分：「及時給抗生素」（任何 GN 抗生素，critical 20）和「選對涵蓋 ESBL」（carbapenem，major 10）分開；血液培養必要（major 10），「先培養再抗生素」用 `same_message: ok`（major −10）；滿分 PGY、R 130，Clerk 115；標準解法 100%
+- 評分：「及時給抗生素」（任何 GN 抗生素，critical 20）和「選對涵蓋 ESBL」（carbapenem，建議、加分 10）分開；血液培養必要（major 10），「先培養再抗生素」用 `same_message: ok`（major −10）；滿分三個層級都是 115；標準解法 100%
 - 誘答：開場 acetaminophen、p3 延誤後的止痛針（ketorolac）；陷阱：只給退燒藥、先抗生素後培養、ceftriaxone（沒涵蓋 ESBL）、Baktar（過敏）、ESWL
 - 依狀態的資料：`sepsis_state`（vital signs、EKG、理學檢查）、`kidney_state`（腎臟影像）；lactate、Cr 由 `value_from_state` 讀
 

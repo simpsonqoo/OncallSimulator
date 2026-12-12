@@ -110,8 +110,8 @@
  "expect_final": {
   "result": "未通過",
   "score": 75,
-  "max": 130,
-  "percent": 58,
+  "max": 115,
+  "percent": 57,
   "findings_exact": [
    "step:s_shock_pressor:critical",
    "step:s_imaging:major"

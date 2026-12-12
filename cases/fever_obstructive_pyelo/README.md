@@ -22,7 +22,7 @@
 
 p1 護理師問退燒藥（第一優先：量完整 vital signs）→ p2 懷疑敗血症（抗生素，critical）→ p3 找感染源（影像）→ p4 阻塞需要引流（會診泌尿科，critical）→ p5 引流安排好之後。延誤到休克才會進 p6_shock（norepinephrine，critical、0 分），給了之後依進度回 p3、p4、p5。
 
-滿分：PGY、R 130；Clerk 115。標準解法 100%。
+滿分：三個層級都是 115。標準解法 100%。
 
 ## 檔案
 

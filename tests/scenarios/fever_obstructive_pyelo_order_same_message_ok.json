@@ -70,10 +70,10 @@
  ],
  "expect_final": {
   "result": "通過",
-  "score": 157,
-  "max": 130,
+  "score": 137,
+  "max": 115,
   "percent": 100,
-  "extra": 27,
+  "extra": 22,
   "findings_exact": []
  }
 }

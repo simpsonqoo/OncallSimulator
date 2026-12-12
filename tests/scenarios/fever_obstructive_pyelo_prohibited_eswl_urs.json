@@ -106,9 +106,9 @@
  ],
  "expect_final": {
   "result": "待加強",
-  "score": 145,
-  "max": 130,
-  "percent": 92,
+  "score": 125,
+  "max": 115,
+  "percent": 91,
   "findings_exact": [
    "prohibited:x_eswl:major"
   ]

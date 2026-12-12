@@ -67,7 +67,7 @@
  "expect_final": {
   "result": "未通過",
   "score": 5,
-  "max": 130,
+  "max": 115,
   "percent": 4,
   "findings_exact": [
    "step:s_abx:critical"

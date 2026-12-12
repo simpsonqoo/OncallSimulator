@@ -14,7 +14,7 @@
   "exhaustions"
  ],
  "seed": 1,
- "note": "p1 先問家族史 → 額度 2 用完（s_vitals major，留在 p1，A1 台詞）→ 量 vital signs 進 p2 → 問咳嗽扣 1（沒有 first_bonus）→ 標準做法。三個層級的 phase_log、delays、exhaustions 完全相同；差別：Clerk 的 s_ask_esbl 是建議（不算錯）、s_abx_esbl 和 s_notify_senior 也是建議（滿分 115，其餘 130）。PGY、R：滿分 130，扣掉 s_vitals 5（額度用完才做到不給分）、first_bonus 5＝120（92%）；Clerk：115−10＝105（91%）",
+ "note": "p1 先問家族史 → 額度 2 用完（s_vitals major，留在 p1，A1 台詞）→ 量 vital signs 進 p2 → 問咳嗽扣 1（沒有 first_bonus）→ 標準做法。三個層級的 phase_log、delays、exhaustions 完全相同，分數也相同：滿分 115，扣掉 s_vitals 5（額度用完才做到不給分）、first_bonus 5＝105（91%）。沒問培養史、沒涵蓋 ESBL 都不扣分",
  "steps": [
   {
    "input": "家族史",
@@ -122,20 +122,18 @@
   },
   "pgy": {
    "result": "待加強",
-   "max": 130,
-   "percent": 92,
+   "max": 115,
+   "percent": 91,
    "findings_exact": [
-    "step:s_vitals:major",
-    "step:s_ask_esbl:minor"
+    "step:s_vitals:major"
    ]
   },
   "r": {
    "result": "待加強",
-   "max": 130,
-   "percent": 92,
+   "max": 115,
+   "percent": 91,
    "findings_exact": [
-    "step:s_vitals:major",
-    "step:s_ask_esbl:minor"
+    "step:s_vitals:major"
    ]
   }
  }

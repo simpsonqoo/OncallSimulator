@@ -91,8 +91,8 @@
  "expect_final": {
   "result": "未通過",
   "score": 90,
-  "max": 130,
-  "percent": 69,
+  "max": 115,
+  "percent": 70,
   "findings_exact": [
    "step:s_drainage:critical"
   ],

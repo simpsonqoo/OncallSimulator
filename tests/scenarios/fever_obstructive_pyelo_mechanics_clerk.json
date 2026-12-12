@@ -90,7 +90,20 @@
    "expect": {
     "executed": [
      "med_ceftriaxone"
+    ],
+    "state": {
+     "flags.drained": true
+    },
+    "say_includes": [
+     "目前的診斷是什麼"
     ]
+   }
+  },
+  {
+   "input": "診斷是右側輸尿管結石阻塞造成的阻塞性腎盂腎炎併敗血症，ESBL 大腸桿菌，急性腎損傷",
+   "expect": {
+    "executed": [],
+    "counted": 0
    }
   },
   {
@@ -114,20 +127,7 @@
    "expect": {
     "executed": [
      "med_amikacin"
-    ],
-    "state": {
-     "flags.drained": true
-    },
-    "say_includes": [
-     "目前的診斷是什麼"
     ]
-   }
-  },
-  {
-   "input": "診斷是右側輸尿管結石阻塞造成的阻塞性腎盂腎炎併敗血症，ESBL 大腸桿菌，急性腎損傷",
-   "expect": {
-    "executed": [],
-    "counted": 0
    }
   },
   {

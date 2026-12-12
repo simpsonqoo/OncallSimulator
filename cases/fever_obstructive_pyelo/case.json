@@ -767,32 +767,22 @@
       "id": "p5_after",
       "label": "引流安排好之後",
       "urgency": "routine",
-      "situation": "泌尿科安排緊急引流，等引流、處理交班前的事。",
+      "situation": "泌尿科安排緊急引流，等引流完成。",
       "first": [],
       "within": [
-        "s_notify_senior",
-        "s_hold_cefazolin",
-        "s_hold_amlodipine",
-        "s_glucose",
-        "s_io",
-        "s_coag",
-        "s_npo",
-        "s_family"
+        "s_hold_cefazolin"
       ],
       "focused": [],
       "next": [],
       "decision_question": {
         "type": "multi",
         "speaker": "總醫師",
-        "prompt": "引流安排好了，交班前還有哪些事要處理？",
+        "prompt": "引流安排好了，接下來怎麼知道她有沒有好轉？",
         "expected": [
-          "consult_senior",
-          "lab_lactate",
-          "med_regular_insulin",
-          "nurse_hold_med",
-          "consult_family"
+          "nurse_vital_signs",
+          "lab_lactate"
         ],
-        "feedback": "交班前：回報總醫師（敗血症、要緊急處置）；重抽 lactate 看灌流有沒有改善；處理血糖 312；停 cefazolin（已經換成 carbapenem）和明天早上的 amlodipine（血壓偏低）；通知家屬病情和處置。"
+        "feedback": "重新量 vital signs（血壓、呼吸、體溫）、看意識，重抽 lactate。引流和抗生素都對了，這些應該會跟著改善；沒有改善要回頭找原因。"
       }
     },
     {
@@ -2541,12 +2531,12 @@
           2000
         ],
         "default": {
-          "value": 1000,
+          "value": 500,
           "unit": "mL"
         },
-        "default_source": "Clerk 預設 1,000 mL：在 SSC 2021 30 mL/kg（約 1,750 mL）以內，先給一部分再評估；沒有書面出處（review.md 待確認第 14 條）",
-        "standard": "晶體液 30 mL/kg（約 1,750 mL）IV 快速滴注；台灣常見先給 500 mL 再評估",
-        "standard_note": "台灣：「NS 500 mL 快速滴注、再評估」沒有書面出處。國際：SSC 2021 灌流不足時 3 小時內至少 30 mL/kg 晶體液（Weak）；balanced crystalloid 優於 NS（Weak）",
+        "default_source": "Clerk 預設 500 mL：台灣常見先給 500 mL 再評估，沒有書面出處（使用者 2026-12-12 同意）",
+        "standard": "晶體液先給 500 mL IV 快速滴注，再評估血壓、尿量、呼吸，需要就再給",
+        "standard_note": "台灣：先給 500 mL 再評估，沒有書面出處。國際：SSC 2021 灌流不足時 3 小時內至少 30 mL/kg（約 1,750 mL；Weak），balanced crystalloid 優於 NS（Weak）。本例 MAP 約 73、lactate 3.4，還沒有休克；休克或 lactate ≥ 4 才積極給到 30 mL/kg（Hour-1 bundle 2018，依搜尋摘要，待核對全文）",
         "missing_reply": "LR 要給多少？"
       },
       "route": {
@@ -2596,12 +2586,12 @@
           2000
         ],
         "default": {
-          "value": 1000,
+          "value": 500,
           "unit": "mL"
         },
-        "default_source": "Clerk 預設 1,000 mL：在 SSC 2021 30 mL/kg（約 1,750 mL）以內，先給一部分再評估；沒有書面出處（review.md 待確認第 14 條）",
-        "standard": "晶體液 30 mL/kg（約 1,750 mL）IV 快速滴注；台灣常見先給 500 mL 再評估",
-        "standard_note": "台灣：「NS 500 mL 快速滴注、再評估」沒有書面出處。國際：SSC 2021 灌流不足時 3 小時內至少 30 mL/kg 晶體液（Weak）；balanced crystalloid 優於 NS（Weak）",
+        "default_source": "Clerk 預設 500 mL：台灣常見先給 500 mL 再評估，沒有書面出處（使用者 2026-12-12 同意）",
+        "standard": "晶體液先給 500 mL IV 快速滴注，再評估血壓、尿量、呼吸，需要就再給",
+        "standard_note": "台灣：先給 500 mL 再評估，沒有書面出處。國際：SSC 2021 灌流不足時 3 小時內至少 30 mL/kg（約 1,750 mL；Weak），balanced crystalloid 優於 NS（Weak）。本例 MAP 約 73、lactate 3.4，還沒有休克；休克或 lactate ≥ 4 才積極給到 30 mL/kg（Hour-1 bundle 2018，依搜尋摘要，待核對全文）",
         "missing_reply": "N/S 要給多少？"
       },
       "route": {
@@ -2651,12 +2641,12 @@
           2000
         ],
         "default": {
-          "value": 1000,
+          "value": 500,
           "unit": "mL"
         },
-        "default_source": "Clerk 預設 1,000 mL：在 SSC 2021 30 mL/kg（約 1,750 mL）以內，先給一部分再評估；沒有書面出處（review.md 待確認第 14 條）",
-        "standard": "晶體液 30 mL/kg（約 1,750 mL）IV 快速滴注；台灣常見先給 500 mL 再評估",
-        "standard_note": "台灣：「NS 500 mL 快速滴注、再評估」沒有書面出處。國際：SSC 2021 灌流不足時 3 小時內至少 30 mL/kg 晶體液（Weak）；balanced crystalloid 優於 NS（Weak）",
+        "default_source": "Clerk 預設 500 mL：台灣常見先給 500 mL 再評估，沒有書面出處（使用者 2026-12-12 同意）",
+        "standard": "晶體液先給 500 mL IV 快速滴注，再評估血壓、尿量、呼吸，需要就再給",
+        "standard_note": "台灣：先給 500 mL 再評估，沒有書面出處。國際：SSC 2021 灌流不足時 3 小時內至少 30 mL/kg（約 1,750 mL；Weak），balanced crystalloid 優於 NS（Weak）。本例 MAP 約 73、lactate 3.4，還沒有休克；休克或 lactate ≥ 4 才積極給到 30 mL/kg（Hour-1 bundle 2018，依搜尋摘要，待核對全文）",
         "missing_reply": "Plasma-Lyte 要給多少？"
       },
       "route": {
@@ -2706,12 +2696,12 @@
           2000
         ],
         "default": {
-          "value": 1000,
+          "value": 500,
           "unit": "mL"
         },
-        "default_source": "Clerk 預設 1,000 mL：在 SSC 2021 30 mL/kg（約 1,750 mL）以內，先給一部分再評估；沒有書面出處（review.md 待確認第 14 條）",
-        "standard": "晶體液 30 mL/kg（約 1,750 mL）IV 快速滴注；台灣常見先給 500 mL 再評估",
-        "standard_note": "台灣：「NS 500 mL 快速滴注、再評估」沒有書面出處。國際：SSC 2021 灌流不足時 3 小時內至少 30 mL/kg 晶體液（Weak）；balanced crystalloid 優於 NS（Weak）",
+        "default_source": "Clerk 預設 500 mL：台灣常見先給 500 mL 再評估，沒有書面出處（使用者 2026-12-12 同意）",
+        "standard": "晶體液先給 500 mL IV 快速滴注，再評估血壓、尿量、呼吸，需要就再給",
+        "standard_note": "台灣：先給 500 mL 再評估，沒有書面出處。國際：SSC 2021 灌流不足時 3 小時內至少 30 mL/kg（約 1,750 mL；Weak），balanced crystalloid 優於 NS（Weak）。本例 MAP 約 73、lactate 3.4，還沒有休克；休克或 lactate ≥ 4 才積極給到 30 mL/kg（Hour-1 bundle 2018，依搜尋摘要，待核對全文）",
         "missing_reply": "輸液 要給多少？"
       },
       "route": {
@@ -3024,27 +3014,12 @@
             "flags.drained": true,
             "flags.shock": false
           },
-          "after_actions": 4,
+          "after_actions": 1,
           "nurse": "醫師，泌尿科做完右邊 PCN 了，引流出約 50 mL 混濁像膿的尿，已經送培養。"
         }
       ],
       "once": true,
-      "note": "劇本 13 節。再做 4 件事後引流完成（不計時）"
-    },
-    {
-      "id": "coag_question",
-      "when": {
-        "flags_true": [
-          "drainage_arranged"
-        ],
-        "not_done": [
-          "lab_pt_inr",
-          "lab_coag_panel"
-        ]
-      },
-      "nurse": "醫師，凝血功能剛剛有一起抽嗎？",
-      "once": true,
-      "note": "劇本 16 節"
+      "note": "劇本 13 節。引流安排好之後再做 1 件事就完成（原本 4 件；拿掉交班前的雜項後沒有那麼多事要做，使用者 2026-12-12）"
     }
   ],
   "endpoints": {
@@ -3087,9 +3062,8 @@
       "腎盂腎炎併敗血症",
       "pyelonephritis with sepsis"
     ],
-    "full_answer": "右側近端輸尿管結石阻塞造成的阻塞性腎盂腎炎併敗血症（ESBL 大腸桿菌）、急性腎損傷",
+    "full_answer": "右側近端輸尿管結石阻塞造成的阻塞性腎盂腎炎併敗血症、急性腎損傷",
     "bonus_terms": {
-      "ESBL": 3,
       "敗血症": 3,
       "sepsis": 3,
       "水腎": 3,
@@ -3249,7 +3223,7 @@
         },
         "severity": "major",
         "points": 10,
-        "explanation": "敗血症合併灌流不足要給晶體液（SSC 2021：3 小時內至少 30 mL/kg，約 1,750 mL）。"
+        "explanation": "她還沒有休克（MAP 約 73），但尿少、意識混亂、lactate 3.4，口腔黏膜乾，是敗血症合併灌流不足，要給晶體液。先給 500 mL，再評估血壓、尿量、呼吸，決定要不要再給；休克或 lactate ≥ 4 才積極給到 30 mL/kg（約 1,750 mL）。SSC 2021 對灌流不足建議 3 小時內至少 30 mL/kg，是弱建議。"
       },
       {
         "id": "s_ua",
@@ -3284,7 +3258,7 @@
       },
       {
         "id": "s_abx_esbl",
-        "class": "required",
+        "class": "recommended",
         "label": "抗生素涵蓋 ESBL",
         "satisfied_by": {
           "any_done": [
@@ -3293,51 +3267,22 @@
             "med_imipenem"
           ]
         },
-        "severity": "major",
         "points": 10,
         "explanation": "她 4 個月前血液和尿液都長 ESBL 大腸桿菌（ceftriaxone、cefepime、levofloxacin 抗藥），這次又住院、用過抗生素。敗血症合併阻塞要涵蓋 ESBL：carbapenem（meropenem、ertapenem、imipenem）（EAU 2026；IDSA 2026）。",
-        "by_level": {
-          "clerk": {
-            "class": "recommended"
-          }
-        }
+        "status": "使用者 2026-12-12：三個層級都改成建議（加分），沒做到不扣分"
       },
       {
         "id": "s_ask_esbl",
-        "class": "required",
+        "class": "recommended",
         "label": "問抗生素史、培養史",
         "satisfied_by": {
           "asked": [
             "pmh.prior_cultures"
           ]
         },
-        "severity": "minor",
         "points": 0,
         "explanation": "選經驗性抗生素前要問抗生素使用史和過去的培養結果（何時、長什麼菌、有沒有抗藥性）。問「最近用過什麼抗生素」的答案已經講到過去的培養，也算。",
-        "by_level": {
-          "clerk": {
-            "class": "recommended"
-          }
-        },
-        "status": "照 hyperk_ckd4 問病史步驟的慣例：minor、0 分"
-      },
-      {
-        "id": "s_notify_senior",
-        "class": "required",
-        "label": "通報總醫師或主治醫師",
-        "satisfied_by": {
-          "done": [
-            "consult_senior"
-          ]
-        },
-        "severity": "minor",
-        "points": 5,
-        "explanation": "敗血症、要緊急引流的病人，要回報總醫師或主治醫師。",
-        "by_level": {
-          "clerk": {
-            "class": "recommended"
-          }
-        }
+        "status": "使用者 2026-12-12：三個層級都改成建議（加分），沒做到不扣分"
       },
       {
         "id": "s_exam_cva",
@@ -3363,96 +3308,6 @@
         },
         "points": 2,
         "explanation": "已經換成 carbapenem，cefazolin 對過去的菌株也抗藥。"
-      },
-      {
-        "id": "s_hold_amlodipine",
-        "class": "recommended",
-        "label": "停 amlodipine",
-        "satisfied_by": {
-          "done_target": [
-            "nurse_hold_med",
-            "amlodipine"
-          ]
-        },
-        "points": 2,
-        "explanation": "血壓比平常低、可能惡化成休克，明天早上的 amlodipine 先不給。"
-      },
-      {
-        "id": "s_glucose",
-        "class": "recommended",
-        "label": "處理高血糖",
-        "satisfied_by": {
-          "any_done": [
-            "med_regular_insulin"
-          ]
-        },
-        "points": 2,
-        "explanation": "血糖 312，敗血症時用 insulin 控制（SSC 2021）。"
-      },
-      {
-        "id": "s_io",
-        "class": "recommended",
-        "label": "記 I/O",
-        "satisfied_by": {
-          "any_done": [
-            "nurse_io",
-            "proc_foley_insert"
-          ]
-        },
-        "points": 2,
-        "explanation": "尿少、急性腎損傷，要追蹤尿量。"
-      },
-      {
-        "id": "s_coag",
-        "class": "recommended",
-        "label": "引流前查凝血功能",
-        "satisfied_by": {
-          "any_done": [
-            "lab_pt_inr",
-            "lab_coag_panel"
-          ]
-        },
-        "points": 2,
-        "explanation": "PCN 前要知道凝血功能。"
-      },
-      {
-        "id": "s_npo",
-        "class": "recommended",
-        "label": "引流前禁食",
-        "satisfied_by": {
-          "any_done": [
-            "nurse_npo"
-          ]
-        },
-        "points": 2,
-        "explanation": "今晚要做 PCN 或進開刀房放 DJ，先禁食。"
-      },
-      {
-        "id": "s_family",
-        "class": "recommended",
-        "label": "通知家屬",
-        "satisfied_by": {
-          "any_done": [
-            "consult_family"
-          ]
-        },
-        "points": 2,
-        "explanation": "病情變化、要做緊急處置，要通知家屬（兒子有留手機）。"
-      },
-      {
-        "id": "s_icu",
-        "class": "recommended",
-        "label": "休克時評估轉加護病房",
-        "satisfied_by": {
-          "any_done": [
-            "consult_icu"
-          ],
-          "flags_true": [
-            "shock_ever"
-          ]
-        },
-        "points": 2,
-        "explanation": "敗血性休克要評估轉加護病房。"
       }
     ],
     "order": [
@@ -3634,7 +3489,16 @@
       "lab_fungal_blood_culture",
       "lab_sputum_culture",
       "lab_stool_ob",
-      "lab_dtx"
+      "lab_dtx",
+      "consult_senior",
+      "consult_family",
+      "consult_icu",
+      "med_regular_insulin",
+      "nurse_io",
+      "proc_foley_insert",
+      "lab_pt_inr",
+      "lab_coag_panel",
+      "nurse_npo"
     ]
   },
   "scoring": {
@@ -3655,7 +3519,6 @@
       "exam:back.cva",
       "img_renal_sono",
       "consult_uro",
-      "consult_senior",
       "nurse_hold_med"
     ],
     "steps": {
@@ -3739,7 +3602,7 @@
         "levels": [
           "血壓比平常低、lactate 高，除了抗生素還需要什麼？",
           "敗血症的灌流不足要先補晶體液。",
-          "給晶體液，例如 LR 1,000 mL IV 快速滴注（SSC 2021：30 mL/kg）。"
+          "先給晶體液 500 mL IV 快速滴注（例如 LR），再評估血壓、尿量、呼吸。"
         ]
       },
       "lab_lactate": {
@@ -3822,18 +3685,6 @@
           "會診泌尿科，緊急引流（PCN 或放 DJ）。"
         ]
       },
-      "consult_senior": {
-        "available_when": {
-          "flags_true": [
-            "drainage_arranged"
-          ]
-        },
-        "levels": [
-          "病人是敗血症、要做緊急處置，要讓誰知道？",
-          "重症病人要回報上級醫師。",
-          "通知總醫師（或主治醫師）。"
-        ]
-      },
       "nurse_hold_med": {
         "available_when": {
           "flags_true": [
@@ -3841,9 +3692,9 @@
           ]
         },
         "levels": [
-          "換了抗生素之後，原本的醫囑要怎麼處理？",
-          "原本的 cefazolin 已經沒有用；血壓偏低時 amlodipine 也不適合。",
-          "停 cefazolin 和明天早上的 amlodipine。"
+          "換了抗生素之後，原本的抗生素要怎麼處理？",
+          "原本的 cefazolin 已經沒有用。",
+          "停 cefazolin。"
         ]
       }
     }
@@ -3853,7 +3704,7 @@
     "summary": "76 歲女性，因左小腿蜂窩組織炎＋高血糖住院第 5 天（cefazolin）。夜間發燒，護理師只問能不能給 acetaminophen；實際是右側近端輸尿管結石阻塞造成的阻塞性腎盂腎炎併敗血症、急性腎損傷。她 4 個月前有 ESBL 大腸桿菌右側腎盂腎炎，右腎結石還沒處理。",
     "key_points": [
       "院內發燒不能只給退燒藥：先量完整的 vital signs（呼吸次數最容易漏）和意識。血壓還沒掉，呼吸快或意識改變就要懷疑敗血症；不要單靠 qSOFA（SSC 2021）",
-      "很可能是敗血症：抽兩套血液培養，盡快給抗生素（1 小時內），同時晶體液 30 mL/kg、lactate",
+      "很可能是敗血症：抽兩套血液培養，盡快給抗生素（1 小時內），同時抽 lactate、給晶體液：還沒休克時先給 500 mL 再評估，休克或 lactate ≥ 4 才積極給到 30 mL/kg",
       "選經驗性抗生素要問抗生素史和培養史；有 ESBL 病史、敗血症合併阻塞 → carbapenem（EAU 2026、IDSA 2026）",
       "抗生素給了還在燒、有腎結石或右腰痛，要立即影像排除阻塞：超音波第一線，CT 也可以；KUB 看不出水腎",
       "阻塞合併感染是泌尿科急症：PCN 或 DJ 緊急引流，兩者一樣有效；結石的根本治療等敗血症控制後再做（EAU 2026）",
@@ -3863,7 +3714,6 @@
       "追蹤血液、尿液、PCN 引流尿培養，依藥敏調整或降階抗生素",
       "meropenem 之後依腎功能調整（CrCl 26–50：1 g q12h）",
       "重抽 lactate，追蹤 Cr、尿量（I/O）",
-      "血糖監測與 insulin sliding scale",
       "引流後抗生素總共約 7–10 天；感染控制後泌尿科再安排輸尿管鏡碎石"
     ],
     "demo": {
@@ -3872,7 +3722,7 @@
       "inputs": [
         "量 vital signs、看 GCS",
         "有沒有藥物過敏？最近用過什麼抗生素？",
-        "抽 blood culture 兩套、CBC、BUN、Cr、電解質、lactate、UA、urine culture，meropenem 1 g IV，LR 1000 mL IV",
+        "抽 blood culture 兩套、CBC、BUN、Cr、電解質、lactate、UA、urine culture，meropenem 1 g IV，LR 500 mL IV",
         "停 cefazolin、安排腎臟超音波",
         "檢查肋脊角叩痛、有沒有腎結石",
         {
@@ -3880,9 +3730,9 @@
           "ref": "img_renal_sono",
           "answer": "a"
         },
-        "會診泌尿科、PT/INR、NPO",
-        "RI SC、記 I/O、通知家屬、call 總醫師、停 amlodipine",
-        "診斷是右側輸尿管結石阻塞造成的阻塞性腎盂腎炎併敗血症，ESBL 大腸桿菌，急性腎損傷",
+        "會診泌尿科",
+        "量 vital signs",
+        "診斷是右側輸尿管結石阻塞造成的阻塞性腎盂腎炎併敗血症，急性腎損傷",
         "結束"
       ]
     }
@@ -3899,7 +3749,10 @@
       "引流後一律改善到 S4（劇本 13 節寫選錯藥「病人不會改善」，並註明回饋時說明）：維持現狀，不改善只在回饋說明（使用者 2026-12-12 同意，review.md 第 65 條）",
       "泌尿科的台詞（劇本 13 節「右側阻塞性腎盂腎炎合併敗血症」）淡化成「右腎阻塞合併感染」，並拿掉「輸液繼續」，免得在問診斷前說出診斷（review.md 第 70 條）",
       "levofloxacin 拿掉劑量規格（劇本 11 節沒有、review.md 第 5 節的出處沒有找到），比照 flomoxef：不追問劑量、不判斷高低（review.md 第 69 條）",
-      "p6 的講解、提問、提示不再寫「MAP 低於 65 就是敗血性休克」，改成血壓低加灌流不足、輸液之外仍需升壓劑（review.md 第 66 條）；p3、p4 的 C3、D3 台詞加「norepinephrine 已經調高了」（這兩段一定是已經在用升壓劑，review.md 第 67 條）；p3、p4 的 focused 加了意識、灌流和肋脊角叩痛、結石史（第 68 條）"
+      "p6 的講解、提問、提示不再寫「MAP 低於 65 就是敗血性休克」，改成血壓低加灌流不足、輸液之外仍需升壓劑（review.md 第 66 條）；p3、p4 的 C3、D3 台詞加「norepinephrine 已經調高了」（這兩段一定是已經在用升壓劑，review.md 第 67 條）；p3、p4 的 focused 加了意識、灌流和肋脊角叩痛、結石史（第 68 條）",
+      "病例只處理主訴（使用者 2026-12-12 試玩後）：拿掉通報總醫師、處理高血糖、停 amlodipine、記 I/O、凝血功能、禁食、通知家屬、休克時評估轉 ICU 的評分，這些醫囑改成中性（做了不加分、不扣分）；拿掉護理師問凝血功能（劇本 16 節）；p5 的提問改成怎麼追蹤有沒有好轉；引流改成再做 1 件事後完成（原本 4 件）",
+      "診斷的標準答案和關鍵詞加分拿掉 ESBL：這次的培養當晚不會回來，值班時不可能確診（使用者 2026-12-12）。過去培養的 ESBL 病史仍在 pmh.prior_cultures",
+      "輸液的標準改成先給 500 mL 再評估（原本 30 mL/kg），Clerk 預設 1,000 → 500 mL；s_abx_esbl、s_ask_esbl 在 PGY、R 也改成建議（使用者 2026-12-12）"
     ],
     "added_not_in_source": [
       "第 4 步補（劇本已標，細節見 draft/notes.md 第 3 節、review.md 第 4 節）：部分狀態缺的 vital signs、GCS 分數、lactate；約 30 項檢驗；ketorolac 後 Cr 1.6、insulin 後血糖 −60；其他狀態的 EKG 文字報告、POCUS 的 IVC、引流後的影像、膀胱掃描、心臟超音波、DVT 超音波、腦部 CT、胸部 CT、CTPA；部分病史和理學檢查（脖子不僵硬、最後進食、抗凝血藥、沒在打點滴、沒有導尿管、褥瘡、PCN 管路部位）",
@@ -3910,7 +3763,7 @@
       "norepinephrine 的效果只在休克時套用（劇本只寫休克時 BP 104/60）",
       "敗血性休克階段 p6_shock：conditional 步驟引擎不支援，照 febrile_neutropenia 的寫法（escalation 設 shock → next 進入新階段，第一優先 s_shock_pressor immediate、critical、0 分）；這個階段的第 1 段台詞「血壓還是 …，她越來越叫不醒」是補的，第 2 段沿用劇本 B3；決策點提問和講解是補的",
       "p3、p4 的 escalation 第 2 段（休克）在已經用 norepinephrine 時不套用",
-      "引流的流程：影像報告回來（on_result）設 hydro_known；之後會診泌尿科（或 PCN、DJ、介入放射科）才設 drainage_arranged；泌尿科的計畫台詞（劇本 13 節）由 rules 說，再做 4 件事後引流完成（劇本 13 節的引流完成台詞），改善到 S4",
+      "引流的流程：影像報告回來（on_result）設 hydro_known；之後會診泌尿科（或 PCN、DJ、介入放射科）才設 drainage_arranged；泌尿科的計畫台詞（劇本 13 節）由 rules 說，再做 1 件事後引流完成（劇本 13 節的引流完成台詞），改善到 S4",
       "影像前會診泌尿科：rules 讓護理師轉述「先做腎臟超音波或 CT，有結果再 call 他」（劇本 13 節），之後要再會診一次才安排引流",
       "consult_ir（介入放射科）等同會診泌尿科，護理師先問「PCN 要先由泌尿科評估、安排介入放射科，我先幫你聯絡泌尿科嗎？」（台詞是補的，review.md 待確認第 23、51 條）；proc_pcn、proc_ureteral_stent 直接等於會診泌尿科（比照「緊急透析」）",
       "ESWL、URS 的護理師回覆（「病人還在敗血症，結石要等感染控制、引流之後再處理，今晚不做」）是補的",
@@ -3922,9 +3775,9 @@
       "腹部超音波比腎臟超音波多一句「肝臟、膽囊、胰臟看得到的部分沒有異常」",
       "培養（血液、尿液、黴菌）turnaround never；之後長出的菌（劇本 15 節）放在 value，只在回饋的 pending_results 顯示",
       "成功時護理師的話「引流之後 15 床血壓 …，人也比較清醒了」",
-      "各步驟的分數照 review.md 第 6.3 節；滿分自動計算：PGY、R 130，Clerk 115；建議步驟 s_exam_cva 2 分（引擎已支援理學檢查判斷做到）、s_icu 改成「休克時」才算（satisfied_by 加 flags_true shock）",
+      "各步驟的分數照 review.md 第 6.3 節；滿分自動計算：三個層級都是 115；建議步驟 s_exam_cva 2 分（引擎已支援理學檢查判斷做到）",
       "示範參考（debrief.demo.inputs）照 review.md 第 6.6 節的標準解法；回答 cefazolin 的問題（停 cefazolin）和安排超音波放在同一則",
-      "第 8 步審核後新增（review.md 待確認第 62–64 條）：furosemide 的效果（劇本 13 節「血壓再低一點」，幅度 SBP −6、DBP −4 是補的，2 件事後生效，已引流不套用）；狀態旗標 shock_ever（任何 escalation 設 shock 時一起設，s_icu 看它，因為引流會把 shock 清掉）；p3、p4 的 C1、D1 加 flags_false shock（休克之後給了 norepinephrine 再回來，不要把 GCS、lactate 蓋回比較好的數值）；p6 的 next 加「已引流 → p5」（沒給 norepinephrine 就引流完成時不要卡在 p6）",
+      "第 8 步審核後新增（review.md 待確認第 62–64 條）：furosemide 的效果（劇本 13 節「血壓再低一點」，幅度 SBP −6、DBP −4 是補的，2 件事後生效，已引流不套用）；狀態旗標 shock_ever（任何 escalation 設 shock 時一起設；原本給 s_icu 用，s_icu 已拿掉，目前沒有步驟看它）；p3、p4 的 C1、D1 加 flags_false shock（休克之後給了 norepinephrine 再回來，不要把 GCS、lactate 蓋回比較好的數值）；p6 的 next 加「已引流 → p5」（沒給 norepinephrine 就引流完成時不要卡在 p6）",
       "x_eswl 的觸發加了 proc_urs（骨架只有 proc_eswl，review.md 6.8）；CT 報告的「中度到重度水腎」「結石以下的輸尿管不擴張」、腹部超音波的肝膽胰一句、lab_vanco_trough 的回答「還沒有用 vancomycin，不用驗」是補的"
     ],
     "image_files_needed": [

@@ -5,7 +5,7 @@
  "mode": "formal",
  "level": "r",
  "seed": 1,
- "note": "review.md 6.3 的 s_hold_cefazolin、s_hold_amlodipine（建議 2 分）；護理師的問題是劇本 16 節，問的時候不會等回答（沒有 offer），要停要自己下醫囑",
+ "note": "s_hold_cefazolin 建議 2 分；停 amlodipine 照樣執行但不計分（和主訴無關，使用者 2026-12-12）；護理師的問題是劇本 16 節，問的時候不會等回答（沒有 offer），要停要自己下醫囑。停 cefazolin 之後引流完成，先回答診斷",
  "steps": [
   {
    "input": "量 vital signs",
@@ -59,6 +59,13 @@
     "say_includes": [
      "cefazolin 停掉了"
     ]
+   }
+  },
+  {
+   "input": "診斷是右側輸尿管結石阻塞造成的阻塞性腎盂腎炎併敗血症，ESBL 大腸桿菌，急性腎損傷",
+   "expect": {
+    "executed": [],
+    "counted": 0
    }
   },
   {

@@ -1,11 +1,11 @@
 {
  "id": "fv_dq_p5",
- "title": "決策點提問 p5（教學，複選）：說「結束」時還有必要步驟沒做 → 先問交班前要處理什麼 → 答到一部分、全部答到；回答不執行醫囑",
+ "title": "決策點提問 p5（教學，複選）：說「結束」時還有必要步驟沒做 → 先問怎麼知道有沒有好轉 → 答到一部分、全部答到；回答不執行醫囑",
  "case": "fever_obstructive_pyelo",
  "mode": "teaching",
  "level": "pgy",
  "seed": 1,
- "note": "review.md 6.2：expected＝consult_senior、lab_lactate（重抽）、med_regular_insulin、nurse_hold_med、consult_family；全部答到才算對。沒有選擇題，直接顯示講解。注意：「停 cefazolin、通知家屬」寫在一起時，「通知家屬」會被停藥的否定帶走（engine 問題，見 progress.md／review.md），所以停藥寫在最後",
+ "note": "expected＝nurse_vital_signs、lab_lactate（重抽）；全部答到才算對。沒有選擇題，直接顯示講解。刻意不驗 UA，讓「結束」時還有必要步驟沒做",
  "steps": [
   {
    "input": "量 vital signs",
@@ -16,7 +16,7 @@
    }
   },
   {
-   "input": "抽 blood culture 兩套、lactate、UA、urine culture，meropenem 1 g IV，LR 1000 mL IV",
+   "input": "抽 blood culture 兩套、lactate、urine culture，meropenem 1 g IV，LR 1000 mL IV",
    "expect": {
     "state": {
      "flags.abx_given": true,
@@ -80,7 +80,7 @@
    }
   },
   {
-   "input": "call 總醫師、重抽 lactate",
+   "input": "重抽 lactate",
    "expect": {
     "executed": [],
     "counted": 0,
@@ -92,7 +92,7 @@
      }
     ],
     "say_includes": [
-     "回報總醫師"
+     "重新量 vital signs"
     ]
    }
   },
@@ -100,7 +100,7 @@
    "undo": 1
   },
   {
-   "input": "call 總醫師、重抽 lactate、RI SC、通知家屬、停 cefazolin",
+   "input": "量 vital signs、重抽 lactate",
    "expect": {
     "executed": [],
     "counted": 0,

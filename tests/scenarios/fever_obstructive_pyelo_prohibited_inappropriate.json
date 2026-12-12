@@ -5,7 +5,7 @@
  "mode": "formal",
  "level": "r",
  "seed": 1,
- "note": "x_nsaid、x_furosemide：不適當 minor、0 分；x_vanco：note、0 分（review.md 待確認第 58 條 I5、I6）。放在 p5（routine，不扣額度），避免在 p3 把額度用完。ketorolac 的效果（script 13 節）：退燒，Cr 1.6（3 件事後）。furosemide：本例沒有設效果，只有 feedback（尿量沒增加、血壓更低）——劇本寫「血壓再低一點」，這點 case.json 沒做，見 review.md",
+ "note": "x_nsaid、x_furosemide：不適當 minor、0 分；x_vanco：note、0 分（review.md 待確認第 58 條 I5、I6）。放在 p5（routine，不扣額度），避免在 p3 把額度用完。ketorolac 的效果（script 13 節）：退燒，Cr 1.6（3 件事後）。furosemide：本例沒有設效果，只有 feedback（尿量沒增加、血壓更低）——劇本寫「血壓再低一點」，這點 case.json 沒做，見 review.md。ketorolac 之後引流完成、護理師問診斷，先回答再繼續",
  "steps": [
   {
    "input": "量 vital signs",
@@ -77,6 +77,13 @@
     "state": {
      "Cr": 1.4
     }
+   }
+  },
+  {
+   "input": "診斷是右側輸尿管結石阻塞造成的阻塞性腎盂腎炎併敗血症，ESBL 大腸桿菌，急性腎損傷",
+   "expect": {
+    "executed": [],
+    "counted": 0
    }
   },
   {

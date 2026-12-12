@@ -5,7 +5,7 @@
  "mode": "formal",
  "level": "r",
  "seed": 1,
- "note": "休克之後給 norepinephrine，回到 p3 照樣做影像、會診泌尿科，引流後 shock 旗標清掉（S4）；s_icu（建議 2 分）看 shock_ever，引流清掉 shock 之後仍然算（額外加分 19＝s_icu 2＋insulin、I/O、家屬各 2＋診斷關鍵詞 11）；結果待加強（p3 的 s_imaging 延誤是 major）",
+ "note": "休克之後給 norepinephrine，回到 p3 照樣做影像、會診泌尿科，引流後 shock 旗標清掉（S4）；轉 ICU、insulin、I/O、通知家屬、call 總醫師是中性，不加分不扣分（額外加分 18＝s_abx_esbl 10＋診斷關鍵詞 8）；結果待加強（p3 的 s_imaging 延誤是 major）",
  "steps": [
   {
    "input": "量 vital signs",
@@ -109,7 +109,7 @@
  ],
  "expect_final": {
   "result": "待加強",
-  "extra": 19,
+  "extra": 18,
   "findings_exact": [
    "step:s_imaging:major"
   ],

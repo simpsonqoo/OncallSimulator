@@ -5,7 +5,7 @@
  "mode": "formal",
  "level": "clerk",
  "seed": 1,
- "note": "標準解法：量 vital signs → 問過敏和抗生素史（focused，不扣）→ 同一則訊息抽血液培養、UA、尿液培養、lactate 並給 carbapenem、輸液 → 腎臟超音波（同一則訊息停 cefazolin，不扣）→ 肋脊角叩痛 → 會診泌尿科 → 交班前的事 → 診斷。依 review.md 6.6 節：PGY、R 130／130；Clerk 115／115；額外加分：建議 2×8＝16＋診斷關鍵詞 11（ESBL 3、敗血症 3、結石 3、急性腎損傷 2）；Clerk 另加 s_abx_esbl 10、s_notify_senior 5",
+ "note": "標準解法：量 vital signs → 問過敏和抗生素史（focused，不扣）→ 同一則訊息抽血液培養、UA、尿液培養、lactate 並給 carbapenem、輸液 → 腎臟超音波（同一則訊息停 cefazolin，不扣）→ 肋脊角叩痛 → 會診泌尿科 → 追蹤 vital signs → 診斷。依 review.md 6.6 節：三個層級都是 115／115；額外加分：建議 2×2＝4＋診斷關鍵詞 8（敗血症 3、結石 3、急性腎損傷 2）；s_abx_esbl 10",
  "expect_opening": {
   "events_include": [
    {
@@ -72,7 +72,7 @@
    }
   },
   {
-   "input": "抽 blood culture 兩套、CBC、BUN、Cr、電解質、lactate、UA、urine culture，給 carbapenem，LR 1000 mL IV",
+   "input": "抽 blood culture 兩套、CBC、BUN、Cr、電解質、lactate、UA、urine culture，給 carbapenem，LR 500 mL IV",
    "expect": {
     "executed": [
      "lab_blood_culture",
@@ -143,31 +143,22 @@
    }
   },
   {
-   "input": "會診泌尿科、PT/INR、NPO",
+   "input": "會診泌尿科",
    "expect": {
     "executed": [
-     "consult_uro",
-     "lab_pt_inr",
-     "nurse_npo"
+     "consult_uro"
     ],
     "state": {
      "flags.drainage_arranged": true,
      "$.phase": "p5_after"
-    },
-    "say_excludes": [
-     "凝血功能剛剛有一起抽嗎"
-    ]
+    }
    }
   },
   {
-   "input": "RI SC、記 I/O、通知家屬、call 總醫師、停 amlodipine",
+   "input": "量 vital signs",
    "expect": {
     "executed": [
-     "med_regular_insulin",
-     "nurse_io",
-     "consult_family",
-     "consult_senior",
-     "nurse_hold_med"
+     "nurse_vital_signs"
     ],
     "state": {
      "flags.drained": true,
@@ -196,10 +187,10 @@
  ],
  "expect_final": {
   "result": "通過",
-  "score": 157,
+  "score": 137,
   "max": 115,
   "percent": 100,
-  "extra": 42,
+  "extra": 22,
   "findings_exact": [],
   "done_includes": [
    "med_meropenem",
