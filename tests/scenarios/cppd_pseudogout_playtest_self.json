@@ -1,0 +1,134 @@
+{
+ "id": "cp_playtest_self",
+ "title": "自己試玩抓到的說法：我去看她、有沒有哪裡紅腫熱痛、準備穿刺、照膝蓋、1#、好吧不要",
+ "case": "cppd_pseudogout",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "先不用，我去看她",
+   "expect": {
+    "answered": [
+     {
+      "id": "general"
+     }
+    ],
+    "pending": null
+   }
+  },
+  {
+   "input": "看一下有沒有哪裡紅腫熱痛",
+   "expect": {
+    "answered": [
+     {
+      "id": "full"
+     }
+    ],
+    "state": {
+     "$.phase": "p2_hot_knee"
+    }
+   }
+  },
+  {
+   "input": "幫我準備穿刺",
+   "expect": {
+    "executed": [
+     "proc_arthrocentesis"
+    ]
+   }
+  },
+  {
+   "input": "B/C 兩套，CBC CRP，照膝蓋",
+   "expect": {
+    "executed": [
+     "lab_blood_culture",
+     "lab_cbc",
+     "lab_crp",
+     "img_knee_xray"
+    ]
+   }
+  },
+  {
+   "input": "送 routine、gram stain、culture、crystal",
+   "expect": {
+    "executed": [
+     "lab_synovial_routine",
+     "lab_synovial_gram_culture",
+     "lab_synovial_crystal"
+    ]
+   }
+  },
+  {
+   "input": "panadol 1# PO",
+   "expect": {
+    "done_record": {
+     "med_acetaminophen": {
+      "dose": {
+       "value": 1,
+       "unit": "顆"
+      }
+     }
+    },
+    "say_includes": [
+     "沒有看到細菌"
+    ]
+   }
+  },
+  {
+   "input": "colchicine 1 tab",
+   "expect": {
+    "executed": [],
+    "pending": {
+     "asking": "confirm"
+    }
+   }
+  },
+  {
+   "input": "好吧不要",
+   "expect": {
+    "executed": [],
+    "pending": null
+   }
+  },
+  {
+   "input": "原本有在吃什麼藥",
+   "expect": {
+    "answered": [
+     {
+      "id": "meds"
+     }
+    ]
+   }
+  },
+  {
+   "input": "那給 solu-medrol 40 mg iv st",
+   "expect": {
+    "executed": [
+     "med_methylprednisolone"
+    ],
+    "say_includes": [
+     "奶奶說膝蓋比較沒那麼痛了",
+     "還有其他要處理的嗎"
+    ]
+   }
+  },
+  {
+   "input": "沒事了 結束",
+   "expect": {
+    "pending": {
+     "asking": "diagnosis"
+    }
+   }
+  },
+  {
+   "input": "CPPD arthritis right knee",
+   "expect": {}
+  }
+ ],
+ "expect_final": {
+  "result": "通過",
+  "percent": 100,
+  "findings_exact": []
+ }
+}

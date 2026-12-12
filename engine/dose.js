@@ -18,7 +18,7 @@ const UNITS = [
   ["u/kg", "U/kg"], ["iu/kg", "U/kg"], ["mg/kg", "mg/kg"], ["mcg/kg", "mcg/kg"],
   ["ml", "mL"], ["cc", "mL"], ["mcg", "mcg"], ["μg", "mcg"], ["mg", "mg"], ["meq", "mEq"],
   ["units", "U"], ["unit", "U"], ["單位", "U"], ["iu", "U"], ["u", "U"],
-  ["amps", "amp"], ["amp", "amp"], ["支", "amp"], ["packs", "包"], ["pack", "包"], ["包", "包"],
+  ["amps", "amp"], ["amp", "amp"], ["支", "amp"], ["tablets", "顆"], ["tablet", "顆"], ["tabs", "顆"], ["tab", "顆"], ["顆", "顆"], ["錠", "顆"], ["粒", "顆"], ["#", "顆"], ["packs", "包"], ["pack", "包"], ["包", "包"],
   ["g", "g"], ["j", "J"],
 ];
 const esc = (u) => u.replace(/\//g, "\\/");

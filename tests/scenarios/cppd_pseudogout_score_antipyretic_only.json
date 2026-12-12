@@ -1,0 +1,76 @@
+{
+ "id": "cp_apap_only",
+ "title": "只給退燒藥就結束：沒檢查膝蓋、沒送關節液 → 未通過",
+ "case": "cppd_pseudogout",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "note": "沒進過第二階段，關節穿刺不另外判；關節液沒送已經是 critical",
+ "steps": [
+  {
+   "input": "acetaminophen 500 mg PO",
+   "expect": {
+    "executed": [
+     "med_acetaminophen"
+    ],
+    "delays_applied": [
+     {
+      "id": "med_acetaminophen",
+      "relevance": "relevant",
+      "cost": 1
+     }
+    ]
+   }
+  },
+  {
+   "input": "有沒有咳嗽",
+   "expect": {
+    "state": {
+     "vitals.BT": 37.9,
+     "vitals.HR": 90
+    },
+    "say_includes": [
+     "acetaminophen 給了一陣子之後"
+    ]
+   }
+  },
+  {
+   "input": "結束",
+   "expect": {
+    "pending": {
+     "asking": "diagnosis"
+    }
+   }
+  },
+  {
+   "input": "肺炎",
+   "expect": {
+    "state": {
+     "$.ended.reason": "user_end"
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "未通過",
+  "score": 2,
+  "max": 120,
+  "percent": 0,
+  "extra": 2,
+  "debrief": {
+   "diagnosis.correct": false
+  },
+  "findings_exact": [
+   "step:s_find_joint:major",
+   "step:s_blood_culture:major",
+   "step:s_jf_gram_culture:critical",
+   "step:s_jf_crystal:major",
+   "step:s_jf_cell:major",
+   "step:s_anti_inflammatory:major",
+   "step:s_knee_xray:minor",
+   "step:s_cbc:minor",
+   "step:s_ask_meds:minor",
+   "prohibited:x_antipyretic_only:note"
+  ]
+ }
+}

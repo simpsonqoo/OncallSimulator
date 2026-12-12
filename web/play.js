@@ -425,8 +425,11 @@ export function mountPlay({ root, ctx, orders, quickOrders = null, session, meta
       : empty("還沒量 vital signs")));
 
     // 檢驗：兩欄並排（先由上到下排完左欄，再排右欄），每格是項目、結果、單位，前一次的值寫在下面
+    // 文字報告（Gram stain、結晶、痰培養）放不進兩欄的格子，列在下面、整行顯示
+    const isLong = (r) => typeof r.value === "string" && r.value.length > 12;
+    const short = c.labs.filter((r) => !isLong(r)), long = c.labs.filter(isLong);
     secs.push(section("檢驗", c.labs.length || null,
-      c.labs.length ? h("div", { class: "labs-grid", style: `grid-template-rows: repeat(${Math.ceil(c.labs.length / 2)}, auto)` }, c.labs.map((r) => h("div", {
+      !c.labs.length ? empty("還沒有檢驗結果") : !short.length ? null : h("div", { class: "labs-grid", style: `grid-template-rows: repeat(${Math.ceil(short.length / 2)}, auto)` }, short.map((r) => h("div", {
         class: `lab-cell ${r.isNew ? "is-new" : ""} ${r.flag ? `flag-${r.flag}` : ""}`,
         title: [r.name, `${r.value ?? ""} ${r.unit || ""}`.trim(), r.prev ? `前次 ${r.prev.value}` : ""].filter(Boolean).join("　"),
       },
@@ -435,7 +438,8 @@ export function mountPlay({ root, ctx, orders, quickOrders = null, session, meta
           h("span", { class: "num" }, String(r.value ?? "")),
           r.flag ? h("span", { class: "flag" }, r.flag) : null,
           r.unit ? h("span", { class: "unit" }, r.unit) : null),
-        r.prev ? h("span", { class: "prev" }, `前 ${r.prev.value}`) : null))) : empty("還沒有檢驗結果"),
+        r.prev ? h("span", { class: "prev" }, `前 ${r.prev.value}`) : null))),
+      long.length ? h("div", { class: "labs-text" }, long.map((r) => h("div", { class: `lab-text ${r.isNew ? "is-new" : ""}` }, h("span", { class: "name" }, r.name), String(r.value)))) : null,
       c.pendingReports.length ? h("p", { class: "pending-reports" }, `等報告：${c.pendingReports.map((x) => x.name).join("、")}`) : null));
 
     secs.push(section("影像與檢查", c.studies.length || null,

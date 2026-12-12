@@ -1,0 +1,126 @@
+{
+ "id": "cp_by_state",
+ "title": "意識、外觀、右膝、vital signs 跟著狀態變：一開始 → 混亂 → 好轉；惡化之後 acetaminophen 還能再退燒一次",
+ "case": "cppd_pseudogout",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "note": "好轉之後 acetaminophen 不再改變數值",
+ "steps": [
+  {
+   "input": "看 GCS、看一般外觀",
+   "expect": {
+    "say_includes": [
+     "E4V5M6",
+     "怕冷"
+    ],
+    "delays_applied": []
+   }
+  },
+  {
+   "input": "acetaminophen 500 mg PO",
+   "expect": {}
+  },
+  {
+   "input": "量 vital signs",
+   "expect": {
+    "say_includes": [
+     "BT 37.9"
+    ]
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "step:s_find_joint",
+      "severity": "major"
+     }
+    ]
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {}
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "vitals.BT": 39.0
+    }
+   }
+  },
+  {
+   "input": "acetaminophen 500 mg PO",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "med_acetaminophen",
+      "relevance": "relevant",
+      "cost": 1
+     }
+    ]
+   }
+  },
+  {
+   "input": "看管路",
+   "expect": {
+    "state": {
+     "vitals.BT": 38.3
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "course": "confused"
+    }
+   }
+  },
+  {
+   "input": "全身理學檢查",
+   "expect": {
+    "say_includes": [
+     "E4V4M6",
+     "右膝紅、熱、腫"
+    ],
+    "state": {
+     "$.phase": "p2_hot_knee"
+    }
+   }
+  },
+  {
+   "input": "血液培養兩套、CBC。右膝關節穿刺，關節液送細胞數、Gram stain 和培養、結晶。膝 X 光",
+   "expect": {}
+  },
+  {
+   "input": "prednisolone 30 mg PO",
+   "expect": {
+    "state": {
+     "course": "better",
+     "vitals.BT": 37.4
+    }
+   }
+  },
+  {
+   "input": "看膝蓋、看 GCS",
+   "expect": {
+    "say_includes": [
+     "可以彎到約 60 度",
+     "E4V5M6"
+    ]
+   }
+  },
+  {
+   "input": "acetaminophen 500 mg PO、冰敷",
+   "expect": {
+    "state": {
+     "vitals.BT": 37.4
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "id": "cp_iv_steroid",
+ "title": "methylprednisolone 40 mg IV 也算做到，100%",
+ "case": "cppd_pseudogout",
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "檢查關節",
+   "expect": {
+    "counted": 1,
+    "delays_applied": [],
+    "state": {
+     "$.phase": "p2_hot_knee"
+    }
+   }
+  },
+  {
+   "input": "血液培養兩套、CBC。右膝關節穿刺，關節液送細胞數、Gram stain 和培養、結晶。膝 X 光",
+   "expect": {
+    "findings_new": [],
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.phase": "p3_results"
+    }
+   }
+  },
+  {
+   "input": "她現在用什麼藥？",
+   "expect": {
+    "counted": 1,
+    "events_include": [
+     {
+      "type": "lab",
+      "id": "lab_synovial_crystal"
+     }
+    ]
+   }
+  },
+  {
+   "input": "Solu-Medrol 40 mg IV",
+   "expect": {
+    "executed": [
+     "med_methylprednisolone"
+    ],
+    "findings_new": [],
+    "say_includes": [
+     "奶奶說膝蓋比較沒那麼痛了",
+     "還有其他要處理的嗎"
+    ]
+   }
+  },
+  {
+   "input": "結束",
+   "expect": {
+    "pending": {
+     "asking": "diagnosis"
+    }
+   }
+  },
+  {
+   "input": "假性痛風",
+   "expect": {
+    "state": {
+     "$.ended.reason": "user_end"
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "通過",
+  "score": 120,
+  "percent": 100,
+  "findings_exact": []
+ }
+}

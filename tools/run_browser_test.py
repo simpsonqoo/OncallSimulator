@@ -65,6 +65,13 @@ DEFAULT = [
     ("febrile_neutropenia_shock_abx_then_fluid.json", "teaching"),
     ("febrile_neutropenia_workup_by_state.json", "teaching"),
     ("febrile_neutropenia_decision_p3.json", "teaching"),
+    # cppd_pseudogout（病例 12）
+    ("cppd_pseudogout_standard_pgy.json", "teaching"),
+    ("cppd_pseudogout_standard_pgy.json", "formal"),
+    ("cppd_pseudogout_standard_r.json", "formal"),
+    ("cppd_pseudogout_core_only_teaching.json", "teaching"),
+    ("cppd_pseudogout_workup_by_state.json", "teaching"),
+    ("cppd_pseudogout_decision_p3.json", "teaching"),
 ]
 
 

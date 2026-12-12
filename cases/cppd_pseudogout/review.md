@@ -27,12 +27,16 @@
 32. **「PE」「理學檢查」「全身理學檢查」直接給從頭到腳的完整結果**，算一件事，看管路、壓傷、小腿、聽肺的加分一次全拿（+8）。理由：本例要教的就是從頭到腳檢查。其他病例沒有這個答案，護理師照舊反問要檢查哪裡
 33. **病人被問到「哪裡痛」「腳會不會痛」會講右膝**（「老毛病了」）。只有問「哪裡不舒服」時不會主動講
 34. **Voren 誘答在檢查完關節的那則訊息就出現**，標準解法也一定會遇到；回答別的事就過了
-35. **過去病史列進第一、二階段的 focused**（不扣額度）：decisions.md 的通則，和骨架原本寫的「相關但可以等」不同，以 decisions.md 為準
+35. **過去病史列進第一、二階段的 focused，問用藥列進第二階段的 focused**（不扣額度）：前者是 decisions.md 的通則；後者是穿刺前本來就要知道抗凝血劑，扣點的話總醫師會跳出來打斷。骨架原本兩個都寫「相關但可以等」
 36. **補的異常檢驗值**：hs-troponin I 18（心衰竭加 CKD 的慢性升高）、NT-proBNP 2,100、D-dimer 1.6、fibrinogen 510、尿糖 3+（dapagliflozin 造成）。都是為了學生真的會開，開了不要只回「正常」
-37. **prednisolone 15 mg BID 會被當成劑量偏少**（護理師反問），因為引擎看單次劑量，不乘頻率
+37. **類固醇劑量不在範圍內只記 minor、0 分**（偏低、偏高都是）。預設的扣分太重：R 開 prednisolone 60 mg 會算 critical、直接結束病例。另外 15 mg BID 會被護理師反問「好像偏少」，因為引擎看單次劑量、不乘頻率；Voulgari 2024 寫分兩次也可以，所以堅持也不扣分
 38. **vancomycin** 給 1 g、至少跑 1 小時，沒有放進 refs 的出處；速度寫太快只記 minor、0 分，沒寫不追問
 39. **acetaminophen** 再 1 件事後體溫 −0.7（病例 10、11 是 2 件事後 −0.6），數字照劇本第 4 節
 40. **CXR、EKG 沒有圖**，只有文字報告
+42. **為了這個病例改的共用程式**（病例 01、10、11、drcharming 的測試都重跑過，沒有退步）：
+    - 比對器：關節液檢驗分開寫（新的 engine/synovial.js）；「不能、不行、不適合、避免」算否定；問號後面切段；「抗生素改成 Tazocin」只算 Tazocin；「1#、1 顆、1 tab」是一顆（原本「panadol 1#」會變成 1 g）；「先找原因」不是問為什麼；停藥對象沒有「停」的字就當醫囑（原本「clarithromycin 250 mg」整句被丟掉）
+    - 檢驗報告可以附圖（`labs.<id>.image`）；右邊欄的長文字報告改成整行顯示
+    - 病例 11 多一個提醒：Clerk 寫「macrolide」沒有對應
 41. 「檢驗、檢查」按鈕的清單（config/quick_orders.json，所有病例共用）沒有加關節液和膝 X 光，只能打字；加了等於在第一階段就提示關節
 
 ---
@@ -257,7 +261,7 @@
 |---|---|
 | free（config） | vital signs、monitor、IV、EKG、所有 `lab_`（含血液培養、關節液的檢驗，前提是 M3 擋住還沒穿刺的情況） |
 | p1 focused | 病史：cc、ros.fever、hpi.onset、ros.cough、ros.dyspnea、ros.chest_pain、ros.abdominal_pain、ros.nausea_vomiting、ros.diarrhea、ros.urinary、ros.headache、ros.rash_itch、ros.joint_pain（新）、hpi.joint_pain、events.admission、events.recent_procedure、allergy；理學檢查：full（新）、general、consciousness、gcs、heent、neuro.meningeal、lung、heart、abdomen、back.cva（新）、skin、skin.rash、wound、lines.site、foley.check、extremities.edema、extremities.calf（新）、extremities.joints（新）。理由：鐵則 3 從頭到腳、鐵則 4 的 7D 都是找發燒原因的快速評估 |
-| p2 focused | 病史：ros.joint_pain、hpi.joint_pain、pmh.gout（新）、meds.anticoagulant、allergy；理學檢查：extremities.joints，以及 p1 的其他理學檢查（同一次床邊檢查；避免「從頭到腳」同一則訊息裡關節之後的項目被算成延誤）；醫囑：consult_rheum、nurse_continue_current（回答護理師開場的問題，p1 也列） |
+| p2 focused | 病史：p1 的全部，加 pmh.gout（新）、meds、meds.anticoagulant；理學檢查：extremities.joints，以及 p1 的其他理學檢查（同一次床邊檢查；避免「從頭到腳」同一則訊息裡關節之後的項目被算成延誤）；醫囑：consult_rheum、nurse_continue_current（回答護理師開場的問題，p1 也列） |
 | relevant（病例） | 病史：pmh、pmh.cardiac、pmh.renal、pmh.hypertension、meds、meds.recent_change、baseline.function、ros.appetite；理學檢查：neuro、volume_status；醫囑：img_cxr、img_dvt_sono、img_knee_xray（新）、consult_id；evaluation 裡出現的醫囑自動算 |
 | 刻意放的「不急」 | 家族史、社會史、手術史、最後進食、飲食、透析相關、腹部超音波、腹部 CT、腦部 CT、腰椎穿刺、「等一下」 |
 
@@ -290,7 +294,7 @@
 | 開場就換 Tazocin（自己一則訊息），其他都照標準 | x_escalate_broad −10、o_bcx −5、o_tap −5，第一階段有延誤、沒有 first_bonus −5 → 待加強 | 95／120（79%） |
 | 標準流程，但用 Voren 代替類固醇（穿刺之後才給） | x_nsaid −10，s_anti_inflammatory 沒做到 −15 → 待加強 | 95／120（79%） |
 | 標準流程，但開 colchicine（藥局反問後堅持），再給 prednisolone | x_colchicine −10 → 待加強 | 110／120（92%） |
-| 標準流程，但關節液沒送 Gram stain 和培養 | s_jf_gram_culture critical → 未通過（報告不會回來，不會進階段 3、也不會好轉） | 105／120，未通過 |
+| 標準流程，但關節液沒送 Gram stain 和培養 | s_jf_gram_culture critical → 未通過（報告不會回來，不會進階段 3、也不會好轉；沒離開階段 2，first_bonus 也沒有） | 100／120（83%），未通過 |
 | 從沒檢查膝蓋，給 acetaminophen 就結束 | 結束時 s_find_joint major、s_jf_gram_culture critical 等沒做 → 未通過 | 只剩診斷和做過的檢驗 |
 
 ---

@@ -1,0 +1,47 @@
+{
+ "id": "cp_order_same",
+ "title": "同一則訊息先寫 vancomycin、後面才寫培養和穿刺：算對；只抽培養沒穿刺就給：只記穿刺那一條",
+ "case": "cppd_pseudogout",
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "note": "補做不會重複記，也不會取消",
+ "steps": [
+  {
+   "input": "檢查關節",
+   "expect": {}
+  },
+  {
+   "input": "vancomycin 1 g IV、血液培養兩套、右膝關節穿刺",
+   "expect": {
+    "findings_new": []
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "血液培養兩套",
+   "expect": {
+    "findings_new": []
+   }
+  },
+  {
+   "input": "vancomycin 1 g IV",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "order:o_tap_before_new_abx",
+      "severity": "major"
+     }
+    ]
+   }
+  },
+  {
+   "input": "右膝關節穿刺",
+   "expect": {
+    "findings_new": []
+   }
+  }
+ ]
+}

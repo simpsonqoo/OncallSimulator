@@ -197,7 +197,7 @@ a { color: var(--accent); }
 .chart-panel .vitals .num { font-size: 1.02rem; white-space: nowrap; }
 .chart-panel .vitals .sub { display: block; font-size: .7rem; color: var(--muted); line-height: 1.25; white-space: nowrap; }
 /* 檢驗：緊密表格 */
-.chart-panel .labs-grid { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: column; border: 1px solid var(--line); border-right: 0; border-bottom: 0; font-size: .8rem; line-height: 1.25; }
+.chart-panel .labs-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-flow: column; border: 1px solid var(--line); border-right: 0; border-bottom: 0; font-size: .8rem; line-height: 1.25; }
 .chart-panel .lab-cell { display: grid; grid-template-columns: auto 1fr; column-gap: .3rem; align-items: baseline; padding: .14rem .4rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line-soft); min-width: 0; }
 .chart-panel .lab-cell .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-2); }
 .chart-panel .lab-cell .val { text-align: right; white-space: nowrap; }
@@ -206,6 +206,9 @@ a { color: var(--accent); }
 .chart-panel .lab-cell .prev { grid-column: 2; text-align: right; font-size: .68rem; }
 .chart-panel .lab-cell.flag-H .num, .chart-panel .lab-cell.flag-H .flag { color: var(--bad); }
 .chart-panel .lab-cell.flag-L .num, .chart-panel .lab-cell.flag-L .flag { color: var(--accent); }
+.chart-panel .labs-text { font-size: .8rem; line-height: 1.4; margin-top: .3rem; }
+.chart-panel .lab-text { padding: .2rem .4rem; border-bottom: 1px solid var(--line-soft); overflow-wrap: anywhere; }
+.chart-panel .lab-text .name { display: block; color: var(--text-2); }
 @keyframes new-flash { from { background: rgba(255, 196, 61, .3); } to { background: var(--new-soft); } }
 .new-badge { display: inline-block; margin-left: .35rem; font-size: .66rem; font-weight: 700; color: #1a1205; background: var(--new); border-radius: 4px; padding: 0 .32rem; line-height: 1.45; vertical-align: middle; }
 .pending-reports { font-size: .8rem; color: var(--warn); margin-top: .35rem; }

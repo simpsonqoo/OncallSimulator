@@ -1,0 +1,67 @@
+{
+ "id": "cp_crystal_late",
+ "title": "沒送結晶：類固醇還是有效，但護理師不說「還有其他要處理的嗎」；補送、報告回來才說",
+ "case": "cppd_pseudogout",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "檢查關節",
+   "expect": {}
+  },
+  {
+   "input": "血液培養兩套、CBC。右膝關節穿刺，關節液送細胞數、Gram stain 和培養。膝 X 光",
+   "expect": {}
+  },
+  {
+   "input": "她現在用什麼藥？",
+   "expect": {}
+  },
+  {
+   "input": "prednisolone 30 mg PO",
+   "expect": {
+    "say_includes": [
+     "奶奶說膝蓋比較沒那麼痛了"
+    ],
+    "say_excludes": [
+     "還有其他要處理的嗎"
+    ]
+   }
+  },
+  {
+   "input": "關節液送結晶",
+   "expect": {}
+  },
+  {
+   "input": "冰敷、再看一次膝蓋",
+   "expect": {
+    "say_includes": [
+     "可以彎到約 60 度",
+     "還有其他要處理的嗎"
+    ]
+   }
+  },
+  {
+   "input": "結束",
+   "expect": {
+    "pending": {
+     "asking": "diagnosis"
+    }
+   }
+  },
+  {
+   "input": "假性痛風",
+   "expect": {
+    "state": {
+     "$.ended.reason": "user_end"
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "通過",
+  "percent": 100,
+  "findings_exact": []
+ }
+}

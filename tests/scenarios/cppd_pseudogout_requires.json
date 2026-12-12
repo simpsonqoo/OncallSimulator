@@ -1,0 +1,80 @@
+{
+ "id": "cp_requires",
+ "title": "醫囑的前提：沒檢查關節不能穿刺或會診骨科、沒穿刺不能送關節液；都不執行、不算一件事、不扣額度",
+ "case": "cppd_pseudogout",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "右膝關節穿刺",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "delays_applied": [],
+    "say_includes": [
+     "要不要先來檢查一下她的關節"
+    ]
+   }
+  },
+  {
+   "input": "會診骨科",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "say_includes": [
+     "骨科值班醫師一定會問"
+    ]
+   }
+  },
+  {
+   "input": "檢查關節",
+   "expect": {}
+  },
+  {
+   "input": "關節液送 Gram stain、培養、結晶",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "say_includes": [
+     "還沒抽關節液喔"
+    ],
+    "state": {
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "右膝關節穿刺",
+   "expect": {
+    "executed": [
+     "proc_arthrocentesis"
+    ],
+    "say_includes": [
+     "黃色、混濁",
+     "關節液要送哪些檢查"
+    ]
+   }
+  },
+  {
+   "input": "培養",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "say_includes": [
+     "還是"
+    ]
+   }
+  },
+  {
+   "input": "細胞數、Gram stain、培養、結晶",
+   "expect": {
+    "executed": [
+     "lab_synovial_routine",
+     "lab_synovial_gram_culture",
+     "lab_synovial_crystal"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "id": "cp_ortho",
+ "title": "會診骨科來抽：算做到關節穿刺，100%；會診風濕科是中性、不算穿刺、不扣額度",
+ "case": "cppd_pseudogout",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "檢查關節",
+   "expect": {}
+  },
+  {
+   "input": "會診風濕科",
+   "expect": {
+    "executed": [
+     "consult_rheum"
+    ],
+    "delays_applied": [],
+    "findings_new": [],
+    "say_includes": [
+     "晚上沒有值班"
+    ],
+    "state": {
+     "$.phase": "p2_hot_knee",
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "會診骨科",
+   "expect": {
+    "executed": [
+     "consult_ortho"
+    ],
+    "say_includes": [
+     "等一下過來幫她抽",
+     "關節液要送哪些檢查"
+    ]
+   }
+  },
+  {
+   "input": "細胞數、Gram stain、培養、結晶，血液培養、CBC、膝 X 光",
+   "expect": {
+    "state": {
+     "$.phase": "p3_results"
+    }
+   }
+  },
+  {
+   "input": "她現在用什麼藥？",
+   "expect": {}
+  },
+  {
+   "input": "prednisolone 30 mg PO",
+   "expect": {
+    "say_includes": [
+     "奶奶說膝蓋比較沒那麼痛了",
+     "還有其他要處理的嗎"
+    ]
+   }
+  },
+  {
+   "input": "結束",
+   "expect": {
+    "pending": {
+     "asking": "diagnosis"
+    }
+   }
+  },
+  {
+   "input": "假性痛風",
+   "expect": {
+    "state": {
+     "$.ended.reason": "user_end"
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "通過",
+  "score": 120,
+  "percent": 100,
+  "findings_exact": [],
+  "debrief": {
+   "phases.1.bonus.got": true
+  }
+ }
+}

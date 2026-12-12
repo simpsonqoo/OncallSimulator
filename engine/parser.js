@@ -24,7 +24,7 @@ const MODIFY_RE = /改成|改為|改用|改|換成|換用|調成|調為|調整�
 // 理學檢查的動詞：否定詞後面又有自己的動詞（「不要做肛門指診、看肛門周圍」「不用做 CT 看肚子就好」），這個檢查不算否定
 const EXAM_VERB_RE = /看|聽|摸|敲|檢查|評估|確認|check|examine/;
 const NEG_FALSE_FRIENDS = /(特|個|分|區|類|級|性)別|別人/;
-const FUZZY_STOP = new Set(["with", "and", "over", "push", "slow", "bolus", "loading", "dose", "stat", "run", "check", "pulse", "call", "max", "the", "for", "total", "direct", "level", "protocol", "repeat", "portable", "follow", "then", "give", "start", "keep", "please", "consult", "drip", "units", "unit", "amps", "pack", "packs", "hours", "hour", "mins", "minutes", "one", "two", "from", "set", "sets", "each", "both", "also", "via", "stain", "gram", "crcl"]); // stain：「Gram stain」差一個字就是 statin
+const FUZZY_STOP = new Set(["with", "and", "over", "push", "slow", "bolus", "loading", "dose", "stat", "run", "check", "pulse", "call", "max", "the", "for", "total", "direct", "level", "protocol", "repeat", "portable", "follow", "then", "give", "start", "keep", "please", "consult", "drip", "units", "unit", "amps", "pack", "packs", "hours", "hour", "mins", "minutes", "one", "two", "from", "set", "sets", "each", "both", "also", "via", "stain", "gram", "crcl", "tab", "tabs", "tablet", "tablets", "cap"]); // stain：「Gram stain」差一個字就是 statin
 
 function has(text, words) {
   return words.some((w) => {
@@ -290,6 +290,9 @@ function observeAsLook(si, lex) {
   if (si.spans.length && !(observe && si.spans.every((s) => s.entries.every((e) => e.kind === "history")))) return si;
   const target = si.text.replace(OBSERVE_HEAD, "").replace(STATUS_TAIL, "").trim();
   if (!target || (!observe && target === si.text)) return si;
+  // 「病人意識怎樣」：剩下的剛好是整句的問法（意識 → GCS、Port-A → 管路），直接用它，不要認成「看病人」
+  const whole = lex.wholeIndex?.get(core(target));
+  if (whole && whole.kind !== "order") return { ...si, text: target, spans: [{ start: 0, end: target.length, phrase: target, entries: [whole] }] };
   for (const text of ["看" + target, target]) {
     const spans = matchSpans(text, lex);
     if (spans.length) return { ...si, text, spans };

@@ -1,0 +1,130 @@
+{
+ "id": "cp_mech_clerk",
+ "title": "Clerk 寫藥物種類 → class_map；廣效抗生素不對應、抗生素太籠統 → 反問；關節內類固醇 → triamcinolone",
+ "case": "cppd_pseudogout",
+ "mode": "formal",
+ "level": "clerk",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "檢查關節",
+   "expect": {}
+  },
+  {
+   "input": "給抗生素",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "say_includes": [
+     "要開什麼藥"
+    ]
+   }
+  },
+  {
+   "input": "廣效抗生素",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "say_includes": [
+     "廣效抗生素"
+    ]
+   }
+  },
+  {
+   "input": "右膝關節穿刺，關節液送 Gram stain、培養、結晶",
+   "expect": {}
+  },
+  {
+   "input": "退燒藥",
+   "expect": {
+    "executed": [
+     "med_acetaminophen"
+    ]
+   }
+  },
+  {
+   "input": "消炎止痛藥",
+   "expect": {
+    "executed": [
+     "med_diclofenac"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "COX-2 抑制劑",
+   "expect": {
+    "executed": [
+     "med_celecoxib"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "抗 MRSA 抗生素",
+   "expect": {
+    "executed": [
+     "med_vancomycin"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "關節內打類固醇",
+   "expect": {
+    "executed": [
+     "med_triamcinolone_ia"
+    ],
+    "done_record": {
+     "med_triamcinolone_ia": {
+      "dose": {
+       "value": 40,
+       "unit": "mg"
+      },
+      "route": "IA"
+     }
+    }
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "methylprednisolone",
+   "expect": {
+    "executed": [
+     "med_methylprednisolone"
+    ],
+    "done_record": {
+     "med_methylprednisolone": {
+      "dose": {
+       "value": 40,
+       "unit": "mg"
+      },
+      "route": "IV"
+     }
+    }
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "給類固醇",
+   "expect": {
+    "executed": [
+     "med_prednisolone"
+    ],
+    "say_includes": [
+     "奶奶說膝蓋比較沒那麼痛了"
+    ]
+   }
+  }
+ ]
+}

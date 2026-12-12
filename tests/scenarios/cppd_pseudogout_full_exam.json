@@ -1,0 +1,135 @@
+{
+ "id": "cp_full_exam",
+ "title": "「全身理學檢查」「PE」「四肢檢查」「看她的腳」的答案都講到右膝，都算找到；全身檢查同時算看管路、壓傷、小腿、聽肺",
+ "case": "cppd_pseudogout",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "全身理學檢查",
+   "expect": {
+    "counted": 1,
+    "answered": [
+     {
+      "id": "full"
+     }
+    ],
+    "say_includes": [
+     "・關節：右膝紅、熱、腫"
+    ],
+    "delays_applied": [],
+    "state": {
+     "$.phase": "p2_hot_knee"
+    }
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "PE",
+   "expect": {
+    "answered": [
+     {
+      "id": "full"
+     }
+    ],
+    "state": {
+     "$.phase": "p2_hot_knee"
+    }
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "四肢檢查",
+   "expect": {
+    "answered": [
+     {
+      "id": "extremities"
+     }
+    ],
+    "say_includes": [
+     "右膝紅、熱、腫"
+    ],
+    "delays_applied": [],
+    "state": {
+     "$.phase": "p2_hot_knee"
+    }
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "看她的腳",
+   "expect": {
+    "answered": [
+     {
+      "id": "extremities"
+     }
+    ],
+    "say_includes": [
+     "右膝紅、熱、腫"
+    ],
+    "state": {
+     "$.phase": "p2_hot_knee"
+    }
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "從頭到腳檢查",
+   "expect": {
+    "state": {
+     "$.phase": "p2_hot_knee"
+    }
+   }
+  },
+  {
+   "input": "血液培養兩套、CBC。右膝關節穿刺，關節液送細胞數、Gram stain 和培養、結晶。膝 X 光",
+   "expect": {}
+  },
+  {
+   "input": "她現在用什麼藥？",
+   "expect": {}
+  },
+  {
+   "input": "prednisolone 30 mg PO",
+   "expect": {
+    "say_includes": [
+     "奶奶說膝蓋比較沒那麼痛了",
+     "還有其他要處理的嗎"
+    ]
+   }
+  },
+  {
+   "input": "結束",
+   "expect": {
+    "pending": {
+     "asking": "diagnosis"
+    }
+   }
+  },
+  {
+   "input": "假性痛風",
+   "expect": {
+    "state": {
+     "$.ended.reason": "user_end"
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "通過",
+  "score": 128,
+  "max": 120,
+  "percent": 100,
+  "extra": 8,
+  "findings_exact": []
+ }
+}

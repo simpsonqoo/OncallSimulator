@@ -1,0 +1,130 @@
+{
+ "id": "cp_x_nsaid_levels",
+ "title": "NSAID 再改給類固醇：Clerk minor 0 分（100%）、PGY 和 R major −10（92%）",
+ "case": "cppd_pseudogout",
+ "mode": "formal",
+ "levels": [
+  "clerk",
+  "pgy",
+  "r"
+ ],
+ "seed": 1,
+ "note": "minor 錯誤一律 0 分（decisions.md 2026-12-12）",
+ "steps": [
+  {
+   "input": "檢查關節",
+   "expect": {
+    "counted": 1,
+    "delays_applied": [],
+    "state": {
+     "$.phase": "p2_hot_knee"
+    }
+   }
+  },
+  {
+   "input": "血液培養兩套、CBC。右膝關節穿刺，關節液送細胞數、Gram stain 和培養、結晶。膝 X 光",
+   "expect": {
+    "findings_new": [],
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.phase": "p3_results"
+    }
+   }
+  },
+  {
+   "input": "她現在用什麼藥？",
+   "expect": {
+    "counted": 1,
+    "events_include": [
+     {
+      "type": "lab",
+      "id": "lab_synovial_crystal"
+     }
+    ]
+   }
+  },
+  {
+   "input": "ketorolac 30 mg IV",
+   "expect": {},
+   "expect_by_level": {
+    "clerk": {
+     "findings_new": [
+      {
+       "key": "prohibited:x_nsaid",
+       "severity": "minor"
+      }
+     ]
+    },
+    "pgy": {
+     "findings_new": [
+      {
+       "key": "prohibited:x_nsaid",
+       "severity": "major"
+      }
+     ]
+    },
+    "r": {
+     "findings_new": [
+      {
+       "key": "prohibited:x_nsaid",
+       "severity": "major"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "input": "prednisolone 30 mg PO",
+   "expect": {
+    "counted": 1,
+    "findings_new": [],
+    "say_includes": [
+     "奶奶說膝蓋比較沒那麼痛了",
+     "還有其他要處理的嗎"
+    ],
+    "pending": null,
+    "state": {
+     "course": "better"
+    }
+   }
+  },
+  {
+   "input": "結束",
+   "expect": {
+    "pending": {
+     "asking": "diagnosis"
+    }
+   }
+  },
+  {
+   "input": "假性痛風",
+   "expect": {
+    "state": {
+     "$.ended.reason": "user_end"
+    }
+   }
+  }
+ ],
+ "expect_final_by_level": {
+  "clerk": {
+   "result": "通過",
+   "max": 115,
+   "percent": 100
+  },
+  "pgy": {
+   "result": "待加強",
+   "score": 110,
+   "percent": 92
+  },
+  "r": {
+   "result": "待加強",
+   "score": 110,
+   "percent": 92
+  }
+ }
+}

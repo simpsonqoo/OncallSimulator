@@ -1,0 +1,100 @@
+{
+ "id": "cp_mech_pgy_class",
+ "title": "PGY 寫種類要追問藥名、沒寫劑量要追問；R 沒寫途徑記醫囑不完整",
+ "case": "cppd_pseudogout",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "檢查關節",
+   "expect": {
+    "counted": 1,
+    "delays_applied": [],
+    "state": {
+     "$.phase": "p2_hot_knee"
+    }
+   }
+  },
+  {
+   "input": "血液培養兩套、CBC。右膝關節穿刺，關節液送細胞數、Gram stain 和培養、結晶。膝 X 光",
+   "expect": {
+    "findings_new": [],
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.phase": "p3_results"
+    }
+   }
+  },
+  {
+   "input": "她現在用什麼藥？",
+   "expect": {
+    "counted": 1,
+    "events_include": [
+     {
+      "type": "lab",
+      "id": "lab_synovial_crystal"
+     }
+    ]
+   }
+  },
+  {
+   "input": "給類固醇",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "say_includes": [
+     "類固醇"
+    ]
+   }
+  },
+  {
+   "input": "prednisolone",
+   "expect": {
+    "executed": [],
+    "pending": {
+     "asking": "dose",
+     "id": "med_prednisolone"
+    },
+    "say_includes": [
+     "prednisolone 要給多少"
+    ]
+   }
+  },
+  {
+   "input": "30 mg",
+   "expect": {
+    "executed": [
+     "med_prednisolone"
+    ],
+    "done_record": {
+     "med_prednisolone": {
+      "dose": {
+       "value": 30,
+       "unit": "mg"
+      },
+      "route": "PO"
+     }
+    }
+   }
+  },
+  {
+   "undo": 3
+  },
+  {
+   "input": "關節內注射類固醇",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "say_includes": [
+     "類固醇"
+    ]
+   }
+  }
+ ]
+}

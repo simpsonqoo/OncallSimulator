@@ -3,7 +3,7 @@
 用 macOS 內建的 JavaScriptCore（jsc），沒有的話用 Node.js。
 
 用法：python3 tools/run_web_tests.py [-v] [劇本檔名 ...]
-  沒給劇本：玩 hyperk_ckd4 的標準解法（PGY、R）和 fever_obstructive_pyelo、febrile_neutropenia 的幾份劇本
+  沒給劇本：玩 hyperk_ckd4 的標準解法（PGY、R）和 fever_obstructive_pyelo、febrile_neutropenia、cppd_pseudogout 的幾份劇本
   -v  印出每一項測試，和從頭玩的整串對話（純文字）
 只用 Python 標準函式庫。
 """
@@ -30,6 +30,9 @@ DEFAULT_PLAYS = [
     "febrile_neutropenia_standard_pgy.json", "febrile_neutropenia_standard_r.json", "febrile_neutropenia_standard_clerk.json",
     "febrile_neutropenia_shock_abx_then_fluid.json", "febrile_neutropenia_workup_by_state.json", "febrile_neutropenia_hints.json",
     "febrile_neutropenia_decision_p3.json", "febrile_neutropenia_delay_abx_teaching.json",
+    # cppd_pseudogout（病例 12）
+    "cppd_pseudogout_standard_pgy.json", "cppd_pseudogout_standard_r.json", "cppd_pseudogout_standard_clerk.json", "cppd_pseudogout_core_only.json",
+    "cppd_pseudogout_workup_by_state.json", "cppd_pseudogout_hints.json", "cppd_pseudogout_decision_p3.json", "cppd_pseudogout_delay_tap_teaching.json",
 ]
 
 

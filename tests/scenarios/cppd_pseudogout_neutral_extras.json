@@ -1,0 +1,98 @@
+{
+ "id": "cp_neutral",
+ "title": "主線以外的檢查都是中性：代謝篩檢、CXR、C. difficile、下肢超音波、感染科、風濕科，不扣分、不提問，仍是 100%",
+ "case": "cppd_pseudogout",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "檢查關節",
+   "expect": {
+    "counted": 1,
+    "delays_applied": [],
+    "state": {
+     "$.phase": "p2_hot_knee"
+    }
+   }
+  },
+  {
+   "input": "血液培養兩套、CBC。右膝關節穿刺，關節液送細胞數、Gram stain 和培養、結晶。膝 X 光",
+   "expect": {
+    "findings_new": [],
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.phase": "p3_results"
+    }
+   }
+  },
+  {
+   "input": "尿酸、ferritin、TSH、Mg、Ca、CXR、C. difficile toxin、PT/INR",
+   "expect": {
+    "findings_new": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "say_includes": [
+     "成形便不收"
+    ]
+   }
+  },
+  {
+   "input": "會診感染科、會診風濕科、下肢靜脈超音波、停 clarithromycin",
+   "expect": {
+    "findings_new": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "say_includes": [
+     "風濕免疫科晚上沒有值班"
+    ]
+   }
+  },
+  {
+   "input": "她現在用什麼藥？",
+   "expect": {}
+  },
+  {
+   "input": "prednisolone 30 mg PO",
+   "expect": {
+    "say_includes": [
+     "奶奶說膝蓋比較沒那麼痛了",
+     "還有其他要處理的嗎"
+    ]
+   }
+  },
+  {
+   "input": "結束",
+   "expect": {
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "pending": {
+     "asking": "diagnosis"
+    }
+   }
+  },
+  {
+   "input": "CPPD",
+   "expect": {}
+  }
+ ],
+ "expect_final": {
+  "result": "通過",
+  "percent": 100,
+  "findings_exact": []
+ }
+}

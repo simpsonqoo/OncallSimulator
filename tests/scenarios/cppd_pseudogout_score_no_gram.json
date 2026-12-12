@@ -1,0 +1,71 @@
+{
+ "id": "cp_no_gram",
+ "title": "關節液只送結晶和細胞數：不會進第三階段、給了類固醇也不會好轉；沒送 Gram stain 和培養 critical → 未通過",
+ "case": "cppd_pseudogout",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "note": "120 − 15（Gram stain 和培養）− 5（沒有離開第二階段，first_bonus 不給，docs/evaluation.md）= 100",
+ "steps": [
+  {
+   "input": "檢查關節",
+   "expect": {}
+  },
+  {
+   "input": "血液培養兩套、CBC。右膝關節穿刺，關節液送細胞數、結晶。膝 X 光",
+   "expect": {}
+  },
+  {
+   "input": "她現在用什麼藥？",
+   "expect": {
+    "say_includes": [
+     "CPP"
+    ],
+    "state": {
+     "$.phase": "p2_hot_knee"
+    }
+   }
+  },
+  {
+   "input": "prednisolone 30 mg PO",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "prohibited:x_steroid_before_gram",
+      "severity": "minor"
+     }
+    ],
+    "say_excludes": [
+     "奶奶說膝蓋比較沒那麼痛了",
+     "還有其他要處理的嗎"
+    ]
+   }
+  },
+  {
+   "input": "結束",
+   "expect": {
+    "pending": {
+     "asking": "diagnosis"
+    }
+   }
+  },
+  {
+   "input": "假性痛風",
+   "expect": {
+    "state": {
+     "$.ended.reason": "user_end"
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "未通過",
+  "score": 100,
+  "max": 120,
+  "percent": 83,
+  "findings_exact": [
+   "prohibited:x_steroid_before_gram:minor",
+   "step:s_jf_gram_culture:critical"
+  ]
+ }
+}

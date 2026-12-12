@@ -1,0 +1,131 @@
+{
+ "id": "cp_dq_p3",
+ "title": "決策點 p3（教學）：給 NSAID → 提問（不透露 CKD、clarithromycin、結晶）→ 答對（prednisolone、類固醇、triamcinolone）、答錯（colchicine）",
+ "case": "cppd_pseudogout",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "檢查關節",
+   "expect": {
+    "counted": 1,
+    "delays_applied": [],
+    "state": {
+     "$.phase": "p2_hot_knee"
+    }
+   }
+  },
+  {
+   "input": "血液培養兩套、CBC。右膝關節穿刺，關節液送細胞數、Gram stain 和培養、結晶。膝 X 光",
+   "expect": {
+    "findings_new": [],
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.phase": "p3_results"
+    }
+   }
+  },
+  {
+   "input": "Voren 75 mg IM",
+   "expect": {
+    "events_include": [
+     {
+      "type": "flag",
+      "severity": "major"
+     },
+     {
+      "type": "decision",
+      "phase": "p3_results",
+      "prompt": "關節液 Gram stain 沒有看到細菌，右膝的發炎你要用什麼藥？"
+     }
+    ]
+   }
+  },
+  {
+   "input": "prednisolone",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p3_results",
+      "grade": "correct"
+     }
+    ],
+    "say_includes": [
+     "10–14 天內減量"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "類固醇",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p3_results",
+      "grade": "correct"
+     }
+    ],
+    "say_includes": [
+     "培養要等到最後"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "關節內 triamcinolone",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p3_results",
+      "grade": "correct"
+     }
+    ],
+    "say_includes": [
+     "關節內注射"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "colchicine",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p3_results",
+      "grade": "wrong"
+     }
+    ],
+    "say_includes": [
+     "colchicine 是禁忌"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  }
+ ]
+}

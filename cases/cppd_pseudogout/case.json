@@ -298,10 +298,11 @@
         "exam:extremities.joints",
         "nurse_continue_current",
         "history:pmh.gout",
+        "history:meds",
         "history:meds.anticoagulant",
         "consult_rheum"
       ],
-      "focused_note": "同一次床邊檢查剩下的項目、穿刺前要知道的事（過敏、抗凝血劑、以前的關節病史）都不扣",
+      "focused_note": "同一次床邊檢查剩下的項目、穿刺前要知道的事（過敏、用藥、抗凝血劑、以前的關節病史）都不扣",
       "budget": 3,
       "budget_note": "比預設寬（使用者 2026-12-12 確認）",
       "first_bonus": {
@@ -1218,10 +1219,15 @@
         "standard": "prednisolone 30 mg PO 一天一次，改善後 10–14 天內減量停藥",
         "standard_note": "台灣：沒有書面出處（refs/cppd/README.md）。國際：Voulgari PV, et al. Front Med 2024;11:1327715（refs/cppd/）：prednisone 30–50 mg/天，改善後 10–14 天減量；COLCHICORT：prednisone 30 mg。prednisone 和 prednisolone 劑量相同。腎功能不全不用調整；心衰竭、高血壓、血糖要小心",
         "conversions": {
-          "mg/kg": 52
+          "mg/kg": 52,
+          "顆": 5
         },
         "missing_reply": "prednisolone 要給多少？",
-        "below_range_reply": "醫師，prednisolone 這個劑量好像偏少，確定嗎？"
+        "below_range_reply": "醫師，prednisolone 這個劑量好像偏少，確定嗎？",
+        "severity_override": {
+          "below_range": "minor",
+          "above_range": "minor"
+        }
       },
       "route": {
         "accept": [
@@ -1260,7 +1266,11 @@
           "mg/kg": 52
         },
         "missing_reply": "methylprednisolone 要給多少？",
-        "below_range_reply": "醫師，methylprednisolone 這個劑量好像偏少，確定嗎？"
+        "below_range_reply": "醫師，methylprednisolone 這個劑量好像偏少，確定嗎？",
+        "severity_override": {
+          "below_range": "minor",
+          "above_range": "minor"
+        }
       },
       "route": {
         "accept": [
@@ -1299,7 +1309,11 @@
           "mL": 40
         },
         "missing_reply": "triamcinolone 要打多少？",
-        "below_range_reply": "醫師，triamcinolone 這個劑量好像偏少，確定嗎？"
+        "below_range_reply": "醫師，triamcinolone 這個劑量好像偏少，確定嗎？",
+        "severity_override": {
+          "below_range": "minor",
+          "above_range": "minor"
+        }
       },
       "route": {
         "accept": [
@@ -1419,6 +1433,9 @@
         "default_source": "台灣：中國醫藥大學新竹附設醫院衛教，成人每次 500 mg（refs/obstructive_pyelonephritis/README.md）",
         "standard": "acetaminophen 500 mg PO，必要時每 4–6 小時一次，一天不超過 4 g",
         "standard_note": "台灣：中國醫大新竹附醫衛教每次 500 mg、24 小時不超過 4,000 mg；接受到 1,000 mg",
+        "conversions": {
+          "顆": 500
+        },
         "missing_reply": "acetaminophen 要給多少？"
       },
       "route": {

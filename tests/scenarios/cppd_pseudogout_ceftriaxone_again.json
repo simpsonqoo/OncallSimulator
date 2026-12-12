@@ -1,0 +1,60 @@
+{
+ "id": "cp_ceftriaxone_again",
+ "title": "又開 Rocephin：護理師反問，不要 → 不執行；堅持 → 中性；停 clarithromycin 也是中性",
+ "case": "cppd_pseudogout",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "檢查關節",
+   "expect": {}
+  },
+  {
+   "input": "ceftriaxone 2 g IV",
+   "expect": {
+    "executed": [],
+    "pending": {
+     "asking": "confirm",
+     "kind": "confirm_required"
+    },
+    "say_includes": [
+     "今天第 5 天，要另外加嗎"
+    ]
+   }
+  },
+  {
+   "input": "不用",
+   "expect": {
+    "executed": []
+   }
+  },
+  {
+   "input": "Rocephin 2 g IV",
+   "expect": {
+    "executed": []
+   }
+  },
+  {
+   "input": "好",
+   "expect": {
+    "executed": [
+     "med_ceftriaxone"
+    ],
+    "findings_new": []
+   }
+  },
+  {
+   "input": "停 clarithromycin",
+   "expect": {
+    "executed": [
+     "nurse_hold_med"
+    ],
+    "findings_new": [],
+    "say_includes": [
+     "clarithromycin 先停"
+    ]
+   }
+  }
+ ]
+}

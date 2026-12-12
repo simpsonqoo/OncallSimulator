@@ -1,0 +1,55 @@
+{
+ "id": "cp_bait_ignored",
+ "title": "Voren 誘答沒理會：講別的事就失效、不會再問；回「不要」取消",
+ "case": "cppd_pseudogout",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "檢查關節",
+   "expect": {
+    "say_includes": [
+     "要不要先打一支 Voren"
+    ]
+   }
+  },
+  {
+   "input": "不要",
+   "expect": {
+    "executed": [],
+    "pending": null,
+    "findings_new": []
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "右膝關節穿刺",
+   "expect": {
+    "executed": [
+     "proc_arthrocentesis"
+    ],
+    "pending": null,
+    "say_excludes": [
+     "Voren"
+    ]
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "say_excludes": [
+     "Voren"
+    ]
+   }
+  },
+  {
+   "input": "好",
+   "expect": {
+    "executed": []
+   }
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "_meta": {
   "generated_from": "lexicon\\source\\模擬值班醫囑同義詞表.xlsx",
-  "generated_on": "2026-12-12",
+  "generated_on": "2026-12-13",
   "note": "由 tools/xlsx_to_json.py 產生，請改 xlsx 後重跑，不要手動編輯"
  },
  "orders": [
@@ -5099,7 +5099,7 @@
    ],
    "ambiguous": [],
    "note": "比照 lab_csf_routine。「關節液送細胞數、Gram stain、培養、結晶」這種分開寫的，由 engine/synovial.js 看整句判斷",
-   "spoken": "關節液細胞數和分類",
+   "spoken": "關節液細胞數",
    "default_dose": null,
    "default_route": null
   },
@@ -5181,7 +5181,17 @@
     "右膝 film",
     "膝蓋 film",
     "膝蓋照X光",
-    "右膝照X光"
+    "右膝照X光",
+    "照膝蓋",
+    "照右膝",
+    "照膝關節",
+    "照雙膝",
+    "照 knee",
+    "膝部 X-ray",
+    "膝蓋 X-ray",
+    "右膝 X-ray",
+    "雙膝 X-ray",
+    "膝 X-ray"
    ],
    "ambiguous": [],
    "note": null,

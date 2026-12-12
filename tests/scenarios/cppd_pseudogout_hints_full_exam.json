@@ -1,0 +1,37 @@
+{
+ "id": "cp_hints_full",
+ "title": "提示看得懂「全身理學檢查」：做了就換下一步",
+ "case": "cppd_pseudogout",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "exam:extremities.joints"
+     }
+    ]
+   }
+  },
+  {
+   "input": "全身理學檢查",
+   "expect": {}
+  },
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "lab_blood_culture",
+      "level": 1
+     }
+    ]
+   }
+  }
+ ]
+}

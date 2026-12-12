@@ -1,0 +1,173 @@
+{
+ "id": "cp_quick_checks",
+ "title": "床邊確認、過去病史、回答護理師的問題都不扣額度（Clerk 教學）；總醫師不出來",
+ "case": "cppd_pseudogout",
+ "mode": "teaching",
+ "level": "clerk",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "哪裡不舒服",
+   "expect": {
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "有沒有頭痛、肚子痛、起疹子",
+   "expect": {
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "意識清楚嗎",
+   "expect": {
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "過去病史、有沒有過敏",
+   "expect": {
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "身上有什麼管路",
+   "expect": {
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "為什麼住院",
+   "expect": {
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "抗生素維持原本的",
+   "expect": {
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "看喉嚨、脖子、腹部、肋脊角叩痛、皮膚",
+   "expect": {
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "抽 CBC、CRP、尿液常規、尿液培養",
+   "expect": {
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "EKG",
+   "expect": {
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "檢查關節",
+   "expect": {
+    "state": {
+     "$.phase": "p2_hot_knee"
+    }
+   }
+  },
+  {
+   "input": "有沒有痛風、有沒有用抗凝血劑、現在用什麼藥",
+   "expect": {
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "say_includes": [
+     "兩年前左膝腫過一次",
+     "enoxaparin"
+    ]
+   }
+  }
+ ]
+}

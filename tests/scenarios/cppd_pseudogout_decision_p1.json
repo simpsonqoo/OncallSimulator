@@ -1,0 +1,173 @@
+{
+ "id": "cp_dq_p1",
+ "title": "決策點 p1（教學）：答對（關節、從頭到腳、四肢）、可接受（血液培養、vital signs）、答錯（CXR）、選擇題",
+ "case": "cppd_pseudogout",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "等報告",
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p1_fever_call"
+     }
+    ]
+   }
+  },
+  {
+   "input": "從頭到腳檢查",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p1_fever_call",
+      "grade": "correct"
+     }
+    ],
+    "say_includes": [
+     "沒有理由先升級抗生素"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "檢查關節",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p1_fever_call",
+      "grade": "correct"
+     }
+    ],
+    "say_includes": [
+     "7D"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "四肢檢查",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p1_fever_call",
+      "grade": "correct"
+     }
+    ],
+    "say_includes": [
+     "7D"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "抽血液培養",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p1_fever_call",
+      "grade": "acceptable"
+     }
+    ],
+    "say_includes": [
+     "合理，但還不夠"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "量 vital signs",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p1_fever_call",
+      "grade": "acceptable"
+     }
+    ],
+    "say_includes": [
+     "合理，但還不夠"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "再照 CXR",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p1_fever_call",
+      "grade": "wrong"
+     }
+    ],
+    "say_includes": [
+     "也找不到原因"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "不知道",
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p1_fever_call",
+      "input": "choice"
+     }
+    ]
+   }
+  },
+  {
+   "raw": {
+    "t": "choice",
+    "ref": "decision:p1_fever_call",
+    "answer": "a"
+   },
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p1_fever_call",
+      "correct": true
+     }
+    ],
+    "state": {
+     "$.phase": "p1_fever_call",
+     "$.budget": 1
+    }
+   }
+  }
+ ]
+}

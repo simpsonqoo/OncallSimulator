@@ -1,0 +1,52 @@
+{
+ "id": "cp_delay_tap_undo",
+ "title": "p2 暫停 → 退回到出錯之前 → 改做關節穿刺",
+ "case": "cppd_pseudogout",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "檢查關節",
+   "expect": {}
+  },
+  {
+   "input": "等報告",
+   "expect": {}
+  },
+  {
+   "input": "關節穿刺",
+   "expect": {}
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "events_include": [
+     {
+      "type": "pause"
+     }
+    ]
+   }
+  },
+  {
+   "undo": "pause",
+   "expect": {
+    "state": {
+     "$.paused": null,
+     "$.budget": 1,
+     "vitals.BT": 38.6
+    }
+   }
+  },
+  {
+   "input": "右膝關節穿刺，關節液送 Gram stain、培養、結晶、細胞數",
+   "expect": {
+    "findings_new": [],
+    "delays_applied": [],
+    "state": {
+     "$.paused": null
+    }
+   }
+  }
+ ]
+}

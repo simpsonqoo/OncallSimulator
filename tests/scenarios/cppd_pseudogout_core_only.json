@@ -1,0 +1,109 @@
+{
+ "id": "cp_core_only",
+ "title": "只做核心：檢查關節 → 血液培養、穿刺、膝 X 光 → 問用藥 → prednisolone → 結束。沒有空等、不用找別的事做",
+ "case": "cppd_pseudogout",
+ "mode": "formal",
+ "levels": [
+  "clerk",
+  "pgy",
+  "r"
+ ],
+ "seed": 1,
+ "note": "Clerk 的膝 X 光是建議，算加分 5",
+ "steps": [
+  {
+   "input": "檢查關節",
+   "expect": {
+    "counted": 1,
+    "delays_applied": [],
+    "state": {
+     "$.phase": "p2_hot_knee"
+    }
+   }
+  },
+  {
+   "input": "血液培養兩套、CBC。右膝關節穿刺，關節液送細胞數、Gram stain 和培養、結晶。膝 X 光",
+   "expect": {
+    "findings_new": [],
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.phase": "p3_results"
+    }
+   }
+  },
+  {
+   "input": "她現在用什麼藥？",
+   "expect": {
+    "counted": 1,
+    "events_include": [
+     {
+      "type": "lab",
+      "id": "lab_synovial_crystal"
+     }
+    ]
+   }
+  },
+  {
+   "input": "prednisolone 30 mg PO",
+   "expect": {
+    "counted": 1,
+    "findings_new": [],
+    "say_includes": [
+     "奶奶說膝蓋比較沒那麼痛了",
+     "還有其他要處理的嗎"
+    ],
+    "pending": null,
+    "state": {
+     "course": "better"
+    }
+   }
+  },
+  {
+   "input": "結束",
+   "expect": {
+    "pending": {
+     "asking": "diagnosis"
+    }
+   }
+  },
+  {
+   "input": "CPPD",
+   "expect": {
+    "state": {
+     "$.ended.reason": "user_end"
+    }
+   }
+  }
+ ],
+ "expect_final_by_level": {
+  "clerk": {
+   "result": "通過",
+   "score": 120,
+   "max": 115,
+   "percent": 100,
+   "extra": 5,
+   "findings_exact": []
+  },
+  "pgy": {
+   "result": "通過",
+   "score": 120,
+   "max": 120,
+   "percent": 100,
+   "extra": 0,
+   "findings_exact": []
+  },
+  "r": {
+   "result": "通過",
+   "score": 120,
+   "max": 120,
+   "percent": 100,
+   "extra": 0,
+   "findings_exact": []
+  }
+ }
+}

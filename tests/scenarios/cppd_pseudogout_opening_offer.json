@@ -1,0 +1,83 @@
+{
+ "id": "cp_opening_offer",
+ "title": "開場「要不要幫她升級抗生素？」：好 → 問是哪一個（Clerk 也是，本例不對應）；不用、不用升級 → 照原本；講別的事提議失效",
+ "case": "cppd_pseudogout",
+ "mode": "formal",
+ "levels": [
+  "clerk",
+  "pgy",
+  "r"
+ ],
+ "seed": 1,
+ "expect_opening": {
+  "say_includes": [
+   "要不要幫她升級抗生素"
+  ],
+  "say_excludes": [
+   "膝",
+   "痛"
+  ]
+ },
+ "steps": [
+  {
+   "input": "好",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "say_includes": [
+     "廣效抗生素",
+     "哪一個"
+    ],
+    "findings_new": []
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "不用",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "pending": null
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "不用升級，先找原因",
+   "expect": {
+    "executed": [
+     "nurse_continue_current"
+    ],
+    "delays_applied": [],
+    "findings_new": [],
+    "say_includes": [
+     "Rocephin 繼續打"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "換 Tazocin 4.5 g IV",
+   "expect": {
+    "executed": [
+     "med_pip_tazo"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "有沒有咳嗽",
+   "expect": {
+    "pending": null,
+    "delays_applied": []
+   }
+  }
+ ]
+}

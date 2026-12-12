@@ -121,6 +121,29 @@
 | workup_by_state、quick_checks | PGY、Clerk 教學 | GCS、灌流、lactate、ABG、EKG、POCUS 隨狀態改變；床邊確認和選藥要知道的病史不扣額度 |
 | hints、hints_shock | PGY 教學 | 提示順序；休克時先提示輸液 |
 
+### cppd_pseudogout（病例 12，第 8 步，2026-12-13）
+
+預期結果依 cases/cppd_pseudogout/review.md 第 4 節（階段表、步驟表、4.4 分數）手算，不是照引擎輸出抄。檔名都是 `cppd_pseudogout_<名稱>.json`。
+
+| 名稱 | 層級／模式 | 內容 |
+|---|---|---|
+| standard_pgy、standard_r、standard_clerk | PGY 教學、R 正式、Clerk 正式 | 標準解法：PGY、R 120／120（加分 22）、Clerk 115／115（加分 27）；Clerk 寫「類固醇」「退燒藥」 |
+| core_only、core_only_teaching | 三個層級正式；PGY 教學 | **只做核心**：檢查關節 → 血液培養、穿刺、膝 X 光 → 問用藥 → prednisolone → 結束。沒有空等、總醫師不出來，都是 100% |
+| full_exam | PGY 正式 | 「全身理學檢查」「PE」「四肢檢查」「看她的腳」都算找到右膝 |
+| delay_joint_formal、delay_joint_teaching、delay_mild_pass | PGY | p1（額度 3）沒檢查膝蓋：喊痛 → 39 度 → 混亂，不失敗，待加強 83%；教學提問、標示不暫停；先問用藥扣 1 點 → 96% |
+| delay_tap_formal、delay_tap_teaching、delay_tap_undo | PGY | p2（額度 3）沒穿刺 → critical：正式結束；教學暫停 → 繼續 → 混亂 → 失敗；退回後改正 |
+| opening_offer、escalate_first、escalate_teaching、escalate_after_tap | 三個層級；PGY、R | 開場的提議；開場就換 Tazocin 79%；教學標示、選擇題、退回；穿刺之後才升級 92% |
+| vancomycin_neutral、order_same_message_ok、order_dc_culture、ceftriaxone_again | R、PGY 正式 | 培養和穿刺後加 vancomycin 中性；同一則訊息算對；培養 DC 掉等於沒抽；重開 Rocephin 反問 |
+| bait_voren_hit、bait_voren_ignored、score_voren_instead | PGY 正式 | Voren 誘答中了 88%、沒理會；用 Voren 代替類固醇 79% |
+| prohibited_nsaid_levels、prohibited_nsaid_all、prohibited_colchicine_levels | 三個層級；R | NSAID、colchicine（藥局反問）：Clerk minor 0 分、PGY 和 R −10；六種 NSAID |
+| prohibited_ia_before_gram、prohibited_steroid_before_gram | R、PGY 正式 | Gram stain 回來前關節內注射 −10、口服類固醇 minor 0；都等 Gram stain 回來才好轉 |
+| score_ia_steroid、score_iv_steroid、score_dose | R；PGY、R | 關節內、IV 類固醇都算；劑量偏低、偏高、途徑反問、「6 顆」「1#」 |
+| requires、consult_ortho、score_no_gram、crystal_late | PGY 正式 | 沒檢查不能穿刺、沒穿刺不能送；會診骨科算穿刺、風濕科中性；沒送 Gram stain 未通過 83%；補送結晶 |
+| score_antipyretic_only、score_levels_same、diagnosis_gout | PGY；三個層級 | 只給退燒藥未通過；三個層級的階段和延誤相同；診斷寫痛風 88% |
+| decision_p1、decision_p2、decision_p3、decision_before_end | PGY 教學 | 決策點提問：答對、可接受、答錯、選擇題；題目不透露還沒問的；說「結束」時先問 |
+| mechanics_clerk、mechanics_pgy_class、hints、hints_full_exam | Clerk、PGY | 藥物種類；關節內類固醇；提示順序（不提示主線以外的事） |
+| workup_by_state、quick_checks、neutral_extras、playtest_self | PGY、Clerk | 狀態改變；床邊確認不扣；主線以外的檢查中性；自己試玩抓到的說法 |
+
 教學模式做錯時（扣延誤額度、被標錯、暫停後選繼續）總醫師會出來問決策點提問，下一則文字就是回答，所以教學模式的劇本在做錯的那一步後面插了一步回答。
 
 ## 格式

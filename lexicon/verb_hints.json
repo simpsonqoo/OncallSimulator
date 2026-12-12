@@ -1,7 +1,7 @@
 {
  "_meta": {
   "generated_from": "lexicon\\source\\模擬值班醫囑同義詞表.xlsx",
-  "generated_on": "2026-12-12",
+  "generated_on": "2026-12-13",
   "note": "由 tools/xlsx_to_json.py 產生，請改 xlsx 後重跑，不要手動編輯"
  },
  "verb_hints": [

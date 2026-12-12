@@ -1,0 +1,120 @@
+{
+ "id": "cp_delay_tap_teach",
+ "title": "p2 延誤（PGY 教學）：總醫師提問 → 暫停 → 繼續 → 混亂 → 繼續 → 總醫師接手（失敗）",
+ "case": "cppd_pseudogout",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "檢查關節",
+   "expect": {}
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p2_hot_knee"
+     }
+    ]
+   }
+  },
+  {
+   "input": "關節穿刺",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p2_hot_knee",
+      "grade": "correct"
+     }
+    ],
+    "say_includes": [
+     "都要當成化膿性關節炎"
+    ]
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "step:s_arthrocentesis",
+      "severity": "critical"
+     }
+    ],
+    "events_include": [
+     {
+      "type": "pause"
+     }
+    ],
+    "state": {
+     "$.paused.reason": "critical_delay",
+     "vitals.BT": 39.1
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {
+    "state": {
+     "$.paused": null,
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {}
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "say_includes": [
+     "問她都答非所問"
+    ],
+    "state": {
+     "course": "confused"
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {}
+  },
+  {
+   "input": "等報告",
+   "expect": {}
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "say_includes": [
+     "他先接手處理"
+    ],
+    "state": {
+     "$.ended.reason": "failure"
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "未通過",
+  "findings_include": [
+   {
+    "key": "step:s_arthrocentesis",
+    "severity": "critical"
+   }
+  ]
+ }
+}

@@ -16,7 +16,7 @@ const TERMS = [
   { id: GRAM, strong: false, re: /(細菌)?培養|(?<![a-z])cultures?(?![a-z])|(?<![a-z])c\/s(?![a-z])/g },
   { id: CRYSTAL, strong: true, re: /結晶|(?<![a-z])crystals?(?![a-z])|偏光(顯微鏡)?|polari[sz]ed(\s*(light\s*)?microscopy)?/g },
   { id: ROUTINE, strong: true, re: /細胞(計)?數|(?<![a-z])cell\s*counts?(?![a-z])/g },
-  { id: ROUTINE, strong: false, re: /常規|分類|(?<![a-z])(routine|differential|analysis|wbc)(?![a-z])/g },
+  { id: ROUTINE, strong: false, re: /常規|分類|(?<=關節液.*)外觀|(?<![a-z])(routine|differential|analysis|wbc)(?![a-z])/g },
 ];
 const SEND_RE = /送|驗|檢查|分析|化驗|check|send|study|studies/;
 const IA_RE = /關節內|關節腔內|intra-?\s*articular|(?<![a-z])ia(?![a-z])/;
@@ -33,7 +33,8 @@ const isSynovial = (e) => e.kind === "order" && (SYNOVIAL.has(e.id) || e.id === 
 export function planSynovial(segInfos, { caseData, level } = {}) {
   const acts = caseData?.actions || {};
   const inCase = !!acts[GRAM];
-  for (const si of segInfos) kneeFilm(si);
+  for (const si of segInfos) { kneeFilm(si); notFluid(si); }
+  if (acts[ARTHROCENTESIS]) for (const si of segInfos) barePuncture(si);
   if (acts[IA_STEROID] && level === "clerk") for (const si of segInfos) iaSteroid(si);
   const talks = segInfos.some((si) => FLUID_RE.test(si.text) || has(si.spans, isSynovial));
   if (!talks && !inCase) return;
@@ -47,7 +48,7 @@ export function planSynovial(segInfos, { caseData, level } = {}) {
       if (hits.some((x) => overlaps(x, h))) continue;
       const over = si.spans.filter((s) => overlaps(s, h));
       // 「關節液送 WBC」：這一段在講關節液，抽血的同名項目讓給關節液；其他已經認出來的寫法（尿液 Gram stain）優先
-      if (over.length && !(fluid && over.every((s) => s.entries.every((e) => e.kind === "order" && e.id.startsWith("lab_") && !SYNOVIAL.has(e.id))))) continue;
+      if (over.length && !(fluid && over.every((s) => s.entries.every((e) => e.id === "general" || (e.kind === "order" && e.id.startsWith("lab_") && !SYNOVIAL.has(e.id)))))) continue;
       hits.push(h);
     }
     return { other: false, fluid, hits };
@@ -63,8 +64,9 @@ export function planSynovial(segInfos, { caseData, level } = {}) {
     const add = [];
     for (const h of f.hits) {
       if (h.strong || scope === "joint") add.push({ start: h.start, end: h.end, phrase: h.phrase, entries: [entry(h.id, "檢驗")] });
-      else if (h.id !== GRAM || scope === "other") continue; // 「分類、常規」沒有前後文：不猜
+      else if (scope === "other") continue;
       else if (anyStrong && scope !== "blood") add.push({ start: h.start, end: h.end, phrase: h.phrase, entries: [entry(h.id, "檢驗")] });
+      else if (h.id !== GRAM) continue; // 「分類、常規」沒有前後文：不猜
       else add.push({ start: h.start, end: h.end, phrase: h.phrase, entries: [entry(BLOOD_CULTURE, "檢驗"), entry(GRAM, "檢驗")] }); // 看不出是哪一種：反問
     }
     // 「關節液送 glucose、LDH」：不能開成抽血的檢驗，併進細胞數和分類那一項
@@ -79,6 +81,17 @@ export function planSynovial(segInfos, { caseData, level } = {}) {
     }
     if (!add.length && scope === "joint" && !f.fluid && has(si.spans, (e) => e.kind === "order" && e.id.startsWith("lab_") && !SYNOVIAL.has(e.id))) scope = "blood";
   }
+}
+
+/** 「看一下關節液報告」：「看一下關節」不是在檢查關節 */
+function notFluid(si) {
+  si.spans = si.spans.filter((s) => !(si.text[s.end] === "液" && s.phrase.endsWith("關節")));
+}
+
+/** 「幫我準備穿刺」：只說穿刺、沒講部位，病例裡要穿刺的就是關節。講了別的部位（腰椎、肋膜、腹水）不套用 */
+function barePuncture(si) {
+  const m = !si.spans.length && !/腰|肋膜|胸|腹|心包|脊髓/.test(si.text) && si.text.match(/穿刺|抽液/);
+  if (m) si.spans = [{ start: m.index, end: m.index + m[0].length, phrase: m[0], entries: [entry(ARTHROCENTESIS, "處置")] }];
 }
 
 /** 「膝蓋照個 X 光」：X 光沒寫部位時是 CXR 或 KUB 的歧義，這一段講到膝蓋就是膝 X 光 */

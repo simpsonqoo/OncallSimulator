@@ -7,6 +7,7 @@
 | hyperk_ckd4.json（`_meta.case` 指定病例，比對器會讀病例的 nurse_hold_med targets） | hyperk_ckd4 改寫，加上刻意的難題：否定、條件句、打錯字、一句多個醫囑、問法和醫囑撞字；最後 20 題是比對器寫好後另外測的新句子 | 235 |
 | fever_obstructive_pyelo.json（`_meta.case` 指定病例） | 病例 10：抗生素和輸液的藥名、商品名、縮寫；中英夾雜；打錯字；否定、DC；條件句；一句多個醫囑；Clerk 寫藥物種類；停藥別名；病史、理學檢查；回答護理師追問；review.md 第 56 條列的撞字（CVA、PCN、levo、VS、X光）。預期結果依字庫和 review.md 寫，不是照比對器輸出抄 | 189 |
 | febrile_neutropenia.json（`_meta.case` 指定病例） | 病例 11：重點是撞字，Port-A（培養、檢查、問診、管路）、portable CXR、體溫和肛溫、肛門視診和指診、G-CSF、抗綠膿桿菌抗生素、上次的 CBC 和抽 CBC；否定的理學檢查、「等 CBC」和條件句的分界、血液培養分部位、塞劑、途徑反問後「改口服」、「觀察 Port-A」、用平常的話問血壓和意識 | 245 |
+| cppd_pseudogout.json（`_meta.case` 指定病例） | 病例 12：關節液檢驗分開寫（「關節液送細胞數、Gram stain、培養、結晶」）、只回答項目、別的檢體不受影響；維持抗生素的寫法（有「不」但不是否定）；「不能、不適合、避免」；關節內途徑；膝蓋的問法和檢查；全身理學檢查；「1#」是一顆；「先找原因」不是問為什麼 | 291 |
 | drcharming.json | tests/transcripts/ 四份紀錄裡使用者的寫法（去掉重複）。只取寫法，答案依我們的字庫重新標，不照抄那個系統的回覆 | 75 |
 
 檢查格式、列出要等字庫補的題目：`python3 tools/check_parser_cases.py`

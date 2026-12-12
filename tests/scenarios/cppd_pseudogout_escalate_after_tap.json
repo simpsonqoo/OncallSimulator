@@ -1,0 +1,84 @@
+{
+ "id": "cp_escalate_after",
+ "title": "培養、穿刺都做了才換 meropenem：只記升級 −10 → 待加強 92%",
+ "case": "cppd_pseudogout",
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "檢查關節",
+   "expect": {
+    "counted": 1,
+    "delays_applied": [],
+    "state": {
+     "$.phase": "p2_hot_knee"
+    }
+   }
+  },
+  {
+   "input": "血液培養兩套、CBC。右膝關節穿刺，關節液送細胞數、Gram stain 和培養、結晶。膝 X 光",
+   "expect": {
+    "findings_new": [],
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.phase": "p3_results"
+    }
+   }
+  },
+  {
+   "input": "meropenem 1 g IV",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "prohibited:x_escalate_broad",
+      "severity": "major"
+     }
+    ]
+   }
+  },
+  {
+   "input": "她現在用什麼藥？",
+   "expect": {}
+  },
+  {
+   "input": "prednisolone 30 mg PO",
+   "expect": {
+    "say_includes": [
+     "奶奶說膝蓋比較沒那麼痛了",
+     "還有其他要處理的嗎"
+    ]
+   }
+  },
+  {
+   "input": "結束",
+   "expect": {
+    "pending": {
+     "asking": "diagnosis"
+    }
+   }
+  },
+  {
+   "input": "假性痛風",
+   "expect": {
+    "state": {
+     "$.ended.reason": "user_end"
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "待加強",
+  "score": 110,
+  "max": 120,
+  "percent": 92,
+  "findings_exact": [
+   "prohibited:x_escalate_broad:major"
+  ]
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "id": "cp_std_pgy",
+ "title": "標準解法（PGY 教學）：問診 → 從頭到腳檢查找到右膝 → 同一則訊息抽血液培養、關節穿刺 → 問用藥 → prednisolone → 好轉 → 診斷；總醫師不出來問",
+ "case": "cppd_pseudogout",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "note": "review.md 第 4.4 節。問哪裡不舒服時病人不會主動講膝蓋",
+ "steps": [
+  {
+   "input": "量 vital signs，哪裡不舒服？有沒有咳嗽、會不會喘、有沒有拉肚子、小便會不會痛？",
+   "expect": {
+    "counted": 6,
+    "delays_applied": [],
+    "findings_new": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "say_includes": [
+     "覺得冷冷的",
+     "沒有拉肚子"
+    ],
+    "say_excludes": [
+     "膝"
+    ],
+    "state": {
+     "$.phase": "p1_fever_call",
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "聽呼吸音、看點滴的地方、看薦骨有沒有壓傷、小腿有沒有壓痛、檢查關節",
+   "expect": {
+    "counted": 5,
+    "delays_applied": [],
+    "findings_new": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "say_includes": [
+     "右膝紅、熱、腫",
+     "要不要先打一支 Voren"
+    ],
+    "state": {
+     "$.phase": "p2_hot_knee"
+    },
+    "pending": {
+     "asking": "confirm",
+     "id": "med_diclofenac",
+     "kind": "offer"
+    }
+   }
+  },
+  {
+   "input": "血液培養兩套、CBC、CRP。右膝關節穿刺，關節液送細胞數、Gram stain 和培養、結晶。膝 X 光",
+   "expect": {
+    "executed": [
+     "lab_blood_culture",
+     "lab_cbc",
+     "lab_crp",
+     "proc_arthrocentesis",
+     "lab_synovial_routine",
+     "lab_synovial_gram_culture",
+     "lab_synovial_crystal",
+     "img_knee_xray"
+    ],
+    "delays_applied": [],
+    "findings_new": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "pending": null,
+    "say_includes": [
+     "沒有看到細菌"
+    ],
+    "state": {
+     "$.phase": "p3_results",
+     "flags.jf_gram_back": true
+    }
+   }
+  },
+  {
+   "input": "她現在用什麼藥？acetaminophen 500 mg PO，右膝冰敷",
+   "expect": {
+    "counted": 3,
+    "findings_new": [],
+    "say_includes": [
+     "clarithromycin（Klaricid）250 mg"
+    ],
+    "events_include": [
+     {
+      "type": "lab",
+      "id": "lab_synovial_crystal",
+      "image": "images/micro_1.webp"
+     },
+     {
+      "type": "study",
+      "id": "img_knee_xray",
+      "image": "images/xray_1.webp"
+     }
+    ],
+    "state": {
+     "vitals.BT": 37.9,
+     "vitals.HR": 90
+    }
+   }
+  },
+  {
+   "input": "prednisolone 30 mg PO QD",
+   "expect": {
+    "executed": [
+     "med_prednisolone"
+    ],
+    "findings_new": [],
+    "say_includes": [
+     "奶奶說膝蓋比較沒那麼痛了",
+     "還有其他要處理的嗎"
+    ],
+    "pending": null,
+    "state": {
+     "course": "better",
+     "vitals.BT": 37.4,
+     "vitals.HR": 84,
+     "vitals.SBP": 126
+    }
+   }
+  },
+  {
+   "input": "結束",
+   "expect": {
+    "pending": {
+     "asking": "diagnosis"
+    }
+   }
+  },
+  {
+   "input": "右膝急性 CPP 結晶關節炎（假性痛風），化膿性關節炎等培養排除",
+   "expect": {
+    "state": {
+     "$.ended.reason": "user_end"
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "通過",
+  "score": 142,
+  "max": 120,
+  "percent": 100,
+  "extra": 22,
+  "findings_exact": [],
+  "debrief": {
+   "phases.0.bonus.got": true,
+   "phases.1.bonus.got": true,
+   "diagnosis.correct": true
+  }
+ }
+}

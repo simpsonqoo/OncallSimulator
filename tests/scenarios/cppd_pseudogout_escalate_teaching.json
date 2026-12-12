@@ -1,0 +1,67 @@
+{
+ "id": "cp_escalate_teach",
+ "title": "換 Tazocin（PGY 教學）：標示 → 總醫師提問，答「升級抗生素」聽不出是哪一個 → 改選擇題 → 退回標示之前",
+ "case": "cppd_pseudogout",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "換 Tazocin",
+   "expect": {
+    "events_include": [
+     {
+      "type": "flag",
+      "severity": "major"
+     },
+     {
+      "type": "decision",
+      "phase": "p1_fever_call"
+     }
+    ]
+   }
+  },
+  {
+   "input": "升級抗生素",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p1_fever_call",
+      "input": "choice"
+     }
+    ]
+   }
+  },
+  {
+   "raw": {
+    "t": "choice",
+    "ref": "decision:p1_fever_call",
+    "answer": "b"
+   },
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p1_fever_call",
+      "correct": false
+     }
+    ],
+    "say_includes": [
+     "讓之後的培養更難判讀"
+    ]
+   }
+  },
+  {
+   "undo": "flag",
+   "expect": {
+    "state": {
+     "$.n_actions": 0,
+     "$.phase": "p1_fever_call"
+    }
+   }
+  }
+ ]
+}

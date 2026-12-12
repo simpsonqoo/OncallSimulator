@@ -1,0 +1,59 @@
+{
+ "id": "cp_delay_tap_formal",
+ "title": "p2 找到膝蓋卻一直不穿刺（PGY 正式）：額度用完 → 關節穿刺 critical → 病例結束、未通過",
+ "case": "cppd_pseudogout",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "note": "提前結束：還沒到的必要步驟不判錯",
+ "steps": [
+  {
+   "input": "檢查關節",
+   "expect": {
+    "state": {
+     "$.phase": "p2_hot_knee"
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "wait",
+      "relevance": "non_urgent",
+      "cost": 2
+     }
+    ],
+    "state": {
+     "$.budget": 1
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "step:s_arthrocentesis",
+      "severity": "critical"
+     }
+    ],
+    "say_includes": [
+     "右膝越來越腫"
+    ],
+    "state": {
+     "$.ended.reason": "critical_delay",
+     "vitals.BT": 39.1,
+     "vitals.HR": 108
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "未通過",
+  "findings_exact": [
+   "step:s_arthrocentesis:critical"
+  ]
+ }
+}

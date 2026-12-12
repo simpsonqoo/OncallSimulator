@@ -1,0 +1,98 @@
+{
+ "id": "cp_delay_joint_teach",
+ "title": "p1 延誤（PGY 教學）：扣到 2 點總醫師出來問 → 額度用完標示、不暫停 → 護理師提到腳 → 問腳、檢查膝蓋",
+ "case": "cppd_pseudogout",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "等報告",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "wait",
+      "relevance": "non_urgent",
+      "cost": 2
+     }
+    ],
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p1_fever_call"
+     }
+    ],
+    "say_includes": [
+     "決定抗生素之前，你要先做什麼"
+    ]
+   }
+  },
+  {
+   "input": "先看病人",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p1_fever_call",
+      "grade": "acceptable"
+     }
+    ],
+    "say_includes": [
+     "從頭到腳檢查，尤其是皮膚和關節"
+    ]
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "step:s_find_joint",
+      "severity": "major"
+     }
+    ],
+    "events_include": [
+     {
+      "type": "flag",
+      "severity": "major"
+     }
+    ],
+    "events_exclude": [
+     {
+      "type": "pause"
+     }
+    ],
+    "say_includes": [
+     "叫我們不要碰她的腳"
+    ],
+    "state": {
+     "$.paused": null
+    }
+   }
+  },
+  {
+   "input": "腳怎麼了",
+   "expect": {
+    "delays_applied": [],
+    "answered": [
+     {
+      "id": "ros.leg_pain"
+     }
+    ],
+    "say_includes": [
+     "右邊膝蓋痛"
+    ]
+   }
+  },
+  {
+   "input": "看右膝",
+   "expect": {
+    "state": {
+     "$.phase": "p2_hot_knee"
+    }
+   }
+  }
+ ]
+}

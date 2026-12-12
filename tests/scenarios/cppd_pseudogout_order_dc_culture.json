@@ -1,0 +1,37 @@
+{
+ "id": "cp_order_dc",
+ "title": "血液培養 DC 掉等於沒抽：之前給的 vancomycin 變成順序錯誤",
+ "case": "cppd_pseudogout",
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "檢查關節",
+   "expect": {}
+  },
+  {
+   "input": "血液培養兩套、右膝關節穿刺",
+   "expect": {
+    "findings_new": []
+   }
+  },
+  {
+   "input": "vancomycin 1 g IV",
+   "expect": {
+    "findings_new": []
+   }
+  },
+  {
+   "input": "DC 血液培養",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "order:o_bcx_before_new_abx",
+      "severity": "major"
+     }
+    ]
+   }
+  }
+ ]
+}
