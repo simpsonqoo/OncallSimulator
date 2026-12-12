@@ -1,6 +1,6 @@
 # 審核清單：化療後第 10 天發燒，CBC 還沒出來（febrile_neutropenia）
 
-- 進度：new_case.md 第 0–8 步完成（2026-12-12）。`status` 是 `draft`，**第 9 步試玩由你做**，清單在 progress.md
+- 進度：new_case.md 第 0–8 步完成（2026-12-12）。`status` 是 `draft`，試玩先當作沒問題（使用者 2026-12-12），清單在 progress.md
 - 原始文件：source/script.md（作者自寫的劇本，使用者 2026-12-12 審核通過）
 - 依據：refs/febrile_neutropenia/
 - 第 1–42 條都已確認、做完，在「二、決定紀錄」。待確認的是第 43–60 條。編號是流水號，不重排

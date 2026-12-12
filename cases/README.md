@@ -34,8 +34,8 @@ catalog.json 是自動產生的病例清單，不要手動改。
 | 08 | hemorrhagic_shock_asystole | Cardiac Arrest from Hemorrhagic Shock：ACLS 正確流程紀錄 | 等待原始文件，共用 ACLS 模組 |
 | 09 | crypto_meningitis | Cryptococcal Meningitis 處置步驟紀錄 | 等待原始文件 |
 | 10 | fever_obstructive_pyelo | 自寫劇本（依《新內科住院醫師鐵則》發燒章，source/script.md） | case.json、測試（比對器 175 題、劇本 47 份）、收尾都完成，status `draft`；**等你審核 review.md（待確認放最前面）、第 9 步試玩由你做** |
-| 11 | febrile_neutropenia | 自寫劇本（同上） | case.json、測試（比對器 227 題、劇本 39 份）都完成，status `draft`；**等你看 review.md 第 43–60 條、第 9 步試玩由你做**（清單在 progress.md） |
-| 12 | cppd_pseudogout | 自寫劇本（同上） | 第 0–3 步完成，停在確認點 B |
+| 11 | febrile_neutropenia | 自寫劇本（同上） | case.json、測試（比對器 227 題、劇本 39 份）都完成，status `draft`；試玩先當作沒問題，**還要看 review.md 第 43–60 條** |
+| 12 | cppd_pseudogout | 自寫劇本（同上） | **下一個要做的**。第 0–3 步完成；支線要先去掉（progress.md「下一步」） |
 | 13 | adrenal_crisis_steroid | 自寫劇本（同上） | 第 0–3 步完成，停在確認點 B |
 
 編號就是對外顯示的「病例 XX」，不透露診斷，給了就不要改。編號順序也是轉換順序。

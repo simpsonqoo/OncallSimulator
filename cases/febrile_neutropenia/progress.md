@@ -13,8 +13,8 @@
 | 比對器（review.md 第 35–41 條） | 完成（2026-12-12） | engine/culture.js、parser.js、dose.js、step.js |
 | 7 case.json | 完成（2026-12-12），`status: draft` | case.json |
 | 8 測試 | 完成（2026-12-12） | tests/scenarios/febrile_neutropenia_*.json 39 份、比對器 227 題 |
-| 9 試玩 | **使用者做**，清單在下面 | |
-| 10 收尾 | 文件已更新；等 review.md 第 43–60 條確認、試玩修完，再把 status 改 `ready` | |
+| 9 試玩 | 先當作沒問題（使用者 2026-12-12）；之後實際玩到問題再修，清單在下面 | |
+| 10 收尾 | 文件已更新；等 review.md 第 43–60 條確認，再把 status 改 `ready` | |
 
 ## 測試現況（2026-12-12）
 
@@ -56,7 +56,7 @@
 
 ## 下一步
 
-1. 使用者：看 review.md 第 43–60 條、試玩
+1. 使用者：看 review.md 第 43–60 條；有空再試玩
 2. 照結果修，把卡住的輸入寫成劇本
 3. Open-i 恢復後，核對 CXR2093 的授權頁（images/CREDITS.md）
 4. status 改 `ready`，跑 build_catalog.py

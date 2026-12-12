@@ -1,7 +1,7 @@
 # febrile_neutropenia：化療後第 10 天發燒，CBC 還沒出來
 
 **編號**：11
-**狀態**：`draft`。第 0–8 步完成（case.json、測試）；**第 9 步試玩由使用者做**；review.md 第 43–60 條待確認
+**狀態**：`draft`。第 0–8 步完成（case.json、測試）；試玩先當作沒問題（使用者 2026-12-12）；review.md 第 43–60 條待確認
 **原始文件**：source/script.md，作者自寫的劇本（2026-12-12），沒有外部原始文件
 **教材**：《新內科住院醫師鐵則》第 1 章「發燒」（只引用概念，沒用書中的練習病例）
 **依據**：refs/febrile_neutropenia/（IDSA 2010、ASCO/IDSA 2018、SSC 2021、台灣資料、FDA 仿單；摘錄見該資料夾的 README.md）
@@ -40,6 +40,6 @@ p1 護理師打來說發燒（第一優先：抗生素，critical）→ p2 找�
 ## 待辦
 
 - 使用者看 review.md 第 43–60 條（先看「重要」8 條）
-- 第 9 步試玩（清單在 progress.md）
+- 有空再試玩（清單在 progress.md），玩到問題再修
 - Open-i 恢復後核對 CXR 的授權頁（images/CREDITS.md）
 - 確認之後：`status` 改 `ready`、跑 `tools/build_catalog.py`
