@@ -13,6 +13,12 @@ function toggle(label, checked, onChange) {
   return h("label", { class: "toggle" }, h("input", { type: "checkbox", checked, onchange: (e) => onChange(e.target.checked) }), label);
 }
 
+function difficultyGuide(levels) {
+  if (!levels) return null;
+  return h("p", { class: "difficulty-guide muted small" },
+    Object.entries(levels).map(([n, text]) => h("span", {}, `難度 ${n}：${text}`)));
+}
+
 /**
  * opts：{ root, shared, catalog, selection, store, onStart({ caseId, number }), onResume(), onDiscard(), message }
  */
@@ -63,15 +69,15 @@ export function mountStart({ root, shared, catalog, selection, store, onStart, o
         h("h2", { class: "panel-title" }, h("span", { class: "step" }, "2"), "選病例", h("span", { class: "panel-count" }, `${cases.length} 題`)),
         h("div", { class: "toggles" },
           sel.chief_complaint_toggle !== false ? toggle("顯示主訴", p.show_cc, (v) => set({ show_cc: v })) : null,
-          toggle("顯示難度", p.show_difficulty, (v) => set({ show_difficulty: v })),
           toggle("顯示預估時間", p.show_est, (v) => set({ show_est: v }))),
+        difficultyGuide(selection.difficulty_levels),
         cases.length ? h("div", { class: "case-grid" }, cases.map((c) => h("button", {
           type: "button", class: "case-btn", disabled: locked, title: locked ? "先繼續或放棄上次的練習" : null,
           onclick: () => onStart({ caseId: c.case_id, number: c.number, pick: "self", demo }),
         },
           h("span", { class: "case-num" }, h("span", { class: "case-kicker" }, "病例"), h("strong", {}, c.number)),
           p.show_cc && c.chief_complaint ? h("span", { class: "case-cc" }, c.chief_complaint) : null,
-          p.show_difficulty && c.difficulty ? h("span", { class: "muted small" }, `難度 ${c.difficulty}`) : null,
+          c.difficulty ? h("span", { class: "muted small" }, `難度 ${c.difficulty}`) : null,
           p.show_est && c.est_minutes ? h("span", { class: "muted small" }, `約 ${c.est_minutes} 分鐘`) : null,
         ))) : h("p", { class: "muted" }, "目前沒有可以玩的病例。")));
     } else {

@@ -1,6 +1,6 @@
 // 瀏覽器裡的紀錄（localStorage）。storage 由外面傳進來，命令列測試可以換成假的。不碰 DOM。
 //
-// sim.prefs    開始畫面的選擇：層級、選題方式、模式、顯示主訴／難度／預估時間
+// sim.prefs    開始畫面的選擇：層級、選題方式、模式、顯示主訴／預估時間
 // sim.current  進行中的練習：{ record, pick, started }。重新整理後靠重播 record 恢復
 // sim.drawn    隨機抽已經抽過的病例 id
 // sim.history  結束的練習（最多 HISTORY_MAX 筆），之後做匯出用
@@ -10,7 +10,7 @@ export const HISTORY_MAX = 50;
 
 export const DEFAULT_PREFS = {
   level: "clerk", pick: "random", mode: "teaching",
-  show_cc: false, show_difficulty: false, show_est: false,
+  show_cc: false, show_est: false,
 };
 
 export function makeStore(storage) {

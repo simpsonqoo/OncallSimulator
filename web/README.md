@@ -77,7 +77,7 @@ python3 -m http.server 8000
 
 | key | 內容 |
 |---|---|
-| sim.prefs | 層級、選題方式、模式、顯示主訴／難度／預估時間 |
+| sim.prefs | 層級、選題方式、模式、顯示主訴／預估時間 |
 | sim.current | 進行中的練習：`{ record, number, pick, started }`，每次送出或退回後寫入。重新整理後重播 record 恢復 |
 | sim.drawn | 隨機抽已經抽過的病例 |
 | sim.history | 結束的練習（最多 50 筆），第三步做匯出 |
