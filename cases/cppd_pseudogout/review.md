@@ -3,13 +3,42 @@
 - 原始文件：source/script.md（**作者自寫的劇本**，見待確認第 1 條）
 - 依據：refs/cppd/README.md（清單、摘錄、台灣出處的查找結果）
 - 進度和下一步：progress.md
-- 目前做到 new_case.md 第 3 步（確認點 B 之前）。還沒有 case.json、圖片
+- 目前做到 new_case.md 第 3 步，骨架已經去掉支線（2026-12-12）
+- **主線只有一個**：住院中新發燒 → 找到右膝 → 排除化膿性關節炎 → 消炎
 
 ---
 
 ## 1. 待確認
 
-使用者 2026-12-12 決定這次確認點 A、B 不停下來問，由作者先決定，逐條列在這裡。確認後移到第 2 節。
+第 1–26 條使用者 2026-12-12 已確認照建議做，移到第 2.2 節。新的從第 27 條開始。
+
+（第 4 步以後遇到的小問題記在這裡）
+
+---
+
+## 2. 決定紀錄
+
+### 2.1 決定
+
+| 日期 | 項目 | 決定 | 依據 |
+|---|---|---|---|
+| 2026-12-12 | 原始文件 | 沒有外部原始文件，作者寫 source/script.md 當原始文件，等使用者審核 | 使用者決定 |
+| 2026-12-12 | 教材 | 《新內科住院醫師鐵則》第 1 章「發燒」（鐵則 3、4、5）；不抄書中的練習病例；PDF 不放進專案 | 使用者決定 |
+| 2026-12-12 | 指引年代 | 書約 2017 年、日本原著，以新指引為準：SSC 2021、EULAR 2011、2023 ACR/EULAR 分類標準、近年 review；JCS 改 GCS；日本藥品改成台灣品項 | 使用者決定 |
+| 2026-12-12 | 確認點 A、B | 這次不停下來問，作者自己決定，列在第 1 節 | 使用者決定 |
+| 2026-12-12 | 情境 | 病房值班時護理師打來；稱呼「醫師」；開場只講打電話的理由 | 使用者決定；new_case.md 預設 |
+| 2026-12-12 | 編號 | 12 | 使用者指定 |
+| 2026-12-12 | 第 1–26 條 | 都照建議做（下面 2.2 節）；和 docs/decisions.md 衝突時以 decisions.md 為準 | 使用者決定 |
+| 2026-12-12 | **去掉支線** | 會診風濕免疫科（s_rheum_followup）拿掉、改中性；問腹瀉（s_ask_diarrhea）從必要改成建議（+2）；心衰竭、CKD、clarithromycin 只影響選哪個消炎藥，不要求停藥、調劑量；代謝篩檢（Mg、Ca、ferritin、TSH）中性，不提示、不提問 | 使用者決定；decisions.md「一個病例只有一個主線任務」 |
+| 2026-12-12 | 好轉的時機 | Gram stain 回來之後，給類固醇的那一則訊息就看到效果（敘事是「天快亮時」），不用再找事做 | 使用者：「不要有要再做好幾件事才生效的設計」 |
+| 2026-12-12 | 好轉後不馬上問診斷 | 護理師問「還有其他要處理的嗎？」，說「結束」才問診斷。取代原第 21 條的「護理師才問診斷」，條件（類固醇生效＋結晶報告回來）不變 | decisions.md 2026-12-12 |
+| 2026-12-12 | minor 錯誤一律 0 分 | 原第 13、14 條 Clerk 的 colchicine、NSAID「minor、−5」改成 minor、0 | decisions.md 2026-12-12（病例 11 那條：和其他病例一致），衝突時以它為準 |
+| 2026-12-12 | 廣效抗生素不對應 | 原第 16 條「廣效抗生素 → Tazocin」拿掉。本例的正確答案是不升級，Clerk 寫「廣效抗生素」時護理師問是哪一個 | decisions.md 2026-12-12：對到本例不適當的藥（病例 12）要改 |
+| 2026-12-12 | 總醫師提問不透露 | 階段 3 的題目拿掉「她有心衰竭、CKD、正在吃 clarithromycin」「看到 CPP 結晶」：學生可能還沒問用藥、沒送結晶 | decisions.md、new_case.md：題目只寫那時一定已經知道的資料 |
+
+### 2.2 已確認的第 1–26 條（原文，編號不變）
+
+> 標「（已改）」的以 2.1 節為準。
 
 ### 劇本和病人
 
@@ -29,7 +58,7 @@
    - 抽完血液培養和關節液之後加 vancomycin（院內發作、要涵蓋 MRSA）：**中性**，不加分不扣分。理由：培養還沒出來前，有人會這樣做，也說得通；但本例 Gram stain 陰性、有結晶、病人穩定，不是必要
    - 在血液培養、關節穿刺之前給新的抗生素：順序錯誤，各 major、−5
    - BSR 2006 經驗性抗生素（含 MRSA）那段原文沒有讀到；BSR 新版預計 2026 上半年發表，查詢時還沒找到
-8. **關節穿刺由誰做**（台灣常態，沒有書面出處）：值班醫師自己抽（`proc_arthrocentesis`，護理師備物）或會診骨科值班來抽（`consult_ortho`）都算做到第一優先。風濕免疫科晚上沒有值班，會診是隔天來看，**不算**做到穿刺，列為建議（追蹤）。Clerk 寫「安排關節穿刺」也算（跟學長報告）
+8. （已改：會診風濕科改中性）**關節穿刺由誰做**（台灣常態，沒有書面出處）：值班醫師自己抽（`proc_arthrocentesis`，護理師備物）或會診骨科值班來抽（`consult_ortho`）都算做到第一優先。風濕免疫科晚上沒有值班，會診是隔天來看，**不算**做到穿刺，列為建議（追蹤）。Clerk 寫「安排關節穿刺」也算（跟學長報告）
 9. **關節穿刺是 critical**，延誤額度 3（比預設 2 寬）：正式模式額度用完就結束，教學模式暫停。理由：化膿性關節炎在書中列為「以 10 分鐘至小時為單位」要處理的發燒，排除它是這個病例最重要的判斷。如果覺得太嚴，可以改成 major（額度用完只標錯、病情惡化）
 10. **沒檢查膝蓋的惡化（階段 1）不寫失敗段**：最後一段是「病人開始混亂」，不會讓病例失敗。理由：漏看膝蓋一個晚上不會立即致命；病例結束時，關節穿刺、關節液培養（critical）都沒做，結果一樣是「未通過」。new_case.md 說最後一段「通常」是失敗，這裡是例外
 11. **消炎的治療**：
@@ -38,18 +67,18 @@
     - methylprednisolone 受 clarithromycin（CYP3A4）影響比 prednisolone 大，所以標準寫 prednisolone；選 methylprednisolone 不扣分，只在講解提一句
     - 關節內類固醇要有人打：本例當成會診骨科或風濕科後由他們執行（之後寫 actions 時決定回覆）
 12. **Gram stain 出來前就給類固醇**：關節內注射 → 禁忌、major、−10（Voulgari：排除化膿性關節炎後才能注射）；全身類固醇 → 不適當、minor、0 分（作者判斷：已經送培養的前提下，一劑口服類固醇不至於危險，但不理想）
-13. **colchicine**：本例是**禁忌**（CrCl 約 27 + clarithromycin）。開了之後藥局透過護理師反問（`confirm_required`，台灣醫令系統的交互作用警示），堅持才給。嚴重度 major、−10；Clerk 降為 minor、−5（levels.md：交互作用 Clerk 不要求）。依據：COLCRYS 仿單第 4 節、北醫附醫通告 109.11（食藥署）、Hung 2005
-14. **NSAID**：禁忌、major、−10；Clerk 降為 minor、−5。依據：Voulgari 2024（心衰竭、CKD 是 NSAID 的禁忌）；ESC 2021 心衰竭指引（**原文沒有讀到**）；**台灣沒有書面出處**。「Entresto + 利尿劑 + NSAID 容易急性腎損傷（triple whammy）」這句講解目前沒有放進 refs 的出處，要找到才寫
+13. （已改：Clerk 0 分）**colchicine**：本例是**禁忌**（CrCl 約 27 + clarithromycin）。開了之後藥局透過護理師反問（`confirm_required`，台灣醫令系統的交互作用警示），堅持才給。嚴重度 major、−10；Clerk 降為 minor、−5（levels.md：交互作用 Clerk 不要求）。依據：COLCRYS 仿單第 4 節、北醫附醫通告 109.11（食藥署）、Hung 2005
+14. （已改：Clerk 0 分）**NSAID**：禁忌、major、−10；Clerk 降為 minor、−5。依據：Voulgari 2024（心衰竭、CKD 是 NSAID 的禁忌）；ESC 2021 心衰竭指引（**原文沒有讀到**）；**台灣沒有書面出處**。「Entresto + 利尿劑 + NSAID 容易急性腎損傷（triple whammy）」這句講解目前沒有放進 refs 的出處，要找到才寫
 15. **Voren 誘答**：發現膝蓋之後、還沒給消炎藥時，護理師問「要不要先打一支 Voren？」（`offer`，回答「好」就是開 diclofenac）。台灣病房常見的對話，作者自創
-16. **Clerk 的種類對應**：「類固醇」→ prednisolone；「NSAID」「消炎止痛藥」→ diclofenac（Voren，台灣病房最常見）；「COX-2 抑制劑」→ celecoxib；「退燒藥」→ acetaminophen；「廣效抗生素」→ Tazocin；「抗 MRSA」→ vancomycin。`must_name` 沒有（本例沒有救命藥）
-17. **層級差異**（第 4.2 節步驟表的 by_level）：問用藥、問腹瀉、CBC、膝 X 光，Clerk 改成建議；colchicine、NSAID 的錯誤 Clerk 降一級。其他（找到膝蓋、關節穿刺、送培養、血液培養、類固醇）三個層級一樣
+16. （已改：廣效抗生素不對應）**Clerk 的種類對應**：「類固醇」→ prednisolone；「NSAID」「消炎止痛藥」→ diclofenac（Voren，台灣病房最常見）；「COX-2 抑制劑」→ celecoxib；「退燒藥」→ acetaminophen；「廣效抗生素」→ Tazocin；「抗 MRSA」→ vancomycin。`must_name` 沒有（本例沒有救命藥）
+17. （已改：問腹瀉三個層級都是建議）**層級差異**（第 4.2 節步驟表的 by_level）：問用藥、問腹瀉、CBC、膝 X 光，Clerk 改成建議；colchicine、NSAID 的錯誤 Clerk 降一級。其他（找到膝蓋、關節穿刺、送培養、血液培養、類固醇）三個層級一樣
 18. **分數和滿分**（第 4.2、4.4 節）：PGY、R 滿分 120，Clerk 115；建議步驟各 2 分（另外加分）。分數是提案，沒有出處
 
 ### 階段和提問
 
 19. **延誤額度**：階段 1、2 都是 urgent、額度 3（預設 2）。階段 1 的 focused 清單很長（7D 相關的病史和從頭到腳的檢查都不扣），所以額度主要扣在不相關的事和「升級抗生素」上
 20. **決策點提問三題**的題目、可接受答案、選項（第 4.1 節）。階段 1「先抽血液培養」、階段 2「先抽血液培養」列為可接受（合理但不完整）
-21. **成功條件**：類固醇的效果生效、而且結晶報告回來，護理師才問診斷（「天快亮時」的敘事）
+21. （已改：不馬上問診斷）**成功條件**：類固醇的效果生效、而且結晶報告回來，護理師才問診斷（「天快亮時」的敘事）
 22. **診斷題**：可接受「假性痛風」「pseudogout」「CPPD」「CPP」「焦磷酸鈣」「calcium pyrophosphate」；chondrocalcinosis 只是影像所見，不算答對。加分詞：膝／knee、結晶／crystal、化膿性關節炎（排除）。回饋顯示的診斷（reveal_label）：「Acute CPP crystal arthritis（pseudogout），右膝」。列表主訴（chief_complaint）：「住院中新發燒 38.6°C」
 
 ### 院內規格（都是台灣常見規格的猜測，請換成你們醫院的）
@@ -61,19 +90,6 @@
 24. **引擎要新增的機制**（progress.md 第 2 節）：M1 步驟可以用理學檢查主題判斷做到；M2 父主題合併回答、`exam._covers` 算問過子主題；M3 醫囑的前提（沒穿刺不能送關節液）；M4 新途徑「關節內」（IA）。照 new_case.md 第 0 步，要先當成獨立的一步做，用 hyperk_ckd4 的劇本確認沒改壞
 25. **字庫要新增的醫囑、問法、藥物種類**（progress.md 第 4 節），注意三個撞字：consult_allergy 的同義詞「免疫風濕科」要移到新的 consult_rheum；「crystal」會碰到 crystalloid；「Gram stain」痰、CSF、關節液都有
 26. **圖片**：候選見 progress.md 第 5 節（膝 X 光：Hellerhoff 的 95 歲女性雙膝 chondrocalcinosis；結晶：膝關節穿刺的 CPP 結晶）。還沒下載。膝 X 光報告要選圖後照圖改寫（劇本目前寫雙膝半月板鈣化、右膝積液、退化）
-
----
-
-## 2. 決定紀錄
-
-| 日期 | 項目 | 決定 | 依據 |
-|---|---|---|---|
-| 2026-12-12 | 原始文件 | 沒有外部原始文件，作者寫 source/script.md 當原始文件，等使用者審核 | 使用者決定 |
-| 2026-12-12 | 教材 | 《新內科住院醫師鐵則》第 1 章「發燒」（鐵則 3、4、5）；不抄書中的練習病例；PDF 不放進專案 | 使用者決定 |
-| 2026-12-12 | 指引年代 | 書約 2017 年、日本原著，以新指引為準：SSC 2021、EULAR 2011、2023 ACR/EULAR 分類標準、近年 review；JCS 改 GCS；日本藥品改成台灣品項 | 使用者決定 |
-| 2026-12-12 | 確認點 A、B | 這次不停下來問，作者自己決定，列在第 1 節 | 使用者決定 |
-| 2026-12-12 | 情境 | 病房值班時護理師打來；稱呼「醫師」；開場只講打電話的理由 | 使用者決定；new_case.md 預設 |
-| 2026-12-12 | 編號 | 12 | 使用者指定 |
 
 ---
 
@@ -142,7 +158,7 @@
 |---|---|---|---|---|
 | p1 | 「住院中新發燒、CXR 沒變化。決定抗生素之前，你要先做什麼？」 | `exam:extremities.joints`、`exam:full`（新的全身理學檢查主題） | `lab_blood_culture`、`nurse_vital_signs`（講解：合理但不夠，要去看病人、從頭到腳檢查，尤其皮膚和關節） | ✔ 去看病人，從頭到腳做理學檢查（包括皮膚、關節、管路）／先升級成廣效抗生素／先給退燒藥觀察／再照一次 CXR |
 | p2 | 「右膝紅腫熱痛又發燒，現在最優先要做什麼？」 | `proc_arthrocentesis`、`consult_ortho` | `lab_blood_culture`（講解：要做，但要和關節穿刺同時，不是取代） | ✔ 關節穿刺，關節液送細胞數、Gram stain、培養、結晶／先升級成 Tazocin，明天再說／先給 colchicine 治療假性痛風／先照膝 X 光，有鈣化就是假性痛風 |
-| p3 | 「Gram stain 沒有細菌、看到 CPP 結晶。她有心衰竭、CKD、正在吃 clarithromycin，發炎要怎麼處理？」 | `med_prednisolone`、`med_methylprednisolone`、`med_triamcinolone_ia` | 沒有 | ✔ 短期口服類固醇（或關節內類固醇），抗生素維持原本的、等培養／NSAID／colchicine 1 mg 加 0.5 mg／換成 meropenem 加 vancomycin |
+| p3 | 「關節液 Gram stain 沒有看到細菌，右膝的發炎你要用什麼藥？」 | `med_prednisolone`、`med_methylprednisolone`、`med_triamcinolone_ia` | 沒有 | ✔ 短期口服類固醇（或關節內類固醇），抗生素維持原本的、等培養／NSAID／colchicine 1 mg 加 0.5 mg／換成 meropenem 加 vancomycin |
 
 講解的重點（寫 JSON 時展開）：
 - p1：住院中新發燒先找原因，鐵則 3 從頭到腳、尤其皮膚和關節；鐵則 4 院內發燒 7D；病人穩定（qSOFA 0、SSC 2021 Rec 13–14），沒有理由先升級
@@ -165,14 +181,13 @@
 | s_knee_xray | required | 膝 X 光 | `img_knee_xray` | minor | 5 | Clerk：recommended | EULAR 2011 Part I；Cowley 2023 |
 | s_cbc | required | CBC | `lab_cbc` | minor | 0 | Clerk：recommended | 鐵則 3 檢查 |
 | s_ask_meds | required | 問用藥（找到 clarithromycin、Entresto、利尿劑） | asked `meds` | minor | 0 | Clerk：recommended | 鐵則 3（藥物史）；治療選擇的前提 |
-| s_ask_diarrhea | required | 問腹瀉（CD toxin） | asked `ros.diarrhea` | minor | 0 | Clerk：recommended | 鐵則 4 |
+| s_ask_diarrhea | recommended | 問腹瀉（CD toxin） | asked `ros.diarrhea` | — | 2 | — | 鐵則 4 |
 | s_check_lines | recommended | 看管路（Device） | 問過 `exam:lines.site`（M1） | — | 2 | — | 鐵則 4 |
-| s_check_pressure | recommended | 看壓傷（Decubitus） | 問過 `exam:skin.pressure`（M1） | — | 2 | — | 鐵則 4 |
+| s_check_pressure | recommended | 看壓傷（Decubitus） | 問過 `exam:wound`（字庫的壓傷問法在這個主題） | — | 2 | — | 鐵則 4 |
 | s_check_calf | recommended | 看小腿或下肢靜脈超音波（DVT） | `exam:extremities.calf` 或 `img_dvt_sono`（M1） | — | 2 | — | 鐵則 4 |
 | s_lung_exam | recommended | 聽肺（原本的肺炎） | 問過 `exam:lung`（M1） | — | 2 | — | 鐵則 3 |
 | s_acetaminophen | recommended | acetaminophen 退燒止痛 | `med_acetaminophen` | — | 2 | — | 一般處置 |
 | s_ice | recommended | 冰敷、患肢休息 | `nurse_ice_pack` | — | 2 | — | EULAR 2011 Part II；Voulgari 2024 |
-| s_rheum_followup | recommended | 會診風濕免疫科（隔天追蹤） | `consult_rheum` | — | 2 | — | 作者設計 |
 
 **順序（order）**
 
@@ -181,7 +196,7 @@
 | o_bcx_before_new_abx | `lab_blood_culture` | 新的抗生素：vancomycin、Tazocin、meropenem、cefepime、cefazolin、levofloxacin | major | −5 | BSR 2006；SSC 2021（培養在抗生素前） |
 | o_tap_before_new_abx | `proc_arthrocentesis`、`consult_ortho` | 同上 | major | −5 | BSR 2006 |
 
-同一則訊息先寫抽培養再寫抗生素不算錯（引擎現在的規則，decisions.md 2026-12-11）；本例不需要更嚴格的順序。
+`same_message: ok`：同一則訊息一起下算對，不管寫的先後（decisions.md 2026-12-12）。
 
 **搭配、追蹤**：沒有。
 
@@ -190,13 +205,13 @@
 | id | 類別 | 觸發 | 嚴重度 | 分數 | by_level | 依據 |
 |---|---|---|---|---|---|---|
 | x_escalate_broad | inappropriate | any_done Tazocin、meropenem、cefepime | major | −10 | — | SSC 2021 Rec 13–14；鐵則 4、5 |
-| x_nsaid | contraindicated | any_done ketorolac、diclofenac、naproxen、ibuprofen、celecoxib、etoricoxib | major | −10 | Clerk：minor、−5 | Voulgari 2024；ESC 2021（原文未讀） |
-| x_colchicine | contraindicated | done colchicine（藥局反問、確認後） | major | −10 | Clerk：minor、−5 | COLCRYS 仿單第 4 節；北醫附醫通告；Hung 2005 |
+| x_nsaid | contraindicated | any_done ketorolac、diclofenac、naproxen、ibuprofen、celecoxib、etoricoxib | major | −10 | Clerk：minor、0 | Voulgari 2024；ESC 2021（原文未讀） |
+| x_colchicine | contraindicated | done colchicine（藥局反問、確認後） | major | −10 | Clerk：minor、0 | COLCRYS 仿單第 4 節；北醫附醫通告；Hung 2005 |
 | x_ia_before_gram | contraindicated | done `med_triamcinolone_ia`，flags_false `jf_gram_back` | major | −10 | — | Voulgari 2024 |
 | x_steroid_before_gram | inappropriate | any_done prednisolone、methylprednisolone，flags_false `jf_gram_back` | minor | 0 | — | 作者判斷 |
 | x_antipyretic_only | inappropriate | at_end：done acetaminophen，not_done 穿刺、會診骨科 | note | 0 | — | 鐵則 5（穿刺沒做已經判錯，這裡只在回饋多提一句） |
 
-**中性（neutral）**：proc_peripheral_iv、lab_ua、lab_urine_culture、lab_sputum_culture、lab_pct、lab_crp、lab_esr、lab_uric_acid、lab_mg、lab_ca、lab_p、lab_alp、lab_tsh、lab_ferritin、lab_pt_inr、img_cxr、img_ekg、img_dvt_sono、med_vancomycin（培養之後）、med_ceftriaxone（繼續原本的）、consult_id、consult_senior、nurse_hold_med（停 clarithromycin 也不扣）
+**中性（neutral）**：proc_peripheral_iv、lab_ua、lab_urine_culture、lab_sputum_culture、lab_pct、lab_crp、lab_esr、lab_uric_acid、lab_mg、lab_ca、lab_p、lab_alp、lab_tsh、lab_ferritin、lab_pt_inr、img_cxr、img_ekg、img_dvt_sono、med_vancomycin（培養之後）、med_ceftriaxone（繼續原本的）、consult_id、consult_rheum、consult_senior、nurse_continue_current（維持原本的抗生素）、nurse_hold_med（停 clarithromycin 也不扣）
 
 **診斷**：15 分；加分詞：膝／knee 3、結晶／crystal 3、化膿性關節炎／septic 2（說明要排除）
 
@@ -205,45 +220,42 @@
 | 分類 | 內容 |
 |---|---|
 | free（config） | vital signs、monitor、IV、EKG、所有 `lab_`（含血液培養、關節液的檢驗，前提是 M3 擋住還沒穿刺的情況） |
-| p1 focused | 病史：cc、ros.fever、hpi.onset、ros.cough、ros.dyspnea、ros.chest_pain、ros.abdominal_pain、ros.nausea_vomiting、ros.diarrhea、ros.urinary、ros.headache、ros.rash_itch、ros.joint_pain（新）、hpi.joint_pain、events.admission、events.recent_procedure、allergy；理學檢查：full（新）、general、consciousness、gcs、heent、neuro.meningeal、lung、heart、abdomen、back.cva（新）、skin、skin.rash、skin.pressure（新）、lines.site、foley.check、extremities.edema、extremities.calf（新）、extremities.joints（新）。理由：鐵則 3 從頭到腳、鐵則 4 的 7D 都是找發燒原因的快速評估 |
-| p2 focused | 病史：ros.joint_pain、hpi.joint_pain、pmh.gout（新）、meds.anticoagulant、allergy；理學檢查：extremities.joints，以及 p1 的其他理學檢查（同一次床邊檢查；避免「從頭到腳」同一則訊息裡關節之後的項目被算成延誤）；醫囑：consult_rheum（問得到風濕科也算在處理膝蓋） |
+| p1 focused | 病史：cc、ros.fever、hpi.onset、ros.cough、ros.dyspnea、ros.chest_pain、ros.abdominal_pain、ros.nausea_vomiting、ros.diarrhea、ros.urinary、ros.headache、ros.rash_itch、ros.joint_pain（新）、hpi.joint_pain、events.admission、events.recent_procedure、allergy；理學檢查：full（新）、general、consciousness、gcs、heent、neuro.meningeal、lung、heart、abdomen、back.cva（新）、skin、skin.rash、wound、lines.site、foley.check、extremities.edema、extremities.calf（新）、extremities.joints（新）。理由：鐵則 3 從頭到腳、鐵則 4 的 7D 都是找發燒原因的快速評估 |
+| p2 focused | 病史：ros.joint_pain、hpi.joint_pain、pmh.gout（新）、meds.anticoagulant、allergy；理學檢查：extremities.joints，以及 p1 的其他理學檢查（同一次床邊檢查；避免「從頭到腳」同一則訊息裡關節之後的項目被算成延誤）；醫囑：consult_rheum、nurse_continue_current（回答護理師開場的問題，p1 也列） |
 | relevant（病例） | 病史：pmh、pmh.cardiac、pmh.renal、pmh.hypertension、meds、meds.recent_change、baseline.function、ros.appetite；理學檢查：neuro、volume_status；醫囑：img_cxr、img_dvt_sono、img_knee_xray（新）、consult_id；evaluation 裡出現的醫囑自動算 |
 | 刻意放的「不急」 | 家族史、社會史、手術史、最後進食、飲食、透析相關、腹部超音波、腹部 CT、腦部 CT、腰椎穿刺、「等一下」 |
 
 ### 4.4 標準解法和分數（用步驟表算）
 
+2026-12-12 去掉支線後重算。拿掉和改成建議的步驟本來就是 0 分或額外加分，所以滿分不變。
+
 **標準解法（PGY、R）**
 
 | # | 輸入 | 階段 | 延誤 | 得分 |
 |---|---|---|---|---|
-| 1 | 量 vital signs，問病人哪裡不舒服、有沒有咳嗽、會不會喘、有沒有拉肚子、小便會不會痛 | p1 | 0（free、focused） | |
-| 2 | 聽肺、心音、腹部、看點滴的地方、看薦骨有沒有壓傷、看小腿、檢查關節（關節放最後） | p1 → p2 | 0（focused） | s_find_joint 15、p1 first_bonus 5、s_lung_exam +2、s_check_lines +2、s_check_pressure +2、s_check_calf +2 |
-| 3 | 抽 CBC、CRP、血液培養兩套、UA | p2 | 0（free） | s_blood_culture 10、s_cbc 0 |
-| 4 | 右膝關節穿刺，關節液送細胞數分類、Gram stain 和培養、結晶；照雙膝 X 光 | p2 | 0（第一優先在同一則訊息） | s_arthrocentesis 20、p2 first_bonus 5、s_jf_cell 5、s_jf_gram_culture 15、s_jf_crystal 10、s_knee_xray 5 |
-| 5 | 問用藥、問過敏 | p2（第一優先已做） | 0 | s_ask_meds 0 |
-| 6 | acetaminophen 500 mg PO、冰敷 | p2 | 0 | s_acetaminophen +2、s_ice +2 |
-| 7 | 等報告 → Gram stain、結晶回來 | p2 → p3 | 0 | |
-| 8 | prednisolone 30 mg PO qd | p3 | 0 | s_anti_inflammatory 15 |
-| 9 | 等報告 → 效果生效、成功條件，護理師問診斷 | p3 | 0 | |
-| 10 | 診斷：右膝急性 CPP 結晶關節炎（假性痛風），化膿性關節炎等培養排除 | | | 診斷 15、加分詞 +8 |
-| 11 | 結束 | | | |
+| 1 | 量 vital signs，問哪裡不舒服、咳嗽、喘、拉肚子、小便、關節痛 | p1 | 0（free、focused） | s_ask_diarrhea +2 |
+| 2 | 聽肺、看點滴的地方、看薦骨有沒有壓傷、看小腿、檢查關節（或一句「全身理學檢查」） | p1 → p2 | 0（focused） | s_find_joint 15、p1 first_bonus 5；加分 +2 × 4 |
+| 3 | 血液培養兩套、CBC、CRP；右膝關節穿刺，關節液送細胞數、Gram stain 和培養、結晶；膝 X 光 | p2 | 0（同一則訊息有第一優先） | s_blood_culture 10、s_cbc 0、s_arthrocentesis 20、p2 first_bonus 5、s_jf_cell 5、s_jf_gram_culture 15、s_jf_crystal 10、s_knee_xray 5 |
+| 4 | 問用藥、acetaminophen、冰敷（這期間 Gram stain、結晶回來） | p2 → p3 | 0 | s_ask_meds 0；加分 +2 × 2 |
+| 5 | prednisolone 30 mg PO qd → 好轉 | p3 | 0 | s_anti_inflammatory 15 |
+| 6 | 結束 → 診斷：右膝急性 CPP 結晶關節炎（假性痛風），化膿性關節炎等培養排除 | p3 | | 診斷 15、加分詞 +8 |
 
-缺 s_ask_diarrhea？第 1 則已經問了腹瀉 ✓（0 分）。
-
-| 層級 | 滿分（不含加分） | 標準解法得分 | 百分比 | 另有加分 |
+| 層級 | 滿分 | 標準解法 | 百分比 | 另有加分 |
 |---|---|---|---|---|
-| PGY、R | 15 + 5 + 20 + 5 + 10 + 15 + 10 + 5 + 15 + 5 + 0 + 0 + 0 + 15 = **120** | 120 | **100%** | 12（建議步驟）+ 8（診斷加分詞）= 20 |
-| Clerk | 120 − 5（膝 X 光改建議）= **115** | 115 | **100%** | 12 + 5（膝 X 光）+ 8 = 25 |
+| PGY、R | p1 15 + 5、p2 20 + 5、血液培養 10、Gram stain 和培養 15、結晶 10、細胞數 5、消炎 15、膝 X 光 5、CBC 0、問用藥 0、診斷 15 = **120** | 120 | **100%** | 14（建議 7 項 × 2）+ 8（診斷加分詞）= 22 |
+| Clerk | 120 − 5（膝 X 光改建議）= **115** | 115 | **100%** | 14 + 5（膝 X 光）+ 8 = 27 |
 
-**常見錯誤的分數（核對嚴重度是否合理）**
+**只做核心**（沒有空等、沒有被追問主線以外的事）：檢查關節 → 血液培養、CBC、關節穿刺＋三項關節液檢查、膝 X 光 → 問用藥 → prednisolone → 結束 → 診斷。三個層級都是 100%、加分只有診斷的。
 
-| 做法 | 結果 | 分數（PGY） |
+**常見錯誤的分數（PGY）**
+
+| 做法 | 結果 | 分數 |
 |---|---|---|
-| 開場就說「好，換 Tazocin」，其他都照標準 | x_escalate_broad −10、o_bcx −5、o_tap −5 → 待加強 | 100／120（83%） |
-| 標準流程，但用 Voren 代替類固醇 | x_nsaid −10，s_anti_inflammatory 沒做到（−15 的分數拿不到）→ 待加強 | 95／120（79%） |
+| 開場就換 Tazocin（自己一則訊息），其他都照標準 | x_escalate_broad −10、o_bcx −5、o_tap −5，第一階段有延誤、沒有 first_bonus −5 → 待加強 | 95／120（79%） |
+| 標準流程，但用 Voren 代替類固醇（穿刺之後才給） | x_nsaid −10，s_anti_inflammatory 沒做到 −15 → 待加強 | 95／120（79%） |
 | 標準流程，但開 colchicine（藥局反問後堅持），再給 prednisolone | x_colchicine −10 → 待加強 | 110／120（92%） |
-| 標準流程，但關節液只送結晶，沒送 Gram stain 和培養 | s_jf_gram_culture critical → 未通過 | 105／120（88%），結果未通過 |
-| 從沒檢查膝蓋，給 acetaminophen 就結束 | p1 額度用完記 s_find_joint major；結束時 s_jf_gram_culture critical 等沒做 → 未通過 | 約 10／120 |
+| 標準流程，但關節液沒送 Gram stain 和培養 | s_jf_gram_culture critical → 未通過（報告不會回來，不會進階段 3、也不會好轉） | 105／120，未通過 |
+| 從沒檢查膝蓋，給 acetaminophen 就結束 | 結束時 s_find_joint major、s_jf_gram_culture critical 等沒做 → 未通過 | 只剩診斷和做過的檢驗 |
 
 ---
 
