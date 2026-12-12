@@ -6,7 +6,7 @@
  "levels": {
   "clerk": {
    "label": "Clerk",
-   "description": "藥只要寫種類就可以（寫藥名也可以），劑量和途徑自動用標準值。",
+   "description": "藥寫種類即可，劑量和途徑自動帶入。",
    "framing": "跟學長報告處置",
    "order_specificity": "class_or_name",
    "autocomplete": false,

@@ -21,8 +21,9 @@ export function mountStart({ root, shared, catalog, selection, store, onStart, o
   const cases = catalog.cases.filter((c) => allowed.includes(c.status));
   const levelOpts = Object.entries(shared.levels.levels).map(([k, v]) => [k, v.label || k]);
   // 示範模式不是引擎的模式（不在 config/modes.json）：直接看病例的示範參考，不存檔
-  const modeOpts = [...["teaching", "formal"].filter((m) => shared.modes[m]).map((m) => [m, shared.modes[m].label || m]), ["demo", "示範模式"]];
-  const modeHelp = { teaching: "有提示、可以退回，做完一步馬上講解。", formal: "沒有提示、不能退回，講解全部留到回饋。", demo: "選一個病例，直接看標準做法從頭到尾的問答，只能看。" };
+  // 按鈕上不重複寫「模式」（欄位名稱已經是「練習模式」）
+  const modeOpts = [...["teaching", "formal"].filter((m) => shared.modes[m]).map((m) => [m, (shared.modes[m].label || m).replace(/模式$/, "")]), ["demo", "示範"]];
+  const modeHelp = { teaching: "有提示、可以退回，做完一步馬上講解。", formal: "沒有提示、不能退回，講解全部留到回饋。", demo: "直接看標準做法的問答，只能看。" };
 
   const figure = doctorFigure(); // 重畫時沿用同一個，動畫不會重來
 
@@ -52,7 +53,9 @@ export function mountStart({ root, shared, catalog, selection, store, onStart, o
           h("p", { class: "muted small field-help level-help" }, shared.levels.levels[p.level]?.description || "")),
         h("div", { class: "field" }, h("div", { class: "field-label" }, "練習模式"), segmented("mode", modeOpts, p.mode, (v) => set({ mode: v })),
           h("p", { class: "muted small field-help" }, modeHelp[p.mode] || "")),
-        demo ? null : h("div", { class: "field" }, h("div", { class: "field-label" }, "選題方式"), segmented("pick", [["self", "自己選"], ["random", "隨機抽"]], p.pick, (v) => set({ pick: v }))))));
+        h("div", { class: "field" }, h("div", { class: "field-label" }, "選題方式"), demo
+          ? segmented("pick", [["self", "自己選"]], "self", () => {}) // 示範只能自己選；不改存下來的選題方式
+          : segmented("pick", [["self", "自己選"], ["random", "隨機抽"]], p.pick, (v) => set({ pick: v }))))));
 
     if (p.pick === "self" || demo) {
       const sel = selection.self_select || {};
