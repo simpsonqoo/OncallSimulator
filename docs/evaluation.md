@@ -69,7 +69,7 @@
 |---|---|
 | immediate、conditional | 該階段（或情況出現後）的延誤額度用完的那一刻；進過這個階段、額度還沒用完就結束的，結束時判斷 |
 | required | 結束時（使用者說結束、時間用完，或達到結束條件）。病例因 critical 或失敗提前結束時不判斷 |
-| contraindicated、inappropriate | 做的那一刻（有確認流程的，確認後才算）；`trigger.at_end` 的在結束時判斷 |
+| contraindicated、inappropriate | 做的那一刻（有確認流程的，確認後才算）；`trigger` 的 done、any_done 也可以寫 `exam:<主題>`（例如 `exam:rectal`，嗜中性球低下做肛門指診），檢查的那一刻判斷；`trigger.at_end` 的在結束時判斷 |
 | order | 做 B 的那一刻，A 還沒做就觸發；A 寫在同一則訊息裡預設不算錯（`same_message` 可以改，見第六節）。A 報告回來前被 DC、B 已經做過 → DC 的那一刻觸發 |
 | paired、follow_up | 超過允許的事件數的那一刻；結束時還沒做到也算 |
 | interval | 第二次執行太早的那一刻，或間隔已經超過上限的那一刻（引擎還沒實作，見第六節） |

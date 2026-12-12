@@ -4,6 +4,7 @@
 //
 // 呼叫點（都在 step.js、orders.js、phases.js）：
 //   onExecute    執行一個醫囑之後：禁忌、順序（暫定）、搭配和追蹤的 watch、劑量／途徑／速度／醫囑不完整
+//   onExam       做了理學檢查之後：禁忌（trigger 寫 exam:主題，例如嗜中性球低下做肛門指診）
 //   onDiscontinue  DC 掉報告還沒回來的檢驗、影像：順序規則的 before 重新判斷
 //   onClassOnly  PGY、R 只寫藥物種類
 //   afterAction  每則訊息處理完：搭配和追蹤超過期限（同一則訊息裡寫的一起算）
@@ -64,6 +65,11 @@ export function onExecute(ctx, st, out, id, rec, action) {
   order(ctx, st, id, rec);
   watches(ctx, st, id, rec);
   orderQuality(ctx, st, id, rec, action);
+}
+
+/** 理學檢查也可能是不該做的事（prohibited 的 trigger 寫 "exam:主題"）。只看直接做的那個主題 */
+export function onExam(ctx, st, topic) {
+  prohibited(ctx, st, `exam:${topic}`);
 }
 
 function prohibited(ctx, st, id) {

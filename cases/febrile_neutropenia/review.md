@@ -109,6 +109,19 @@
 | 設定 | 20:30、林護理師 |
 | 台詞 | 燒不退、休克過後好轉、休克沒輸液再延誤的護理師台詞 |
 
+### 第 7 步寫 case.json 時補上的內容
+
+列在 case.json 的 `authoring_notes.added_not_in_source`、`changed_from_source`：
+
+| 類別 | 內容 |
+|---|---|
+| 技術旗標 | `antipseudo_due`、`wrong_abx_due`（給藥再 6 件事後設，好轉和燒不退由 rules 判斷）；`shock_fluid_worked`（休克後輸液再 2 件事後設） |
+| 狀態 | 休克時先輸液、還沒給抗生素：病情不變；這時加 norepinephrine 到 92/52 |
+| 台詞 | 休克過又沒選對藥時的「還是在發燒」；量肛溫之後「和耳溫差不多」；會診、周邊 IV、monitor、痰培養、糞便潛血的回覆 |
+| 講解 | 抗生素、決策點、提示三層、步驟、禁忌、debrief 的文字 |
+| Clerk 種類 | 多對應 fluoroquinolone、頭黴素、aminoglycoside、NSAID（照病例 10） |
+| 改寫 | 塞劑、口服 vancomycin 的反問改成「確定要…嗎？」；p3 提問的「86/48」改成「血壓還是很低」；meds 改條列式 |
+
 ### 改掉的內容
 
 | 項目 | 原本 | 改成 | 理由 |

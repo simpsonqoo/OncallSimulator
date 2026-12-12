@@ -4,8 +4,7 @@
   "格式": "見 tests/parser_cases/README.md",
   "檢查": "python -X utf8 tools/check_parser_cases.py",
   "說明": "febrile_neutropenia 的醫囑和問法，重點是撞字：Port-A（培養、檢查、問診、管路）、portable CXR、體溫和肛溫、肛門視診和指診、G-CSF、抗綠膿桿菌抗生素、上次的 CBC 和抽 CBC。預期結果依 progress.md 第 6 步和 review.md 寫，不是照比對器的輸出抄。level 沒寫代表各層級結果相同",
-  "case": null,
-  "case 備註": "第 7 步寫好 case.json 後改成 \"febrile_neutropenia\"（讀 nurse_hold_med targets）"
+  "case": "febrile_neutropenia"
  },
  "cases": [
   {
@@ -3809,6 +3808,76 @@
    ],
    "source": "febrile_neutropenia 2026-12-12",
    "note": "問之前的結果，不是開檢驗（守住的反例）"
+  },
+  {
+   "id": "fn223",
+   "input": "改口服",
+   "context": {
+    "nurse_last": "醫師，化療後的病人我們一般不用塞劑，確定要用塞劑嗎？",
+    "pending": {
+     "asking": "confirm",
+     "kind": "wrong_route",
+     "id": "med_acetaminophen"
+    }
+   },
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_acetaminophen",
+     "route": "PO"
+    }
+   ],
+   "tags": [
+    "context"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "護理師反問塞劑時直接講要改的途徑"
+  },
+  {
+   "id": "fn224",
+   "input": "那改 IV",
+   "context": {
+    "nurse_last": "醫師，口服 vancomycin 不會吸收到血中，確定要口服嗎？",
+    "pending": {
+     "asking": "confirm",
+     "kind": "wrong_route",
+     "id": "med_vancomycin"
+    }
+   },
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_vancomycin",
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "context"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "同上"
+  },
+  {
+   "id": "fn225",
+   "input": "改口服",
+   "context": {
+    "nurse_last": "醫師，病人在化療後，我們一般不量肛溫，耳溫是 38.3。確定要量肛溫嗎？",
+    "pending": {
+     "asking": "confirm",
+     "kind": "confirm_required",
+     "id": "nurse_rectal_temp"
+    }
+   },
+   "expect": [
+    {
+     "kind": "unknown"
+    }
+   ],
+   "tags": [
+    "context"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "危險醫囑的反問不能因為講了途徑就當成確認（守住的反例）"
   }
  ]
 }

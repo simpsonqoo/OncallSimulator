@@ -29,6 +29,16 @@
    "difficulty": 3,
    "est_minutes": 20,
    "category": "感染"
+  },
+  {
+   "number": "11",
+   "case_id": "febrile_neutropenia",
+   "chief_complaint": "發燒 38.3 度，CBC 還沒出來",
+   "reveal_label": "Febrile neutropenia（DLBCL，R-CHOP 後第 10 天）",
+   "status": "draft",
+   "difficulty": 2,
+   "est_minutes": 15,
+   "category": "感染"
   }
  ]
 }

@@ -320,6 +320,8 @@ export function parse(input, lex, opts = {}) {
         if (a.route) return [orderItem(pending.id, a)];
         if (yes && pending.proposed) return [{ kind: "order", id: pending.id, route: pending.proposed }];
       }
+      // 護理師反問途徑（「確定要用塞劑嗎？」）時直接講要改的途徑：「改口服」「IV」
+      if (pending.asking === "confirm" && pending.kind === "wrong_route" && a.route && !has(text, fw.negation)) return [orderItem(pending.id, a)];
       if (pending.asking === "rate" && a.rate) return [orderItem(pending.id, a)];
     }
   }

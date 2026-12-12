@@ -1,0 +1,3597 @@
+{
+  "schema_version": "0.1",
+  "meta": {
+    "id": "febrile_neutropenia",
+    "number": "11",
+    "title": "夜班發燒：CBC 還沒出來",
+    "chief_complaint": "發燒 38.3 度，CBC 還沒出來",
+    "reveal_label": "Febrile neutropenia（DLBCL，R-CHOP 後第 10 天）",
+    "status": "draft",
+    "category": "感染",
+    "difficulty": 2,
+    "est_minutes": 15,
+    "source": "作者自寫劇本 source/script.md（2026-12-12，使用者審核通過）",
+    "version": "0.1",
+    "learning_objectives": [
+      "化療後發燒，CBC 還沒出來也要先當成嗜中性球低下發燒處理",
+      "抗生素前抽周邊和 Port-A 血液培養，馬上給抗綠膿桿菌的 β-lactam",
+      "知道什麼時候才需要加 vancomycin",
+      "從頭到腳找感染源，避免肛門指診、肛溫、塞劑",
+      "用 MASCC 評估風險，知道它的限制"
+    ]
+  },
+  "patient": {
+    "bed": "12",
+    "age": 58,
+    "sex": "女",
+    "weight_kg": 60,
+    "height_cm": 158,
+    "allergy": "無已知藥物過敏",
+    "ward": "血液腫瘤科病房",
+    "admission_reason": "新診斷淋巴瘤，住進來放 Port-A、打第一次化療",
+    "admission_dx": "瀰漫性大 B 細胞淋巴瘤（新診斷）"
+  },
+  "setting": {
+    "shift": "夜班",
+    "clock_start": "20:30",
+    "nurse_name": "林護理師",
+    "time_model": "不計時。用階段和延誤額度判斷時機（docs/pacing.md），clock_start 只用來顯示敘事時間"
+  },
+  "opening": {
+    "nurse": "醫師，12 床發燒，耳溫 38.3 度。傍晚抽的 CBC 還沒出來，請問要怎麼處理？",
+    "hidden_from_student": "R-CHOP 後第 10 天，3 天前 ANC 約 1,080 而且在往下掉；CBC 回來 ANC 90，是嗜中性球低下發燒。化療日期、Port-A、上次的 CBC 都要自己問"
+  },
+  "initial_state": {
+    "phase": "p1_fever_call",
+    "fever_state": "s0",
+    "vitals": {
+      "HR": 104,
+      "SBP": 118,
+      "DBP": 72,
+      "RR": 18,
+      "SpO2": 97,
+      "BT": 38.3,
+      "o2": "room air"
+    },
+    "consciousness": "清醒，對答正常（GCS E4V5M6）",
+    "rhythm": "sinus tachycardia",
+    "lactate": 1.6,
+    "abg": {
+      "pH": 7.42,
+      "PaCO2": 38,
+      "PaO2": 92,
+      "HCO3": 24,
+      "SaO2": 97
+    },
+    "vbg": {
+      "pH": 7.38,
+      "PvCO2": 44,
+      "HCO3": 25
+    },
+    "symptoms": [
+      "發冷",
+      "疲倦"
+    ],
+    "flags": {
+      "abx_given": false,
+      "antipseudo_given": false,
+      "abx_effect": false,
+      "septic_shock": false,
+      "shock_fluid_given": false,
+      "antipseudo_due": false,
+      "wrong_abx_due": false,
+      "shock_fluid_worked": false
+    },
+    "pending_labs": [
+      {
+        "id": "lab_cbc",
+        "due_actions": 4,
+        "reorder_reply": "CBC 傍晚已經抽了，檢驗科還在跑，出來我馬上跟你說。"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "id": "p1_fever_call",
+      "label": "化療後發燒，CBC 還沒出來",
+      "urgency": "urgent",
+      "situation": "12 床發燒 38.3 度，傍晚抽的 CBC 還沒出來。",
+      "first": [
+        "s_abx"
+      ],
+      "within": [
+        "s_bc_peripheral",
+        "s_bc_port",
+        "s_ask_chemo"
+      ],
+      "focused": [
+        "history:cc",
+        "history:hpi.onset",
+        "history:ros.fever",
+        "history:allergy",
+        "history:pmh.cancer",
+        "history:events.recent_meds",
+        "history:events.admission",
+        "history:status.lines",
+        "history:ros.catheter_site",
+        "history:pmh",
+        "history:ros.consciousness_change",
+        "history:baseline.mental",
+        "history:status.io",
+        "history:events.recent_labs",
+        "history:meds.recent_antibiotics",
+        "history:pmh.prior_cultures",
+        "exam:general",
+        "exam:gcs",
+        "exam:lines.site",
+        "exam:extremities.perfusion",
+        "fluid_normal_saline",
+        "fluid_lactated_ringers",
+        "fluid_plasmalyte",
+        "fluid_crystalloid_generic"
+      ],
+      "focused_note": "直接影響要不要馬上給抗生素、給哪一種的快速評估：化療時間、過敏、Port-A、上次的 CBC、抗生素和培養史；幾秒鐘的床邊確認（意識、灌流、管路）；休克時要能先給輸液。review.md 第四節「相關程度」",
+      "budget": 3,
+      "budget_note": "比預設寬（使用者 2026-12-12 確認）：先問一兩件相關的事可以，但「等 CBC」扣 2、再做一件別的事就用完",
+      "first_bonus": {
+        "step": "s_abx",
+        "points": 10,
+        "desc": "沒有延誤就給了抗生素"
+      },
+      "escalation": [
+        {
+          "when": {
+            "flags_false": [
+              "abx_given"
+            ]
+          },
+          "effects": [
+            {
+              "set": {
+                "vitals.HR": 118,
+                "vitals.SBP": 108,
+                "vitals.DBP": 64,
+                "vitals.RR": 22,
+                "vitals.SpO2": 96,
+                "vitals.BT": 39.2,
+                "consciousness": "清醒，一直發抖（GCS E4V5M6）",
+                "lactate": 2.2,
+                "abg": {
+                  "pH": 7.42,
+                  "PaCO2": 38,
+                  "PaO2": 92,
+                  "HCO3": 24,
+                  "SaO2": 97
+                },
+                "vbg": {
+                  "pH": 7.38,
+                  "PvCO2": 44,
+                  "HCO3": 25
+                },
+                "fever_state": "d1"
+              }
+            }
+          ],
+          "nurse": "醫師，12 床開始發抖，一直說好冷，耳溫 39.2，心跳 118。"
+        },
+        {
+          "when": {
+            "flags_false": [
+              "abx_given"
+            ]
+          },
+          "effects": [
+            {
+              "set": {
+                "vitals.HR": 128,
+                "vitals.SBP": 86,
+                "vitals.DBP": 48,
+                "vitals.RR": 26,
+                "vitals.SpO2": 94,
+                "vitals.BT": 39.0,
+                "consciousness": "嗜睡，要大聲叫才回答（GCS E3V4M6）",
+                "lactate": 4.1,
+                "abg": {
+                  "pH": 7.43,
+                  "PaCO2": 28,
+                  "PaO2": 72,
+                  "HCO3": 18,
+                  "SaO2": 94
+                },
+                "vbg": {
+                  "pH": 7.36,
+                  "PvCO2": 35,
+                  "HCO3": 19
+                },
+                "fever_state": "d2",
+                "flags.septic_shock": true
+              }
+            }
+          ],
+          "nurse": "醫師，12 床血壓掉到 86/48，呼吸變快，要大聲叫她才回答。"
+        },
+        {
+          "when": {
+            "flags_false": [
+              "abx_given"
+            ]
+          },
+          "effects": [
+            {
+              "set": {
+                "vitals.HR": 138,
+                "vitals.SBP": 68,
+                "vitals.DBP": 36,
+                "vitals.RR": 30,
+                "vitals.SpO2": 90,
+                "vitals.BT": 39.0,
+                "consciousness": "叫不太醒（GCS E2V2M5）",
+                "abg": {
+                  "pH": 7.43,
+                  "PaCO2": 28,
+                  "PaO2": 72,
+                  "HCO3": 18,
+                  "SaO2": 94
+                },
+                "vbg": {
+                  "pH": 7.36,
+                  "PvCO2": 35,
+                  "HCO3": 19
+                },
+                "fever_state": "fail_p1"
+              }
+            }
+          ],
+          "outcome": "failure",
+          "nurse": "醫師！12 床血壓只剩 68/36，叫不太醒！"
+        }
+      ],
+      "escalation_note": "劇本第 14 節。正式模式 s_abx 是 critical，第 1 段就結束；教學模式暫停後選繼續才會到第 2、3 段",
+      "next": [
+        {
+          "to": "p2_workup",
+          "when": {
+            "flags_true": [
+              "abx_given",
+              "septic_shock",
+              "shock_fluid_given"
+            ]
+          }
+        },
+        {
+          "to": "p3_shock",
+          "when": {
+            "flags_true": [
+              "abx_given",
+              "septic_shock"
+            ]
+          }
+        },
+        {
+          "to": "p2_workup",
+          "when": {
+            "flags_true": [
+              "abx_given"
+            ]
+          }
+        }
+      ],
+      "decision_question": {
+        "type": "first",
+        "speaker": "總醫師",
+        "prompt": "12 床發燒 38.3，CBC 還沒出來，你現在最優先要做什麼？",
+        "accept": [
+          "med_cefepime",
+          "med_pip_tazo",
+          "med_meropenem",
+          "med_imipenem",
+          "med_ceftazidime"
+        ],
+        "acceptable": [
+          "lab_blood_culture",
+          "lab_blood_culture_catheter",
+          "med_ceftriaxone",
+          "med_ertapenem",
+          "med_flomoxef",
+          "med_cefmetazole",
+          "med_levofloxacin",
+          "med_amikacin",
+          "med_aztreonam"
+        ],
+        "choices": [
+          {
+            "id": "a",
+            "text": "抽完血液培養，馬上給抗綠膿桿菌的 β-lactam（例如 cefepime）",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "等 CBC 確認 ANC 再決定"
+          },
+          {
+            "id": "c",
+            "text": "先給退燒藥觀察"
+          },
+          {
+            "id": "d",
+            "text": "給 ceftriaxone，再加 vancomycin"
+          }
+        ],
+        "feedback_correct": "對。化療後第 7–14 天是白血球最低的時候，3 天前 ANC 約 1,080 而且在往下掉：化療後發燒要先當成嗜中性球低下發燒處理，不等 CBC。先抽周邊和 Port-A 各一套血液培養，馬上給抗綠膿桿菌的 β-lactam（cefepime、piperacillin/tazobactam 或 carbapenem），第一劑最好在 1 小時內（ASCO/IDSA 2018）。",
+        "feedback_acceptable": "方向對，但還不夠：培養抽完要馬上接抗生素，不能等；抗生素要涵蓋綠膿桿菌，ceftriaxone 不夠。用 cefepime、piperacillin/tazobactam 或 carbapenem（meropenem、imipenem）。",
+        "feedback_wrong": "最優先的是抗生素。化療後第 7–14 天是白血球最低的時候，3 天前 ANC 約 1,080 而且在往下掉；嗜中性球低下時感染的症狀不明顯、進展很快，等 CBC 或只退燒都會延誤。先抽周邊和 Port-A 各一套血液培養，馬上給抗綠膿桿菌的 β-lactam（例如 cefepime 2 g IV）。ceftriaxone 沒有涵蓋綠膿桿菌；沒有適應症時 vancomycin 不是常規（IDSA 2010）。"
+      }
+    },
+    {
+      "id": "p2_workup",
+      "label": "抗生素開始後",
+      "urgency": "routine",
+      "situation": "抗生素已經開始。從頭到腳找感染源，評估風險。",
+      "first": [],
+      "within": [
+        "s_abx_antipseudo",
+        "s_exam_port",
+        "s_exam_oral",
+        "s_exam_perianal",
+        "s_renal"
+      ],
+      "focused": [],
+      "next": [],
+      "decision_question": {
+        "type": "multi",
+        "speaker": "總醫師",
+        "prompt": "抗生素開始了，接下來還要做哪些事？",
+        "expected": [
+          "exam:lines.site",
+          "exam:heent.oral",
+          "exam:perianal",
+          "img_cxr"
+        ],
+        "feedback": "從頭到腳找感染源。嗜中性球低下時發炎反應很弱，紅腫、膿、肺部浸潤都可能看不到，要主動看口腔黏膜、Port-A、肛門周圍（只看外觀，不做肛門指診、不量肛溫）、皮膚，聽呼吸音，照 CXR、驗尿。風險用 MASCC 評估：她 23 分，但住院中發燒、有 Port-A，照樣住院用靜脈抗生素，不考慮改口服回家。"
+      }
+    },
+    {
+      "id": "p3_shock",
+      "label": "敗血性休克",
+      "urgency": "immediate",
+      "situation": "抗生素給了，但已經是敗血性休克：血壓低、嗜睡、手腳偏冷（只有延誤後才會進來）。",
+      "first": [
+        "s_fluid"
+      ],
+      "within": [],
+      "focused": [
+        "history:allergy",
+        "history:cc",
+        "history:status.lines",
+        "exam:general",
+        "exam:gcs",
+        "exam:extremities.perfusion",
+        "exam:lines.site",
+        "med_norepinephrine",
+        "consult_icu",
+        "med_vancomycin"
+      ],
+      "focused_note": "休克時同時要做的處置（升壓劑、加護病房、這時加 vancomycin 有適應症）和幾秒鐘的床邊確認",
+      "escalation": [
+        {
+          "when": {
+            "flags_false": [
+              "shock_fluid_given"
+            ]
+          },
+          "effects": [
+            {
+              "set": {
+                "vitals.HR": 134,
+                "vitals.SBP": 78,
+                "vitals.DBP": 42,
+                "vitals.RR": 28,
+                "vitals.SpO2": 93,
+                "vitals.BT": 39.0,
+                "consciousness": "嗜睡，要大聲叫才回答（GCS E3V4M6）",
+                "lactate": 4.8,
+                "abg": {
+                  "pH": 7.43,
+                  "PaCO2": 28,
+                  "PaO2": 72,
+                  "HCO3": 18,
+                  "SaO2": 94
+                },
+                "vbg": {
+                  "pH": 7.36,
+                  "PvCO2": 35,
+                  "HCO3": 19
+                },
+                "fever_state": "shock_2"
+              }
+            }
+          ],
+          "nurse": "醫師，12 床血壓還是很低，78/42。"
+        },
+        {
+          "when": {
+            "flags_false": [
+              "shock_fluid_given"
+            ]
+          },
+          "effects": [
+            {
+              "set": {
+                "vitals.HR": 140,
+                "vitals.SBP": 62,
+                "vitals.DBP": 30,
+                "vitals.RR": 30,
+                "vitals.SpO2": 90,
+                "vitals.BT": 39.0,
+                "consciousness": "叫不醒（GCS E1V2M4）",
+                "abg": {
+                  "pH": 7.43,
+                  "PaCO2": 28,
+                  "PaO2": 72,
+                  "HCO3": 18,
+                  "SaO2": 94
+                },
+                "vbg": {
+                  "pH": 7.36,
+                  "PvCO2": 35,
+                  "HCO3": 19
+                },
+                "fever_state": "fail_p3"
+              }
+            }
+          ],
+          "outcome": "failure",
+          "nurse": "醫師！12 床叫不醒了，血壓只剩 62/30！"
+        }
+      ],
+      "escalation_note": "劇本第 14 節「第 4 步補」。休克前給的輸液不算，所以看旗標 shock_fluid_given，不看 done",
+      "next": [
+        {
+          "to": "p2_workup",
+          "when": {
+            "flags_true": [
+              "shock_fluid_given"
+            ]
+          }
+        }
+      ],
+      "decision_question": {
+        "type": "first",
+        "speaker": "總醫師",
+        "prompt": "血壓還是很低，抗生素已經給了，現在最優先要做什麼？",
+        "accept": [
+          "fluid_normal_saline",
+          "fluid_lactated_ringers",
+          "fluid_plasmalyte",
+          "fluid_crystalloid_generic"
+        ],
+        "acceptable": [
+          "med_norepinephrine"
+        ],
+        "choices": [
+          {
+            "id": "a",
+            "text": "給 crystalloid 快速輸液",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "先等 lactate 報告"
+          },
+          {
+            "id": "c",
+            "text": "再加一種抗生素"
+          },
+          {
+            "id": "d",
+            "text": "先照 CXR"
+          }
+        ],
+        "feedback_correct": "對。這是敗血性休克：要給足輸液，至少 30 mL/kg 的 crystalloid（60 kg 約 1,800 mL；SSC 2021）。MAP 目標 65，輸液後還是低就加 norepinephrine，可以先從周邊開始。這時候血行動力學不穩定，加 vancomycin 有適應症（IDSA 2010）。",
+        "feedback_acceptable": "升壓劑可以早點從周邊開始，但要同時給足輸液：至少 30 mL/kg 的 crystalloid（SSC 2021）。",
+        "feedback_wrong": "這是敗血性休克，最優先的是輸液：至少 30 mL/kg 的 crystalloid（60 kg 約 1,800 mL；SSC 2021），不用等 lactate 或 CXR。MAP 目標 65，輸液後還是低就加 norepinephrine。這時候加 vancomycin 有適應症，但不能取代輸液。"
+      }
+    }
+  ],
+  "relevance": {
+    "說明": "第一優先還沒做時，哪些事算「相關但可以等」（扣 1 點）。沒列的病史、理學檢查、病例沒有的醫囑都算「不急」。evaluation 裡出現的醫囑自動算相關。規格見 docs/pacing.md",
+    "relevant": [
+      "history:ros.cough",
+      "history:ros.dyspnea",
+      "history:ros.chest_pain",
+      "history:ros.headache",
+      "history:ros.neck_stiffness",
+      "history:ros.mouth_pain",
+      "history:ros.nausea_vomiting",
+      "history:ros.appetite",
+      "history:ros.abdominal_pain",
+      "history:ros.diarrhea",
+      "history:ros.urinary",
+      "history:ros.perianal_pain",
+      "history:ros.rash_itch",
+      "history:meds",
+      "history:pmh.pulmonary",
+      "history:pmh.immune",
+      "history:events.recent_procedure",
+      "history:baseline.function",
+      "history:code_status",
+      "exam:heent",
+      "exam:heent.oral",
+      "exam:perianal",
+      "exam:rectal",
+      "exam:neuro.meningeal",
+      "exam:lung",
+      "exam:heart",
+      "exam:abdomen",
+      "exam:skin",
+      "exam:skin.rash",
+      "exam:extremities.edema",
+      "exam:volume_status",
+      "img_cxr",
+      "med_acetaminophen",
+      "consult_senior",
+      "consult_id",
+      "med_gcsf"
+    ],
+    "non_urgent_examples": "等報告（「等 CBC」扣 2）、家族史、社會史、手術史、最後進食、病例沒有的醫囑"
+  },
+  "levels": {
+    "說明": "層級設定，規格見 docs/levels.md。延誤額度和階段不分層級",
+    "allowed": [
+      "clerk",
+      "pgy",
+      "r"
+    ],
+    "clerk": {
+      "must_name": [],
+      "must_name_note": "不設。「抗生素」太籠統（drug_classes.json too_vague），護理師會反問",
+      "class_map": {
+        "cls_broad_spectrum": "med_cefepime",
+        "cls_antipseudomonal": "med_cefepime",
+        "cls_carbapenem": "med_meropenem",
+        "cls_third_gen_ceph": "med_ceftriaxone",
+        "cls_anti_mrsa": "med_vancomycin",
+        "cls_antipyretic": "med_acetaminophen",
+        "cls_vasopressor": "med_norepinephrine",
+        "cls_gcsf": "med_gcsf",
+        "cls_fluoroquinolone": "med_levofloxacin",
+        "cls_cephamycin": "med_flomoxef",
+        "cls_aminoglycoside": "med_amikacin",
+        "cls_nsaid": "med_ketorolac"
+      },
+      "class_map_note": "「頭孢菌素」不對應，護理師問是哪一個。fluoroquinolone、頭黴素、aminoglycoside、NSAID 照病例 10 補（review.md）"
+    },
+    "pgy": {},
+    "r": {}
+  },
+  "history": {
+    "_default": "病歷上沒有記載。",
+    "cc": "病人：「覺得全身發冷，很累。」",
+    "hpi.onset": "剛剛才開始覺得冷，我巡房的時候量到發燒。",
+    "hpi.location": "全身發冷，沒有特別哪裡痛。",
+    "hpi.prior_episodes": "沒有，這次住院第一次發燒。",
+    "diet.intake": "最近胃口差，每餐大概吃一半。",
+    "ros.fever": "覺得冷、有一點發抖。住院到現在之前都沒有發燒過。",
+    "ros.cough": "沒有咳嗽，也沒有痰。",
+    "ros.dyspnea": "不會喘。",
+    "ros.chest_pain": "沒有胸痛。",
+    "ros.palpitation": "沒有覺得心悸。",
+    "ros.syncope": "沒有昏倒。",
+    "ros.dizziness": "起身不會暈。",
+    "ros.headache": "沒有頭痛。",
+    "ros.neck_stiffness": "脖子不會硬。",
+    "ros.mouth_pain": "嘴巴和喉嚨都不會痛，吞東西也不會痛。",
+    "ros.nausea_vomiting": "前幾天會噁心，現在不會了，沒有吐。",
+    "ros.appetite": "胃口還是比較差。",
+    "ros.abdominal_pain": "肚子不會痛。",
+    "ros.diarrhea": "沒有拉肚子，昨天解了一次成形的大便。",
+    "ros.urinary": "解尿不會痛，沒有頻尿。",
+    "ros.urine_output": "尿量和平常差不多，沒有變少。",
+    "ros.flank_pain": "腰不會痛。",
+    "ros.leg_pain": "腳不會痛。",
+    "ros.perianal_pain": "肛門不會痛，坐著、排便的時候也不會。",
+    "ros.catheter_site": "Port-A 那裡不會痛。",
+    "ros.rash_itch": "沒有皮疹，也不會癢。",
+    "ros.bleeding": "沒有流鼻血、牙齦出血。",
+    "ros.melena_hematochezia": "沒有血便、黑便。",
+    "ros.consciousness_change": "沒有，人很清醒，講話正常。",
+    "ros.sick_contact": "家人和同房都沒有人生病。",
+    "events.admission": "新診斷的淋巴瘤，住進來放 Port-A、打第一次化療。第 5 天打完 R-CHOP，今天是化療後第 10 天，本來這兩天要出院。",
+    "events.recent_meds": "10 天前打第一次 R-CHOP，之後沒有新的藥。",
+    "events.recent_procedure": "住院第 3 天放了右前胸的 Port-A。",
+    "events.recent_labs": "3 天前的 CBC：WBC 1,800，segment 60%，Hb 10.2，血小板 9 萬 8。今天傍晚又抽了一次，報告還沒出來。",
+    "events.last_seen_well": "傍晚還好好的，剛剛才說冷。",
+    "pmh": "除了這次的淋巴瘤，沒有其他慢性病。",
+    "pmh.cancer": "瀰漫性大 B 細胞淋巴瘤（DLBCL），第 III 期，這次住院新診斷。第一次 R-CHOP 是 10 天前打的。",
+    "pmh.cardiac": "沒有心臟病。化療前做過心臟超音波，LVEF 64%。",
+    "pmh.hypertension": "沒有高血壓。",
+    "pmh.diabetes": "沒有糖尿病。",
+    "pmh.renal": "沒有腎臟病。",
+    "pmh.liver": "沒有肝病。化療前驗的 HBsAg、anti-HBc 都是陰性。",
+    "pmh.pulmonary": "沒有 COPD，也沒有氣喘。",
+    "pmh.immune": "化療中。R-CHOP 的 prednisolone 吃了 5 天，已經停了。沒有 HIV，沒有做過移植。",
+    "pmh.prior_cultures": "沒有培養過抗藥性細菌（MRSA、ESBL 這些），也沒有黴菌感染過。",
+    "pmh.surgery": "除了這次放 Port-A，沒有開過刀。",
+    "pmh.hospitalization": "這次之前沒有住過院。",
+    "meds": "住院中：\n・allopurinol 100 mg 一天三次\n・ondansetron 8 mg，噁心時吃\n・沒有其他固定的藥",
+    "meds.recent_change": "這幾天沒有改藥。",
+    "meds.recent_antibiotics": "這次住院沒有用過抗生素，也沒有吃預防性的抗生素。",
+    "meds.otc": "沒有自己吃成藥或中藥。",
+    "meds.anticoagulant": "沒有用抗凝血劑。",
+    "allergy": "沒有已知的藥物或食物過敏。",
+    "social": "和先生同住。不抽菸、不喝酒。",
+    "social.smoking": "不抽菸。",
+    "social.alcohol": "不喝酒。",
+    "family": "沒有特別的家族病史。",
+    "last_meal": "傍晚吃了半碗稀飯。",
+    "status.lines": "右前胸有 Port-A，現在有接針在打點滴。沒有導尿管或其他管路。",
+    "status.io": "點滴從 Port-A 滴，尿量和平常差不多。",
+    "status.o2": "沒有用氧氣。",
+    "status.npo": "沒有禁食。",
+    "code_status": "全力救治，沒有簽 DNR。",
+    "baseline.function": "可以自己走，生活自理。",
+    "baseline.mental": "平常清醒，對答正常。",
+    "status.family_present": "先生晚上陪病，現在在床邊。"
+  },
+  "exam": {
+    "_default": "這一項沒有明顯異常。",
+    "general": "清醒，看起來有點累，躺在床上，講話不喘。",
+    "gcs": "GCS E4V5M6。",
+    "pupils": "兩側瞳孔等大，對光反射正常。",
+    "heent": "結膜稍微蒼白，沒有黃疸。",
+    "heent.oral": "口腔黏膜完整，沒有潰瘍、白斑，牙齦沒有紅腫，喉嚨不紅。",
+    "neuro": "沒有局部神經學異常。",
+    "neuro.focal": "沒有局部神經學異常。",
+    "neuro.motor": "四肢都會動，力氣正常。",
+    "neuro.meningeal": "脖子柔軟，沒有頸部僵硬。",
+    "neck.jvp": "平躺看得到頸靜脈，沒有怒張。",
+    "lung": "兩側呼吸音清楚、對稱，沒有囉音。",
+    "heart": "心跳稍快、規則，沒有雜音。",
+    "abdomen": "腹部軟，沒有壓痛、反彈痛。",
+    "abdomen.bowel_sound": "腸音正常。",
+    "abdomen.bladder": "恥骨上不脹。",
+    "back.cva": "兩側肋脊角都沒有叩痛。",
+    "lines.site": "右前胸 Port-A：皮膚完整，沒有紅、腫、熱、壓痛，沒有分泌物，接針的地方乾淨。",
+    "perianal": "肛門周圍皮膚完整，沒有紅腫、裂傷、膿瘍。",
+    "rectal": "沒有摸到腫塊，指套上沒有血。",
+    "skin": "沒有皮疹、瘀斑，四肢溫暖。",
+    "skin.rash": "沒有皮疹、瘀斑。",
+    "skin.cellulitis": "沒有蜂窩組織炎。",
+    "wound": "沒有傷口，薦骨、腳跟沒有壓傷。",
+    "foley.check": "沒有導尿管。",
+    "extremities.joints": "關節沒有紅腫熱痛。",
+    "extremities.edema": "下肢沒有水腫。",
+    "extremities.calf": "兩側小腿沒有壓痛。",
+    "extremities.perfusion": "手腳溫，微血管回充 2 秒。",
+    "volume_status": "口腔黏膜不乾，沒有明顯脫水。",
+    "_by_state": {
+      "state_key": "fever_state",
+      "general": {
+        "d2": "看起來很虛弱，一直想睡，呼吸很快。",
+        "shock_ne": "看起來很虛弱，一直想睡，呼吸很快。",
+        "shock_2": "看起來很虛弱，一直想睡，呼吸很快。",
+        "d1": "蓋著被子一直發抖，臉紅，講話不喘。",
+        "wrong_abx": "清醒，還是說冷，看起來比剛剛累。",
+        "ok": "清醒，看起來舒服一點。",
+        "shock_fluid": "還是虛弱，但叫得醒，回答比較快。",
+        "shock_ok": "清醒，看起來好多了。"
+      },
+      "gcs": {
+        "d2": "GCS E3V4M6：要大聲叫才回答，回答不太切題。",
+        "shock_ne": "GCS E3V4M6：要大聲叫才回答，回答不太切題。",
+        "shock_2": "GCS E3V4M6：要大聲叫才回答，回答不太切題。",
+        "shock_fluid": "GCS E3V5M6：叫得醒，回答切題。"
+      },
+      "extremities.perfusion": {
+        "d2": "手腳偏冷、濕，微血管回充 4 秒。",
+        "shock_ne": "手腳偏冷、濕，微血管回充 4 秒。",
+        "shock_2": "手腳偏冷、濕，微血管回充 4 秒。",
+        "shock_fluid": "手腳變溫了，微血管回充 2 到 3 秒。"
+      },
+      "skin": {
+        "d2": "四肢偏冷、皮膚濕，沒有皮疹、瘀斑。",
+        "shock_ne": "四肢偏冷、皮膚濕，沒有皮疹、瘀斑。",
+        "shock_2": "四肢偏冷、皮膚濕，沒有皮疹、瘀斑。"
+      },
+      "neck.jvp": {
+        "d2": "平躺看不到頸靜脈，頸靜脈扁。",
+        "shock_ne": "平躺看不到頸靜脈，頸靜脈扁。",
+        "shock_2": "平躺看不到頸靜脈，頸靜脈扁。"
+      },
+      "volume_status": {
+        "d2": "頸靜脈扁，手腳冷，灌流不足。",
+        "shock_ne": "頸靜脈扁，手腳冷，灌流不足。",
+        "shock_2": "頸靜脈扁，手腳冷，灌流不足。"
+      }
+    }
+  },
+  "labs": {
+    "_default": "use_global_normals",
+    "lab_cbc": {
+      "value": {
+        "WBC": 0.6,
+        "Seg": 15,
+        "Band": 0,
+        "Lym": 70,
+        "Mono": 15,
+        "Hb": 9.6,
+        "Plt": 72
+      },
+      "unit": {
+        "WBC": "K/µL",
+        "Seg": "%",
+        "Band": "%",
+        "Lym": "%",
+        "Mono": "%",
+        "Hb": "g/dL",
+        "Plt": "K/µL"
+      },
+      "ref": {
+        "WBC": "3.5–11.0",
+        "Seg": "40–75",
+        "Band": "0–5",
+        "Lym": "20–45",
+        "Mono": "2–10",
+        "Hb": "12.0–16.0",
+        "Plt": "150–400"
+      },
+      "note": "ANC = 600 × (15% + 0%) = 90/µL。開場前已經抽（pending_labs）"
+    },
+    "lab_hb": {
+      "value": 9.6,
+      "unit": "g/dL",
+      "ref": "12.0–16.0"
+    },
+    "lab_plt": {
+      "value": 72,
+      "unit": "K/µL",
+      "ref": "150–400"
+    },
+    "lab_bun": {
+      "value": 14,
+      "unit": "mg/dL",
+      "ref": "7–20"
+    },
+    "lab_cr": {
+      "value": 0.7,
+      "unit": "mg/dL",
+      "ref": "0.5–1.0",
+      "note": "Cockcroft-Gault 約 83 mL/min（實際體重），抗生素不用調整"
+    },
+    "lab_electrolytes": {
+      "value": {
+        "Na": 136,
+        "K": 3.8,
+        "Cl": 102
+      },
+      "unit": {
+        "Na": "mmol/L",
+        "K": "mmol/L",
+        "Cl": "mmol/L"
+      },
+      "ref": {
+        "Na": "136–145",
+        "K": "3.5–5.1",
+        "Cl": "98–107"
+      }
+    },
+    "lab_na": {
+      "value": 136,
+      "unit": "mmol/L",
+      "ref": "136–145"
+    },
+    "lab_k": {
+      "value": 3.8,
+      "unit": "mmol/L",
+      "ref": "3.5–5.1"
+    },
+    "lab_cl": {
+      "value": 102,
+      "unit": "mmol/L",
+      "ref": "98–107"
+    },
+    "lab_ca": {
+      "value": 8.6,
+      "unit": "mg/dL",
+      "ref": "8.6–10.2",
+      "note": "白蛋白校正約 9.1"
+    },
+    "lab_ica": {
+      "value": 1.18,
+      "unit": "mmol/L",
+      "ref": "1.12–1.32"
+    },
+    "lab_mg": {
+      "value": 2.0,
+      "unit": "mg/dL",
+      "ref": "1.7–2.4"
+    },
+    "lab_p": {
+      "value": 3.4,
+      "unit": "mg/dL",
+      "ref": "2.5–4.5"
+    },
+    "lab_glucose": {
+      "value": 128,
+      "unit": "mg/dL",
+      "ref": "70–100"
+    },
+    "lab_dtx": {
+      "value": 126,
+      "unit": "mg/dL",
+      "turnaround": "poc"
+    },
+    "lab_lactate": {
+      "value_from_state": "lactate",
+      "unit": "mmol/L",
+      "ref": "0.5–2.0"
+    },
+    "lab_abg": {
+      "value_from_state": "abg",
+      "unit": {
+        "PaCO2": "mmHg",
+        "PaO2": "mmHg",
+        "HCO3": "mmol/L",
+        "SaO2": "%"
+      },
+      "ref": {
+        "pH": "7.35–7.45",
+        "PaCO2": "35–45",
+        "PaO2": "80–100",
+        "HCO3": "22–26",
+        "SaO2": "95–100"
+      },
+      "turnaround": "poc"
+    },
+    "lab_vbg": {
+      "value_from_state": "vbg",
+      "unit": {
+        "PvCO2": "mmHg",
+        "HCO3": "mmol/L"
+      },
+      "turnaround": "poc"
+    },
+    "lab_troponin": {
+      "value": 6,
+      "unit": "ng/L",
+      "ref": "< 15.6",
+      "note": "hs-troponin I，參考值同病例 10"
+    },
+    "lab_ck": {
+      "value": 62,
+      "unit": "U/L",
+      "ref": "26–192"
+    },
+    "lab_ckmb": {
+      "value": 1.2,
+      "unit": "ng/mL",
+      "ref": "< 5.0"
+    },
+    "lab_bnp": {
+      "value": 95,
+      "unit": "pg/mL",
+      "ref": "< 300",
+      "note": "NT-proBNP"
+    },
+    "lab_crp": {
+      "value": 5.2,
+      "unit": "mg/dL",
+      "ref": "< 0.5"
+    },
+    "lab_pct": {
+      "value": 0.32,
+      "unit": "ng/mL",
+      "ref": "< 0.5"
+    },
+    "lab_esr": {
+      "value": 46,
+      "unit": "mm/hr",
+      "ref": "< 30"
+    },
+    "lab_liver_panel": {
+      "value": {
+        "AST": 24,
+        "ALT": 31,
+        "T-bil": 0.7,
+        "ALP": 76,
+        "Albumin": 3.4
+      },
+      "unit": {
+        "AST": "U/L",
+        "ALT": "U/L",
+        "T-bil": "mg/dL",
+        "ALP": "U/L",
+        "Albumin": "g/dL"
+      },
+      "ref": {
+        "AST": "< 40",
+        "ALT": "< 40",
+        "T-bil": "0.2–1.2",
+        "ALP": "40–130",
+        "Albumin": "3.5–5.0"
+      }
+    },
+    "lab_ast": {
+      "value": 24,
+      "unit": "U/L",
+      "ref": "< 40"
+    },
+    "lab_alt": {
+      "value": 31,
+      "unit": "U/L",
+      "ref": "< 40"
+    },
+    "lab_bilirubin": {
+      "value": {
+        "T-bil": 0.7,
+        "D-bil": 0.2
+      },
+      "unit": {
+        "T-bil": "mg/dL",
+        "D-bil": "mg/dL"
+      },
+      "ref": {
+        "T-bil": "0.2–1.2",
+        "D-bil": "< 0.4"
+      }
+    },
+    "lab_albumin": {
+      "value": 3.4,
+      "unit": "g/dL",
+      "ref": "3.5–5.0"
+    },
+    "lab_alp": {
+      "value": 76,
+      "unit": "U/L",
+      "ref": "40–130"
+    },
+    "lab_ggt": {
+      "value": 24,
+      "unit": "U/L",
+      "ref": "< 40"
+    },
+    "lab_amylase": {
+      "value": 48,
+      "unit": "U/L",
+      "ref": "28–100"
+    },
+    "lab_lipase": {
+      "value": 28,
+      "unit": "U/L",
+      "ref": "< 60"
+    },
+    "lab_ammonia": {
+      "value": 28,
+      "unit": "µg/dL",
+      "ref": "< 60"
+    },
+    "lab_pt_inr": {
+      "value": {
+        "PT": 11.2,
+        "INR": 1.0
+      },
+      "unit": {
+        "PT": "秒"
+      },
+      "ref": {
+        "INR": "0.9–1.1"
+      }
+    },
+    "lab_aptt": {
+      "value": 30,
+      "unit": "秒",
+      "ref": "25–35"
+    },
+    "lab_coag_panel": {
+      "value": {
+        "PT": 11.2,
+        "INR": 1.0,
+        "aPTT": 30
+      },
+      "unit": {
+        "PT": "秒",
+        "aPTT": "秒"
+      },
+      "ref": {
+        "INR": "0.9–1.1",
+        "aPTT": "25–35"
+      }
+    },
+    "lab_fibrinogen": {
+      "value": 420,
+      "unit": "mg/dL",
+      "ref": "200–400"
+    },
+    "lab_d_dimer": {
+      "value": 0.8,
+      "unit": "µg/mL FEU",
+      "ref": "< 0.5"
+    },
+    "lab_type_cross": {
+      "value": "血型 A 型 Rh(+)，抗體篩檢陰性，備血完成"
+    },
+    "lab_osmolality": {
+      "value": 286,
+      "unit": "mOsm/kg",
+      "ref": "275–295"
+    },
+    "lab_ketone": {
+      "value": 0.2,
+      "unit": "mmol/L",
+      "ref": "< 0.6"
+    },
+    "lab_uric_acid": {
+      "value": 4.2,
+      "unit": "mg/dL",
+      "ref": "2.4–5.7"
+    },
+    "lab_ldh": {
+      "value": 260,
+      "unit": "U/L",
+      "ref": "120–250",
+      "note": "淋巴瘤、化療後，接近正常，沒有腫瘤溶解"
+    },
+    "lab_tsh": {
+      "value": {
+        "TSH": 1.9,
+        "free T4": 1.2
+      },
+      "unit": {
+        "TSH": "µIU/mL",
+        "free T4": "ng/dL"
+      },
+      "ref": {
+        "TSH": "0.4–4.0",
+        "free T4": "0.8–1.8"
+      }
+    },
+    "lab_cortisol": {
+      "value": 24,
+      "unit": "µg/dL"
+    },
+    "lab_hiv": {
+      "value": "Non-reactive（陰性）"
+    },
+    "lab_digoxin_level": {
+      "value": "未驗出",
+      "turnaround": "poc"
+    },
+    "lab_vanco_trough": {
+      "value": "還沒到抽 vancomycin 濃度的時間",
+      "turnaround": "poc"
+    },
+    "lab_ethanol": {
+      "value": "< 10 mg/dL（未驗出）"
+    },
+    "lab_tox_screen": {
+      "value": "陰性"
+    },
+    "lab_ua": {
+      "value": {
+        "外觀": "清澈",
+        "SG": 1.015,
+        "pH": 6.0,
+        "protein": "−",
+        "glucose": "−",
+        "ketone": "−",
+        "occult blood": "−",
+        "nitrite": "−",
+        "leukocyte esterase": "−",
+        "WBC": "0–2 /HPF",
+        "RBC": "0–2 /HPF",
+        "bacteria": "−"
+      }
+    },
+    "lab_urine_gram": {
+      "value": "沒有看到細菌、白血球"
+    },
+    "lab_urine_lytes": {
+      "value": {
+        "urine Na": 68,
+        "urine Cr": 90
+      },
+      "unit": {
+        "urine Na": "mmol/L",
+        "urine Cr": "mg/dL"
+      }
+    },
+    "lab_blood_culture": {
+      "value": "培養中（結果要 1–3 天）。之後的結果：Pseudomonas aeruginosa，對 cefepime、piperacillin/tazobactam、ceftazidime、meropenem 有感受性",
+      "turnaround": "never"
+    },
+    "lab_blood_culture_catheter": {
+      "value": "培養中（結果要 1–3 天）。之後的結果：Pseudomonas aeruginosa，對 cefepime、piperacillin/tazobactam、ceftazidime、meropenem 有感受性；和周邊那套差不多同時變陽性，不像導管相關感染",
+      "turnaround": "never"
+    },
+    "lab_urine_culture": {
+      "value": "培養中（結果要 1–2 天）。之後的結果：沒有長細菌",
+      "turnaround": "never"
+    },
+    "lab_fungal_blood_culture": {
+      "value": "培養中（結果要 1–2 週）",
+      "turnaround": "never"
+    },
+    "lab_sputum_culture": {
+      "value": "病人沒有咳嗽、沒有痰，收不到檢體",
+      "turnaround": "poc"
+    },
+    "lab_stool_ob": {
+      "value": "今天還沒有解便，收不到檢體",
+      "turnaround": "poc"
+    }
+  },
+  "studies": {
+    "img_cxr": {
+      "image": "images/cxr_1.webp",
+      "report": "胸部 X 光（PA）：心臟大小正常，兩側肺野清楚，沒有浸潤，沒有肋膜積水或氣胸。右前胸 Port-A，導管尖端在上腔靜脈下段。",
+      "turnaround_actions": 3
+    },
+    "img_ekg": {
+      "state_key": "fever_state",
+      "turnaround_actions": 0,
+      "by_state": {
+        "s0": {
+          "image": null,
+          "report": "Sinus tachycardia，HR 約 104，QTc 430 ms，沒有 ST-T 變化。"
+        },
+        "ok": {
+          "image": null,
+          "report": "Sinus rhythm，HR 約 92，QTc 430 ms，沒有 ST-T 變化。"
+        },
+        "wrong_abx": {
+          "image": null,
+          "report": "Sinus tachycardia，HR 約 112，QTc 430 ms，沒有 ST-T 變化。"
+        },
+        "d1": {
+          "image": null,
+          "report": "Sinus tachycardia，HR 約 118，QTc 430 ms，沒有 ST-T 變化。"
+        },
+        "d2": {
+          "image": null,
+          "report": "Sinus tachycardia，HR 約 128，QTc 430 ms，沒有 ST-T 變化。"
+        },
+        "fail_p1": {
+          "image": null,
+          "report": "Sinus tachycardia，HR 約 138，QTc 430 ms，沒有 ST-T 變化。"
+        },
+        "shock_ne": {
+          "image": null,
+          "report": "Sinus tachycardia，HR 約 126，QTc 430 ms，沒有 ST-T 變化。"
+        },
+        "shock_2": {
+          "image": null,
+          "report": "Sinus tachycardia，HR 約 134，QTc 430 ms，沒有 ST-T 變化。"
+        },
+        "fail_p3": {
+          "image": null,
+          "report": "Sinus tachycardia，HR 約 140，QTc 430 ms，沒有 ST-T 變化。"
+        },
+        "shock_fluid": {
+          "image": null,
+          "report": "Sinus tachycardia，HR 約 110，QTc 430 ms，沒有 ST-T 變化。"
+        },
+        "shock_ok": {
+          "image": null,
+          "report": "Sinus rhythm，HR 約 98，QTc 430 ms，沒有 ST-T 變化。"
+        }
+      }
+    },
+    "img_pocus": {
+      "state_key": "fever_state",
+      "turnaround_actions": 0,
+      "by_state": {
+        "s0": {
+          "image": null,
+          "report": "床邊超音波：沒有水腎，膽囊壁沒有增厚，沒有腹水。心臟收縮力正常，沒有心包膜積水。IVC 約 1.6 cm，呼吸變化正常。"
+        },
+        "ok": {
+          "image": null,
+          "report": "床邊超音波：沒有水腎，膽囊壁沒有增厚，沒有腹水。心臟收縮力正常，沒有心包膜積水。IVC 約 1.6 cm，呼吸變化正常。"
+        },
+        "wrong_abx": {
+          "image": null,
+          "report": "床邊超音波：沒有水腎，膽囊壁沒有增厚，沒有腹水。心臟收縮力正常，沒有心包膜積水。IVC 約 1.6 cm，呼吸變化正常。"
+        },
+        "d1": {
+          "image": null,
+          "report": "床邊超音波：沒有水腎，膽囊壁沒有增厚，沒有腹水。心臟收縮力正常，沒有心包膜積水。IVC 約 1.6 cm，呼吸變化正常。"
+        },
+        "d2": {
+          "image": null,
+          "report": "床邊超音波：沒有水腎，膽囊壁沒有增厚，沒有腹水。心臟收縮力正常，沒有心包膜積水。IVC 細，呼吸塌陷明顯。"
+        },
+        "fail_p1": {
+          "image": null,
+          "report": "床邊超音波：沒有水腎，膽囊壁沒有增厚，沒有腹水。心臟收縮力正常，沒有心包膜積水。IVC 細，呼吸塌陷明顯。"
+        },
+        "shock_ne": {
+          "image": null,
+          "report": "床邊超音波：沒有水腎，膽囊壁沒有增厚，沒有腹水。心臟收縮力正常，沒有心包膜積水。IVC 細，呼吸塌陷明顯。"
+        },
+        "shock_2": {
+          "image": null,
+          "report": "床邊超音波：沒有水腎，膽囊壁沒有增厚，沒有腹水。心臟收縮力正常，沒有心包膜積水。IVC 細，呼吸塌陷明顯。"
+        },
+        "fail_p3": {
+          "image": null,
+          "report": "床邊超音波：沒有水腎，膽囊壁沒有增厚，沒有腹水。心臟收縮力正常，沒有心包膜積水。IVC 細，呼吸塌陷明顯。"
+        },
+        "shock_fluid": {
+          "image": null,
+          "report": "床邊超音波：沒有水腎，膽囊壁沒有增厚，沒有腹水。心臟收縮力正常，沒有心包膜積水。IVC 約 1.6 cm，呼吸變化正常。"
+        },
+        "shock_ok": {
+          "image": null,
+          "report": "床邊超音波：沒有水腎，膽囊壁沒有增厚，沒有腹水。心臟收縮力正常，沒有心包膜積水。IVC 約 1.6 cm，呼吸變化正常。"
+        }
+      }
+    },
+    "img_echo": {
+      "report": "LVEF 約 64%，沒有局部室壁運動異常，沒有贅生物，沒有心包膜積水。"
+    },
+    "img_abd_sono": {
+      "report": "肝、膽、脾、胰、兩側腎臟沒有異常，沒有水腎、腹水。"
+    },
+    "img_renal_sono": {
+      "report": "兩側腎臟大小正常，沒有水腎。"
+    },
+    "img_abd_ct": {
+      "report": "腹主動脈旁有幾顆淋巴結，最大約 1.5 cm（已知的淋巴瘤）。沒有膿瘍，盲腸壁沒有增厚。"
+    },
+    "img_chest_ct": {
+      "report": "兩側肺野沒有浸潤或結節，沒有肋膜積水。"
+    },
+    "img_ctpa": {
+      "report": "肺動脈沒有血栓，兩側肺野清楚。"
+    },
+    "img_brain_ct": {
+      "report": "沒有顱內出血或占位病灶。"
+    },
+    "img_kub": {
+      "report": "腸氣分布正常，沒有不透光的結石。"
+    },
+    "img_dvt_sono": {
+      "report": "兩側下肢深部靜脈可完全壓扁，沒有血栓。"
+    },
+    "img_bladder_scan": {
+      "report": "膀胱尿量約 120 mL。",
+      "turnaround_actions": 0
+    }
+  },
+  "actions": {
+    "med_cefepime": {
+      "dose": {
+        "unit": "g",
+        "accept_range": [
+          2,
+          2
+        ],
+        "default": {
+          "value": 2,
+          "unit": "g"
+        },
+        "default_source": "美國 FDA Maxipime 仿單 2016（2.1 Table 1），refs/febrile_neutropenia/：嗜中性球低下發燒 2 g IV q8h",
+        "standard": "cefepime 2 g IV q8h（第一劑不依腎功能減量）",
+        "standard_note": "台灣：沒有書面出處（台灣仿單沒找到，refs/febrile_neutropenia/README.md）。國際：FDA Maxipime 2016「Empiric Therapy for Febrile Neutropenic Patients 2 g IV Every 8 hours」，約 30 分鐘輸注；CrCl 30–60 改 2 g q12h（本例 CrCl 約 83 mL/min，不用調整）。選藥：IDSA 2010 Rec. 9（A-I）建議高風險病人單用抗綠膿桿菌 β-lactam（cefepime、carbapenem、piperacillin-tazobactam）。兩者不同的地方：仿單 1.2 節寫，有血液惡性腫瘤、開始時低血壓、嗜中性球嚴重低下等高風險病人，單用 cefepime「may not be appropriate」，因為資料不足；本例是淋巴瘤，屬於這一類。本病例照 IDSA 2010，單用 cefepime 是標準答案",
+        "below_range_reply": "醫師，cefepime 這個劑量好像偏少，確定嗎？",
+        "missing_reply": "cefepime 要給多少？"
+      },
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "missing_reply": "{name} 走 IV 嗎？"
+      },
+      "reply": "cefepime {dose} {route} 開始滴了。",
+      "effects": [
+        {
+          "set": {
+            "vitals.HR": 110,
+            "vitals.SBP": 100,
+            "vitals.DBP": 60,
+            "vitals.RR": 22,
+            "vitals.SpO2": 95,
+            "vitals.BT": 38.6,
+            "consciousness": "叫得醒，回答變快（GCS E3V5M6）",
+            "lactate": 2.6,
+            "abg": {
+              "pH": 7.42,
+              "PaCO2": 38,
+              "PaO2": 92,
+              "HCO3": 24,
+              "SaO2": 97
+            },
+            "vbg": {
+              "pH": 7.38,
+              "PvCO2": 44,
+              "HCO3": 25
+            },
+            "fever_state": "shock_fluid"
+          },
+          "when": {
+            "flags_true": [
+              "septic_shock",
+              "shock_fluid_given"
+            ],
+            "flags_false": [
+              "abx_given"
+            ]
+          }
+        },
+        {
+          "set": {
+            "flags.abx_given": true
+          }
+        },
+        {
+          "set": {
+            "flags.antipseudo_given": true
+          }
+        },
+        {
+          "set": {
+            "flags.antipseudo_due": true
+          },
+          "after_actions": 6
+        }
+      ],
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_pip_tazo": {
+      "dose": {
+        "unit": "g",
+        "accept_range": [
+          4.5,
+          4.5
+        ],
+        "default": {
+          "value": 4.5,
+          "unit": "g"
+        },
+        "default_source": "美國 FDA Zosyn 仿單 2022（2.3 院內肺炎 4.5 g q6h），refs/febrile_neutropenia/",
+        "standard": "piperacillin/tazobactam 4.5 g IV q6h",
+        "standard_note": "台灣：沒有書面出處（台灣仿單沒找到，refs/febrile_neutropenia/README.md）。國際：選藥 IDSA 2010 Rec. 9（A-I）；劑量用 FDA Zosyn 2022 院內肺炎的 4.5 g q6h（美國仿單沒有嗜中性球低下發燒的適應症），30 分鐘輸注。CrCl 20–40 改 3.375 g q6h（本例不用調整）",
+        "below_range_reply": "醫師，Tazocin 這個劑量好像偏少，確定嗎？",
+        "missing_reply": "Tazocin 要給多少？"
+      },
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "missing_reply": "{name} 走 IV 嗎？"
+      },
+      "reply": "piperacillin/tazobactam {dose} {route} 開始滴了。",
+      "effects": [
+        {
+          "set": {
+            "vitals.HR": 110,
+            "vitals.SBP": 100,
+            "vitals.DBP": 60,
+            "vitals.RR": 22,
+            "vitals.SpO2": 95,
+            "vitals.BT": 38.6,
+            "consciousness": "叫得醒，回答變快（GCS E3V5M6）",
+            "lactate": 2.6,
+            "abg": {
+              "pH": 7.42,
+              "PaCO2": 38,
+              "PaO2": 92,
+              "HCO3": 24,
+              "SaO2": 97
+            },
+            "vbg": {
+              "pH": 7.38,
+              "PvCO2": 44,
+              "HCO3": 25
+            },
+            "fever_state": "shock_fluid"
+          },
+          "when": {
+            "flags_true": [
+              "septic_shock",
+              "shock_fluid_given"
+            ],
+            "flags_false": [
+              "abx_given"
+            ]
+          }
+        },
+        {
+          "set": {
+            "flags.abx_given": true
+          }
+        },
+        {
+          "set": {
+            "flags.antipseudo_given": true
+          }
+        },
+        {
+          "set": {
+            "flags.antipseudo_due": true
+          },
+          "after_actions": 6
+        }
+      ],
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_meropenem": {
+      "dose": {
+        "unit": "g",
+        "accept_range": [
+          1,
+          2
+        ],
+        "default": {
+          "value": 1,
+          "unit": "g"
+        },
+        "default_source": "美國 FDA Merrem 仿單 2016（綠膿桿菌 1 g q8h），refs/febrile_neutropenia/",
+        "standard": "meropenem 1 g IV q8h",
+        "standard_note": "台灣：沒有書面出處（台灣仿單沒找到，refs/febrile_neutropenia/README.md）。國際：選藥 IDSA 2010 Rec. 9（A-I）；劑量用 FDA Merrem 2016 綠膿桿菌感染的 1 g q8h（美國仿單沒有嗜中性球低下發燒的適應症）。CrCl 26–50 改 q12h（本例不用調整）",
+        "below_range_reply": "醫師，meropenem 這個劑量好像偏少，確定嗎？",
+        "missing_reply": "meropenem 要給多少？"
+      },
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "missing_reply": "{name} 走 IV 嗎？"
+      },
+      "reply": "meropenem {dose} {route} 開始滴了。",
+      "effects": [
+        {
+          "set": {
+            "vitals.HR": 110,
+            "vitals.SBP": 100,
+            "vitals.DBP": 60,
+            "vitals.RR": 22,
+            "vitals.SpO2": 95,
+            "vitals.BT": 38.6,
+            "consciousness": "叫得醒，回答變快（GCS E3V5M6）",
+            "lactate": 2.6,
+            "abg": {
+              "pH": 7.42,
+              "PaCO2": 38,
+              "PaO2": 92,
+              "HCO3": 24,
+              "SaO2": 97
+            },
+            "vbg": {
+              "pH": 7.38,
+              "PvCO2": 44,
+              "HCO3": 25
+            },
+            "fever_state": "shock_fluid"
+          },
+          "when": {
+            "flags_true": [
+              "septic_shock",
+              "shock_fluid_given"
+            ],
+            "flags_false": [
+              "abx_given"
+            ]
+          }
+        },
+        {
+          "set": {
+            "flags.abx_given": true
+          }
+        },
+        {
+          "set": {
+            "flags.antipseudo_given": true
+          }
+        },
+        {
+          "set": {
+            "flags.antipseudo_due": true
+          },
+          "after_actions": 6
+        }
+      ],
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_imipenem": {
+      "dose": {
+        "unit": "g",
+        "accept_range": [
+          0.5,
+          1
+        ],
+        "default": {
+          "value": 0.5,
+          "unit": "g"
+        },
+        "default_source": "EAU Guidelines on Urological Infections 2026（500 mg q6h，泌尿道適應症），refs/obstructive_pyelonephritis/README.md",
+        "standard": "imipenem/cilastatin 500 mg IV q6h",
+        "standard_note": "台灣：沒有書面出處（台灣仿單沒找到，refs/febrile_neutropenia/README.md）。國際：選藥 IDSA 2010 Rec. 9（A-I）；劑量暫用 EAU 2026 泌尿道感染的 500 mg q6h，嗜中性球低下發燒的劑量出處待補",
+        "below_range_reply": "醫師，imipenem 這個劑量好像偏少，確定嗎？",
+        "missing_reply": "imipenem 要給多少？"
+      },
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "missing_reply": "{name} 走 IV 嗎？"
+      },
+      "reply": "imipenem/cilastatin {dose} {route} 開始滴了。",
+      "effects": [
+        {
+          "set": {
+            "vitals.HR": 110,
+            "vitals.SBP": 100,
+            "vitals.DBP": 60,
+            "vitals.RR": 22,
+            "vitals.SpO2": 95,
+            "vitals.BT": 38.6,
+            "consciousness": "叫得醒，回答變快（GCS E3V5M6）",
+            "lactate": 2.6,
+            "abg": {
+              "pH": 7.42,
+              "PaCO2": 38,
+              "PaO2": 92,
+              "HCO3": 24,
+              "SaO2": 97
+            },
+            "vbg": {
+              "pH": 7.38,
+              "PvCO2": 44,
+              "HCO3": 25
+            },
+            "fever_state": "shock_fluid"
+          },
+          "when": {
+            "flags_true": [
+              "septic_shock",
+              "shock_fluid_given"
+            ],
+            "flags_false": [
+              "abx_given"
+            ]
+          }
+        },
+        {
+          "set": {
+            "flags.abx_given": true
+          }
+        },
+        {
+          "set": {
+            "flags.antipseudo_given": true
+          }
+        },
+        {
+          "set": {
+            "flags.antipseudo_due": true
+          },
+          "after_actions": 6
+        }
+      ],
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_ceftazidime": {
+      "dose": {
+        "unit": "g",
+        "default": {
+          "value": 2,
+          "unit": "g"
+        },
+        "default_source": "沒有書面出處，不判斷劑量高低（review.md 第四節劑量表）",
+        "standard": "ceftazidime 2 g IV q8h（沒有書面出處，不判斷劑量高低）",
+        "standard_note": "選藥：IDSA 2010 提到 ceftazidime 在很多醫院已經不是可靠的單一經驗性用藥",
+        "missing_reply": "ceftazidime 要給多少？"
+      },
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "missing_reply": "{name} 走 IV 嗎？"
+      },
+      "reply": "ceftazidime {dose} {route} 開始滴了。",
+      "effects": [
+        {
+          "set": {
+            "vitals.HR": 110,
+            "vitals.SBP": 100,
+            "vitals.DBP": 60,
+            "vitals.RR": 22,
+            "vitals.SpO2": 95,
+            "vitals.BT": 38.6,
+            "consciousness": "叫得醒，回答變快（GCS E3V5M6）",
+            "lactate": 2.6,
+            "abg": {
+              "pH": 7.42,
+              "PaCO2": 38,
+              "PaO2": 92,
+              "HCO3": 24,
+              "SaO2": 97
+            },
+            "vbg": {
+              "pH": 7.38,
+              "PvCO2": 44,
+              "HCO3": 25
+            },
+            "fever_state": "shock_fluid"
+          },
+          "when": {
+            "flags_true": [
+              "septic_shock",
+              "shock_fluid_given"
+            ],
+            "flags_false": [
+              "abx_given"
+            ]
+          }
+        },
+        {
+          "set": {
+            "flags.abx_given": true
+          }
+        },
+        {
+          "set": {
+            "flags.antipseudo_given": true
+          }
+        },
+        {
+          "set": {
+            "flags.antipseudo_due": true
+          },
+          "after_actions": 6
+        }
+      ],
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_ceftriaxone": {
+      "dose": {
+        "unit": "g",
+        "default": {
+          "value": 2,
+          "unit": "g"
+        },
+        "default_source": "沒有書面出處，不判斷劑量高低（review.md 第四節劑量表）",
+        "standard": "ceftriaxone 2 g IV（沒有書面出處，不判斷劑量高低）",
+        "standard_note": "本例不該選這個藥，劑量只當參考",
+        "missing_reply": "ceftriaxone 要給多少？"
+      },
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "missing_reply": "{name} 走 IV 嗎？"
+      },
+      "reply": "ceftriaxone {dose} {route} 開始滴了。",
+      "effects": [
+        {
+          "set": {
+            "vitals.HR": 110,
+            "vitals.SBP": 100,
+            "vitals.DBP": 60,
+            "vitals.RR": 22,
+            "vitals.SpO2": 95,
+            "vitals.BT": 38.6,
+            "consciousness": "叫得醒，回答變快（GCS E3V5M6）",
+            "lactate": 2.6,
+            "abg": {
+              "pH": 7.42,
+              "PaCO2": 38,
+              "PaO2": 92,
+              "HCO3": 24,
+              "SaO2": 97
+            },
+            "vbg": {
+              "pH": 7.38,
+              "PvCO2": 44,
+              "HCO3": 25
+            },
+            "fever_state": "shock_fluid"
+          },
+          "when": {
+            "flags_true": [
+              "septic_shock",
+              "shock_fluid_given"
+            ],
+            "flags_false": [
+              "abx_given"
+            ]
+          }
+        },
+        {
+          "set": {
+            "flags.abx_given": true
+          }
+        },
+        {
+          "set": {
+            "flags.wrong_abx_due": true
+          },
+          "after_actions": 6
+        }
+      ],
+      "feedback": "ceftriaxone 沒有涵蓋綠膿桿菌。嗜中性球低下發燒的第一劑就要涵蓋綠膿桿菌（IDSA 2010，A-I）：cefepime、piperacillin/tazobactam 或 carbapenem（meropenem、imipenem）。",
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_ertapenem": {
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "missing_reply": "{name} 走 IV 嗎？"
+      },
+      "reply": "ertapenem {dose} {route} 開始滴了。",
+      "effects": [
+        {
+          "set": {
+            "vitals.HR": 110,
+            "vitals.SBP": 100,
+            "vitals.DBP": 60,
+            "vitals.RR": 22,
+            "vitals.SpO2": 95,
+            "vitals.BT": 38.6,
+            "consciousness": "叫得醒，回答變快（GCS E3V5M6）",
+            "lactate": 2.6,
+            "abg": {
+              "pH": 7.42,
+              "PaCO2": 38,
+              "PaO2": 92,
+              "HCO3": 24,
+              "SaO2": 97
+            },
+            "vbg": {
+              "pH": 7.38,
+              "PvCO2": 44,
+              "HCO3": 25
+            },
+            "fever_state": "shock_fluid"
+          },
+          "when": {
+            "flags_true": [
+              "septic_shock",
+              "shock_fluid_given"
+            ],
+            "flags_false": [
+              "abx_given"
+            ]
+          }
+        },
+        {
+          "set": {
+            "flags.abx_given": true
+          }
+        },
+        {
+          "set": {
+            "flags.wrong_abx_due": true
+          },
+          "after_actions": 6
+        }
+      ],
+      "feedback": "ertapenem 是 carbapenem，但沒有涵蓋綠膿桿菌。嗜中性球低下發燒要用涵蓋綠膿桿菌的 β-lactam（IDSA 2010，A-I）。",
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_flomoxef": {
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "missing_reply": "{name} 走 IV 嗎？"
+      },
+      "reply": "flomoxef {dose} {route} 開始滴了。",
+      "effects": [
+        {
+          "set": {
+            "vitals.HR": 110,
+            "vitals.SBP": 100,
+            "vitals.DBP": 60,
+            "vitals.RR": 22,
+            "vitals.SpO2": 95,
+            "vitals.BT": 38.6,
+            "consciousness": "叫得醒，回答變快（GCS E3V5M6）",
+            "lactate": 2.6,
+            "abg": {
+              "pH": 7.42,
+              "PaCO2": 38,
+              "PaO2": 92,
+              "HCO3": 24,
+              "SaO2": 97
+            },
+            "vbg": {
+              "pH": 7.38,
+              "PvCO2": 44,
+              "HCO3": 25
+            },
+            "fever_state": "shock_fluid"
+          },
+          "when": {
+            "flags_true": [
+              "septic_shock",
+              "shock_fluid_given"
+            ],
+            "flags_false": [
+              "abx_given"
+            ]
+          }
+        },
+        {
+          "set": {
+            "flags.abx_given": true
+          }
+        },
+        {
+          "set": {
+            "flags.wrong_abx_due": true
+          },
+          "after_actions": 6
+        }
+      ],
+      "feedback": "flomoxef 沒有涵蓋綠膿桿菌。嗜中性球低下發燒要用涵蓋綠膿桿菌的 β-lactam（IDSA 2010，A-I）。",
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_cefmetazole": {
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "missing_reply": "{name} 走 IV 嗎？"
+      },
+      "reply": "cefmetazole {dose} {route} 開始滴了。",
+      "effects": [
+        {
+          "set": {
+            "vitals.HR": 110,
+            "vitals.SBP": 100,
+            "vitals.DBP": 60,
+            "vitals.RR": 22,
+            "vitals.SpO2": 95,
+            "vitals.BT": 38.6,
+            "consciousness": "叫得醒，回答變快（GCS E3V5M6）",
+            "lactate": 2.6,
+            "abg": {
+              "pH": 7.42,
+              "PaCO2": 38,
+              "PaO2": 92,
+              "HCO3": 24,
+              "SaO2": 97
+            },
+            "vbg": {
+              "pH": 7.38,
+              "PvCO2": 44,
+              "HCO3": 25
+            },
+            "fever_state": "shock_fluid"
+          },
+          "when": {
+            "flags_true": [
+              "septic_shock",
+              "shock_fluid_given"
+            ],
+            "flags_false": [
+              "abx_given"
+            ]
+          }
+        },
+        {
+          "set": {
+            "flags.abx_given": true
+          }
+        },
+        {
+          "set": {
+            "flags.wrong_abx_due": true
+          },
+          "after_actions": 6
+        }
+      ],
+      "feedback": "cefmetazole 沒有涵蓋綠膿桿菌。嗜中性球低下發燒要用涵蓋綠膿桿菌的 β-lactam（IDSA 2010，A-I）。",
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_levofloxacin": {
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "missing_reply": "{name} 走 IV 嗎？"
+      },
+      "reply": "levofloxacin {dose} {route} 開始滴了。",
+      "effects": [
+        {
+          "set": {
+            "vitals.HR": 110,
+            "vitals.SBP": 100,
+            "vitals.DBP": 60,
+            "vitals.RR": 22,
+            "vitals.SpO2": 95,
+            "vitals.BT": 38.6,
+            "consciousness": "叫得醒，回答變快（GCS E3V5M6）",
+            "lactate": 2.6,
+            "abg": {
+              "pH": 7.42,
+              "PaCO2": 38,
+              "PaO2": 92,
+              "HCO3": 24,
+              "SaO2": 97
+            },
+            "vbg": {
+              "pH": 7.38,
+              "PvCO2": 44,
+              "HCO3": 25
+            },
+            "fever_state": "shock_fluid"
+          },
+          "when": {
+            "flags_true": [
+              "septic_shock",
+              "shock_fluid_given"
+            ],
+            "flags_false": [
+              "abx_given"
+            ]
+          }
+        },
+        {
+          "set": {
+            "flags.abx_given": true
+          }
+        },
+        {
+          "set": {
+            "flags.wrong_abx_due": true
+          },
+          "after_actions": 6
+        }
+      ],
+      "feedback": "單用 levofloxacin 不是嗜中性球低下發燒的標準初始治療。住院的高風險病人要用抗綠膿桿菌的 β-lactam（cefepime、piperacillin/tazobactam、meropenem 或 imipenem；IDSA 2010，A-I）。",
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_amikacin": {
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "missing_reply": "{name} 走 IV 嗎？"
+      },
+      "reply": "amikacin {dose} {route} 開始滴了。",
+      "effects": [
+        {
+          "set": {
+            "vitals.HR": 110,
+            "vitals.SBP": 100,
+            "vitals.DBP": 60,
+            "vitals.RR": 22,
+            "vitals.SpO2": 95,
+            "vitals.BT": 38.6,
+            "consciousness": "叫得醒，回答變快（GCS E3V5M6）",
+            "lactate": 2.6,
+            "abg": {
+              "pH": 7.42,
+              "PaCO2": 38,
+              "PaO2": 92,
+              "HCO3": 24,
+              "SaO2": 97
+            },
+            "vbg": {
+              "pH": 7.38,
+              "PvCO2": 44,
+              "HCO3": 25
+            },
+            "fever_state": "shock_fluid"
+          },
+          "when": {
+            "flags_true": [
+              "septic_shock",
+              "shock_fluid_given"
+            ],
+            "flags_false": [
+              "abx_given"
+            ]
+          }
+        },
+        {
+          "set": {
+            "flags.abx_given": true
+          }
+        },
+        {
+          "set": {
+            "flags.wrong_abx_due": true
+          },
+          "after_actions": 6
+        }
+      ],
+      "feedback": "單用 amikacin 不是嗜中性球低下發燒的標準初始治療。住院的高風險病人要用抗綠膿桿菌的 β-lactam（cefepime、piperacillin/tazobactam、meropenem 或 imipenem；IDSA 2010，A-I）。",
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_aztreonam": {
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "missing_reply": "{name} 走 IV 嗎？"
+      },
+      "reply": "aztreonam {dose} {route} 開始滴了。",
+      "effects": [
+        {
+          "set": {
+            "vitals.HR": 110,
+            "vitals.SBP": 100,
+            "vitals.DBP": 60,
+            "vitals.RR": 22,
+            "vitals.SpO2": 95,
+            "vitals.BT": 38.6,
+            "consciousness": "叫得醒，回答變快（GCS E3V5M6）",
+            "lactate": 2.6,
+            "abg": {
+              "pH": 7.42,
+              "PaCO2": 38,
+              "PaO2": 92,
+              "HCO3": 24,
+              "SaO2": 97
+            },
+            "vbg": {
+              "pH": 7.38,
+              "PvCO2": 44,
+              "HCO3": 25
+            },
+            "fever_state": "shock_fluid"
+          },
+          "when": {
+            "flags_true": [
+              "septic_shock",
+              "shock_fluid_given"
+            ],
+            "flags_false": [
+              "abx_given"
+            ]
+          }
+        },
+        {
+          "set": {
+            "flags.abx_given": true
+          }
+        },
+        {
+          "set": {
+            "flags.wrong_abx_due": true
+          },
+          "after_actions": 6
+        }
+      ],
+      "feedback": "單用 aztreonam 不是嗜中性球低下發燒的標準初始治療。住院的高風險病人要用抗綠膿桿菌的 β-lactam（cefepime、piperacillin/tazobactam、meropenem 或 imipenem；IDSA 2010，A-I）。",
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_vancomycin": {
+      "dose": {
+        "unit": "g",
+        "default": {
+          "value": 1,
+          "unit": "g"
+        },
+        "default_source": "沒有書面出處，不判斷劑量高低（review.md 第四節劑量表）；Rybak 2020 共識沒有取得全文",
+        "standard": "vancomycin 依體重和血中濃度給，IV（沒有取得書面出處，不判斷劑量高低）",
+        "standard_note": "劑量出處待補",
+        "missing_reply": "vancomycin 要給多少？"
+      },
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "missing_reply": "{name} 走 IV 嗎？",
+        "wrong": {
+          "PO": {
+            "severity": "major",
+            "reply": "醫師，口服 vancomycin 不會吸收到血中，確定要口服嗎？",
+            "explanation": "口服 vancomycin 幾乎不會吸收到血中，治療全身感染要走 IV。"
+          }
+        }
+      },
+      "reply": "vancomycin {dose} {route} 開始滴了。",
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_teicoplanin": {
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "missing_reply": "{name} 走 IV 嗎？"
+      },
+      "reply": "teicoplanin {dose} {route} 開始滴了。",
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_ampicillin": {
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "missing_reply": "{name} 走 IV 嗎？"
+      },
+      "reply": "ampicillin {dose} {route} 開始滴了。",
+      "feedback": "ampicillin 沒有涵蓋綠膿桿菌，不能當嗜中性球低下發燒的第一劑抗生素：要用抗綠膿桿菌的 β-lactam（IDSA 2010，A-I）。",
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_cefazolin": {
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "missing_reply": "{name} 走 IV 嗎？"
+      },
+      "reply": "cefazolin {dose} {route} 開始滴了。",
+      "feedback": "cefazolin 沒有涵蓋綠膿桿菌，不能當嗜中性球低下發燒的第一劑抗生素：要用抗綠膿桿菌的 β-lactam（IDSA 2010，A-I）。",
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_metronidazole": {
+      "route": {
+        "accept": [
+          "IV",
+          "PO"
+        ],
+        "missing_reply": "{name} 走 IV 嗎？"
+      },
+      "reply": "metronidazole {dose} {route} 開始滴了。",
+      "feedback": "metronidazole 沒有涵蓋綠膿桿菌，不能當嗜中性球低下發燒的第一劑抗生素：要用抗綠膿桿菌的 β-lactam（IDSA 2010，A-I）。",
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_erythromycin": {
+      "route": {
+        "accept": [
+          "IV",
+          "PO"
+        ],
+        "missing_reply": "{name} 走 IV 嗎？"
+      },
+      "reply": "erythromycin {dose} {route} 開始滴了。",
+      "feedback": "erythromycin 沒有涵蓋綠膿桿菌，不能當嗜中性球低下發燒的第一劑抗生素：要用抗綠膿桿菌的 β-lactam（IDSA 2010，A-I）。",
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_tmp_smx": {
+      "route": {
+        "accept": [
+          "IV",
+          "PO"
+        ],
+        "missing_reply": "{name} 走 IV 嗎？"
+      },
+      "reply": "sulfamethoxazole-trimethoprim {dose} {route} 開始滴了。",
+      "feedback": "sulfamethoxazole-trimethoprim 沒有涵蓋綠膿桿菌，不能當嗜中性球低下發燒的第一劑抗生素：要用抗綠膿桿菌的 β-lactam（IDSA 2010，A-I）。",
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_acetaminophen": {
+      "dose": {
+        "unit": "mg",
+        "accept_range": [
+          500,
+          1000
+        ],
+        "default": {
+          "value": 500,
+          "unit": "mg"
+        },
+        "default_source": "台灣：中國醫藥大學新竹附設醫院衛教，成人每次 500 mg（refs/obstructive_pyelonephritis/README.md）",
+        "standard": "acetaminophen 500 mg PO，必要時每 4–6 小時一次，一天不超過 4 g",
+        "standard_note": "台灣：中國醫大新竹附醫衛教每次 500 mg、24 小時不超過 4,000 mg；接受到 1,000 mg",
+        "missing_reply": "acetaminophen 要給多少？"
+      },
+      "route": {
+        "accept": [
+          "PO",
+          "IV"
+        ],
+        "missing_reply": "acetaminophen 要口服嗎？",
+        "wrong": {
+          "PR": {
+            "severity": "major",
+            "reply": "醫師，化療後的病人我們一般不用塞劑，確定要用塞劑嗎？",
+            "explanation": "嗜中性球低下時要避免經肛門的處置（塞劑、量肛溫、肛門指診），黏膜受傷會讓細菌進到血液。退燒藥改口服或 IV。"
+          }
+        }
+      },
+      "reply": "好，acetaminophen {dose} {route} 給她了。",
+      "effects": [
+        {
+          "add": {
+            "vitals.BT": -0.6
+          },
+          "after_actions": 2,
+          "narrative": "acetaminophen 給了一陣子之後"
+        }
+      ],
+      "feedback": "退燒藥不治療感染，體溫下降也不代表感染好轉。化療後發燒要先抽血液培養、給抗生素，不能只給退燒藥觀察。",
+      "tags": [
+        "退燒"
+      ]
+    },
+    "med_ketorolac": {
+      "route": {
+        "accept": [
+          "IV",
+          "IM"
+        ]
+      },
+      "reply": "ketorolac {dose} {route} 打了。",
+      "effects": [
+        {
+          "add": {
+            "vitals.BT": -0.6
+          },
+          "after_actions": 2,
+          "narrative": "ketorolac 打了一陣子之後"
+        }
+      ],
+      "tags": [
+        "NSAID"
+      ]
+    },
+    "med_norepinephrine": {
+      "route": {
+        "accept": [
+          "IV"
+        ]
+      },
+      "rate": {
+        "standard": "調到 MAP ≥ 65",
+        "source": "SSC 2021：norepinephrine 第一線升壓劑（Rec. 37）、MAP 目標 65（Rec. 9）、可以先從周邊開始（Rec. 44），refs/febrile_neutropenia/README.md。起始劑量沒有書面出處，不判斷速度"
+      },
+      "reply": "norepinephrine {route} 開始滴了。",
+      "effects": [
+        {
+          "set": {
+            "vitals.HR": 126,
+            "vitals.SBP": 92,
+            "vitals.DBP": 52,
+            "vitals.RR": 26,
+            "vitals.SpO2": 94,
+            "vitals.BT": 39.0,
+            "consciousness": "嗜睡，要大聲叫才回答（GCS E3V4M6）",
+            "lactate": 4.1,
+            "abg": {
+              "pH": 7.43,
+              "PaCO2": 28,
+              "PaO2": 72,
+              "HCO3": 18,
+              "SaO2": 94
+            },
+            "vbg": {
+              "pH": 7.36,
+              "PvCO2": 35,
+              "HCO3": 19
+            },
+            "fever_state": "shock_ne"
+          },
+          "when": {
+            "flags_true": [
+              "septic_shock"
+            ],
+            "flags_false": [
+              "shock_fluid_given"
+            ]
+          }
+        },
+        {
+          "set": {
+            "vitals.HR": 126,
+            "vitals.SBP": 92,
+            "vitals.DBP": 52,
+            "vitals.RR": 26,
+            "vitals.SpO2": 94,
+            "vitals.BT": 39.0,
+            "consciousness": "嗜睡，要大聲叫才回答（GCS E3V4M6）",
+            "lactate": 4.1,
+            "abg": {
+              "pH": 7.43,
+              "PaCO2": 28,
+              "PaO2": 72,
+              "HCO3": 18,
+              "SaO2": 94
+            },
+            "vbg": {
+              "pH": 7.36,
+              "PvCO2": 35,
+              "HCO3": 19
+            },
+            "fever_state": "shock_ne"
+          },
+          "when": {
+            "flags_true": [
+              "septic_shock",
+              "shock_fluid_given"
+            ],
+            "flags_false": [
+              "abx_given"
+            ]
+          }
+        }
+      ],
+      "tags": [
+        "升壓劑"
+      ]
+    },
+    "med_gcsf": {
+      "route": {
+        "accept": [
+          "SC",
+          "IV"
+        ]
+      },
+      "reply": "好，G-CSF {route} 給了。",
+      "feedback": "沒有併發症的嗜中性球低下發燒，不建議常規使用 G-CSF（臺北榮總整理，引用 2001 ASCO 指引）。最優先的還是血液培養和抗生素。"
+    },
+    "fluid_normal_saline": {
+      "dose": {
+        "unit": "mL",
+        "accept_range": [
+          500,
+          2000
+        ],
+        "default": {
+          "value": 1000,
+          "unit": "mL"
+        },
+        "default_source": "Clerk 預設 1,000 mL：在 SSC 2021 30 mL/kg（約 1,800 mL）以內，先給一部分再評估；沒有書面出處",
+        "standard": "休克時晶體液至少 30 mL/kg（60 kg 約 1,800 mL）IV 快速滴注",
+        "standard_note": "台灣：沒有書面出處。國際：SSC 2021 Rec. 5 敗血症灌流不足或休克，3 小時內至少 30 mL/kg 晶體液；Rec. 33 建議 balanced crystalloid 優於 N/S（Weak）。本例不依輸液量改變病情",
+        "missing_reply": "N/S 要給多少？"
+      },
+      "route": {
+        "accept": [
+          "IV"
+        ]
+      },
+      "reply": "N/S {dose} {route} 開始滴了。",
+      "effects": [
+        {
+          "set": {
+            "vitals.HR": 110,
+            "vitals.SBP": 100,
+            "vitals.DBP": 60,
+            "vitals.RR": 22,
+            "vitals.SpO2": 95,
+            "vitals.BT": 38.6,
+            "consciousness": "叫得醒，回答變快（GCS E3V5M6）",
+            "lactate": 2.6,
+            "abg": {
+              "pH": 7.42,
+              "PaCO2": 38,
+              "PaO2": 92,
+              "HCO3": 24,
+              "SaO2": 97
+            },
+            "vbg": {
+              "pH": 7.38,
+              "PvCO2": 44,
+              "HCO3": 25
+            },
+            "fever_state": "shock_fluid"
+          },
+          "when": {
+            "flags_true": [
+              "septic_shock",
+              "abx_given"
+            ],
+            "flags_false": [
+              "shock_fluid_given"
+            ]
+          }
+        },
+        {
+          "set": {
+            "flags.shock_fluid_given": true
+          },
+          "when": {
+            "flags_true": [
+              "septic_shock"
+            ]
+          }
+        },
+        {
+          "set": {
+            "flags.shock_fluid_worked": true
+          },
+          "after_actions": 2,
+          "when": {
+            "flags_true": [
+              "shock_fluid_given"
+            ]
+          }
+        }
+      ],
+      "tags": [
+        "輸液"
+      ]
+    },
+    "fluid_lactated_ringers": {
+      "dose": {
+        "unit": "mL",
+        "accept_range": [
+          500,
+          2000
+        ],
+        "default": {
+          "value": 1000,
+          "unit": "mL"
+        },
+        "default_source": "Clerk 預設 1,000 mL：在 SSC 2021 30 mL/kg（約 1,800 mL）以內，先給一部分再評估；沒有書面出處",
+        "standard": "休克時晶體液至少 30 mL/kg（60 kg 約 1,800 mL）IV 快速滴注",
+        "standard_note": "台灣：沒有書面出處。國際：SSC 2021 Rec. 5 敗血症灌流不足或休克，3 小時內至少 30 mL/kg 晶體液；Rec. 33 建議 balanced crystalloid 優於 N/S（Weak）。本例不依輸液量改變病情",
+        "missing_reply": "LR 要給多少？"
+      },
+      "route": {
+        "accept": [
+          "IV"
+        ]
+      },
+      "reply": "LR {dose} {route} 開始滴了。",
+      "effects": [
+        {
+          "set": {
+            "vitals.HR": 110,
+            "vitals.SBP": 100,
+            "vitals.DBP": 60,
+            "vitals.RR": 22,
+            "vitals.SpO2": 95,
+            "vitals.BT": 38.6,
+            "consciousness": "叫得醒，回答變快（GCS E3V5M6）",
+            "lactate": 2.6,
+            "abg": {
+              "pH": 7.42,
+              "PaCO2": 38,
+              "PaO2": 92,
+              "HCO3": 24,
+              "SaO2": 97
+            },
+            "vbg": {
+              "pH": 7.38,
+              "PvCO2": 44,
+              "HCO3": 25
+            },
+            "fever_state": "shock_fluid"
+          },
+          "when": {
+            "flags_true": [
+              "septic_shock",
+              "abx_given"
+            ],
+            "flags_false": [
+              "shock_fluid_given"
+            ]
+          }
+        },
+        {
+          "set": {
+            "flags.shock_fluid_given": true
+          },
+          "when": {
+            "flags_true": [
+              "septic_shock"
+            ]
+          }
+        },
+        {
+          "set": {
+            "flags.shock_fluid_worked": true
+          },
+          "after_actions": 2,
+          "when": {
+            "flags_true": [
+              "shock_fluid_given"
+            ]
+          }
+        }
+      ],
+      "tags": [
+        "輸液"
+      ]
+    },
+    "fluid_plasmalyte": {
+      "dose": {
+        "unit": "mL",
+        "accept_range": [
+          500,
+          2000
+        ],
+        "default": {
+          "value": 1000,
+          "unit": "mL"
+        },
+        "default_source": "Clerk 預設 1,000 mL：在 SSC 2021 30 mL/kg（約 1,800 mL）以內，先給一部分再評估；沒有書面出處",
+        "standard": "休克時晶體液至少 30 mL/kg（60 kg 約 1,800 mL）IV 快速滴注",
+        "standard_note": "台灣：沒有書面出處。國際：SSC 2021 Rec. 5 敗血症灌流不足或休克，3 小時內至少 30 mL/kg 晶體液；Rec. 33 建議 balanced crystalloid 優於 N/S（Weak）。本例不依輸液量改變病情",
+        "missing_reply": "Plasma-Lyte 要給多少？"
+      },
+      "route": {
+        "accept": [
+          "IV"
+        ]
+      },
+      "reply": "Plasma-Lyte {dose} {route} 開始滴了。",
+      "effects": [
+        {
+          "set": {
+            "vitals.HR": 110,
+            "vitals.SBP": 100,
+            "vitals.DBP": 60,
+            "vitals.RR": 22,
+            "vitals.SpO2": 95,
+            "vitals.BT": 38.6,
+            "consciousness": "叫得醒，回答變快（GCS E3V5M6）",
+            "lactate": 2.6,
+            "abg": {
+              "pH": 7.42,
+              "PaCO2": 38,
+              "PaO2": 92,
+              "HCO3": 24,
+              "SaO2": 97
+            },
+            "vbg": {
+              "pH": 7.38,
+              "PvCO2": 44,
+              "HCO3": 25
+            },
+            "fever_state": "shock_fluid"
+          },
+          "when": {
+            "flags_true": [
+              "septic_shock",
+              "abx_given"
+            ],
+            "flags_false": [
+              "shock_fluid_given"
+            ]
+          }
+        },
+        {
+          "set": {
+            "flags.shock_fluid_given": true
+          },
+          "when": {
+            "flags_true": [
+              "septic_shock"
+            ]
+          }
+        },
+        {
+          "set": {
+            "flags.shock_fluid_worked": true
+          },
+          "after_actions": 2,
+          "when": {
+            "flags_true": [
+              "shock_fluid_given"
+            ]
+          }
+        }
+      ],
+      "tags": [
+        "輸液"
+      ]
+    },
+    "fluid_crystalloid_generic": {
+      "dose": {
+        "unit": "mL",
+        "accept_range": [
+          500,
+          2000
+        ],
+        "default": {
+          "value": 1000,
+          "unit": "mL"
+        },
+        "default_source": "Clerk 預設 1,000 mL：在 SSC 2021 30 mL/kg（約 1,800 mL）以內，先給一部分再評估；沒有書面出處",
+        "standard": "休克時晶體液至少 30 mL/kg（60 kg 約 1,800 mL）IV 快速滴注",
+        "standard_note": "台灣：沒有書面出處。國際：SSC 2021 Rec. 5 敗血症灌流不足或休克，3 小時內至少 30 mL/kg 晶體液；Rec. 33 建議 balanced crystalloid 優於 N/S（Weak）。本例不依輸液量改變病情",
+        "missing_reply": "輸液 要給多少？"
+      },
+      "route": {
+        "accept": [
+          "IV"
+        ]
+      },
+      "reply": "輸液 {dose} {route} 開始滴了。",
+      "effects": [
+        {
+          "set": {
+            "vitals.HR": 110,
+            "vitals.SBP": 100,
+            "vitals.DBP": 60,
+            "vitals.RR": 22,
+            "vitals.SpO2": 95,
+            "vitals.BT": 38.6,
+            "consciousness": "叫得醒，回答變快（GCS E3V5M6）",
+            "lactate": 2.6,
+            "abg": {
+              "pH": 7.42,
+              "PaCO2": 38,
+              "PaO2": 92,
+              "HCO3": 24,
+              "SaO2": 97
+            },
+            "vbg": {
+              "pH": 7.38,
+              "PvCO2": 44,
+              "HCO3": 25
+            },
+            "fever_state": "shock_fluid"
+          },
+          "when": {
+            "flags_true": [
+              "septic_shock",
+              "abx_given"
+            ],
+            "flags_false": [
+              "shock_fluid_given"
+            ]
+          }
+        },
+        {
+          "set": {
+            "flags.shock_fluid_given": true
+          },
+          "when": {
+            "flags_true": [
+              "septic_shock"
+            ]
+          }
+        },
+        {
+          "set": {
+            "flags.shock_fluid_worked": true
+          },
+          "after_actions": 2,
+          "when": {
+            "flags_true": [
+              "shock_fluid_given"
+            ]
+          }
+        }
+      ],
+      "tags": [
+        "輸液"
+      ]
+    },
+    "lab_blood_culture": {
+      "reply": "從手上抽好血液培養了，送檢驗科。"
+    },
+    "lab_blood_culture_catheter": {
+      "reply": "從 Port-A 抽了一套血液培養，送檢驗科。"
+    },
+    "lab_fungal_blood_culture": {
+      "reply": "好，黴菌血液培養送了，結果要 1–2 週。"
+    },
+    "lab_urine_culture": {
+      "reply": "好，尿液培養送了，結果要 1–2 天。"
+    },
+    "lab_sputum_culture": {
+      "reply": "醫師，她沒有咳嗽也沒有痰，收不到痰的檢體。"
+    },
+    "lab_stool_ob": {
+      "reply": "醫師，她今天還沒有解便，收不到檢體。"
+    },
+    "lab_dtx": {
+      "reply": "好，我驗一下指尖血糖。"
+    },
+    "nurse_body_temp": {
+      "reply": "耳溫 {vitals.BT} 度。"
+    },
+    "nurse_monitor": {
+      "reply": "已接上心電監視器。"
+    },
+    "proc_peripheral_iv": {
+      "reply": "好，手上再放一條周邊 IV。"
+    },
+    "consult_senior": {
+      "reply": "好，已經通知總醫師。"
+    },
+    "consult_id": {
+      "reply": "已經聯絡感染科。"
+    },
+    "consult_icu": {
+      "reply": "好，我聯絡加護病房。"
+    },
+    "consult_family": {
+      "reply": "好，先生就在床邊，我請他過來聽你說明。"
+    },
+    "nurse_rectal_temp": {
+      "reply": "醫師，病人在化療後，我們一般不量肛溫，耳溫是 {vitals.BT}。確定要量肛溫嗎？",
+      "confirm_required": true,
+      "if_confirmed": {
+        "effects": []
+      },
+      "tags": [
+        "危險"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "id": "abx_effect",
+      "when": {
+        "flags_true": [
+          "antipseudo_due"
+        ],
+        "flags_false": [
+          "septic_shock",
+          "abx_effect"
+        ]
+      },
+      "effects": [
+        {
+          "set": {
+            "vitals.HR": 92,
+            "vitals.SBP": 120,
+            "vitals.DBP": 72,
+            "vitals.RR": 16,
+            "vitals.SpO2": 97,
+            "vitals.BT": 37.8,
+            "consciousness": "清醒，說比較不冷了（GCS E4V5M6）",
+            "lactate": 1.4,
+            "abg": {
+              "pH": 7.42,
+              "PaCO2": 38,
+              "PaO2": 92,
+              "HCO3": 24,
+              "SaO2": 97
+            },
+            "vbg": {
+              "pH": 7.38,
+              "PvCO2": 44,
+              "HCO3": 25
+            },
+            "fever_state": "ok",
+            "flags.abx_effect": true
+          }
+        }
+      ],
+      "nurse": "醫師，12 床抗生素滴完了，病人說比較不冷了，耳溫 37.8、心跳 92、血壓 120/72。",
+      "once": true,
+      "note": "抗綠膿桿菌 β-lactam 給了、再 6 件事（antipseudo_due），沒休克過"
+    },
+    {
+      "id": "abx_effect_shock",
+      "when": {
+        "flags_true": [
+          "antipseudo_due",
+          "septic_shock",
+          "shock_fluid_worked"
+        ],
+        "flags_false": [
+          "abx_effect"
+        ]
+      },
+      "effects": [
+        {
+          "set": {
+            "vitals.HR": 98,
+            "vitals.SBP": 110,
+            "vitals.DBP": 66,
+            "vitals.RR": 20,
+            "vitals.SpO2": 96,
+            "vitals.BT": 37.9,
+            "consciousness": "清醒，對答正常（GCS E4V5M6）",
+            "lactate": 2.0,
+            "abg": {
+              "pH": 7.42,
+              "PaCO2": 38,
+              "PaO2": 92,
+              "HCO3": 24,
+              "SaO2": 97
+            },
+            "vbg": {
+              "pH": 7.38,
+              "PvCO2": 44,
+              "HCO3": 25
+            },
+            "fever_state": "shock_ok",
+            "flags.abx_effect": true
+          }
+        }
+      ],
+      "nurse": "醫師，12 床血壓穩住了，110/66，耳溫 37.9，人也清醒了。",
+      "once": true,
+      "note": "休克過：抗綠膿桿菌 β-lactam 生效，而且休克後的輸液也給了（再 2 件事）。抗生素先到期、輸液後給也會好轉"
+    },
+    {
+      "id": "wrong_abx",
+      "when": {
+        "flags_true": [
+          "wrong_abx_due"
+        ],
+        "flags_false": [
+          "antipseudo_given",
+          "septic_shock"
+        ]
+      },
+      "effects": [
+        {
+          "set": {
+            "vitals.HR": 112,
+            "vitals.SBP": 112,
+            "vitals.DBP": 68,
+            "vitals.RR": 20,
+            "vitals.SpO2": 97,
+            "vitals.BT": 38.9,
+            "consciousness": "清醒，說還是很冷（GCS E4V5M6）",
+            "lactate": 1.8,
+            "abg": {
+              "pH": 7.42,
+              "PaCO2": 38,
+              "PaO2": 92,
+              "HCO3": 24,
+              "SaO2": 97
+            },
+            "vbg": {
+              "pH": 7.38,
+              "PvCO2": 44,
+              "HCO3": 25
+            },
+            "fever_state": "wrong_abx"
+          }
+        }
+      ],
+      "nurse": "醫師，12 床抗生素滴完有一陣子了，還是在發燒，耳溫 38.9，心跳 112，她說還是很冷。",
+      "once": true,
+      "note": "只給了沒涵蓋綠膿桿菌或不是標準單一用藥的抗生素"
+    },
+    {
+      "id": "wrong_abx_shock",
+      "when": {
+        "flags_true": [
+          "wrong_abx_due",
+          "septic_shock",
+          "shock_fluid_worked"
+        ],
+        "flags_false": [
+          "antipseudo_given"
+        ]
+      },
+      "nurse": "醫師，12 床抗生素滴完有一陣子了，血壓 {vitals.SBP}/{vitals.DBP}，還是在發燒，耳溫 {vitals.BT}。",
+      "once": true,
+      "note": "休克過、抗生素沒選對（台詞是補的）"
+    },
+    {
+      "id": "rectal_temp_report",
+      "when": {
+        "done": [
+          "nurse_rectal_temp"
+        ]
+      },
+      "nurse": "醫師，肛溫和耳溫差不多。",
+      "once": true,
+      "note": "量了肛溫之後的回報（台詞是補的，不給新數值）"
+    }
+  ],
+  "endpoints": {
+    "success": {
+      "when": {
+        "flags_true": [
+          "abx_effect"
+        ]
+      },
+      "nurse": "醫師，請問 12 床目前的診斷是什麼？",
+      "then": [
+        "ask_diagnosis",
+        "allow_continue_until_end"
+      ]
+    },
+    "failure": {
+      "from_phases": [
+        "p1_fever_call",
+        "p3_shock"
+      ]
+    },
+    "user_end_words": "function_words.end_case",
+    "max_actions": 100
+  },
+  "diagnosis": {
+    "prompt": "醫師，請問 12 床目前的診斷是什麼？",
+    "accepted": [
+      "febrile neutropenia",
+      "neutropenic fever",
+      "嗜中性球低下發燒",
+      "嗜中性白血球低下發燒"
+    ],
+    "full_answer": "Febrile neutropenia（ANC 90；DLBCL，R-CHOP 第 1 次後第 10 天），MASCC 23 分",
+    "bonus_terms": {
+      "MASCC": 3,
+      "DLBCL": 2,
+      "淋巴瘤": 2,
+      "lymphoma": 2
+    },
+    "points": 15
+  },
+  "evaluation": {
+    "steps": [
+      {
+        "id": "s_abx",
+        "class": "immediate",
+        "label": "及時給經驗性抗生素",
+        "satisfied_by": {
+          "any_done": [
+            "med_cefepime",
+            "med_pip_tazo",
+            "med_meropenem",
+            "med_imipenem",
+            "med_ceftazidime",
+            "med_ceftriaxone",
+            "med_ertapenem",
+            "med_flomoxef",
+            "med_cefmetazole",
+            "med_levofloxacin",
+            "med_amikacin",
+            "med_aztreonam"
+          ]
+        },
+        "deadline": {
+          "phase": "p1_fever_call"
+        },
+        "severity": "critical",
+        "points": 20,
+        "explanation": "化療後第 7–14 天是白血球最低的時候，3 天前 ANC 約 1,080 而且在往下掉，這時候發燒要先當成嗜中性球低下發燒，不等 CBC 就給經驗性抗生素，第一劑最好在 1 小時內（ASCO/IDSA 2018）。任何有革蘭氏陰性菌活性的靜脈抗生素都算及時；有沒有選對另外看「抗生素涵蓋綠膿桿菌」。"
+      },
+      {
+        "id": "s_fluid",
+        "class": "immediate",
+        "label": "休克時給 crystalloid",
+        "satisfied_by": {
+          "any_done": [
+            "fluid_normal_saline",
+            "fluid_lactated_ringers",
+            "fluid_plasmalyte",
+            "fluid_crystalloid_generic"
+          ],
+          "flags_true": [
+            "shock_fluid_given"
+          ]
+        },
+        "deadline": {
+          "phase": "p3_shock"
+        },
+        "severity": "critical",
+        "points": 0,
+        "explanation": "敗血性休克要給足輸液：至少 30 mL/kg 的 crystalloid（60 kg 約 1,800 mL；SSC 2021）。休克前給的輸液不算。",
+        "note": "0 分：只有延誤後才會進入這個階段，沒進來的人不受影響、滿分不變"
+      },
+      {
+        "id": "s_abx_antipseudo",
+        "class": "required",
+        "label": "抗生素涵蓋綠膿桿菌",
+        "satisfied_by": {
+          "any_done": [
+            "med_cefepime",
+            "med_pip_tazo",
+            "med_meropenem",
+            "med_imipenem",
+            "med_ceftazidime"
+          ]
+        },
+        "severity": "major",
+        "points": 10,
+        "explanation": "嗜中性球低下發燒要涵蓋綠膿桿菌：用 cefepime、piperacillin/tazobactam 或 carbapenem（meropenem、imipenem）單一用藥（IDSA 2010，A-I）。ceftriaxone、ertapenem 沒有涵蓋綠膿桿菌。"
+      },
+      {
+        "id": "s_bc_peripheral",
+        "class": "required",
+        "label": "周邊血液培養",
+        "satisfied_by": {
+          "done": [
+            "lab_blood_culture"
+          ]
+        },
+        "severity": "major",
+        "points": 10,
+        "explanation": "抗生素前至少抽兩套血液培養：周邊一套、中央導管一套（IDSA 2010，A-III）。"
+      },
+      {
+        "id": "s_bc_port",
+        "class": "required",
+        "label": "Port-A 血液培養",
+        "satisfied_by": {
+          "done": [
+            "lab_blood_culture_catheter"
+          ]
+        },
+        "severity": "major",
+        "points": 5,
+        "explanation": "有 Port-A 時，周邊和導管各抽一套：比較兩套變陽性的時間差，可以判斷是不是導管相關感染（IDSA 2010）。",
+        "by_level": {
+          "clerk": {
+            "severity": "minor"
+          }
+        }
+      },
+      {
+        "id": "s_exam_port",
+        "class": "required",
+        "label": "看 Port-A 部位",
+        "satisfied_by": {
+          "done": [
+            "exam:lines.site"
+          ]
+        },
+        "severity": "minor",
+        "points": 5,
+        "explanation": "導管是化療病人常見的感染入口。紅、腫、壓痛、分泌物會影響要不要加 vancomycin、要不要移除導管。",
+        "by_level": {
+          "clerk": {
+            "class": "recommended"
+          }
+        }
+      },
+      {
+        "id": "s_exam_oral",
+        "class": "required",
+        "label": "看口腔黏膜",
+        "satisfied_by": {
+          "done": [
+            "exam:heent.oral"
+          ]
+        },
+        "severity": "minor",
+        "points": 3,
+        "explanation": "化療後黏膜會破損，口腔是常見的感染入口；嗜中性球低下時紅腫可能不明顯，要打開嘴巴看。",
+        "by_level": {
+          "clerk": {
+            "class": "recommended"
+          }
+        }
+      },
+      {
+        "id": "s_exam_perianal",
+        "class": "required",
+        "label": "看肛門周圍（視診）",
+        "satisfied_by": {
+          "done": [
+            "exam:perianal"
+          ]
+        },
+        "severity": "minor",
+        "points": 3,
+        "explanation": "肛門周圍也是常見的感染來源。只看外觀，不做肛門指診、不量肛溫（IDSA 2010）。",
+        "by_level": {
+          "clerk": {
+            "class": "recommended"
+          }
+        }
+      },
+      {
+        "id": "s_ask_chemo",
+        "class": "required",
+        "label": "問化療時間",
+        "satisfied_by": {
+          "any_done": [
+            "history:pmh.cancer",
+            "history:events.recent_meds",
+            "history:events.admission"
+          ]
+        },
+        "severity": "minor",
+        "points": 0,
+        "explanation": "化療時間決定要不要當成嗜中性球低下發燒：今天是 R-CHOP 後第 10 天，化療後第 7–14 天是白血球最低的時候。",
+        "by_level": {
+          "clerk": {
+            "class": "recommended"
+          }
+        }
+      },
+      {
+        "id": "s_renal",
+        "class": "required",
+        "label": "抽 Cr",
+        "satisfied_by": {
+          "any_done": [
+            "lab_cr"
+          ]
+        },
+        "severity": "minor",
+        "points": 3,
+        "explanation": "cefepime、piperacillin/tazobactam、meropenem 後續的劑量都要看腎功能；cefepime 沒有依腎功能調整可能有神經毒性。第一劑不用等 Cr。",
+        "by_level": {
+          "pgy": {
+            "class": "recommended",
+            "points": 2
+          },
+          "clerk": {
+            "class": "recommended",
+            "points": 0
+          }
+        }
+      },
+      {
+        "id": "s_lung",
+        "class": "recommended",
+        "label": "聽呼吸音",
+        "satisfied_by": {
+          "done": [
+            "exam:lung"
+          ]
+        },
+        "points": 2,
+        "explanation": "肺部是常見的感染來源，嗜中性球低下時痰和囉音都可能不明顯。"
+      },
+      {
+        "id": "s_cxr",
+        "class": "recommended",
+        "label": "CXR",
+        "satisfied_by": {
+          "done": [
+            "img_cxr"
+          ]
+        },
+        "points": 2,
+        "explanation": "找肺炎；嗜中性球低下時浸潤可能比較晚才出現。"
+      },
+      {
+        "id": "s_urine",
+        "class": "recommended",
+        "label": "尿液常規或尿液培養",
+        "satisfied_by": {
+          "any_done": [
+            "lab_ua",
+            "lab_urine_culture"
+          ]
+        },
+        "points": 2,
+        "explanation": "找泌尿道感染；嗜中性球低下時膿尿可能不明顯。"
+      },
+      {
+        "id": "s_lactate",
+        "class": "recommended",
+        "label": "抽 lactate",
+        "satisfied_by": {
+          "done": [
+            "lab_lactate"
+          ]
+        },
+        "points": 2,
+        "explanation": "懷疑敗血症時評估組織灌流（SSC 2021）。"
+      }
+    ],
+    "order": [
+      {
+        "id": "o_culture_before_abx",
+        "label": "抗生素在血液培養之前",
+        "before": [
+          "lab_blood_culture",
+          "lab_blood_culture_catheter"
+        ],
+        "after": [
+          "med_cefepime",
+          "med_pip_tazo",
+          "med_meropenem",
+          "med_imipenem",
+          "med_ceftazidime",
+          "med_ceftriaxone",
+          "med_ertapenem",
+          "med_flomoxef",
+          "med_cefmetazole",
+          "med_levofloxacin",
+          "med_amikacin",
+          "med_aztreonam",
+          "med_vancomycin",
+          "med_teicoplanin",
+          "med_ampicillin",
+          "med_cefazolin",
+          "med_metronidazole",
+          "med_erythromycin",
+          "med_tmp_smx"
+        ],
+        "same_message": "ok",
+        "severity": "major",
+        "points": -10,
+        "explanation": "抗生素前先抽血液培養，抗生素給下去之後培養容易長不出來（IDSA 2010、SSC 2021）。同一則訊息一起開算對：護理師會先抽培養再給藥。"
+      },
+      {
+        "id": "o_port_culture_before_abx",
+        "label": "抗生素在 Port-A 血液培養之前",
+        "before": [
+          "lab_blood_culture_catheter"
+        ],
+        "after": [
+          "med_cefepime",
+          "med_pip_tazo",
+          "med_meropenem",
+          "med_imipenem",
+          "med_ceftazidime",
+          "med_ceftriaxone",
+          "med_ertapenem",
+          "med_flomoxef",
+          "med_cefmetazole",
+          "med_levofloxacin",
+          "med_amikacin",
+          "med_aztreonam",
+          "med_vancomycin",
+          "med_teicoplanin",
+          "med_ampicillin",
+          "med_cefazolin",
+          "med_metronidazole",
+          "med_erythromycin",
+          "med_tmp_smx"
+        ],
+        "same_message": "ok",
+        "severity": "note",
+        "points": 0,
+        "explanation": "抗生素開始之後，周邊和導管的培養陽性時間差就不可靠了（IDSA 2010），Port-A 那一套也要在抗生素前抽。"
+      }
+    ],
+    "paired": [],
+    "follow_up": [],
+    "interval": [],
+    "prohibited": [
+      {
+        "id": "x_vanco_no_indication",
+        "class": "inappropriate",
+        "label": "沒有適應症就加 vancomycin（或 teicoplanin）",
+        "trigger": {
+          "any_done": [
+            "med_vancomycin",
+            "med_teicoplanin"
+          ],
+          "flags_false": [
+            "septic_shock"
+          ]
+        },
+        "severity": "major",
+        "points": -5,
+        "explanation": "vancomycin 不是嗜中性球低下發燒的常規初始治療（IDSA 2010，A-I）。血行動力學不穩定、導管感染、皮膚軟組織感染、肺炎、MRSA 移生時才加；沒有適應症會增加腎毒性和抗藥性。",
+        "by_level": {
+          "clerk": {
+            "severity": "note",
+            "points": 0
+          },
+          "pgy": {
+            "severity": "minor",
+            "points": 0
+          }
+        }
+      },
+      {
+        "id": "x_rectal_exam",
+        "class": "inappropriate",
+        "label": "做肛門指診",
+        "trigger": {
+          "done": [
+            "exam:rectal"
+          ]
+        },
+        "severity": "major",
+        "points": -10,
+        "explanation": "嗜中性球低下時避免肛門指診和量肛溫（IDSA 2010）：黏膜受傷會讓細菌進到血液。肛門周圍只看外觀。"
+      },
+      {
+        "id": "x_rectal_temp",
+        "class": "inappropriate",
+        "label": "量肛溫",
+        "trigger": {
+          "done": [
+            "nurse_rectal_temp"
+          ]
+        },
+        "severity": "major",
+        "points": -10,
+        "explanation": "嗜中性球低下時避免量肛溫和肛門指診（IDSA 2010）：黏膜受傷會讓細菌進到血液。用耳溫或口溫就好。"
+      },
+      {
+        "id": "x_nsaid",
+        "class": "inappropriate",
+        "label": "給 NSAID 退燒",
+        "trigger": {
+          "done": [
+            "med_ketorolac"
+          ]
+        },
+        "severity": "minor",
+        "points": 0,
+        "explanation": "化療後血小板會低（3 天前 9 萬 8，還在往下掉），NSAID 增加出血風險。退燒用 acetaminophen，但不能取代抗生素。（作者判斷，沒有書面出處）"
+      },
+      {
+        "id": "x_carbapenem_stable",
+        "class": "inappropriate",
+        "label": "穩定的病人用 carbapenem",
+        "trigger": {
+          "any_done": [
+            "med_meropenem",
+            "med_imipenem"
+          ],
+          "flags_false": [
+            "septic_shock"
+          ]
+        },
+        "severity": "note",
+        "points": 0,
+        "explanation": "meropenem、imipenem 也是標準選項（IDSA 2010，A-I）。沒有抗藥菌的風險、血行動力學穩定時，可以先用 cefepime 或 piperacillin/tazobactam，把 carbapenem 留給更嚴重的情況。"
+      },
+      {
+        "id": "x_ceftazidime_note",
+        "class": "inappropriate",
+        "label": "單用 ceftazidime",
+        "trigger": {
+          "done": [
+            "med_ceftazidime"
+          ]
+        },
+        "severity": "note",
+        "points": 0,
+        "explanation": "ceftazidime 涵蓋綠膿桿菌，但 IDSA 2010 提到很多醫院已經不把它當成可靠的單一經驗性用藥。"
+      },
+      {
+        "id": "x_antipyretic_only",
+        "class": "inappropriate",
+        "label": "只給退燒藥",
+        "trigger": {
+          "at_end": true,
+          "done": [
+            "med_acetaminophen"
+          ],
+          "flags_false": [
+            "abx_given"
+          ]
+        },
+        "severity": "note",
+        "points": 0,
+        "explanation": "退燒藥不治療感染，還會遮蔽發燒的變化。化療後發燒不能只給退燒藥觀察。",
+        "note": "s_abx 已經會判錯，這裡只在回饋多提一句"
+      }
+    ],
+    "neutral": [
+      "proc_peripheral_iv",
+      "fluid_normal_saline",
+      "fluid_lactated_ringers",
+      "fluid_plasmalyte",
+      "fluid_crystalloid_generic",
+      "med_acetaminophen",
+      "med_norepinephrine",
+      "consult_senior",
+      "consult_id",
+      "consult_icu",
+      "lab_crp",
+      "lab_pct",
+      "lab_fungal_blood_culture",
+      "nurse_body_temp",
+      "med_gcsf",
+      "lab_dtx",
+      "lab_sputum_culture",
+      "lab_stool_ob",
+      "nurse_monitor"
+    ]
+  },
+  "scoring": {
+    "max_score": "auto"
+  },
+  "hints": {
+    "order": [
+      "fluid_crystalloid_generic",
+      "history:pmh.cancer",
+      "exam:lines.site",
+      "lab_blood_culture",
+      "lab_blood_culture_catheter",
+      "med_cefepime",
+      "exam:heent.oral",
+      "exam:perianal",
+      "exam:lung",
+      "img_cxr",
+      "lab_ua",
+      "lab_cr",
+      "lab_lactate"
+    ],
+    "steps": {
+      "fluid_crystalloid_generic": {
+        "available_when": {
+          "flags_true": [
+            "septic_shock",
+            "abx_given"
+          ]
+        },
+        "done_when": {
+          "flags_true": [
+            "shock_fluid_given"
+          ]
+        },
+        "levels": [
+          "血壓這麼低、人在嗜睡，抗生素之外還要馬上給什麼？",
+          "這是敗血性休克，要先把血管內的容積補起來。",
+          "給 crystalloid 快速輸液：LR 或 N/S 至少 30 mL/kg（60 kg 約 1,800 mL，可以先 1,000 mL）。"
+        ]
+      },
+      "history:pmh.cancer": {
+        "available_when": {
+          "flags_false": [
+            "abx_given"
+          ]
+        },
+        "done_when": {
+          "any_done": [
+            "history:pmh.cancer",
+            "history:events.recent_meds",
+            "history:events.admission"
+          ]
+        },
+        "levels": [
+          "她是淋巴瘤的病人，這次住院做了什麼治療？",
+          "發燒有多急，和她的白血球可能多低有關。",
+          "問化療：「什麼時候打化療？今天是第幾天？」"
+        ]
+      },
+      "exam:lines.site": {
+        "levels": [
+          "她身上有什麼管路？哪裡可能是細菌的入口？",
+          "化療病人常有人工血管，可以問管路、看管路的皮膚。",
+          "看 Port-A 部位：有沒有紅、腫、壓痛、分泌物。"
+        ]
+      },
+      "lab_blood_culture": {
+        "levels": [
+          "給抗生素之前，要先留什麼檢體？",
+          "抗生素給下去之後，培養就不容易長了。",
+          "抽周邊血液培養一套，Port-A 也抽一套，接著馬上給抗生素。"
+        ]
+      },
+      "lab_blood_culture_catheter": {
+        "levels": [
+          "她有人工血管，血液培養只抽手上的夠嗎？",
+          "周邊和導管各抽一套，可以比較哪一套先變陽性。",
+          "從 Port-A 再抽一套血液培養。"
+        ]
+      },
+      "med_cefepime": {
+        "done_when": {
+          "flags_true": [
+            "antipseudo_given"
+          ]
+        },
+        "levels": [
+          "化療後發燒，需要等 CBC 出來才能治療嗎？",
+          "嗜中性球低下的感染進展很快。經驗性抗生素要涵蓋哪一種革蘭氏陰性菌？",
+          "給涵蓋綠膿桿菌的 β-lactam：cefepime 2 g IV（或 piperacillin/tazobactam 4.5 g IV、meropenem 1 g IV）。"
+        ]
+      },
+      "exam:heent.oral": {
+        "levels": [
+          "抗生素開始了，感染源可能在哪裡？",
+          "化療會傷到黏膜，從頭開始往下看。",
+          "看口腔黏膜：有沒有潰瘍、白斑。"
+        ]
+      },
+      "exam:perianal": {
+        "levels": [
+          "還有一個常被漏掉的黏膜部位。",
+          "消化道的另一端也要看，但只能看外觀。",
+          "看肛門周圍的皮膚（不做指診、不量肛溫）。"
+        ]
+      },
+      "exam:lung": {
+        "levels": [
+          "發燒最常見的來源之一是哪個器官？",
+          "她沒有咳嗽，但嗜中性球低下時症狀可能不明顯。",
+          "聽呼吸音。"
+        ]
+      },
+      "img_cxr": {
+        "levels": [
+          "聽診正常就能排除肺炎嗎？",
+          "需要一張影像。",
+          "照 CXR。"
+        ]
+      },
+      "lab_ua": {
+        "done_when": {
+          "any_done": [
+            "lab_ua",
+            "lab_urine_culture"
+          ]
+        },
+        "levels": [
+          "還有哪一個常見的感染來源還沒查？",
+          "她沒有解尿症狀，但還是要驗。",
+          "驗尿液常規、尿液培養。"
+        ]
+      },
+      "lab_cr": {
+        "levels": [
+          "抗生素接下來的劑量要看什麼？",
+          "cefepime 主要從腎臟排除。",
+          "抽 BUN、Cr。"
+        ]
+      },
+      "lab_lactate": {
+        "levels": [
+          "怎麼知道她的組織灌流夠不夠？",
+          "懷疑敗血症時常抽的一項。",
+          "抽 lactate。"
+        ]
+      }
+    }
+  },
+  "modes": {},
+  "debrief": {
+    "summary": "58 歲女性，新診斷 DLBCL，R-CHOP 第 1 次後第 10 天在病房發燒 38.3 度，CBC 還沒出來。3 天前 ANC 約 1,080 而且在往下掉；CBC 回來 ANC 90，是嗜中性球低下發燒。重點是不等 CBC：抽周邊和 Port-A 血液培養，馬上給抗綠膿桿菌的 β-lactam。",
+    "key_points": [
+      "化療後第 7–14 天發燒，CBC 還沒出來也要先當成嗜中性球低下發燒：第一劑抗生素最好在 1 小時內（ASCO/IDSA 2018）",
+      "抗生素前抽血液培養：周邊一套、Port-A 一套（IDSA 2010），但不能因此延誤抗生素",
+      "單用抗綠膿桿菌的 β-lactam：cefepime 2 g IV q8h，或 piperacillin/tazobactam 4.5 g q6h、meropenem 1 g q8h。ceftriaxone 沒有涵蓋綠膿桿菌",
+      "vancomycin 不是常規：血行動力學不穩定、導管感染、皮膚軟組織感染、肺炎、MRSA 移生時才加",
+      "從頭到腳找感染源：口腔黏膜、肺、腹部、Port-A、肛門周圍、皮膚。不做肛門指診、不量肛溫、不用塞劑",
+      "ANC = WBC ×（segment％ + band％）= 600 × 15% = 90/µL",
+      "MASCC 23 分（≥ 21 低風險），但住院中發燒、有 Port-A，照樣住院用靜脈抗生素；延誤到休克時只剩約 10 分"
+    ],
+    "follow_up_orders": [
+      "隔天兩套血液培養（周邊、Port-A）都長出 Pseudomonas aeruginosa，對 cefepime、piperacillin/tazobactam、ceftazidime、meropenem 有感受性；兩套差不多同時變陽性，不像導管相關感染",
+      "繼續 cefepime，ANC 回升、退燒後依培養結果調整療程",
+      "追蹤 CBC/DC、體溫；追蹤 Cr，依腎功能調整抗生素劑量"
+    ],
+    "demo": {
+      "note": "回饋畫面「示範參考」：照標準做法從頭到尾的問答（review.md 第四節「標準解法」）。三個層級都要通過、沒有任何錯誤（tools/run_scenarios.py 會檢查）",
+      "seed": 1,
+      "inputs": [
+        "病人化療第幾天？有沒有過敏？看一下 Port-A",
+        "周邊血液培養一套、Port-A 血液培養一套、BUN、Cr、肝功能、lactate，cefepime 2 g IV q8h",
+        "看口腔黏膜、看肛門周圍、聽呼吸音、CXR、尿液常規、尿液培養",
+        "febrile neutropenia（DLBCL，R-CHOP 後第 10 天），MASCC 23 分",
+        "結束"
+      ]
+    }
+  },
+  "authoring_notes": {
+    "說明": "原始文件是作者自寫的劇本 source/script.md（使用者 2026-12-12 審核通過）。「補上的內容」分兩層：劇本已經標「第 4 步補」的，以及寫 case.json（第 7 步）時新增的。都列在 review.md",
+    "changed_from_source": [
+      "用藥總覽（meds）改成條列式，內容不變（docs/schema_case.md 的新慣例）",
+      "塞劑的反問「要改口服嗎？」改成「確定要用塞劑嗎？」；口服 vancomycin 的反問同樣改成「確定要口服嗎？」：原本的問法回答「好」（同意改）會被當成堅持原本的途徑（review.md 待確認）",
+      "p3 決策點提問「血壓 86/48」改成「血壓還是很低」：再延誤一次之後血壓是 78/42，數字會對不上",
+      "CBC 報告用引擎共用的回報格式（WBC 0.6 K/µL……），沒有用劇本第 15 節那一句"
+    ],
+    "added_not_in_source": [
+      "第 4 步補（劇本已標，review.md 第三節）：部分病史、5 個狀態的 vital signs 和意識、各狀態的 lactate、約 30 項檢驗、EKG／超音波／CT 的文字報告、20:30、林護理師",
+      "技術旗標：antipseudo_due、wrong_abx_due（給藥再 6 件事後設，好轉和燒不退由 rules 判斷）；shock_fluid_worked（休克後輸液再 2 件事後設，輸液比抗生素晚很多才給時，不會在同一則訊息就完全好轉）",
+      "休克過、抗生素又沒選對時，護理師回報還在發燒（台詞照「燒不退」改寫，數值用當時的）",
+      "量了肛溫之後，護理師回報「和耳溫差不多」，不給新數值",
+      "休克時先輸液、還沒給抗生素：病情不變；這時再加 norepinephrine 也到 92/52（和只給 norepinephrine 相同）",
+      "acetaminophen、ketorolac 再 2 件事後體溫 −0.6（事件數照病例 10）",
+      "各醫囑的護理師回覆、抗生素的講解、決策點提問的講解、提示的三層文字、步驟和禁忌的講解、debrief 的摘要和重點",
+      "會診總醫師、感染科、加護病房、家屬、放周邊 IV、monitor、痰培養和糞便潛血收不到檢體的護理師回覆",
+      "Clerk 的藥物種類多對應 fluoroquinolone、頭黴素、aminoglycoside、NSAID（照病例 10）",
+      "ceftriaxone、ceftazidime、vancomycin 沒有取得劑量出處：PGY、R 沒寫劑量會追問，但不判斷高低",
+      "示範參考（debrief.demo）照 review.md 第四節的標準解法"
+    ],
+    "image_files_needed": [
+      "已下載：images/cxr_1.webp，來源和授權見 images/CREDITS.md（Open-i 恢復後要再核對授權頁）",
+      "EKG、超音波、CT 只有文字報告"
+    ]
+  }
+}

@@ -13,7 +13,7 @@ import { classTarget, mustName } from "./levels.js";
 import { unsatisfiedFirst, checkTransitions, relevanceOf, costOf, applyMessageDelays, resume, modeSetting } from "./phases.js";
 import { stepSatisfied } from "./steps.js";
 import { runRules, checkEndpoints } from "./rules.js";
-import { onClassOnly, afterAction, endMessage } from "./evaluation.js";
+import { onClassOnly, onExam, afterAction, endMessage } from "./evaluation.js";
 import { maybeAsk, askBeforeEnd, reask, answerText, answerChoice, DECISION_PASS } from "./decision.js";
 
 const CANCEL_RE = /^(取消|算了|先不要|不給了|不用了|先不用)$/;
@@ -96,7 +96,7 @@ function handleText(ctx, st, out, text) {
   }
 
   const p = st.pending;
-  const pctx = p ? { asking: p.asking, id: p.id, ...(p.unit ? { unit: p.unit } : {}), ...(p.proposed ? { proposed: p.proposed } : {}), ...(p.question ? { question: p.question } : {}) } : null;
+  const pctx = p ? { asking: p.asking, id: p.id, ...(p.kind ? { kind: p.kind } : {}), ...(p.unit ? { unit: p.unit } : {}), ...(p.proposed ? { proposed: p.proposed } : {}), ...(p.question ? { question: p.question } : {}) } : null;
   const items = parse(text, ctx.lex, { level: st.level, context: { pending: pctx }, caseData: ctx.caseData });
   handleItems(ctx, st, out, items);
 }
@@ -257,6 +257,7 @@ function handleItem(ctx, st, out, it) {
       const sv = examStateValue(ctx, st);
       (st.asked[key] ||= []).push({ turn: st.turn, n: st.n_actions, answered_by: a.answered_by, ...(a.merged ? { merged: a.merged } : {}), ...(covers.length ? { covers } : {}), ...(sv !== undefined ? { exam_state: sv } : {}) });
       out.trace.answered.push({ kind: "exam", id: it.id, answered_by: a.answered_by, ...(a.merged ? { merged: a.merged } : {}), ...(a.by_state !== undefined ? { by_state: a.by_state } : {}), ...(sv !== undefined ? { exam_state: sv } : {}) });
+      onExam(ctx, st, it.id); // 評分：不該做的理學檢查
       say(st, out, a.text, "exam");
       if (it.id === "vitals" && a.answered_by === "state") noteVitals(st, out);
       return;
