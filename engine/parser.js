@@ -255,10 +255,14 @@ function whyIsHistory(text, lex) {
   });
 }
 
+const WHOLE_HEAD = /^(那|病人|她|他)*(現在|目前|剛剛)?(的)?(看一下|看|量一下|量|測)?(病人|她|他)?(的)?/;
+const WHOLE_TAIL = /(是|有)?(多少|如何|怎麼樣|怎樣|幾下|狀況|情況|呢|嗎)$/;
+
 /** 整段都沒對到時，比對病史、理學檢查問法的「核心」，允許差一個字 */
 function fuzzyTopic(text, lex) {
   const c = core(text);
-  if (lex.wholeIndex?.has(c)) return lex.wholeIndex.get(c); // questions_whole：整句就是這個寫法
+  // questions_whole：整段就是這個寫法，前後可以有「現在、看」「多少、如何」（「現在血壓多少」）
+  for (const w of [c, c.replace(WHOLE_HEAD, "").replace(WHOLE_TAIL, "")]) if (lex.wholeIndex?.has(w)) return lex.wholeIndex.get(w);
   if (c.length < 3) return null;
   if (lex.coreIndex.has(c)) return lex.coreIndex.get(c);
   if (c.length < 4) return null;
@@ -587,7 +591,10 @@ export function parse(input, lex, opts = {}) {
     } else if (!spans.length) {
       // 只說了部位或「PE」：反問要檢查什麼
       const part = barePart || BODY_PARTS.find((p) => t.includes(p));
-      if (part) push({ kind: "clarify_exam", part });
+      // 「血壓、心跳、呼吸」：在問 vital signs，不用反問呼吸要看什麼
+      const inVitals = barePart === "呼吸" && si.sep === "list" && items.at(-1)?.id === "nurse_vital_signs";
+      if (inVitals) ;
+      else if (part) push({ kind: "clarify_exam", part });
       else if (has(t, EXAM_GENERIC)) push({ kind: "clarify_exam" });
     }
 

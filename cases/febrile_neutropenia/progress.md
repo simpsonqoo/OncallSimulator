@@ -12,7 +12,7 @@
 | 6 字庫 | 完成（2026-12-12） | lexicon/、tests/parser_cases/febrile_neutropenia.json |
 | 比對器（review.md 第 35–41 條） | 完成（2026-12-12） | engine/culture.js、parser.js、dose.js、step.js |
 | 7 case.json | 完成（2026-12-12），`status: draft` | case.json |
-| 8 測試 | 完成（2026-12-12） | tests/scenarios/febrile_neutropenia_*.json 40 份、比對器 233 題 |
+| 8 測試 | 完成（2026-12-12） | tests/scenarios/febrile_neutropenia_*.json 41 份、比對器 245 題 |
 | 9 試玩 | 先當作沒問題（使用者 2026-12-12）；之後實際玩到問題再修，清單在下面 | |
 | 10 收尾 | 文件已更新；等 review.md 第 43–60 條確認，再把 status 改 `ready` | |
 
@@ -21,8 +21,8 @@
 | 工具 | 結果 |
 |---|---|
 | validate_case.py | 0 個錯誤；提醒多半是 formulary 沒填的藥 |
-| run_parser_tests.py | 726/726（病例 11 是 233 題） |
-| run_scenarios.py | 146/146 |
+| run_parser_tests.py | 738/738（病例 11 是 245 題） |
+| run_scenarios.py | 147/147 |
 | run_web_tests.py | 163/163 |
 | run_browser_test.py | 全部通過 |
 
@@ -32,7 +32,7 @@
 
 三個都修好了，寫成劇本 `febrile_neutropenia_playtest_1212.json`：「嗜中性球低下造成的發燒」判錯、「觀察port-A狀況」當成等待、看肛門列為必要不合實際。
 
-還沒處理（字庫缺口，所有病例）：「意識」「意識狀態」「血壓多少」聽不懂，要寫 GCS、vital signs。
+修改時**自行測試**另外發現（不是使用者回報）：「意識狀態」「血壓多少」「心跳」「血氧」「燒幾度」聽不懂，要寫 GCS、vital signs。已補，所有病例適用；劇本 `febrile_neutropenia_ask_vitals.json`。
 
 ## 試玩清單
 

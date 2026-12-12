@@ -34,8 +34,8 @@ p1 護理師打來說發燒（第一優先：抗生素，critical）→ p2 找�
 | images/ | cxr_1.webp、CREDITS.md |
 | review.md | 待確認（第 43–60 條，放最前面）、決定紀錄、原文件的事實、劑量表、階段表、步驟表、相關程度 |
 | progress.md | 做到哪一步、測試現況、**試玩清單**、字庫的決定 |
-| tests/parser_cases/febrile_neutropenia.json | 比對器測試集 233 題（在專案根目錄的 tests/） |
-| tests/scenarios/febrile_neutropenia_*.json | 劇本 40 份（說明見 tests/scenarios/README.md） |
+| tests/parser_cases/febrile_neutropenia.json | 比對器測試集 245 題（在專案根目錄的 tests/） |
+| tests/scenarios/febrile_neutropenia_*.json | 劇本 41 份（說明見 tests/scenarios/README.md） |
 
 ## 待辦
 

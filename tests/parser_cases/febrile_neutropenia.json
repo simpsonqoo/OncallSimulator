@@ -4012,6 +4012,179 @@
     "function"
    ],
    "note": "同上"
+  },
+  {
+   "id": "fn234",
+   "input": "意識狀態",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "gcs"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "note": "自行測試發現的缺口（2026-12-12）"
+  },
+  {
+   "id": "fn235",
+   "input": "病人意識清楚嗎",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "gcs"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "note": "自行測試發現的缺口（2026-12-12）"
+  },
+  {
+   "id": "fn236",
+   "input": "叫得醒嗎",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "gcs"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "note": "自行測試發現的缺口（2026-12-12）"
+  },
+  {
+   "id": "fn237",
+   "input": "觀察意識狀態",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "gcs"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "note": "自行測試發現的缺口（2026-12-12）：不是等待"
+  },
+  {
+   "id": "fn238",
+   "input": "現在血壓多少",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_vital_signs"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "note": "自行測試發現的缺口（2026-12-12）"
+  },
+  {
+   "id": "fn239",
+   "input": "心跳多少",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_vital_signs"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "note": "自行測試發現的缺口（2026-12-12）"
+  },
+  {
+   "id": "fn240",
+   "input": "SpO2",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_vital_signs"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "note": "自行測試發現的缺口（2026-12-12）"
+  },
+  {
+   "id": "fn241",
+   "input": "現在燒幾度",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_vital_signs"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "note": "自行測試發現的缺口（2026-12-12）"
+  },
+  {
+   "id": "fn242",
+   "input": "血壓、心跳、呼吸",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_vital_signs"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "note": "自行測試發現的缺口（2026-12-12）：不反問呼吸"
+  },
+  {
+   "id": "fn243",
+   "input": "血壓低，給 N/S 500 mL IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "fluid_normal_saline",
+     "dose": {
+      "value": 500,
+      "unit": "mL"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "note": "自行測試發現的缺口（2026-12-12）：「血壓低」是理由，不能多開 vital signs"
+  },
+  {
+   "id": "fn244",
+   "input": "平常血壓多少",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh.hypertension"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "note": "自行測試發現的缺口（2026-12-12）：問平常的，仍是病史"
+  },
+  {
+   "id": "fn245",
+   "input": "意識有沒有改變",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.consciousness_change"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "note": "自行測試發現的缺口（2026-12-12）：仍是病史"
   }
  ]
 }

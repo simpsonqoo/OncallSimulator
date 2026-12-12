@@ -102,6 +102,7 @@
 | 名稱 | 層級／模式 | 內容 |
 |---|---|---|
 | standard_pgy、standard_r、standard_clerk | PGY 教學、R 正式、Clerk 正式 | 標準解法：PGY 78／78、R 81／81、Clerk 70／70（額外加分 13、11、6）；Clerk 那份寫「抗綠膿桿菌抗生素」 |
+| ask_vitals | PGY 正式 | 「現在血壓多少」「意識清楚嗎」 |
 | playtest_1212 | PGY 正式 | 試玩回報：觀察 Port-A、問肛門會不會痛、「嗜中性球低下造成的發燒」 |
 | core_only | 三個層級（正式） | 只處理發燒：培養＋cefepime、看 Port-A、口腔、聽呼吸音就好轉，不用找別的事做；Clerk、PGY 100%，R 少 Cr 是 96% |
 | delay_abx_formal、delay_abx_teaching | PGY | p1（額度 3）「等 CBC」扣 2、咳嗽扣 1 → s_abx critical：正式結束；教學暫停、提問、繼續 → 休克 → 只給 vancomycin 不算 → 失敗 |

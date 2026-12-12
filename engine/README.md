@@ -28,6 +28,7 @@ parse("Ca glu 30 mL IV 10 分鐘推完", lex, { level, context: { pending }, cas
 - 否定詞寧寬勿窄：前面有否定詞、後面緊接否定詞、用「和／跟／、」列出的下一個藥都算否定
 - 理學檢查也看否定（項目帶 `negated`，引擎回「好，先不做」，不算一件事）；病史不看，「有沒有」「沒有」容易誤判
 - 整段只有「（先）等＋檢驗或檢查」是等待（wait）；後面還有「再…」是條件句；「不等 CBC，直接給…」照給
+- 整段只是問數值（「血壓多少」「心跳」「血氧」「燒幾度」）等於量 vital signs：exam_topics 的 vitals 主題用 `questions_whole` 加 `as_order`。「血壓低，給 N/S」的「血壓低」是理由，不算
 - 「觀察 Port-A 狀況」「Port-A 狀況如何」等於「看 Port-A」（`observeAsLook`），沒有要看的東西（「先觀察」）才是等待
 - 只說「肛門」要反問看什麼（clarify_exam），不會當成前一個醫囑的途徑；「塞劑」「suppository」是 PR
 - 反問途徑時（`context.pending` 的 asking 是 confirm、`kind` 是 wrong_route）回答「改口服」「改 IV」就換途徑

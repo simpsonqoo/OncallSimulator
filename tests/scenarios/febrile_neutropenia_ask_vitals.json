@@ -1,0 +1,39 @@
+{
+ "id": "fn_ask_vitals",
+ "title": "用平常的話問血壓、意識：護理師報 vital signs、回答 GCS，不扣延誤額度",
+ "case": "febrile_neutropenia",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "現在血壓多少",
+   "expect": {
+    "executed": [
+     "nurse_vital_signs"
+    ],
+    "delays_applied": [],
+    "say_includes": [
+     "118/72"
+    ]
+   }
+  },
+  {
+   "input": "意識清楚嗎",
+   "expect": {
+    "answered": [
+     {
+      "id": "gcs"
+     }
+    ],
+    "delays_applied": [],
+    "say_includes": [
+     "GCS E4V5M6"
+    ],
+    "state": {
+     "$.budget": 3
+    }
+   }
+  }
+ ]
+}

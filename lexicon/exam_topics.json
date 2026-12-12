@@ -22,7 +22,42 @@
      "label": "vital signs",
      "answers": "HR、BP、RR、SpO₂、BT，讀目前狀態",
      "questions": [],
-     "from_state": true
+     "from_state": true,
+     "questions_whole": [
+      "血壓",
+      "血壓有沒有掉",
+      "血壓有沒有低",
+      "血壓有沒有變低",
+      "血壓穩不穩",
+      "血壓心跳",
+      "心跳血壓",
+      "心跳",
+      "心跳快不快",
+      "心率",
+      "脈搏",
+      "呼吸幾下",
+      "呼吸多少",
+      "呼吸次數",
+      "呼吸速率",
+      "呼吸快不快",
+      "血氧",
+      "血氧濃度",
+      "血氧飽和度",
+      "幾度",
+      "燒幾度",
+      "發燒幾度",
+      "燒到幾度",
+      "BP",
+      "HR",
+      "RR",
+      "SpO2",
+      "SaO2",
+      "heart rate",
+      "blood pressure",
+      "respiratory rate"
+     ],
+     "as_order": "nurse_vital_signs",
+     "note": "整段就是問數值時，等於量 vital signs（醫囑 nurse_vital_signs），護理師報全部的數值。只放 questions_whole：「血壓低，給 N/S」是在講理由，不能多開一項"
     },
     {
      "id": "monitor",
@@ -88,7 +123,11 @@
       "Glasgow coma scale",
       "睜眼、語言、運動",
       "eye opening verbal motor",
-      "coma scale"
+      "coma scale",
+      "意識狀態",
+      "意識清楚",
+      "意識清不清楚",
+      "意識有沒有清楚"
      ],
      "questions_colloquial": [
       "EVM",
@@ -97,11 +136,21 @@
       "check GCS",
       "看 GCS",
       "評估 GCS",
-      "意識指數"
+      "意識指數",
+      "人清醒",
+      "清不清醒",
+      "叫得醒",
+      "叫不叫得醒"
      ],
      "question_sources": [
       "openrn 6.4"
-     ]
+     ],
+     "questions_whole": [
+      "意識",
+      "清醒",
+      "醒著"
+     ],
+     "note": "問目前的意識；「意識有沒有改變」是 ros.consciousness_change，「平常意識」是 baseline.mental"
     },
     {
      "id": "pupils",

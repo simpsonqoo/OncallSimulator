@@ -54,7 +54,8 @@ export function buildLexicon(raw) {
         // questions_whole：只有整句就是這個寫法時才算，不放進一般比對
         for (const q of t.questions_whole || []) {
           const c = core(compact(q));
-          if (c && !wholeIndex.has(c)) wholeIndex.set(c, entry);
+          // as_order：問數值等於開這個醫囑（「血壓多少」＝量 vital signs）
+          if (c && !wholeIndex.has(c)) wholeIndex.set(c, t.as_order ? { kind: "order", id: t.as_order } : entry);
         }
       }
     }
