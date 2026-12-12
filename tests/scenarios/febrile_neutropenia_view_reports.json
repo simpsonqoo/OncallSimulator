@@ -7,29 +7,6 @@
  "seed": 1,
  "steps": [
   {
-   "raw": {
-    "t": "button",
-    "id": "reports"
-   },
-   "expect": {
-    "counted": 0,
-    "delays_applied": [],
-    "say_includes": [
-     "CBC",
-     "還在跑"
-    ],
-    "events_exclude": [
-     {
-      "type": "lab"
-     }
-    ],
-    "state": {
-     "$.phase": "p1_fever_call",
-     "$.n_actions": 0
-    }
-   }
-  },
-  {
    "input": "抽 Cr"
   },
   {
@@ -51,6 +28,10 @@
       "type": "lab",
       "id": "lab_cbc"
      }
+    ],
+    "say_includes": [
+     "CBC",
+     "還在跑"
     ]
    }
   },

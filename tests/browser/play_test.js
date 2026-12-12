@@ -216,7 +216,7 @@ async function main() {
       const labelOf = (id) => quickOrders.groups.flatMap((g) => g.items).find((x) => x.id === id)?.label;
       for (const id of inp.targets) click($$(".workup-dialog .chip").find((b) => b.firstChild.textContent === labelOf(id)), `項目 ${id}`);
       click(byText(".workup-dialog .dialog-actions button", /^開立/)[0], "開立");
-    } else if (inp.t === "button" && inp.id === "reports") click(byText(".tools button", /^看報告/)[0], "看報告");
+    } else if (inp.t === "button" && inp.id === "reports") click(byText(".chat > .report-row:last-child button", /^看報告/)[0], "看報告");
     else if (inp.t === "button" && inp.id === "hint") click(byText(".tools button", /^提示$/)[0], "提示");
     else if (inp.t === "button" && inp.id === "end") click(byText(".tools button", /^結束$/)[0], "結束");
     else { log.push(`第 ${i + 1} 步：介面沒有對應的操作 ${JSON.stringify(inp)}（引擎直接送）`); session.send(inp); }

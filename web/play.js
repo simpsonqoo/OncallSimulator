@@ -77,11 +77,12 @@ export function mountPlay({ root, ctx, orders, quickOrders = null, session, meta
   const doseBtn = h("button", { type: "button", class: "btn", onclick: () => openDose() }, "查劑量");
   const labBtn = h("button", { type: "button", class: "btn", onclick: () => openWorkup("lab") }, "檢驗");
   const studyBtn = h("button", { type: "button", class: "btn", onclick: () => openWorkup("study") }, "檢查");
-  // 看報告：已經送出、值班時等得到的報告直接出來，不用再做別的事等它（不算一件事）
+  // 看報告：已經送出、值班時等得到的報告直接出來，不用再做別的事等它（不算一件事）。放在對話最後一則的下面，有報告可以看時才出現
   const reportBtn = h("button", { type: "button", class: "btn", title: "直接看已經送出的檢驗、檢查結果（不算一件事）", onclick: () => act(() => session.send({ t: "button", id: "reports" })) }, "看報告");
+  const reportRow = h("div", { class: "report-row" }, reportBtn);
   const endBtn = h("button", { type: "button", class: "btn ghost", onclick: () => endNow() }, "結束");
   const debriefBtn = h("button", { type: "button", class: "btn primary big", onclick: () => onDebrief() }, "看回饋");
-  const tools = h("div", { class: "tools" }, hintBtn, undoBtn, labBtn, studyBtn, reportBtn, doseBtn, h("span", { class: "spacer" }), endBtn);
+  const tools = h("div", { class: "tools" }, hintBtn, undoBtn, labBtn, studyBtn, doseBtn, h("span", { class: "spacer" }), endBtn);
   const acList = h("div", { class: "ac-list", role: "listbox", hidden: true });
   const inputRow = h("div", { class: "input-row" }, h("div", { class: "input-wrap" }, input, acList), sendBtn);
   const endRow = h("div", { class: "end-row" }, h("span", {}, "這次練習已經結束。"), debriefBtn);
@@ -473,7 +474,9 @@ export function mountPlay({ root, ctx, orders, quickOrders = null, session, meta
     const entries = preview && !preview.demo ? insertTurn(buildTranscript(session), preview.at, preview.turn) : buildTranscript(session);
     const { views, unknown, dialogs } = toViews(entries, { ctx, state: st, asset: (rel) => caseAsset(meta.caseId, rel) });
     if (unknown.length) console.warn("介面還不會畫的事件：", unknown);
-    chat.replaceChildren(...views.map((v) => renderView(v, { onAction, onImage: showImage, folded })));
+    const ready = preview || st.ended || st.paused ? 0 : reportStatus(ctx, st).ready.length;
+    reportBtn.textContent = `看報告（${ready}）`;
+    chat.replaceChildren(...views.map((v) => renderView(v, { onAction, onImage: showImage, folded })), ...(ready ? [reportRow] : []));
     renderChart(buildChart(entries, { ctx, state: st }));
     transientBox.replaceChildren(...transient.map((t) => (typeof t === "string"
       ? h("div", { class: "note tone-system" }, t)
@@ -494,9 +497,6 @@ export function mountPlay({ root, ctx, orders, quickOrders = null, session, meta
     doseBtn.disabled = paused;
     labBtn.disabled = paused;
     studyBtn.disabled = paused;
-    const reports = reportStatus(ctx, st);
-    reportBtn.textContent = reports.ready.length ? `看報告（${reports.ready.length}）` : "看報告";
-    reportBtn.disabled = paused || !(reports.ready.length || reports.running.length || reports.never.length);
     endBtn.disabled = paused;
     const t = narrativeTime(cd.setting, st.clock_min);
     clock.textContent = t ? `${cd.setting.shift || ""} ${t}`.trim() : "";
