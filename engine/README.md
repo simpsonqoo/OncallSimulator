@@ -21,6 +21,7 @@ parse("Ca glu 30 mL IV 10 分鐘推完", lex, { level, context: { pending }, cas
 | segment.js | 依分隔符號切段，保護 BUN/Cr、50% G/W、U/kg 這類寫法 |
 | dose.js | 劑量（含單位換算：cc→mL、支→amp、單位→U）、途徑（含 IA 關節內）、速度、頻率（含 continuous：連續輸注、「200 mg/24h」）；括號裡的上限不算劑量 |
 | culture.js | 血液培養分部位：同一句寫到周邊、Port-A／CVC 時決定開（或取消）哪幾項；沒寫部位只開周邊。放管路、從管路給藥、看 Port-A 不算抽血部位 |
+| synovial.js | 關節液檢驗分開寫（「關節液送細胞數、Gram stain、培養、結晶」）、只回答項目；關節液的 WBC、glucose 不開成抽血；只說「培養」時反問；「膝蓋照個 X 光」「幫我準備穿刺」；Clerk 的「關節內類固醇」。看病例的 actions 有沒有 lab_synovial_*，其他病例只有講到關節液時才作用 |
 | parser.js | 主程式：長的寫法優先、依劑量／動詞／整句類別解歧義、否定（前後都看，「要不要」不算）、條件句、查劑量、問句裡的藥名改問病史、症狀細節、簡短回答（靠 pending）、打錯字（要確認）、離題 |
 
 比對器的判斷順序和安全規則：

@@ -1,6 +1,6 @@
 # CPPD（假性痛風）、院內發燒、化膿性關節炎、colchicine 交互作用
 
-用在 cases/cppd_pseudogout。查詢日期：2026-12-12。refs/README.md 的總表還沒加這個資料夾（共用檔案，列在 cases/cppd_pseudogout/progress.md「要合併到共用檔案的事」）。
+用在 cases/cppd_pseudogout。查詢日期：2026-12-12。
 
 ## 資料夾裡的檔案
 

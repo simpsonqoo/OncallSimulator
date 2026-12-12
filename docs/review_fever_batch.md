@@ -325,6 +325,8 @@ NSAID、類固醇的對應不同是因為病例情境不同，不一定要統一
 
 ### 3.3 病例 12：cppd_pseudogout（偽痛風）
 
+> **2026-12-13 更新**：26 條待確認使用者都已確認，case.json 和測試做完，骨架去掉支線。**以 cases/cppd_pseudogout/review.md 為準**，下面是之前的版本
+
 **情境**：82 歲女性、52 kg，HFrEF（EF 35%）、高血壓、CKD 3b（Cr 1.3、CrCl 約 27）、雙膝退化性關節炎，因右下葉肺炎合併心衰竭惡化住院第 5 天，已改善；用 ceftriaxone＋clarithromycin、Entresto＋furosemide、enoxaparin。開場：「醫師，15 床奶奶剛剛量體溫 38.6 度。她今天早上照的 CXR，報告寫跟前幾天差不多。她現在打的是 Rocephin，要不要幫她升級抗生素？」**隱藏的重點**：病人只說「冷、沒力」，右膝紅熱腫、積液要問關節痛或檢查才知道（翻身時皺眉是線索）；尿酸 7.8、CRP 12.4、關節液 WBC 24,000 是刻意放的誘答數值；關節液 Gram stain 沒有細菌、CPP 結晶。用藥是刻意設計的：Entresto＋利尿劑（NSAID 風險）、clarithromycin＋CrCl < 30（colchicine 禁忌）。**學習目標**：住院中新發燒先從頭到腳找原因、想到院內發燒 7D，不直接升級抗生素；紅熱腫的關節先排除化膿性關節炎（血液培養、關節穿刺送細胞數、Gram stain、培養、結晶）；依共病選藥：NSAID 不適合、colchicine 禁忌、用短期類固醇。
 
 **階段表**
