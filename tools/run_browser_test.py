@@ -72,6 +72,8 @@ DEFAULT = [
     ("cppd_pseudogout_core_only_teaching.json", "teaching"),
     ("cppd_pseudogout_workup_by_state.json", "teaching"),
     ("cppd_pseudogout_decision_p3.json", "teaching"),
+    ("cppd_pseudogout_view_reports.json", "teaching"),
+    ("febrile_neutropenia_view_reports.json", "formal"),
 ]
 
 

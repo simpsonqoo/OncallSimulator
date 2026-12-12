@@ -120,6 +120,15 @@
    "醫師，{name} 結果出來了。",
    "{name} 報告回來了。"
   ],
+  "reports_none": [
+   "醫師，目前沒有在等的報告。"
+  ],
+  "reports_running": [
+   "醫師，{name} 還在跑，檢驗科還沒發報告。"
+  ],
+  "reports_never": [
+   "{name} 今晚不會有結果。"
+  ],
   "lab_normal": [
    "在正常範圍內"
   ],

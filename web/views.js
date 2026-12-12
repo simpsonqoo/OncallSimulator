@@ -228,6 +228,7 @@ function inputView(input, acc, env) {
   if (input.t === "button") {
     if (input.id === "dose_lookup") return acc.push({ kind: "note", tone: "user", text: `查劑量：${env.orderName(input.target)}` });
     if (input.id === "order") return acc.push({ kind: "bubble", side: "user", who: "你", tone: "user", text: `開立：${(input.targets || []).map((id) => env.ctx.lex.orderInfo.get(id)?.spoken || env.orderName(id)).join("、")}` });
+    if (input.id === "reports") return acc.push({ kind: "note", tone: "user", text: "看報告" });
     if (input.id === "continue") return acc.push({ kind: "note", tone: "divider", text: "繼續" });
     if (input.id === "end") return acc.push({ kind: "bubble", side: "user", who: "你", tone: "user", text: "結束" });
   }

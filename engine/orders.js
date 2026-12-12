@@ -5,7 +5,7 @@ import { applyEffect, schedule, runEffects, compare, isDone, matches, advance, t
 import { labResult, studyResult, formatLab, labFlag, answerExam, noteVitals } from "./answers.js";
 import { fieldPlan, evalDose } from "./levels.js";
 import { onExecute, onDiscontinue } from "./evaluation.js";
-import { modeSetting } from "./phases.js";
+import { modeSetting, unsatisfiedFirst } from "./phases.js";
 
 // 病例沒寫回覆時，這些醫囑直接報目前的狀態（量 vital signs 就報數值）
 const STATE_REPORT_ORDERS = { nurse_vital_signs: "vitals" };
@@ -290,6 +290,40 @@ function execute(ctx, st, out, { id, item, flags, via, action, doseEval, routeEv
     const { on_result, ...r } = studyResult(ctx, id, st);
     schedule(st, { due: st.n_actions + r.delay, type: "study", result: r, source: id, rec_n: rec.n, ...(on_result ? { on_result } : {}) });
   }
+}
+
+/**
+ * 還沒回來的報告，依「現在能不能直接看」分三類（「看報告」按鈕用）：
+ * - ready：值班時等得到，可以直接看
+ * - running：開場前已經送出的（pending_labs），第一優先還沒做完之前不能提早看。「等 CBC 才給抗生素」是陷阱，不能用按鈕繞過
+ * - never：病例內不會回來（培養、明天才發的檢驗）
+ */
+export function reportStatus(ctx, st) {
+  const r = { ready: [], running: [], never: [] };
+  const firstOpen = !!st.phase && unsatisfiedFirst(ctx, st).length > 0;
+  for (const s of st.scheduled) {
+    if (s.type !== "lab" && s.type !== "study") continue;
+    r[s.never ? "never" : s.preordered && firstOpen ? "running" : "ready"].push(s);
+  }
+  return r;
+}
+
+/**
+ * 「看報告」：等得到的報告改成現在到期，接著由 processDue 照平常的方式出報告（含 on_result）。
+ * 不算一件事、不扣延誤額度；藥效、病情變化的排程不動。數值是開單當時取的，不會變
+ */
+export function releaseReports(ctx, st, out) {
+  const { ready, running, never } = reportStatus(ctx, st);
+  const names = (list) => [...new Set(list.map((s) => s.result.name))].join("、");
+  if (ready.length) {
+    // 敘事時間（只用來顯示）前進到最後一份報告出來的時候
+    st.clock_min += Math.max(...ready.map((s) => s.due - st.n_actions)) * (ctx.config.pacing.narrative_minutes_per_action ?? 1);
+    for (const s of ready) s.due = st.n_actions;
+  }
+  out.trace.released = ready.map((s) => s.source);
+  if (running.length) say(st, out, pick(ctx, st, "reports_running", { name: names(running) }));
+  if (never.length) say(st, out, pick(ctx, st, "reports_never", { name: names(never) }));
+  if (!ready.length && !running.length && !never.length) say(st, out, pick(ctx, st, "reports_none"));
 }
 
 /** 處理到期的排程：效果、搭配檢查、報告 */

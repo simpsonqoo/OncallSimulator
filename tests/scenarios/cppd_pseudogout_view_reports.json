@@ -1,0 +1,87 @@
+{
+ "id": "cp_view_reports",
+ "title": "「看報告」：送出關節液之後直接看結果，不用找別的事做；不算一件事、不扣延誤額度；培養今晚不會有結果；Gram stain 出來照常換階段；護理師的提議（Voren）不會因為看報告失效",
+ "case": "cppd_pseudogout",
+ "mode": "teaching",
+ "levels": [
+  "clerk",
+  "pgy",
+  "r"
+ ],
+ "seed": 1,
+ "steps": [
+  {
+   "input": "抽 Cr",
+   "expect": {
+    "counted": 1
+   }
+  },
+  {
+   "input": "檢查關節",
+   "expect": {
+    "counted": 1,
+    "state": {
+     "$.phase": "p2_hot_knee"
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "reports"
+   },
+   "expect": {
+    "counted": 0,
+    "delays_applied": [],
+    "events_include": [
+     {
+      "type": "lab",
+      "id": "lab_cr"
+     }
+    ],
+    "pending": {
+     "kind": "offer",
+     "id": "med_diclofenac"
+    },
+    "state": {
+     "$.n_actions": 2,
+     "$.phase": "p2_hot_knee"
+    }
+   }
+  },
+  {
+   "input": "血液培養兩套。右膝關節穿刺，關節液送細胞數、Gram stain 和培養、結晶"
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "reports"
+   },
+   "expect": {
+    "counted": 0,
+    "delays_applied": [],
+    "say_includes": [
+     "今晚不會有結果"
+    ],
+    "events_include": [
+     {
+      "type": "lab",
+      "id": "lab_synovial_crystal"
+     }
+    ],
+    "events_exclude": [
+     {
+      "type": "decision"
+     },
+     {
+      "type": "lab",
+      "id": "lab_blood_culture"
+     }
+    ],
+    "state": {
+     "$.phase": "p3_results"
+    }
+   }
+  }
+ ]
+}

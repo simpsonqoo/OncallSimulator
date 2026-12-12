@@ -1,0 +1,81 @@
+{
+ "id": "fn_view_reports",
+ "title": "「看報告」：抗生素還沒給之前，傍晚已經抽的 CBC 還在跑、看不到；自己開的檢驗看得到；給了抗生素之後 CBC 看得到",
+ "case": "febrile_neutropenia",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "raw": {
+    "t": "button",
+    "id": "reports"
+   },
+   "expect": {
+    "counted": 0,
+    "delays_applied": [],
+    "say_includes": [
+     "CBC",
+     "還在跑"
+    ],
+    "events_exclude": [
+     {
+      "type": "lab"
+     }
+    ],
+    "state": {
+     "$.phase": "p1_fever_call",
+     "$.n_actions": 0
+    }
+   }
+  },
+  {
+   "input": "抽 Cr"
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "reports"
+   },
+   "expect": {
+    "counted": 0,
+    "delays_applied": [],
+    "events_include": [
+     {
+      "type": "lab",
+      "id": "lab_cr"
+     }
+    ],
+    "events_exclude": [
+     {
+      "type": "lab",
+      "id": "lab_cbc"
+     }
+    ]
+   }
+  },
+  {
+   "input": "cefepime 2 g IV",
+   "expect": {
+    "state": {
+     "$.phase": "p2_workup"
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "reports"
+   },
+   "expect": {
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "lab",
+      "id": "lab_cbc"
+     }
+    ]
+   }
+  }
+ ]
+}

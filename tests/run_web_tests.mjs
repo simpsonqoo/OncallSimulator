@@ -292,6 +292,17 @@ t("檢驗：等報告 → 回來後標新、CBC 拆成子項目", () => {
   const { c: c2 } = chartOf([{ t: "button", id: "order", targets: ["lab_cbc", "lab_k"] }, "等報告", "等報告"], { mode: "formal" }); // 教學模式等報告會扣額度，總醫師出來問，下一句會被當成回答
   return eq([c1.pendingReports.map((x) => x.id).sort().join(","), c2.labs.some((x) => x.name.startsWith("CBC ")), c2.labs.find((x) => x.name === "K")?.value], ["lab_cbc,lab_k", true, "7.0"]);
 });
+t("看報告：等得到的報告直接出來，不算一件事、不扣額度；沒在等的時候不會壞", () => {
+  const { c, a } = chartOf([{ t: "button", id: "order", targets: ["lab_cbc", "lab_k"] }, { t: "button", id: "reports" }, { t: "button", id: "reports" }]);
+  return eq([c.pendingReports.length, c.labs.find((x) => x.name === "K")?.value, a.state.n_actions, a.state.delays.length], [0, "7.0", 2, 0]);
+});
+t("看報告：藥效不會跟著提早", () => {
+  const { a } = chartOf(["EKG、monitor", "Ca glu 30 mL", "RI 10U IV、D50W 2 amp IV", "抽 K"], { mode: "formal" });
+  const effects = () => JSON.stringify(a.state.scheduled.filter((s) => s.type !== "lab" && s.type !== "study"));
+  const before = effects(), k = a.state.vars.K;
+  a.send({ t: "button", id: "reports" });
+  return eq([before !== "[]", effects() === before, a.state.vars.K === k], [true, true, true]);
+});
 t("已執行的處置、病史（病歷沒有記載的不列）", () => {
   const { c } = chartOf(["EKG、monitor", "Ca glu 30 mL", "有沒有吃什麼藥", "家族史", "有沒有開過刀"], { mode: "formal" }); // 教學模式做錯時下一句會被當成總醫師提問的回答
   return eq([c.orders.map((o) => `${o.id}:${o.detail}`).join(","), c.findings.map((f) => f.key).join(",")],

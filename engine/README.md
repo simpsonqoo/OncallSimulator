@@ -64,7 +64,7 @@ s.debrief();                                // 結果、分數、回饋（結束
   "meta_log": [ {"op": "undo", "removed": [...], "at": 7}, {"op": "hint", "step": "img_ekg", "level": 1, "at": 0, "turn": 0, "phase": "p1_call", "max_level": 3, "label": "...", "text": "..."} ] }
 ```
 
-`meta_log` 只記錄不重播：退回、提示紀錄都放這裡，所以退回不會抹掉它們。提示紀錄帶 label、text、max_level，介面重新整理後才畫得出來。按鈕：`dose_lookup`（查劑量）、`continue`（暫停後繼續）、`end`（結束，等於說「結束」；病例有診斷題而還沒寫過診斷時，先設追問 `{asking: "diagnosis", kind: "before_end"}`，下一則文字當診斷，記下後直接結束）；`hint`、`undo` 由 session 處理。決策點提問的回答是一般的輸入（`{t: "text"}` 或 `{t: "choice", ref: "decision:<階段>", answer}`），會重播。
+`meta_log` 只記錄不重播：退回、提示紀錄都放這裡，所以退回不會抹掉它們。提示紀錄帶 label、text、max_level，介面重新整理後才畫得出來。按鈕：`reports`（看報告：`orders.releaseReports`，等得到的報告改成現在到期，不算一件事；分類在 `reportStatus`）、`dose_lookup`（查劑量）、`continue`（暫停後繼續）、`end`（結束，等於說「結束」；病例有診斷題而還沒寫過診斷時，先設追問 `{asking: "diagnosis", kind: "before_end"}`，下一則文字當診斷，記下後直接結束）；`hint`、`undo` 由 session 處理。決策點提問的回答是一般的輸入（`{t: "text"}` 或 `{t: "choice", ref: "decision:<階段>", answer}`），會重播。
 
 ### 輸出
 

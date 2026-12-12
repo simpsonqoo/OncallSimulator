@@ -8,6 +8,7 @@ import { buildOrderIndex, searchOrders, completionAt } from "./search.js";
 import { caseAsset } from "./data.js";
 import { modeSetting } from "../engine/phases.js";
 import { fixedReply } from "../engine/reply.js";
+import { reportStatus } from "../engine/orders.js";
 
 /** 敘事時間：病例的 clock_start（"02:10"）加上 state.clock_min。只用來顯示 */
 function narrativeTime(setting, minutes) {
@@ -76,9 +77,11 @@ export function mountPlay({ root, ctx, orders, quickOrders = null, session, meta
   const doseBtn = h("button", { type: "button", class: "btn", onclick: () => openDose() }, "查劑量");
   const labBtn = h("button", { type: "button", class: "btn", onclick: () => openWorkup("lab") }, "檢驗");
   const studyBtn = h("button", { type: "button", class: "btn", onclick: () => openWorkup("study") }, "檢查");
+  // 看報告：已經送出、值班時等得到的報告直接出來，不用再做別的事等它（不算一件事）
+  const reportBtn = h("button", { type: "button", class: "btn", title: "直接看已經送出的檢驗、檢查結果（不算一件事）", onclick: () => act(() => session.send({ t: "button", id: "reports" })) }, "看報告");
   const endBtn = h("button", { type: "button", class: "btn ghost", onclick: () => endNow() }, "結束");
   const debriefBtn = h("button", { type: "button", class: "btn primary big", onclick: () => onDebrief() }, "看回饋");
-  const tools = h("div", { class: "tools" }, hintBtn, undoBtn, labBtn, studyBtn, doseBtn, h("span", { class: "spacer" }), endBtn);
+  const tools = h("div", { class: "tools" }, hintBtn, undoBtn, labBtn, studyBtn, reportBtn, doseBtn, h("span", { class: "spacer" }), endBtn);
   const acList = h("div", { class: "ac-list", role: "listbox", hidden: true });
   const inputRow = h("div", { class: "input-row" }, h("div", { class: "input-wrap" }, input, acList), sendBtn);
   const endRow = h("div", { class: "end-row" }, h("span", {}, "這次練習已經結束。"), debriefBtn);
@@ -491,6 +494,9 @@ export function mountPlay({ root, ctx, orders, quickOrders = null, session, meta
     doseBtn.disabled = paused;
     labBtn.disabled = paused;
     studyBtn.disabled = paused;
+    const reports = reportStatus(ctx, st);
+    reportBtn.textContent = reports.ready.length ? `看報告（${reports.ready.length}）` : "看報告";
+    reportBtn.disabled = paused || !(reports.ready.length || reports.running.length || reports.never.length);
     endBtn.disabled = paused;
     const t = narrativeTime(cd.setting, st.clock_min);
     clock.textContent = t ? `${cd.setting.shift || ""} ${t}`.trim() : "";

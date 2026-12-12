@@ -142,6 +142,7 @@
 | score_antipyretic_only、score_levels_same、diagnosis_gout | PGY；三個層級 | 只給退燒藥未通過；三個層級的階段和延誤相同；診斷寫痛風 88% |
 | decision_p1、decision_p2、decision_p3、decision_before_end | PGY 教學 | 決策點提問：答對、可接受、答錯、選擇題；題目不透露還沒問的；說「結束」時先問 |
 | mechanics_clerk、mechanics_pgy_class、hints、hints_full_exam | Clerk、PGY | 藥物種類；關節內類固醇；提示順序（不提示主線以外的事） |
+| view_reports | 三個層級教學 | 「看報告」：關節液結果直接出來、不算一件事、培養不給、階段照常轉換（病例 11 的 febrile_neutropenia_view_reports：抗生素給之前看不到 CBC） |
 | workup_by_state、quick_checks、neutral_extras、playtest_self | PGY、Clerk | 狀態改變；床邊確認不扣；主線以外的檢查中性；自己試玩抓到的說法 |
 
 教學模式做錯時（扣延誤額度、被標錯、暫停後選繼續）總醫師會出來問決策點提問，下一則文字就是回答，所以教學模式的劇本在做錯的那一步後面插了一步回答。

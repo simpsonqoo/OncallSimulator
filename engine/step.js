@@ -1,6 +1,7 @@
 // 一筆輸入 → 新狀態、輸出事件、trace。純函式：不讀檔、不看時間、不用 Math.random。
 // 輸入種類：{t:"text", text}、{t:"button", id, target}、{t:"choice", ref, answer}（ref 是 "decision:<階段>" 時是決策點提問的選擇題）、
 // {t:"button", id:"order", targets:[醫囑 id...]}（介面的「檢驗、檢查」點選：不經過比對器，其餘和打字下醫囑一樣）、
+// {t:"button", id:"reports"}（「看報告」：值班時等得到的報告直接出來，不算一件事）、
 // {t:"fix", finding, items:[比對器格式的項目...]}（回饋畫面「看正確做法」插進去的正確醫囑：不經過比對器，暫停中、總醫師提問還在等時也照樣執行）
 // 提示和退回不是重播的輸入，由 session.js 處理，不會進到這裡
 import { parse } from "./parser.js";
@@ -8,7 +9,7 @@ import { compact } from "./normalize.js";
 import { clone, advance } from "./state.js";
 import { pick, say, formatDose, fixedReply } from "./reply.js";
 import { answerHistory, answerExam, examStateValue, noteVitals, vitalsValues, vitalsText } from "./answers.js";
-import { handleOrder, processDue, rejectPending, openPending, orderName, discontinue } from "./orders.js";
+import { handleOrder, processDue, rejectPending, openPending, orderName, discontinue, releaseReports } from "./orders.js";
 import { classTarget, mustName } from "./levels.js";
 import { unsatisfiedFirst, checkTransitions, relevanceOf, costOf, applyMessageDelays, resume, modeSetting } from "./phases.js";
 import { stepSatisfied } from "./steps.js";
@@ -123,7 +124,8 @@ function handleItems(ctx, st, out, items) {
   }
   out.trace.items = items;
   // 護理師的提議（誘答）、「已經會診過，要再聯絡一次嗎？」沒有被接受：講了別的事就失效
-  if ((p?.kind === "offer" || p?.kind === "repeat") && !items.some((it) => it.kind === "order" && it.id === p.id && !it.negated)) st.pending = null;
+  const viewing = items.length === 1 && items[0].id === "reports"; // 按「看報告」不是講別的事：護理師的提議、追問照樣等著，不用再問一次
+  if (!viewing && (p?.kind === "offer" || p?.kind === "repeat") && !items.some((it) => it.kind === "order" && it.id === p.id && !it.negated)) st.pending = null;
 
   const msg = { firstDone: false, deductions: [] };
   for (const it of items) {
@@ -147,7 +149,7 @@ function handleItems(ctx, st, out, items) {
   afterMessage(ctx, st, out);
   if (st.ended) return;
   // 追問還沒回答，使用者講了別的：處理完新的事之後再問一次
-  if (st.pending && st.pending.seq === startSeq && !st.pending.no_reask) {
+  if (st.pending && st.pending.seq === startSeq && !st.pending.no_reask && !viewing) {
     const name = orderName(ctx, st.pending.id);
     openPending(st, out, st.pending, pick(ctx, st, "re_ask_prefix", { name }));
   }
@@ -324,6 +326,9 @@ function handleFunction(ctx, st, out, it) {
       out.trace.waited += 1;
       say(st, out, pick(ctx, st, "wait"));
       return;
+    case "reports":
+      releaseReports(ctx, st, out);
+      return;
     case "dose_query":
       drugCard(ctx, st, out, it.target);
       return;
@@ -384,6 +389,11 @@ function handleButton(ctx, st, out, input) {
     // 介面的「結束」按鈕：和說「結束」一樣
     handleFunction(ctx, st, out, { kind: "function", id: "end_case" });
     endMessage(ctx, st, out, modeSetting);
+    return;
+  }
+  if (input.id === "reports") {
+    if (st.decision) { reask(ctx, st, out); return; } // 先回答總醫師的提問（介面上提問的視窗開著，按不到）
+    handleItems(ctx, st, out, [{ kind: "function", id: "reports" }]);
     return;
   }
   if (input.id === "continue") {
