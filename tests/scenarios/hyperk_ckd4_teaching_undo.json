@@ -53,7 +53,7 @@
     "state": {
      "$.paused": null,
      "$.budget": 2,
-     "vitals.HR": 118,
+     "vitals.HR": 108,
      "$.exhaustions": []
     }
    }

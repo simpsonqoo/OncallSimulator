@@ -16,7 +16,6 @@
 
 ## 待辦
 
-- 原文件那張 EKG 圖如果拿得到，可以取代 images/ekg_initial_k7.jpg
 - 要不要接上 ekg_severe_prearrest.jpg：需要新增 hyperk_severe 狀態
 - teaching_hyperk_ecg_diagram.png 要等 debrief 頁面做好再接
 - 審核項目已依台灣臨床決定（review.md 第 0 節），剩院內規格：D50W 一支幾 mL、Kalimate 一包幾 g

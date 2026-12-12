@@ -120,7 +120,7 @@
     "state": {
      "K": 7.1,
      "glucose": 120,
-     "vitals.HR": 118,
+     "vitals.HR": 108,
      "$.phase": "p2_ekg_changes",
      "$.budget": 1,
      "$.n_actions": 4,

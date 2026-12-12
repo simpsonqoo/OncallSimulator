@@ -31,9 +31,9 @@
 | 心肺聽診 | 相關但可以等 | |
 | 沒給 insulin 時 K 停在 7.1 | 維持 | 符合「insulin 只是暫時，排鉀靠透析」 |
 | Lactate 3.6 | 改為 **1.5** | 病例沒有解釋原因，避免誤導 |
-| EKG 報告 | 改為「QRS 輕度增寬」並加上 P 波變平 | 配合圖片 |
+| EKG 報告 | 加上 P 波變平；2026-12-12 換圖後，「QRS 輕度增寬」改回「QRS 增寬」 | 配合圖片 |
 | CXR 報告 | 改為「心臟大小正常」 | 配合圖片 |
-| ekg_severe_prearrest.jpg | **不接上** | 圖中心跳約 150，跟惡化時的 HR 42 不符 |
+| ekg_4.webp | **不接上** | 圖中心跳約 150，跟惡化時的 HR 42 不符 |
 | D10W 輸注 | 不加成加分項 | 台灣不常規使用；國際做法另議 |
 | 同義詞 | 加上 加利美粉、利控鉀、葡萄糖酸鈣、50% 葡萄糖、Busix、來適泄、必得寧 | 臺大醫院健康電子報用的中文名 |
 
@@ -47,7 +47,7 @@
 | 項目 | 數值 | 備註 |
 |---|---|---|
 | 病人 | 68 歲男性，62 kg，165 cm，腎臟內科病房 21 床 | 原文件沒有，是補上的 |
-| Vital signs | HR 118、BP 108/66、RR 20、SpO₂ 96% RA、BT 36.6 | |
+| Vital signs | HR **108**（原本 118）、BP 108/66、RR 20、SpO₂ 96% RA、BT 36.6 | HR 配合 2026-12-12 換上的 EKG 圖 |
 | 意識 | 清醒，對答切題 | |
 | 症狀 | 兩腳無力、嘴唇手指麻、心悸 | |
 | K | 7.1，重抽 7.0 | 重抽是補的，用來排除溶血 |
@@ -173,13 +173,13 @@
 
 | 病例狀態 | 圖片 | 吻合度 |
 |---|---|---|
-| 初始（hyperk_wide_qrs） | ekg_initial_k7.jpg，原圖 K 7.6 | 心率、peaked T、P 波變平都吻合。⚠️ QRS 只是輕度增寬，建議把報告改成「QRS 輕度增寬」，或換回原文件那張圖 |
-| 給 calcium 後（hyperk_peaked_only） | ekg_peaked_t.jpg | 吻合：QRS 窄、peaked T 明顯。原圖心率 81，病例設定 96，差異不大 |
-| insulin 後（hyperk_mild） | ekg_peaked_t.jpg（和上一列同一張，2026-12-11 使用者同意） | 原圖 HR 81，病例設定 84，吻合；報告寫「peaked T 減輕」，圖上的 peaked T 仍然明顯。⚠️ 有更合適的圖（peaked T 較輕）可以換掉 |
-| 透析後（normal） | ekg_normal.jpg | 吻合 |
-| 惡化（還沒接上） | ekg_severe_prearrest.jpg，原圖 K 9.6 | 要接的話，需要新增一個 hyperk_severe 狀態，讓 deteriorate_2 切換過去 |
-| CXR | cxr_pa.jpg | ⚠️ 原圖是 21 歲女性，心臟大小正常。建議把報告改成「心臟大小正常」 |
-| debrief 教學圖 | teaching_hyperk_ecg_diagram.png | 可以直接用 |
+| 初始（hyperk_wide_qrs） | ekg_1.webp，原圖是慢性腎衰竭病人，K 9.1（2026-12-12 更換） | 吻合：HR 108、QRS 134 ms（原文標示）、V2–V4 peaked T、P 波低平。原圖 K 9.1，比病例的 7.1 高。舊圖（HyperK7.6）QRS 偏窄、P 波清楚，跟正解不合，所以換掉 |
+| 給 calcium 後（hyperk_peaked_only） | ekg_2.webp | 吻合：QRS 窄、peaked T 明顯。原圖心率 81，病例設定 96，差異不大 |
+| insulin 後（hyperk_mild） | ekg_2.webp（和上一列同一張，2026-12-11 使用者同意） | 原圖 HR 81，病例設定 84，吻合；報告寫「peaked T 減輕」，圖上的 peaked T 仍然明顯。⚠️ 有更合適的圖（peaked T 較輕）可以換掉 |
+| 透析後（normal） | ekg_3.webp | 吻合 |
+| 惡化（還沒接上） | ekg_4.webp，原圖 K 9.6 | 要接的話，需要新增一個 hyperk_severe 狀態，讓 deteriorate_2 切換過去 |
+| CXR | cxr_1.webp | ⚠️ 原圖是 21 歲女性，心臟大小正常。建議把報告改成「心臟大小正常」 |
+| debrief 教學圖 | teaching_1.webp | 可以直接用 |
 
 來源和授權見 images/CREDITS.md。目前只有自己測試，授權不是問題。
 之後要公開的話，CC BY 和 CC BY-SA 的圖必須標示作者。
@@ -413,7 +413,7 @@ furosemide、sodium bicarbonate、KCl 在病例裡沒有劑量欄，Clerk 選到
 ⚠️ **要確認**：
 - 第 2、4 段的台詞
 - p1 的第一優先是 major（不是 critical），所以額度用完不會暫停，只標錯並惡化；正式模式也不會結束，直到第 4 段失敗
-- 惡化後做 EKG，報告仍是「Sinus tachycardia，HR 118」（hyperk_wide_qrs 只有這一種），跟 HR 42 對不上。p2 惡化後再做 EKG 原本也有同樣的問題
+- 惡化後做 EKG，報告仍是「Sinus tachycardia，HR 108」（hyperk_wide_qrs 只有這一種），跟 HR 42 對不上。p2 惡化後再做 EKG 原本也有同樣的問題
 - 誘答「要不要先給 Kalimate 就好？」條件是做完 3 件事、還沒給 calcium／insulin／會診，沒有限定階段；現在一直不做 EKG 時會在階段 1 出現，但它的 note 寫的是「EKG 已經有變化時不能只給它」
 
 ### calcium 1 amp（10 mL）的台灣出處（2026-12-11 補）

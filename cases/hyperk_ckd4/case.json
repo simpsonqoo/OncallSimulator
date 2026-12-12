@@ -42,7 +42,7 @@
   },
   "initial_state": {
     "vitals": {
-      "HR": 118,
+      "HR": 108,
       "SBP": 108,
       "DBP": 66,
       "RR": 20,
@@ -622,8 +622,8 @@
     "img_ekg": {
       "by_state": {
         "hyperk_wide_qrs": {
-          "image": "images/ekg_initial_k7.jpg",
-          "report": "Sinus tachycardia，HR 118，V2–V4 peaked T waves，P 波變平，QRS 輕度增寬。",
+          "image": "images/ekg_1.webp",
+          "report": "Sinus tachycardia，HR 108，V2–V4 peaked T waves，P 波變平，QRS 增寬。",
           "choices": [
             {
               "id": "a",
@@ -649,22 +649,22 @@
           ]
         },
         "hyperk_peaked_only": {
-          "image": "images/ekg_peaked_t.jpg",
+          "image": "images/ekg_2.webp",
           "report": "Sinus rhythm，HR 96，QRS 變窄，V2–V4 仍有 peaked T waves。"
         },
         "hyperk_mild": {
-          "image": "images/ekg_peaked_t.jpg",
+          "image": "images/ekg_2.webp",
           "report": "Sinus rhythm，HR 84，peaked T waves 減輕。"
         },
         "normal": {
-          "image": "images/ekg_normal.jpg",
+          "image": "images/ekg_3.webp",
           "report": "Normal sinus rhythm，沒有 peaked T waves。"
         }
       },
       "turnaround_actions": 0
     },
     "img_cxr": {
-      "image": "images/cxr_pa.jpg",
+      "image": "images/cxr_1.webp",
       "report": "心臟大小正常，雙側肺野清楚，沒有肺水腫或肋膜積水。",
       "turnaround_actions": 3
     }
@@ -1655,7 +1655,8 @@
     "changed_from_source": [
       "Cr 由 2.0 改為 3.2 mg/dL：68 歲男性 Cr 2.0 換算 eGFR 約 36，與文件寫的 CKD stage 4、eGFR 約 20 不符，Cr 3.2 約為 20",
       "Lactate 由 3.6 改為 1.5 mmol/L：病例沒有解釋乳酸偏高的原因，避免誤導",
-      "EKG 報告改成「QRS 輕度增寬」並加上 P 波變平：配合使用的圖片",
+      "EKG 報告加上 P 波變平：配合使用的圖片",
+      "初始 HR 由 118 改為 108（vital signs 和 EKG 報告）：配合 2026-12-12 換上的 EKG 圖（原圖 HR 108、QRS 134 ms）",
       "CXR 報告改成「心臟大小正常」：配合使用的圖片",
       "D50W 接受範圍由 50–100 mL 改為 40–100 mL：台灣常用 RI 8 U + 50% glucose 40 mL（臺大醫院健康電子報 2025-06）",
       "calcium、insulin、D50W 的標準劑量和提示改成同時列出台灣常用與 UKKA 2026 的劑量",
@@ -1688,9 +1689,9 @@
     ],
     "image_files_needed": [
       "已下載：images/ 共 6 張，來源與授權見 images/CREDITS.md（路徑相對於病例資料夾）",
-      "hyperk_mild 狀態沿用 ekg_peaked_t.jpg（和 hyperk_peaked_only 同一張；原圖 HR 81、QRS 窄、仍有 peaked T）。試玩時第二次 EKG 只有文字報告（使用者 2026-12-11 同意）",
-      "ekg_severe_prearrest.jpg 決定不接上：圖中心跳約 150，跟本例惡化時的心搏過慢（HR 42）不符",
-      "原文件那張 EKG 圖如果能提供，可以取代 ekg_initial_k7.jpg"
+      "hyperk_mild 狀態沿用 ekg_2.webp（和 hyperk_peaked_only 同一張；原圖 HR 81、QRS 窄、仍有 peaked T）。試玩時第二次 EKG 只有文字報告（使用者 2026-12-11 同意）",
+      "ekg_4.webp 決定不接上：圖中心跳約 150，跟本例惡化時的心搏過慢（HR 42）不符",
+      "ekg_1.webp 2026-12-12 換成 QRS 明顯增寬的圖（慢性腎衰竭、K 9.1、HR 108、QRS 134 ms；Garmel 2008，PMC2672253）"
     ]
   }
 }

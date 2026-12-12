@@ -231,17 +231,17 @@ t("開場：什麼都還沒有", () => {
 });
 t("量 vital signs：數值、標新", () => {
   const { c } = chartOf(["vital sign"]);
-  return eq([c.vitals.rows.map((r) => `${r.key}=${r.value}`).join(" "), c.vitals.rows.every((r) => r.isNew)], ["HR=118 BP=108/66 RR=20 SpO2=96 BT=36.6", true]);
+  return eq([c.vitals.rows.map((r) => `${r.key}=${r.value}`).join(" "), c.vitals.rows.every((r) => r.isNew)], ["HR=108 BP=108/66 RR=20 SpO2=96 BT=36.6", true]);
 });
 t("給 calcium：護理師主動報 vital signs，變的那一項標新、有前一次的值", () => {
   const { c } = chartOf(["vital sign", "EKG、monitor", "Ca glu 30 mL"]);
   const hr = c.vitals.rows.find((r) => r.key === "HR"), bp = c.vitals.rows.find((r) => r.key === "BP");
-  return eq([hr.value, hr.prev, hr.trend, hr.isNew, bp.isNew], [96, 118, "down", true, false]);
+  return eq([hr.value, hr.prev, hr.trend, hr.isNew, bp.isNew], [96, 108, "down", true, false]);
 });
 t("再量一次一樣的數值：不標新，但還看得到前一次不同的值", () => {
   const { c } = chartOf(["vital sign", "EKG、monitor", "Ca glu 30 mL", "vital sign"]);
   const hr = c.vitals.rows.find((r) => r.key === "HR");
-  return eq([hr.value, hr.prev, hr.isNew], [96, 118, false]);
+  return eq([hr.value, hr.prev, hr.isNew], [96, 108, false]);
 });
 t("EKG 判讀前不顯示報告；判讀後顯示；之後不再標新", () => {
   const { c: c1 } = chartOf(["EKG"]);
