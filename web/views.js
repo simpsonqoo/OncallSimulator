@@ -66,8 +66,9 @@ export const EVENT_VIEWS = {
 
   lab(ev, acc, env, turn) {
     const last = acc.views[acc.views.length - 1];
-    if (last?.tone === "lab" && last.turn === turn) { last.blocks[0].rows.push(...labRows(ev)); return; }
-    acc.push({ kind: "card", tone: "lab", turn, title: "檢驗報告", blocks: [{ type: "lab", rows: labRows(ev) }], actions: [] });
+    const image = ev.image ? [{ type: "image", src: env.asset(ev.image), alt: ev.name }] : []; // 檢驗附圖（labs.<id>.image），放在表格下面
+    if (last?.tone === "lab" && last.turn === turn) { last.blocks[0].rows.push(...labRows(ev)); last.blocks.push(...image); return; }
+    acc.push({ kind: "card", tone: "lab", turn, title: "檢驗報告", blocks: [{ type: "lab", rows: labRows(ev) }, ...image], actions: [] });
   },
 
   study(ev, acc, env) {

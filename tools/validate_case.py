@@ -642,10 +642,10 @@ def validate(case_dir, order_ids, hist_ids, exam_ids, formulary, drug_classes, t
         elif isinstance(obj, list):
             for v in obj:
                 yield from walk_images(v)
-    for img in walk_images(c.get("studies", {})):
+    for img in walk_images([c.get("studies", {}), c.get("labs", {})]):
         if not (case_dir / img).exists():
             errors.append(f"圖片不存在：{img}")
-    used = set(walk_images(c.get("studies", {})))
+    used = set(walk_images([c.get("studies", {}), c.get("labs", {})]))
     for f in sorted((case_dir / "images").glob("*")):
         if f.suffix.lower() in (".png", ".jpg", ".jpeg", ".gif", ".webp") and f"images/{f.name}" not in used:
             warns.append(f"images/{f.name} 已下載但病例沒有用到")

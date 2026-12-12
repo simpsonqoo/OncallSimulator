@@ -309,7 +309,7 @@ export function processDue(ctx, st, out) {
     } else if (s.type === "lab") {
       const r = s.result;
       const text = formatLab(r, pick(ctx, st, "lab_normal"));
-      out.events.push({ type: "lab", id: r.id, name: r.name, value: r.value, unit: r.unit, ref: r.ref, flag: labFlag(r.value, r.ref), text });
+      out.events.push({ type: "lab", id: r.id, name: r.name, value: r.value, unit: r.unit, ref: r.ref, flag: labFlag(r.value, r.ref), text, ...(r.image ? { image: r.image } : {}) });
       out.trace.fired.push({ type: "lab", source: s.source, due: s.due, value: r.value });
       if (r.delay > 0) say(st, out, pick(ctx, st, "lab_back", { name: r.name, report: text }));
       runEffects(st, out, s.on_result, `result:${s.source}`);

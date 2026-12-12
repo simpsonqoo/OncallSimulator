@@ -102,7 +102,19 @@
      ],
      "questions_colloquial": [],
      "question_sources": [],
-     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核",
+     "questions_whole": [
+      "哪裡痛",
+      "有沒有哪裡痛",
+      "身上有沒有哪裡痛",
+      "全身有沒有哪裡痛",
+      "哪裡會痛",
+      "會不會痛",
+      "痛不痛",
+      "痛在哪裡",
+      "痛哪裡",
+      "哪邊痛"
+     ]
     },
     {
      "id": "hpi.quality",
@@ -1037,10 +1049,57 @@
       "腳還好嗎",
       "腳好一點了嗎",
       "腳的情況",
-      "腳怎麼樣"
+      "腳怎麼樣",
+      "哪一隻腳痛",
+      "哪隻腳痛",
+      "腳怎麼了",
+      "右腳怎麼了",
+      "翻身哪裡痛",
+      "翻身會不會痛",
+      "翻身會痛嗎"
      ],
      "question_sources": [],
      "question_status": "fever_obstructive_pyelo 2026-12-12 新增，待審核"
+    },
+    {
+     "id": "ros.joint_pain",
+     "label": "關節痛",
+     "answers": "有沒有關節痛、哪個關節、有沒有腫",
+     "questions": [
+      "關節痛",
+      "關節會不會痛",
+      "有沒有關節痛",
+      "關節有沒有痛",
+      "哪個關節痛",
+      "哪一個關節痛",
+      "手腳關節會不會痛",
+      "關節有沒有不舒服",
+      "關節腫痛",
+      "膝蓋痛",
+      "膝蓋會不會痛",
+      "膝蓋有沒有痛",
+      "膝蓋痛不痛",
+      "膝蓋有沒有不舒服",
+      "膝關節痛",
+      "膝蓋怎麼了",
+      "哪一邊膝蓋痛",
+      "右膝痛",
+      "右膝會不會痛",
+      "joint pain",
+      "arthralgia",
+      "knee pain"
+     ],
+     "questions_colloquial": [
+      "關節會痛嗎",
+      "膝蓋會痛嗎",
+      "膝蓋痛嗎",
+      "右膝會痛嗎",
+      "膝蓋痛多久了",
+      "膝蓋不舒服",
+      "關節痛嗎"
+     ],
+     "question_sources": [],
+     "question_status": "cppd_pseudogout 2026-12-12 新增，待審核"
     },
     {
      "id": "ros.catheter_site",
@@ -1362,7 +1421,10 @@
       "baseline Cr",
       "baseline renal function",
       "eGFR",
-      "kidney disease"
+      "kidney disease",
+      "CrCl",
+      "CrCl 多少",
+      "creatinine clearance"
      ],
      "questions_colloquial": [
       "腎臟不好嗎",
@@ -1599,6 +1661,50 @@
      "question_sources": [
       "openrn 2.6"
      ]
+    },
+    {
+     "id": "pmh.gout",
+     "label": "關節病史",
+     "answers": "有沒有痛風、假性痛風、退化性關節炎，以前關節有沒有腫過",
+     "questions": [
+      "有沒有痛風",
+      "痛風病史",
+      "有沒有假性痛風",
+      "有沒有關節炎",
+      "有沒有退化性關節炎",
+      "以前關節有沒有腫過",
+      "以前膝蓋有沒有腫過",
+      "以前膝蓋有沒有痛過",
+      "關節病史",
+      "膝蓋有沒有開過刀",
+      "膝蓋有沒有打過針",
+      "有沒有跌倒",
+      "膝蓋有沒有撞到",
+      "有沒有受傷",
+      "history of gout",
+      "關節炎病史",
+      "假性痛風病史"
+     ],
+     "questions_colloquial": [
+      "有痛風嗎",
+      "有關節炎嗎",
+      "以前膝蓋腫過嗎",
+      "膝蓋退化",
+      "有跌倒嗎",
+      "膝蓋有撞到嗎"
+     ],
+     "question_sources": [],
+     "question_status": "cppd_pseudogout 2026-12-12 新增，待審核",
+     "questions_whole": [
+      "痛風",
+      "假性痛風",
+      "關節炎",
+      "退化性關節炎",
+      "gout",
+      "pseudogout",
+      "arthritis"
+     ],
+     "note": "單獨的「痛風」「關節炎」只放 questions_whole：「排除化膿性關節炎」「懷疑假性痛風」是在講想法，不是問病史"
     },
     {
      "id": "pmh.hospitalization",

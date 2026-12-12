@@ -36,7 +36,13 @@
    "hold",
    "cancel",
    "D/C",
-   "DC"
+   "DC",
+   "不能",
+   "不行",
+   "不可以",
+   "不適合",
+   "不宜",
+   "避免"
   ],
   "note": "D/C 在台灣也可能指出院，要搭配上下文。「不做、不加、不打……」2026-12-12 補（febrile_neutropenia：「不做 DRE」「不加 vancomycin」）；「做不做」「加不加」是問句，parser.js 另外排除"
  },
@@ -270,7 +276,9 @@
    "再看看",
    "wait",
    "observe",
-   "f/u 一下"
+   "f/u 一下",
+   "等關節液",
+   "等 Gram stain"
   ]
  },
  "vague_lab": {

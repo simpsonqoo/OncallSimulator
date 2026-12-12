@@ -1395,6 +1395,149 @@
    "monitoring": [],
    "cautions": [],
    "status": "高血鉀適應症已填"
+  },
+  {
+   "id": "med_prednisolone",
+   "name": "prednisolone",
+   "forms": [
+    "prednisolone 5 mg 錠劑（台灣常見規格；院內規格待確認）"
+   ],
+   "indications": [
+    {
+     "indication": "急性 CPP 結晶關節炎（假性痛風）",
+     "dose": "30–50 mg/天，一次或分兩次；改善後約 10–14 天內減量停藥",
+     "route": "PO",
+     "rate": null,
+     "repeat": null,
+     "source": "Voulgari PV, et al. Front Med 2024;11:1327715（CC BY），refs/cppd/Voulgari_2024_CPPD治療進展_FrontMed_CC-BY_全文.txt。原文是 prednisone（或等量的其他口服類固醇）；台灣沒有書面出處"
+    }
+   ],
+   "renal": "中重度腎功能不全可以用，不用調整（Voulgari PV, et al. Front Med 2024;11:1327715（CC BY），refs/cppd/Voulgari_2024_CPPD治療進展_FrontMed_CC-BY_全文.txt）",
+   "monitoring": [
+    "血糖、血壓"
+   ],
+   "cautions": [
+    "心衰竭、血壓控制不好、血糖不穩的病人要小心"
+   ],
+   "status": "急性 CPP 關節炎已填，其他適應症待填；台灣出處待補",
+   "cautions_source": [
+    "Voulgari PV, et al. Front Med 2024;11:1327715（CC BY），refs/cppd/Voulgari_2024_CPPD治療進展_FrontMed_CC-BY_全文.txt"
+   ]
+  },
+  {
+   "id": "med_triamcinolone_ia",
+   "name": "triamcinolone acetonide（關節內）",
+   "forms": [
+    "triamcinolone acetonide 40 mg/mL 注射劑（院內規格、品項待確認）"
+   ],
+   "indications": [
+    {
+     "indication": "急性 CPP 結晶關節炎，大關節（膝、肩）關節內注射",
+     "dose": "40–80 mg，可以混 lidocaine 1–2 mL",
+     "route": "關節內",
+     "rate": null,
+     "repeat": null,
+     "source": "Voulgari PV, et al. Front Med 2024;11:1327715（CC BY），refs/cppd/Voulgari_2024_CPPD治療進展_FrontMed_CC-BY_全文.txt；台灣沒有書面出處"
+    }
+   ],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [
+    "要先排除化膿性關節炎才能關節內注射"
+   ],
+   "status": "膝、肩關節內注射已填，其他適應症待填",
+   "cautions_source": [
+    "Voulgari PV, et al. Front Med 2024;11:1327715（CC BY），refs/cppd/Voulgari_2024_CPPD治療進展_FrontMed_CC-BY_全文.txt"
+   ]
+  },
+  {
+   "id": "med_colchicine",
+   "name": "colchicine",
+   "forms": [
+    "Colchicine（可樂喜定）0.5 mg 錠劑（北醫附醫品項；院內規格待確認）"
+   ],
+   "indications": [
+    {
+     "indication": "急性 CPP 結晶關節炎",
+     "dose": "低劑量：第一天不超過 1.5–1.8 mg，之後 0.5 或 0.6 mg 一天兩次",
+     "route": "PO",
+     "rate": null,
+     "repeat": null,
+     "source": "Voulgari PV, et al. Front Med 2024;11:1327715（CC BY），refs/cppd/Voulgari_2024_CPPD治療進展_FrontMed_CC-BY_全文.txt"
+    }
+   ],
+   "renal": "CrCl < 30 mL/min：治療發作的劑量不調，但兩週內不重複一個療程（COLCRYS 美國仿單 2020，2.5 節），refs/cppd/；台灣食藥署提醒腎功能不全要依腎功能調整劑量或療程間隔（北醫附醫藥物安全通告 109.11 轉述），refs/cppd/",
+   "monitoring": [],
+   "cautions": [
+    "腎功能或肝功能不全，又併用強效 CYP3A4 抑制劑或 P-gp 抑制劑（例如 clarithromycin）：禁忌",
+    "14 天內用過強效、中效 CYP3A4 抑制劑或 P-gp 抑制劑，也要調整劑量",
+    "中毒可以致命：全血球減少、橫紋肌溶解、神經病變"
+   ],
+   "status": "急性 CPP 關節炎已填，痛風待填",
+   "cautions_source": [
+    "COLCRYS 美國仿單 2020 第 4 節，refs/cppd/Colcrys_colchicine_FDA仿單_Takeda.pdf",
+    "臺北醫學大學附設醫院藥物安全警訊通告 109.11（轉述食藥署），refs/cppd/"
+   ]
+  },
+  {
+   "id": "med_diclofenac",
+   "name": "diclofenac",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_naproxen",
+   "name": "naproxen",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_ibuprofen",
+   "name": "ibuprofen",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_celecoxib",
+   "name": "celecoxib",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_etoricoxib",
+   "name": "etoricoxib",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_clarithromycin",
+   "name": "clarithromycin",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
   }
  ],
  "status": null

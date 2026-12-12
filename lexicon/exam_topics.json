@@ -80,6 +80,48 @@
    "label": "一般與神經",
    "topics": [
     {
+     "id": "full",
+     "label": "全身理學檢查",
+     "answers": "從頭到腳檢查一遍的結果。病例有寫答案才會用；沒有寫時護理師照舊反問要檢查哪裡（engine/parser.js）",
+     "questions": [
+      "全身理學檢查",
+      "全身身體檢查",
+      "全身檢查",
+      "從頭到腳檢查",
+      "從頭到腳",
+      "從頭到腳看一遍",
+      "完整理學檢查",
+      "完整的理學檢查",
+      "完整身體檢查",
+      "全套理學檢查",
+      "詳細理學檢查",
+      "全面理學檢查",
+      "head to toe",
+      "head-to-toe",
+      "head to toe exam",
+      "full physical exam",
+      "full physical examination",
+      "complete physical exam",
+      "complete physical examination",
+      "full PE",
+      "complete PE"
+     ],
+     "questions_colloquial": [
+      "全身看一遍",
+      "全身檢查一遍",
+      "全身都檢查",
+      "從頭看到腳",
+      "從頭檢查到腳"
+     ],
+     "questions_whole": [
+      "全身",
+      "全部檢查",
+      "都檢查"
+     ],
+     "question_sources": [],
+     "question_status": "cppd_pseudogout 2026-12-12 新增，待審核"
+    },
+    {
      "id": "general",
      "label": "一般外觀",
      "answers": "整體看起來怎樣、有沒有急性病容",
@@ -103,7 +145,10 @@
       "精神怎麼樣",
       "看一下病人",
       "去看病人",
-      "看病人"
+      "看病人",
+      "去床邊看",
+      "床邊看一下",
+      "到床邊看"
      ],
      "question_sources": [
       "openrn 1.1",
@@ -355,11 +400,13 @@
      "questions": [
       "頭頸部檢查",
       "頭眼耳鼻喉",
-      "HEENT"
+      "HEENT",
+      "頭頸部",
+      "結膜"
      ],
      "questions_colloquial": [],
      "question_sources": [],
-     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核",
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核；cppd_pseudogout 2026-12-12 補，待審核",
      "note": "2026-12-12 口腔、喉嚨的問法移到 heent.oral；病例沒有寫 heent.oral 時照規則用 heent 的答案"
     },
     {
@@ -695,6 +742,38 @@
    "label": "四肢與皮膚",
    "topics": [
     {
+     "id": "extremities",
+     "label": "四肢",
+     "answers": "四肢檢查總覽（病例沒有寫總覽時，合併病例有寫的子主題：水腫、末梢灌流、關節、小腿）",
+     "questions": [
+      "四肢檢查",
+      "檢查四肢",
+      "四肢理學檢查",
+      "下肢檢查",
+      "雙腳檢查",
+      "檢查雙下肢",
+      "extremities",
+      "extremity exam",
+      "limb exam",
+      "lower extremities",
+      "看她的腳",
+      "看一下她的腳",
+      "看雙腳",
+      "看右腳",
+      "看一下右腳",
+      "看兩隻腳",
+      "檢查雙腳",
+      "檢查右腳",
+      "看腿"
+     ],
+     "questions_colloquial": [
+      "四肢 PE"
+     ],
+     "question_sources": [],
+     "question_status": "cppd_pseudogout 2026-12-12 新增，待審核",
+     "note": "「下肢狀況」「小腿狀況」這類只講部位的，照原本的做法反問要看什麼（drcharming tr044、tr049、tr050），不放進來"
+    },
+    {
      "id": "extremities.edema",
      "label": "水腫",
      "answers": "下肢水腫程度",
@@ -770,14 +849,82 @@
       "摸關節",
       "關節有沒有紅腫熱痛",
       "joints",
-      "joint exam"
+      "joint exam",
+      "檢查關節",
+      "關節理學檢查",
+      "四肢關節",
+      "全身關節",
+      "關節有沒有腫",
+      "關節有沒有紅",
+      "關節腫不腫",
+      "關節紅腫",
+      "關節活動度",
+      "看膝蓋",
+      "檢查膝蓋",
+      "摸膝蓋",
+      "膝蓋檢查",
+      "膝蓋有沒有腫",
+      "膝蓋有沒有紅",
+      "膝蓋有沒有紅腫",
+      "膝蓋有沒有紅腫熱痛",
+      "膝蓋有沒有積水",
+      "膝蓋有沒有積液",
+      "看膝關節",
+      "檢查膝關節",
+      "膝關節檢查",
+      "看右膝",
+      "檢查右膝",
+      "摸右膝",
+      "右膝檢查",
+      "看雙膝",
+      "檢查雙膝",
+      "浮髕試驗",
+      "knee exam",
+      "knee examination",
+      "joint examination",
+      "ballottement",
+      "patellar tap",
+      "knee effusion",
+      "膝蓋看起來怎樣",
+      "膝蓋看起來如何",
+      "右膝看起來怎樣",
+      "膝蓋可以彎嗎",
+      "膝蓋能彎嗎",
+      "膝蓋能不能彎",
+      "膝蓋可不可以彎",
+      "膝蓋彎得起來嗎",
+      "膝蓋能動嗎",
+      "膝蓋熱不熱",
+      "膝蓋紅不紅"
      ],
      "questions_colloquial": [
-      "關節 PE"
+      "關節 PE",
+      "看一下膝蓋",
+      "看一下關節",
+      "看一下右膝",
+      "檢查一下膝蓋",
+      "檢查一下關節",
+      "膝蓋腫不腫",
+      "膝蓋腫嗎",
+      "膝蓋狀況",
+      "膝蓋還腫嗎",
+      "彎膝蓋"
      ],
      "question_sources": [],
-     "question_status": "fever_obstructive_pyelo 2026-12-12 新增，待審核",
-     "note": "單獨的「關節」不放：會吃掉途徑「關節內」（hk232）"
+     "question_status": "fever_obstructive_pyelo 2026-12-12 新增，待審核；cppd_pseudogout 2026-12-12 補，待審核",
+     "note": "單獨的「關節」不放：會吃掉途徑「關節內」（hk232）",
+     "questions_whole": [
+      "關節",
+      "膝蓋",
+      "膝關節",
+      "右膝",
+      "雙膝",
+      "兩側膝蓋",
+      "右邊膝蓋",
+      "左膝",
+      "knee",
+      "右膝蓋"
+     ]
     },
     {
      "id": "extremities.calf",
@@ -793,7 +940,10 @@
       "Homan's sign",
       "DVT 檢查",
       "DVT 理學檢查",
-      "腓腸肌壓痛"
+      "腓腸肌壓痛",
+      "小腿檢查",
+      "小腿腫不腫",
+      "小腿有沒有腫"
      ],
      "questions_colloquial": [
       "捏小腿",
@@ -801,7 +951,7 @@
       "有沒有 DVT 的徵象"
      ],
      "question_sources": [],
-     "question_status": "fever_obstructive_pyelo 2026-12-12 新增，待審核"
+     "question_status": "fever_obstructive_pyelo 2026-12-12 新增，待審核；cppd_pseudogout 2026-12-12 補，待審核"
     },
     {
      "id": "skin",
@@ -978,7 +1128,13 @@
       "port site",
       "CVC 部位",
       "CVC site",
-      "catheter site"
+      "catheter site",
+      "看點滴",
+      "看留置針",
+      "留置針",
+      "看打針的地方",
+      "檢查管路",
+      "看靜脈留置針"
      ],
      "questions_colloquial": [
       "IV 那邊",
@@ -1001,7 +1157,7 @@
       "人工血管"
      ],
      "question_sources": [],
-     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核；febrile_neutropenia 2026-12-12 補，待審核",
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核；febrile_neutropenia 2026-12-12 補，待審核；cppd_pseudogout 2026-12-12 補，待審核",
      "note": "單獨的「Port-A」只放 questions_whole（「看皮膚、口腔、Port-A」）；「有沒有 Port-A」是 status.lines，「Port-A 痛不痛」是 ros.catheter_site，「Port-A 血液培養」是醫囑"
     },
     {
@@ -1049,13 +1205,24 @@
       "壓瘡",
       "wound",
       "pressure sore",
-      "bedsore"
+      "bedsore",
+      "壓傷",
+      "有沒有壓傷",
+      "看壓傷",
+      "檢查壓傷",
+      "薦骨",
+      "看薦骨",
+      "檢查薦骨",
+      "看腳跟",
+      "pressure injury",
+      "decubitus",
+      "decubitus ulcer"
      ],
      "questions_colloquial": [
       "尾椎有沒有破皮"
      ],
      "question_sources": [],
-     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核；cppd_pseudogout 2026-12-12 補，待審核"
     }
    ]
   }

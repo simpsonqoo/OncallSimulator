@@ -363,12 +363,17 @@
     "類固醇",
     "steroid",
     "corticosteroid",
-    "C/S"
+    "C/S",
+    "steroids",
+    "口服類固醇",
+    "glucocorticoid"
    ],
    "members": [
     "med_hydrocortisone",
     "med_methylprednisolone",
-    "med_dexamethasone"
+    "med_dexamethasone",
+    "med_prednisolone",
+    "med_triamcinolone_ia"
    ]
   },
   {
@@ -412,7 +417,8 @@
     "med_flomoxef",
     "med_cefmetazole",
     "med_amikacin",
-    "med_tmp_smx"
+    "med_tmp_smx",
+    "med_clarithromycin"
    ],
    "too_vague": true
   },
@@ -762,7 +768,12 @@
     "med_ketorolac",
     "med_tramadol",
     "med_morphine",
-    "med_fentanyl"
+    "med_fentanyl",
+    "med_diclofenac",
+    "med_naproxen",
+    "med_ibuprofen",
+    "med_celecoxib",
+    "med_etoricoxib"
    ],
    "too_vague": true
   },
@@ -777,7 +788,9 @@
    ],
    "members": [
     "med_acetaminophen",
-    "med_ketorolac"
+    "med_ketorolac",
+    "med_diclofenac",
+    "med_ibuprofen"
    ],
    "note": "台灣口語；單一對應時通常是 acetaminophen，由病例 class_map 決定"
   },
@@ -786,11 +799,66 @@
    "label": "NSAID",
    "terms": [
     "NSAID",
-    "非類固醇消炎藥"
+    "非類固醇消炎藥",
+    "NSAIDs",
+    "消炎止痛藥",
+    "消炎止痛針",
+    "消炎藥",
+    "非類固醇類消炎藥",
+    "非類固醇抗發炎藥"
    ],
    "members": [
-    "med_ketorolac"
+    "med_ketorolac",
+    "med_diclofenac",
+    "med_naproxen",
+    "med_ibuprofen",
+    "med_celecoxib",
+    "med_etoricoxib"
    ]
+  },
+  {
+   "id": "cls_coxib",
+   "label": "COX-2 抑制劑",
+   "terms": [
+    "COX-2 抑制劑",
+    "COX-2 inhibitor",
+    "COX2 抑制劑",
+    "COX-2",
+    "coxib"
+   ],
+   "members": [
+    "med_celecoxib",
+    "med_etoricoxib"
+   ],
+   "note": "2026-12-12 cppd_pseudogout 新增，待審核。也屬於 NSAID"
+  },
+  {
+   "id": "cls_macrolide",
+   "label": "Macrolide",
+   "terms": [
+    "macrolide",
+    "巨環類"
+   ],
+   "members": [
+    "med_clarithromycin",
+    "med_erythromycin"
+   ],
+   "note": "2026-12-12 cppd_pseudogout 新增，待審核"
+  },
+  {
+   "id": "cls_antigout",
+   "label": "痛風的藥",
+   "terms": [
+    "痛風的藥",
+    "痛風藥"
+   ],
+   "members": [
+    "med_colchicine",
+    "med_naproxen",
+    "med_etoricoxib"
+   ],
+   "too_vague": true,
+   "note": "2026-12-12 cppd_pseudogout 新增，待審核"
   },
   {
    "id": "cls_benzodiazepine",

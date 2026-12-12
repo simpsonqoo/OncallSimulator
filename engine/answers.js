@@ -156,7 +156,7 @@ export function labResult(ctx, id, st) {
   turnaround = turnaround || "stat";
   if (turnaround === "never") return { id, name, value, unit, ref, turnaround, delay: null, source, never: true };
   const delay = ctx.config.pacing.turnaround_actions[turnaround] ?? ctx.config.pacing.turnaround_actions.stat;
-  return { id, name, value, unit, ref, turnaround, delay, source, ...(c?.on_result ? { on_result: c.on_result } : {}) };
+  return { id, name, value, unit, ref, turnaround, delay, source, ...(c?.image ? { image: c.image } : {}), ...(c?.on_result ? { on_result: c.on_result } : {}) }; // image：檢驗附圖（例如關節液結晶的顯微鏡照片）
 }
 
 /**

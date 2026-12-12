@@ -6,6 +6,7 @@ import { segment } from "./segment.js";
 import { parseAttributes, UNIT_WORDS } from "./dose.js";
 import { core } from "./lexicon.js";
 import { planCultures } from "./culture.js";
+import { planSynovial } from "./synovial.js";
 
 const DOSED_PREFIX = /^(med_|fluid_|blood_)/;
 const DETAIL_WORDS = ["什麼時候", "甚麼時候", "多久", "哪裡", "哪邊", "哪一側", "何時", "幾點", "位置", "部位", "性質", "多嚴重", "幾分", "症狀", "怎麼開始", "開始"];
@@ -23,7 +24,7 @@ const MODIFY_RE = /改成|改為|改用|改|換成|換用|調成|調為|調整�
 // 理學檢查的動詞：否定詞後面又有自己的動詞（「不要做肛門指診、看肛門周圍」「不用做 CT 看肚子就好」），這個檢查不算否定
 const EXAM_VERB_RE = /看|聽|摸|敲|檢查|評估|確認|check|examine/;
 const NEG_FALSE_FRIENDS = /(特|個|分|區|類|級|性)別|別人/;
-const FUZZY_STOP = new Set(["with", "and", "over", "push", "slow", "bolus", "loading", "dose", "stat", "run", "check", "pulse", "call", "max", "the", "for", "total", "direct", "level", "protocol", "repeat", "portable", "follow", "then", "give", "start", "keep", "please", "consult", "drip", "units", "unit", "amps", "pack", "packs", "hours", "hour", "mins", "minutes", "one", "two", "from", "set", "sets", "each", "both", "also", "via"]);
+const FUZZY_STOP = new Set(["with", "and", "over", "push", "slow", "bolus", "loading", "dose", "stat", "run", "check", "pulse", "call", "max", "the", "for", "total", "direct", "level", "protocol", "repeat", "portable", "follow", "then", "give", "start", "keep", "please", "consult", "drip", "units", "unit", "amps", "pack", "packs", "hours", "hour", "mins", "minutes", "one", "two", "from", "set", "sets", "each", "both", "also", "via", "stain", "gram", "crcl"]); // stain：「Gram stain」差一個字就是 statin
 
 function has(text, words) {
   return words.some((w) => {
@@ -85,7 +86,7 @@ function verbCategories(text, spans, lex, { leadingOnly = false } = {}) {
 }
 
 function negationBefore(text, lex) {
-  text = text.replace(/要不要|需不需要|([用給做加打抽開照量看驗])不\1/g, " "); // 問句，不是否定
+  text = text.replace(/要不要|需不需要|能不能|可不可以|([用給做加打抽開照量看驗])不\1/g, " "); // 問句，不是否定
   if (NEG_FALSE_FRIENDS.test(text)) text = text.replace(NEG_FALSE_FRIENDS, "");
   return has(text, lex.fw.negation);
 }
@@ -316,7 +317,10 @@ export function parse(input, lex, opts = {}) {
   // ── 一、整句層級的功能
   if (pending?.asking === "diagnosis") return [{ kind: "function", id: "diagnosis", text: raw }];
   if (fw.undo.some((w) => plain === w) || /退回|取消上一|undo|復原/.test(plain)) return [{ kind: "function", id: "undo" }];
-  if (has(text, fw.why) && !whyIsHistory(text, lex)) return [{ kind: "function", id: "why" }];
+  // 「先找原因」「找發燒的原因」是在講要做什麼，不是問為什麼
+  const noFind = text.replace(/找(出|到)?(發燒|感染|疼痛)?的?(原因|來源)/g, "");
+  if (noFind.trim()) text = noFind;
+  if (has(text, fw.why) && noFind.trim() && !whyIsHistory(text, lex)) return [{ kind: "function", id: "why" }];
   const dx = findWord(text, fw.diagnosis_trigger);
   if (dx) {
     const after = raw.slice(raw.toLowerCase().indexOf(dx.word) + dx.word.length).replace(/^\s*(是|為|:|：)\s*/, "").trim();
@@ -360,6 +364,16 @@ export function parse(input, lex, opts = {}) {
   const segInfos = segs.map((s) => observeAsLook({ ...s, spans: matchSpans(s.text, lex) }, lex));
 
   planCultures(segInfos, (x) => negationBefore(x, lex)); // 血液培養：整句一起看部位（周邊、Port-A）
+  planSynovial(segInfos, opts); // 關節液檢驗：「關節液送 Gram stain、培養、結晶」分開寫的項目
+
+  // 全身理學檢查（exam:full）：病例有寫答案才算，沒有寫照舊反問要檢查哪裡
+  const hasFullExam = typeof opts.caseData?.exam?.full === "string";
+  // 「看腳」：病例有蜂窩組織炎部位的答案就是看那裡，沒有就是四肢檢查
+  const topicItem = (it, phrase = "") => {
+    if (it.kind === "exam" && it.id === "full" && !hasFullExam) return { kind: "clarify_exam" };
+    if (it.kind === "exam" && it.id === "skin.cellulitis" && /^看.*腳$/.test(phrase) && opts.caseData?.exam && !opts.caseData.exam["skin.cellulitis"]) return { ...it, id: "extremities" };
+    return it;
+  };
 
   // 整句的類別（列清單時用）：沒有歧義的醫囑裡最多的類別
   const catCount = new Map();
@@ -397,6 +411,7 @@ export function parse(input, lex, opts = {}) {
       prev = { verbCats: carry, negated: false, question: null, condition: true };
       continue;
     }
+    if (si.vagueFluid) { push({ kind: "function", id: "vague_lab" }); prev = { verbCats: carry, negated: false, question: null }; continue; }
     // 「血壓掉的話抽 blood culture、Port-A 一套」：只寫部位的段落屬於前面的條件句
     if (si.culture?.siteOnly && prev?.condition && si.sep === "list") continue;
 
@@ -447,7 +462,10 @@ export function parse(input, lex, opts = {}) {
       const i = t.indexOf(term);
       if (i !== -1 && boundaryOk(t, i, i + term.length) && !(holdAt.get(target) <= i)) holdAt.set(target, i);
     }
-    const holdHits = [...holdAt.keys()].sort((a, b) => holdAt.get(a) - holdAt.get(b));
+    let holdHits = [...holdAt.keys()].sort((a, b) => holdAt.get(a) - holdAt.get(b));
+    // 停藥對象也可以是醫囑（「Rocephin 2 g IV」「繼續 Rocephin」「clarithromycin 250 mg PO」）：沒有停、否定的字就不是要停藥，照醫囑處理
+    if (holdHits.length && spans.length && !has(t, lex.fw.question) && !has(t, lex.fw.negation) && !(prev?.negated && si.sep === "list")
+      && !spans.some((s) => s.entries.some((e) => e.id === "nurse_hold_med"))) holdHits = [];
 
     // 「hold」「D/C」「暫停」同時是 nurse_hold_med 和否定詞；單獨的「DC」同時是 CBC/DC 和電擊：
     // 同一段還有別的醫囑或停藥對象時（「DC insulin」「insulin DC」），當成否定詞
@@ -493,7 +511,7 @@ export function parse(input, lex, opts = {}) {
       }
       if (!spans.length) {
         const ft = fuzzyTopic(t, lex);
-        if (ft) { push({ kind: ft.kind, id: ft.id }); prev = { verbCats: carry, negated: false, question: null }; continue; }
+        if (ft) { push(topicItem({ kind: ft.kind, id: ft.id })); prev = { verbCats: carry, negated: false, question: null }; continue; }
       }
       if (!spans.length) {
         fuzzySpans = fuzzyAscii(t, [], lex);
@@ -504,6 +522,10 @@ export function parse(input, lex, opts = {}) {
       const extra = fuzzyAscii(t, spans, lex);
       if (extra.length) { fuzzySpans = extra; spans = [...spans, ...extra].sort((a, b) => a.start - b.start); }
     }
+
+    // 種類和同一類的藥寫在一起（「抗生素改成 Tazocin」「給止痛藥 acetaminophen」）：只算那個藥
+    const named = new Set(spans.flatMap((s) => s.entries.filter((e) => e.kind === "order").map((e) => e.id)));
+    if (named.size) spans = spans.filter((s) => !s.entries.every((e) => e.kind === "class" && (lex.classInfo.get(e.id)?.members || []).some((m) => named.has(m))));
 
     // 否定
     const firstSpanStart = spans.length ? spans[0].start : t.length;
@@ -549,7 +571,7 @@ export function parse(input, lex, opts = {}) {
         if (detail && e.kind === "history" && e.id.startsWith("ros.")) it.detail = true;
         // 「不要做肛門指診」「DRE 先不用」：不做。病史不套用（「有沒有」「沒有」容易誤判）
         if (e.kind === "exam" && examNegated(before, s.phrase, k === 0, segNegated, negCarried, neg.negated, lex)) it.negated = true;
-        push(it);
+        push(topicItem(it, s.phrase));
       }
       if (orders.length) {
         const r = resolveOrders(orders, { hasDose: !!attrs.dose, verbCats, listCategory });
@@ -595,7 +617,7 @@ export function parse(input, lex, opts = {}) {
       const inVitals = barePart === "呼吸" && si.sep === "list" && items.at(-1)?.id === "nurse_vital_signs";
       if (inVitals) ;
       else if (part) push({ kind: "clarify_exam", part });
-      else if (has(t, EXAM_GENERIC)) push({ kind: "clarify_exam" });
+      else if (has(t, EXAM_GENERIC)) push(topicItem({ kind: "exam", id: "full" }));
     }
 
     prev = { verbCats: carry, negated: segNegated, question: t.match(QUESTION_PREFIX)?.[0] || null };
