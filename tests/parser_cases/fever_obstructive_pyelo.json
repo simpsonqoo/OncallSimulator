@@ -3046,7 +3046,7 @@
    "note": "lactate ringer 是輸液，不能拆成檢驗 lactate"
   },
   {
-   "id": "fv181",
+   "id": "fv188",
    "input": "是否有CV angle tenderness",
    "expect": [
     {
@@ -3061,7 +3061,7 @@
    "note": "CV angle 是肋脊角，不能拆成會診心臟科（CV）和腹部壓痛（tenderness）"
   },
   {
-   "id": "fv182",
+   "id": "fv189",
    "input": "CV angle tenderness",
    "expect": [
     {

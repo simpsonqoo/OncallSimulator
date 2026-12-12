@@ -1,7 +1,7 @@
 {
  "_meta": {
   "version": "0.1",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "說明": "所有病例共用的病史主題。病例 JSON 的 history 只填答案，key 必須是這裡的 id。",
   "規則": [
    "ros.X 回答「有沒有」；hpi.X（X 為症狀名，例如 hpi.weakness）回答該症狀的細節，病例可以自行新增 hpi.X，不用先登記在這裡",
@@ -299,6 +299,71 @@
      "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
+     "id": "events.recent_labs",
+     "label": "最近的檢驗結果",
+     "answers": "值班前最近幾次的檢驗結果（例如上次的 CBC），不是現在要抽的",
+     "questions": [
+      "最近的抽血",
+      "上次抽血",
+      "之前的抽血",
+      "之前抽血",
+      "最近有沒有抽血",
+      "最近的檢驗",
+      "上次的檢驗",
+      "之前的檢驗",
+      "最近的 CBC",
+      "最近一次 CBC",
+      "最近一次的 CBC",
+      "上次 CBC",
+      "上次的 CBC",
+      "之前 CBC",
+      "之前的 CBC",
+      "之前白血球",
+      "之前的白血球",
+      "上次白血球",
+      "上次的白血球",
+      "最近白血球",
+      "最近的白血球",
+      "上次 ANC",
+      "上次的 ANC",
+      "之前 ANC",
+      "之前的 ANC",
+      "previous CBC",
+      "last CBC",
+      "previous labs",
+      "recent labs",
+      "previous ANC",
+      "last ANC"
+     ],
+     "questions_colloquial": [
+      "上次的 lab",
+      "之前的 lab",
+      "前幾天的 CBC",
+      "CBC 上次",
+      "上次 WBC",
+      "上次的 WBC",
+      "之前的 WBC",
+      "上次的 Hb",
+      "之前的 Hb",
+      "上次的血小板",
+      "之前的血小板",
+      "看最近的 lab",
+      "看最近的 ANC",
+      "看最近的 WBC"
+     ],
+     "questions_whole": [
+      "最近的 lab",
+      "最近的 ANC",
+      "最近的 WBC",
+      "最近的 lab 多少",
+      "最近的 ANC 多少",
+      "最近的 WBC 多少"
+     ],
+     "question_sources": [],
+     "question_status": "febrile_neutropenia 2026-12-12 新增，待審核",
+     "note": "「最近的 lab」只放 questions_whole：去掉「最近」後剩「的lab」，放一般問法會因為差一個字把「抽 lab」吃掉（hk220）"
+    },
+    {
      "id": "events.last_seen_well",
      "label": "最後正常時間",
      "answers": "最後一次看到病人正常是什麼時候",
@@ -473,13 +538,53 @@
      "id": "ros.syncope",
      "label": "暈厥",
      "answers": "有沒有昏倒、眼前發黑",
-     "questions": []
+     "questions": [
+      "昏倒",
+      "有沒有昏倒",
+      "暈倒",
+      "有沒有暈倒",
+      "暈厥",
+      "昏厥",
+      "眼前發黑",
+      "失去意識",
+      "有沒有失去意識",
+      "syncope",
+      "fainting",
+      "passed out"
+     ],
+     "questions_colloquial": [
+      "有昏倒嗎",
+      "有暈倒嗎",
+      "差點昏倒"
+     ],
+     "question_sources": [],
+     "question_status": "febrile_neutropenia 2026-12-12 補，待審核"
     },
     {
      "id": "ros.dizziness",
      "label": "頭暈",
      "answers": "有沒有頭暈、天旋地轉",
-     "questions": []
+     "questions": [
+      "頭暈",
+      "有沒有頭暈",
+      "會不會頭暈",
+      "頭會不會暈",
+      "起身會不會暈",
+      "站起來會不會暈",
+      "暈眩",
+      "天旋地轉",
+      "dizziness",
+      "dizzy",
+      "vertigo",
+      "lightheadedness"
+     ],
+     "questions_colloquial": [
+      "頭昏",
+      "頭會暈嗎",
+      "會暈嗎"
+     ],
+     "question_sources": [],
+     "question_status": "febrile_neutropenia 2026-12-12 補，待審核"
     },
     {
      "id": "ros.headache",
@@ -518,6 +623,47 @@
      ],
      "question_sources": [],
      "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
+    },
+    {
+     "id": "ros.mouth_pain",
+     "label": "嘴巴痛、喉嚨痛",
+     "answers": "嘴巴、喉嚨會不會痛，有沒有破，吞東西會不會痛",
+     "questions": [
+      "嘴巴痛",
+      "嘴巴會不會痛",
+      "嘴巴有沒有痛",
+      "嘴巴有沒有破",
+      "口腔痛",
+      "口腔會不會痛",
+      "口腔潰瘍",
+      "有沒有口腔潰瘍",
+      "喉嚨痛",
+      "喉嚨會不會痛",
+      "喉嚨有沒有痛",
+      "吞東西會不會痛",
+      "吞嚥會不會痛",
+      "吞嚥痛",
+      "吞嚥疼痛",
+      "mucositis",
+      "oral ulcer",
+      "mouth ulcer",
+      "mouth pain",
+      "sore throat",
+      "odynophagia"
+     ],
+     "questions_colloquial": [
+      "口破",
+      "嘴破",
+      "嘴巴破",
+      "嘴巴會痛嗎",
+      "喉嚨會痛嗎",
+      "吞東西會痛嗎",
+      "吞口水會不會痛",
+      "嘴巴痛不痛",
+      "喉嚨痛不痛"
+     ],
+     "question_sources": [],
+     "question_status": "febrile_neutropenia 2026-12-12 新增，待審核"
     },
     {
      "id": "ros.consciousness_change",
@@ -669,7 +815,28 @@
      "id": "ros.melena_hematochezia",
      "label": "黑便血便",
      "answers": "有沒有解黑便、血便",
-     "questions": []
+     "questions": [
+      "血便",
+      "有沒有血便",
+      "黑便",
+      "有沒有黑便",
+      "有沒有解黑便",
+      "大便有沒有血",
+      "大便有沒有黑",
+      "大便顏色",
+      "大便什麼顏色",
+      "melena",
+      "tarry stool",
+      "hematochezia",
+      "bloody stool"
+     ],
+     "questions_colloquial": [
+      "便血",
+      "大便黑黑的",
+      "大便會黑嗎"
+     ],
+     "question_sources": [],
+     "question_status": "febrile_neutropenia 2026-12-12 補，待審核"
     },
     {
      "id": "ros.abdominal_pain",
@@ -788,6 +955,41 @@
      "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
+     "id": "ros.perianal_pain",
+     "label": "肛門痛",
+     "answers": "肛門、屁股會不會痛，坐著或排便會不會痛",
+     "questions": [
+      "肛門痛",
+      "肛門會不會痛",
+      "肛門有沒有痛",
+      "肛門周圍痛",
+      "肛門周圍會不會痛",
+      "肛門周圍有沒有痛",
+      "排便會不會痛",
+      "排便疼痛",
+      "解便會不會痛",
+      "大便會不會痛",
+      "坐著會不會痛",
+      "perianal pain",
+      "anal pain",
+      "pain on defecation"
+     ],
+     "questions_colloquial": [
+      "屁股痛",
+      "屁股會不會痛",
+      "屁股有沒有痛",
+      "肛門會痛嗎",
+      "肛門痛不痛",
+      "屁股會痛嗎",
+      "坐著會痛嗎",
+      "排便會痛嗎",
+      "大便會痛嗎",
+      "上大號會不會痛"
+     ],
+     "question_sources": [],
+     "question_status": "febrile_neutropenia 2026-12-12 新增，待審核"
+    },
+    {
      "id": "ros.flank_pain",
      "label": "腰痛、側腹痛",
      "answers": "有沒有腰痛或側腹痛（哪一邊）",
@@ -841,6 +1043,59 @@
      "question_status": "fever_obstructive_pyelo 2026-12-12 新增，待審核"
     },
     {
+     "id": "ros.catheter_site",
+     "label": "管路部位痛",
+     "answers": "Port-A、CVC 或打針的地方會不會痛（外觀是理學檢查 lines.site）",
+     "questions": [
+      "Port-A 痛不痛",
+      "Port-A 會不會痛",
+      "Port-A 有沒有痛",
+      "Port-A 會痛嗎",
+      "Port-A 痛嗎",
+      "Port-A 那裡痛嗎",
+      "Port-A 那裡會不會痛",
+      "Port-A 那邊會不會痛",
+      "Port A 痛不痛",
+      "Port A 會不會痛",
+      "Port A 有沒有痛",
+      "Port A 會痛嗎",
+      "Port A 痛嗎",
+      "Port A 那裡痛嗎",
+      "Port A 那裡會不會痛",
+      "Port A 那邊會不會痛",
+      "PortA 痛不痛",
+      "PortA 會不會痛",
+      "PortA 有沒有痛",
+      "PortA 會痛嗎",
+      "PortA 痛嗎",
+      "PortA 那裡痛嗎",
+      "PortA 那裡會不會痛",
+      "PortA 那邊會不會痛",
+      "人工血管痛不痛",
+      "人工血管會不會痛",
+      "人工血管有沒有痛",
+      "人工血管會痛嗎",
+      "人工血管痛嗎",
+      "人工血管那裡痛嗎",
+      "人工血管那裡會不會痛",
+      "人工血管那邊會不會痛",
+      "打針的地方會不會痛",
+      "打針的地方痛不痛",
+      "注射部位會不會痛",
+      "管路部位會不會痛",
+      "catheter site pain",
+      "port site pain"
+     ],
+     "questions_colloquial": [
+      "打針的地方痛嗎",
+      "打針的地方會痛嗎",
+      "點滴的地方會不會痛",
+      "管路的地方會不會痛"
+     ],
+     "question_sources": [],
+     "question_status": "febrile_neutropenia 2026-12-12 新增，待審核"
+    },
+    {
      "id": "ros.rash_itch",
      "label": "皮疹搔癢",
      "answers": "有沒有起疹子、癢",
@@ -865,6 +1120,34 @@
      "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
     },
     {
+     "id": "ros.sick_contact",
+     "label": "接觸史",
+     "answers": "有沒有接觸生病的人、家人或同房有沒有發燒",
+     "questions": [
+      "接觸史",
+      "有沒有接觸生病的人",
+      "有沒有接觸到生病的人",
+      "家人有沒有發燒",
+      "家人有沒有生病",
+      "家人有沒有感冒",
+      "同房有沒有人發燒",
+      "同房有沒有人生病",
+      "身邊有沒有人生病",
+      "sick contact",
+      "sick contacts",
+      "contact history"
+     ],
+     "questions_colloquial": [
+      "家裡有人生病嗎",
+      "家人有發燒嗎",
+      "旁邊有人生病嗎",
+      "隔壁床有沒有發燒",
+      "TOCC"
+     ],
+     "question_sources": [],
+     "question_status": "febrile_neutropenia 2026-12-12 新增，待審核"
+    },
+    {
      "id": "ros.angioedema",
      "label": "臉部或喉嚨腫",
      "answers": "有沒有嘴唇、眼睛腫，喉嚨緊",
@@ -880,7 +1163,31 @@
      "id": "ros.bleeding",
      "label": "出血傾向",
      "answers": "有沒有其他地方出血、瘀青",
-     "questions": []
+     "questions": [
+      "有沒有出血",
+      "哪裡出血",
+      "出血傾向",
+      "有沒有流血",
+      "流鼻血",
+      "有沒有流鼻血",
+      "牙齦出血",
+      "牙齦有沒有流血",
+      "瘀青",
+      "有沒有瘀青",
+      "bleeding tendency",
+      "any bleeding",
+      "epistaxis",
+      "gum bleeding",
+      "easy bruising"
+     ],
+     "questions_colloquial": [
+      "鼻血",
+      "有出血嗎",
+      "有流鼻血嗎",
+      "容易瘀青嗎"
+     ],
+     "question_sources": [],
+     "question_status": "febrile_neutropenia 2026-12-12 補，待審核"
     },
     {
      "id": "ros.cold_sweat",
@@ -1129,7 +1436,29 @@
      "id": "pmh.pulmonary",
      "label": "肺部病史",
      "answers": "COPD、氣喘",
-     "questions": []
+     "questions": [
+      "肺病",
+      "有沒有肺病",
+      "肺部疾病",
+      "有沒有肺部疾病",
+      "肺部病史",
+      "慢性肺病",
+      "慢性阻塞性肺病",
+      "COPD",
+      "有沒有 COPD",
+      "氣喘",
+      "有沒有氣喘",
+      "asthma",
+      "lung disease",
+      "pulmonary disease"
+     ],
+     "questions_colloquial": [
+      "肺不好嗎",
+      "有 COPD 嗎",
+      "有氣喘嗎"
+     ],
+     "question_sources": [],
+     "question_status": "febrile_neutropenia 2026-12-12 補，待審核"
     },
     {
      "id": "pmh.neuro",
@@ -1154,13 +1483,90 @@
      "id": "pmh.immune",
      "label": "免疫狀態",
      "answers": "HIV、使用類固醇或免疫抑制劑、移植",
-     "questions": []
+     "questions": [
+      "免疫",
+      "免疫狀態",
+      "免疫力",
+      "免疫功能",
+      "免疫抑制",
+      "免疫抑制劑",
+      "有沒有吃免疫抑制劑",
+      "有沒有用免疫抑制劑",
+      "有沒有 HIV",
+      "HIV 病史",
+      "愛滋",
+      "移植",
+      "有沒有移植",
+      "有沒有做過移植",
+      "骨髓移植",
+      "器官移植",
+      "有沒有吃類固醇",
+      "有沒有用類固醇",
+      "immune status",
+      "immunocompromised",
+      "immunosuppressed",
+      "immunosuppressant",
+      "transplant"
+     ],
+     "questions_colloquial": [
+      "有 HIV 嗎",
+      "免疫力好不好",
+      "有吃類固醇嗎",
+      "有用類固醇嗎"
+     ],
+     "question_sources": [],
+     "question_status": "febrile_neutropenia 2026-12-12 補，待審核"
     },
     {
      "id": "pmh.cancer",
      "label": "癌症史",
      "answers": "有沒有癌症、治療情況",
-     "questions": []
+     "questions": [
+      "癌症",
+      "有沒有癌症",
+      "癌症病史",
+      "什麼癌",
+      "得什麼癌",
+      "癌症第幾期",
+      "淋巴瘤第幾期",
+      "化療",
+      "有沒有化療",
+      "有沒有做化療",
+      "有沒有打化療",
+      "做什麼化療",
+      "打什麼化療",
+      "化療第幾天",
+      "化療後第幾天",
+      "化療第幾次",
+      "什麼時候做化療",
+      "什麼時候打化療",
+      "化療什麼時候打的",
+      "化療什麼時候做的",
+      "化療什麼時候開始",
+      "最後一次化療",
+      "最近一次化療",
+      "上次化療",
+      "cancer",
+      "malignancy",
+      "chemo",
+      "chemotherapy",
+      "last chemotherapy"
+     ],
+     "questions_colloquial": [
+      "化療多久了",
+      "化療後多久了",
+      "化療幾天了",
+      "化療後幾天了",
+      "化療打完幾天了",
+      "化療打完多久了",
+      "打過化療嗎",
+      "做過化療嗎",
+      "有在化療嗎",
+      "R-CHOP",
+      "打 R-CHOP 第幾天"
+     ],
+     "question_sources": [],
+     "question_status": "febrile_neutropenia 2026-12-12 補，待審核"
     },
     {
      "id": "pmh.bleeding_disorder",
@@ -1767,17 +2173,29 @@
       "有沒有尿管",
       "有沒有中心靜脈導管",
       "current lines",
-      "lines and tubes"
+      "lines and tubes",
+      "有沒有 Port-A",
+      "有沒有放 Port-A",
+      "有沒有 Port A",
+      "有沒有放 Port A",
+      "有沒有 PortA",
+      "有沒有放 PortA",
+      "有沒有人工血管",
+      "有沒有放人工血管"
      ],
      "questions_colloquial": [
       "管路",
       "身上的管子",
       "有哪些管子",
       "有沒有 Foley",
-      "有 Foley 嗎"
+      "有 Foley 嗎",
+      "有 Port-A 嗎",
+      "有 Port A 嗎",
+      "有 PortA 嗎",
+      "有人工血管嗎"
      ],
      "question_sources": [],
-     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核；febrile_neutropenia 2026-12-12 補，待審核"
     },
     {
      "id": "status.io",

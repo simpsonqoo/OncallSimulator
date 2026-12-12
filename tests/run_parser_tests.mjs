@@ -60,7 +60,7 @@ function pendingReason(expect) {
   return why;
 }
 
-const files = only.length ? only : ["hyperk_ckd4.json", "drcharming.json", "fever_obstructive_pyelo.json"];
+const files = only.length ? only : ["hyperk_ckd4.json", "drcharming.json", "fever_obstructive_pyelo.json", "febrile_neutropenia.json"];
 let grand = { n: 0, ok: 0, fp: 0, neg: 0, pending: 0 };
 let failedAny = false;
 for (const f of files) {

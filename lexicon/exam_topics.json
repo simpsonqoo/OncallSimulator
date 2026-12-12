@@ -1,7 +1,7 @@
 {
  "_meta": {
   "version": "0.1",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "說明": "所有病例共用的理學檢查主題。病例 JSON 的 exam 只填結果，key 必須是這裡的 id。",
   "規則": [
    "from_state 為 true 的項目由引擎讀目前病人狀態，病例 exam 不用填",
@@ -302,26 +302,47 @@
     {
      "id": "heent",
      "label": "頭眼耳鼻喉",
-     "answers": "結膜蒼白、黃疸、口腔黏膜",
+     "answers": "結膜蒼白、黃疸（口腔、喉嚨見 heent.oral）",
      "questions": [
       "頭頸部檢查",
       "頭眼耳鼻喉",
-      "HEENT",
+      "HEENT"
+     ],
+     "questions_colloquial": [],
+     "question_sources": [],
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核",
+     "note": "2026-12-12 口腔、喉嚨的問法移到 heent.oral；病例沒有寫 heent.oral 時照規則用 heent 的答案"
+    },
+    {
+     "id": "heent.oral",
+     "label": "口腔、喉嚨",
+     "answers": "口腔黏膜有沒有潰瘍、白斑，牙齦、喉嚨有沒有紅腫",
+     "questions": [
       "口腔",
       "看口腔",
       "口腔檢查",
+      "口腔黏膜",
+      "看口腔黏膜",
+      "口腔黏膜有沒有破",
+      "牙齦",
+      "看牙齦",
       "喉嚨",
       "看喉嚨",
       "咽喉",
-      "throat",
-      "oral cavity"
+      "oral cavity",
+      "oral mucosa",
+      "oral exam",
+      "throat"
      ],
      "questions_colloquial": [
       "看嘴巴",
+      "看一下嘴巴",
+      "檢查嘴巴",
+      "嘴巴裡面",
       "喉嚨紅不紅"
      ],
      "question_sources": [],
-     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
+     "question_status": "febrile_neutropenia 2026-12-12 新增，待審核"
     },
     {
      "id": "neck.jvp",
@@ -567,7 +588,56 @@
      "id": "rectal",
      "label": "肛門指診",
      "answers": "有沒有黑便、血便",
-     "questions": []
+     "questions": [
+      "肛門指診",
+      "肛診",
+      "直腸指診",
+      "肛門觸診",
+      "digital rectal exam",
+      "digital rectal examination",
+      "rectal exam",
+      "rectal examination"
+     ],
+     "questions_colloquial": [
+      "DRE",
+      "PR exam",
+      "指肛"
+     ],
+     "question_sources": [],
+     "question_status": "febrile_neutropenia 2026-12-12 補，待審核"
+    },
+    {
+     "id": "perianal",
+     "label": "肛門周圍（視診）",
+     "answers": "肛門周圍皮膚有沒有紅腫、裂傷、膿瘍。只看，不做指診",
+     "questions": [
+      "看肛門",
+      "看一下肛門",
+      "肛門周圍",
+      "看肛門周圍",
+      "檢查肛門周圍",
+      "肛門外觀",
+      "肛門附近",
+      "肛門視診",
+      "會陰部",
+      "會陰",
+      "肛門有沒有紅",
+      "肛門有沒有腫",
+      "肛門有沒有破皮",
+      "肛門有沒有膿瘍",
+      "perianal",
+      "perianal area",
+      "perianal region",
+      "perineum",
+      "perineal area"
+     ],
+     "questions_colloquial": [
+      "肛門旁邊",
+      "看屁股"
+     ],
+     "question_sources": [],
+     "question_status": "febrile_neutropenia 2026-12-12 新增，待審核",
+     "note": "單獨的「肛門」不放：指診和視診差很多，要反問（等引擎，見 cases/febrile_neutropenia/review.md）"
     }
    ]
   },
@@ -806,16 +876,84 @@
       "管路部位",
       "管路出口",
       "看 IV",
-      "檢查 IV 部位"
+      "檢查 IV 部位",
+      "看 Port-A",
+      "看一下 Port-A",
+      "檢查 Port-A",
+      "Port-A 部位",
+      "Port-A 傷口",
+      "Port-A 周圍",
+      "Port-A 有沒有紅",
+      "Port-A 有沒有腫",
+      "Port-A 有沒有壓痛",
+      "Port-A 有沒有發炎",
+      "Port-A 有沒有感染",
+      "Port-A 有沒有分泌物",
+      "看 Port A",
+      "看一下 Port A",
+      "檢查 Port A",
+      "Port A 部位",
+      "Port A 傷口",
+      "Port A 周圍",
+      "Port A 有沒有紅",
+      "Port A 有沒有腫",
+      "Port A 有沒有壓痛",
+      "Port A 有沒有發炎",
+      "Port A 有沒有感染",
+      "Port A 有沒有分泌物",
+      "看 PortA",
+      "看一下 PortA",
+      "檢查 PortA",
+      "PortA 部位",
+      "PortA 傷口",
+      "PortA 周圍",
+      "PortA 有沒有紅",
+      "PortA 有沒有腫",
+      "PortA 有沒有壓痛",
+      "PortA 有沒有發炎",
+      "PortA 有沒有感染",
+      "PortA 有沒有分泌物",
+      "看人工血管",
+      "看一下人工血管",
+      "檢查人工血管",
+      "人工血管部位",
+      "人工血管傷口",
+      "人工血管周圍",
+      "人工血管有沒有紅",
+      "人工血管有沒有腫",
+      "人工血管有沒有壓痛",
+      "人工血管有沒有發炎",
+      "人工血管有沒有感染",
+      "人工血管有沒有分泌物",
+      "Port-A site",
+      "port site",
+      "CVC 部位",
+      "CVC site",
+      "catheter site"
      ],
      "questions_colloquial": [
       "IV 那邊",
       "看管路",
       "點滴的地方",
-      "打點滴的地方"
+      "打點滴的地方",
+      "看看 Port-A",
+      "摸 Port-A",
+      "check Port-A",
+      "Port-A 外觀",
+      "Port-A 紅不紅",
+      "Port-A 有沒有問題",
+      "Port-A 乾淨嗎",
+      "Port-A 乾不乾淨"
+     ],
+     "questions_whole": [
+      "Port-A",
+      "Port A",
+      "PortA",
+      "人工血管"
      ],
      "question_sources": [],
-     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核"
+     "question_status": "fever_obstructive_pyelo 2026-12-12 補，待審核；febrile_neutropenia 2026-12-12 補，待審核",
+     "note": "單獨的「Port-A」只放 questions_whole（「看皮膚、口腔、Port-A」）；「有沒有 Port-A」是 status.lines，「Port-A 痛不痛」是 ros.catheter_site，「Port-A 血液培養」是醫囑"
     },
     {
      "id": "foley.check",

@@ -1,7 +1,7 @@
 {
  "_meta": {
   "version": "0.1",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "說明": "劑量查詢用的藥物資料，兩種模式都會用到。ID 和 orders.json 一致。只寫一般成人劑量，跟病例無關",
   "規則": [
    "每個劑量都要有 source，沒有來源的不要填",
@@ -651,6 +651,16 @@
    "status": "待填"
   },
   {
+   "id": "med_teicoplanin",
+   "name": "teicoplanin",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
    "id": "med_ampicillin",
    "name": "ampicillin",
    "forms": [],
@@ -674,14 +684,22 @@
      "rate": null,
      "repeat": null,
      "source": "EAU Guidelines on Urological Infections, limited update March 2026（3.7.3.a.2、Table 6），refs/obstructive_pyelonephritis/README.md"
+    },
+    {
+     "indication": "嗜中性球低下發燒的經驗性治療（美國仿單沒有這個適應症，劑量用院內肺炎的）",
+     "dose": "4.5 g q6h",
+     "route": "IV",
+     "rate": "30 分鐘輸注",
+     "repeat": null,
+     "source": "選藥：IDSA 2010 Rec. 9，refs/febrile_neutropenia/README.md；劑量：美國 FDA Zosyn 仿單 2022（2.3 院內肺炎 4.5 g every six hours），refs/febrile_neutropenia/FDA_Zosyn_piperacillin-tazobactam_label_2022.pdf"
     }
    ],
-   "renal": null,
+   "renal": "院內肺炎劑量（4.5 g q6h）的調整：CrCl 20–40：3.375 g q6h；< 20：2.25 g q6h；血液透析：2.25 g q8h，每次透析後加 0.75 g（美國 FDA Zosyn 仿單 2022，2.4 Table 1）",
    "monitoring": [],
    "cautions": [
     "IDSA 2026 AMR Guidance：ESBL 菌只當替代，不建議用在重症或合併菌血症"
    ],
-   "status": "腎盂腎炎適應症已填，其他適應症待填；台灣仿單待補",
+   "status": "腎盂腎炎、嗜中性球低下發燒適應症已填，其他適應症待填；台灣仿單待補",
    "cautions_source": [
     "IDSA 2026 Guidance on the Treatment of Antimicrobial Resistant Gram-Negative Infections，refs/obstructive_pyelonephritis/README.md"
    ]
@@ -700,12 +718,20 @@
      "rate": "15–30 分鐘輸注；≤ 1 g 也可以 5 分鐘推注",
      "repeat": null,
      "source": "EAU Guidelines on Urological Infections, limited update March 2026（3.7.3.a.2、Table 6），refs/obstructive_pyelonephritis/README.md；Meronem SmPC（Pfizer，英國 eMC）：cUTI 500 mg 或 1 g q8h、輸注速度"
+    },
+    {
+     "indication": "嗜中性球低下發燒的經驗性治療（美國仿單沒有這個適應症，劑量用綠膿桿菌感染的）",
+     "dose": "1 g q8h",
+     "route": "IV",
+     "rate": "15–30 分鐘輸注；1 g 也可以 3–5 分鐘推注",
+     "repeat": null,
+     "source": "選藥：IDSA 2010 Rec. 9，refs/febrile_neutropenia/README.md；劑量：美國 FDA Merrem 仿單 2016（2.1：綠膿桿菌引起的複雜性皮膚感染 1 gram every 8 hours），refs/febrile_neutropenia/FDA_Merrem_meropenem_label_2016.pdf"
     }
    ],
    "renal": "CrCl 26–50：一個單位劑量 q12h；10–25：半個單位劑量 q12h；< 10：半個單位劑量 q24h（Meronem SmPC）",
    "monitoring": [],
    "cautions": [],
-   "status": "泌尿道感染適應症已填，其他適應症待填；台灣仿單待補"
+   "status": "泌尿道感染、嗜中性球低下發燒適應症已填，其他適應症待填；台灣仿單待補"
   },
   {
    "id": "med_ertapenem",
@@ -779,12 +805,35 @@
      "rate": null,
      "repeat": null,
      "source": "EAU Guidelines on Urological Infections, limited update March 2026（3.7.3.a.2、Table 6），refs/obstructive_pyelonephritis/README.md"
+    },
+    {
+     "indication": "嗜中性球低下發燒的經驗性治療（單獨使用）",
+     "dose": "2 g q8h",
+     "route": "IV",
+     "rate": "約 30 分鐘輸注",
+     "repeat": null,
+     "source": "美國 FDA Maxipime 仿單 2016（2.1 Table 1：Empiric therapy for febrile neutropenic patients 2 g IV every 8 hours），refs/febrile_neutropenia/FDA_Maxipime_cefepime_label_2016.pdf；選藥：IDSA 2010 Rec. 9，refs/febrile_neutropenia/README.md"
     }
    ],
+   "renal": "2 g q8h 這個劑量的調整，第一劑不減量：CrCl 30–60：2 g q12h；11–29：2 g q24h；< 11：1 g q24h；血液透析：1 g q24h，透析日在透析後給（美國 FDA Maxipime 仿單 2016，2.3 Table 2）",
+   "monitoring": [],
+   "cautions": [
+    "腎功能不全沒有調整劑量時，可能出現神經毒性（腦病變、肌躍、癲癇）"
+   ],
+   "status": "腎盂腎炎、嗜中性球低下發燒適應症已填，其他適應症待填；台灣仿單待補",
+   "cautions_source": [
+    "美國 FDA Maxipime 仿單 2016（5.2 Neurotoxicity），refs/febrile_neutropenia/FDA_Maxipime_cefepime_label_2016.pdf"
+   ]
+  },
+  {
+   "id": "med_ceftazidime",
+   "name": "ceftazidime",
+   "forms": [],
+   "indications": [],
    "renal": null,
    "monitoring": [],
    "cautions": [],
-   "status": "腎盂腎炎適應症已填，其他適應症待填；台灣仿單待補"
+   "status": "待填"
   },
   {
    "id": "med_aztreonam",
@@ -968,6 +1017,16 @@
   {
    "id": "med_erythromycin",
    "name": "erythromycin",
+   "forms": [],
+   "indications": [],
+   "renal": null,
+   "monitoring": [],
+   "cautions": [],
+   "status": "待填"
+  },
+  {
+   "id": "med_gcsf",
+   "name": "G-CSF（filgrastim、lenograstim）",
    "forms": [],
    "indications": [],
    "renal": null,

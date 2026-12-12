@@ -1,0 +1,3034 @@
+{
+ "_meta": {
+  "updated": "2026-12-12",
+  "格式": "見 tests/parser_cases/README.md",
+  "檢查": "python -X utf8 tools/check_parser_cases.py",
+  "說明": "febrile_neutropenia 的醫囑和問法，重點是撞字：Port-A（培養、檢查、問診、管路）、portable CXR、體溫和肛溫、肛門視診和指診、G-CSF、抗綠膿桿菌抗生素、上次的 CBC 和抽 CBC。預期結果依 progress.md 第 6 步和 review.md 寫，不是照比對器的輸出抄。level 沒寫代表各層級結果相同",
+  "case": null,
+  "case 備註": "第 7 步寫好 case.json 後改成 \"febrile_neutropenia\"（讀 nurse_hold_med targets）",
+  "等引擎": {
+   "說明": "比對器現在處理不了的輸入，沒有放進 cases（不計分）。建議做法見 cases/febrile_neutropenia/review.md 待確認。引擎改好之後把這些移進 cases",
+   "題目": [
+    {
+     "input": "不要做肛門指診",
+     "expect": [],
+     "現在": "exam:rectal（照做）"
+    },
+    {
+     "input": "肛門",
+     "expect": [
+      {
+       "kind": "clarify_exam",
+       "part": "肛門"
+      }
+     ],
+     "現在": "unknown（一般的「沒聽懂」）"
+    },
+    {
+     "input": "cefepime 2 g IV、肛門",
+     "expect": [
+      {
+       "kind": "order",
+       "id": "med_cefepime",
+       "dose": {
+        "value": 2,
+        "unit": "g"
+       },
+       "route": "IV"
+      },
+      {
+       "kind": "clarify_exam",
+       "part": "肛門"
+      }
+     ],
+     "現在": "cefepime 的途徑被改成 PR"
+    },
+    {
+     "input": "等 CBC",
+     "expect": [
+      {
+       "kind": "function",
+       "id": "wait"
+      }
+     ],
+     "現在": "condition"
+    },
+    {
+     "input": "周邊、Port-A 血液培養各一套",
+     "expect": [
+      {
+       "kind": "order",
+       "id": "lab_blood_culture"
+      },
+      {
+       "kind": "order",
+       "id": "lab_blood_culture_catheter"
+      }
+     ],
+     "現在": "只有 Port-A"
+    },
+    {
+     "input": "Port-A 的 blood culture",
+     "expect": [
+      {
+       "kind": "order",
+       "id": "lab_blood_culture_catheter"
+      }
+     ],
+     "現在": "只有周邊"
+    },
+    {
+     "input": "blood culture 不要從 Port-A 抽",
+     "expect": [
+      {
+       "kind": "order",
+       "id": "lab_blood_culture_catheter",
+       "negated": true
+      }
+     ],
+     "現在": "取消周邊那套"
+    },
+    {
+     "input": "再加一套 Port-A 血液培養",
+     "expect": [
+      {
+       "kind": "order",
+       "id": "lab_blood_culture_catheter"
+      }
+     ],
+     "現在": "unknown"
+    },
+    {
+     "input": "acetaminophen 塞劑 500 mg",
+     "expect": [
+      {
+       "kind": "order",
+       "id": "med_acetaminophen",
+       "dose": {
+        "value": 500,
+        "unit": "mg"
+       },
+       "route": "PR"
+      }
+     ],
+     "現在": "沒有途徑"
+    }
+   ]
+  }
+ },
+ "cases": [
+  {
+   "id": "fn001",
+   "input": "從 Port-A 抽 blood culture",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "只開 Port-A 那一項，不另外開周邊"
+  },
+  {
+   "id": "fn002",
+   "input": "從 Port-A 抽血液培養",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "只開 Port-A 那一項，不另外開周邊"
+  },
+  {
+   "id": "fn003",
+   "input": "從 Port-A 抽一套 blood culture",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "只開 Port-A 那一項，不另外開周邊"
+  },
+  {
+   "id": "fn004",
+   "input": "Port-A culture",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "只開 Port-A 那一項，不另外開周邊"
+  },
+  {
+   "id": "fn005",
+   "input": "port culture",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "只開 Port-A 那一項，不另外開周邊"
+  },
+  {
+   "id": "fn006",
+   "input": "Port-A B/C",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "只開 Port-A 那一項，不另外開周邊"
+  },
+  {
+   "id": "fn007",
+   "input": "Port A blood culture",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "只開 Port-A 那一項，不另外開周邊"
+  },
+  {
+   "id": "fn008",
+   "input": "PortA 血液培養",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "只開 Port-A 那一項，不另外開周邊"
+  },
+  {
+   "id": "fn009",
+   "input": "導管血液培養",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "只開 Port-A 那一項，不另外開周邊"
+  },
+  {
+   "id": "fn010",
+   "input": "從人工血管抽血液培養",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "只開 Port-A 那一項，不另外開周邊"
+  },
+  {
+   "id": "fn011",
+   "input": "CVC culture",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "只開 Port-A 那一項，不另外開周邊"
+  },
+  {
+   "id": "fn012",
+   "input": "catheter blood culture",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "只開 Port-A 那一項，不另外開周邊"
+  },
+  {
+   "id": "fn013",
+   "input": "blood culture from Port-A",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "只開 Port-A 那一項，不另外開周邊"
+  },
+  {
+   "id": "fn014",
+   "input": "加抽 Port-A blood culture",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "只開 Port-A 那一項，不另外開周邊"
+  },
+  {
+   "id": "fn015",
+   "input": "blood culture 兩套，一套周邊、一套 Port-A",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    },
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "兩個部位都寫了，開兩項"
+  },
+  {
+   "id": "fn016",
+   "input": "blood culture 兩套（周邊、Port-A）",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    },
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "兩個部位都寫了，開兩項"
+  },
+  {
+   "id": "fn017",
+   "input": "blood culture ×2（周邊＋Port-A 各一套）",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    },
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "兩個部位都寫了，開兩項"
+  },
+  {
+   "id": "fn018",
+   "input": "周邊和 Port-A 各抽一套 blood culture",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    },
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "兩個部位都寫了，開兩項"
+  },
+  {
+   "id": "fn019",
+   "input": "周邊跟 Port-A 各一套血液培養",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    },
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "兩個部位都寫了，開兩項"
+  },
+  {
+   "id": "fn020",
+   "input": "周邊血液培養一套、Port-A 血液培養一套",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    },
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "兩個部位都寫了，開兩項"
+  },
+  {
+   "id": "fn021",
+   "input": "周邊一套、Port-A 一套血液培養",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    },
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "兩個部位都寫了，開兩項"
+  },
+  {
+   "id": "fn022",
+   "input": "血液培養：周邊一套、Port-A 一套",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    },
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "兩個部位都寫了，開兩項"
+  },
+  {
+   "id": "fn023",
+   "input": "抽 blood culture，周邊跟 Port-A 都要",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    },
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "兩個部位都寫了，開兩項"
+  },
+  {
+   "id": "fn024",
+   "input": "Port-A 跟周邊各一套 B/C",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    },
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "兩個部位都寫了，開兩項"
+  },
+  {
+   "id": "fn025",
+   "input": "blood culture x2, one peripheral, one from Port-A",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    },
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "兩個部位都寫了，開兩項"
+  },
+  {
+   "id": "fn026",
+   "input": "blood culture ×2",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "沒寫 Port-A 就只開周邊，不追問（review.md 第 12 條）"
+  },
+  {
+   "id": "fn027",
+   "input": "blood culture x 2",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "沒寫 Port-A 就只開周邊，不追問（review.md 第 12 條）"
+  },
+  {
+   "id": "fn028",
+   "input": "抽血液培養兩套",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "沒寫 Port-A 就只開周邊，不追問（review.md 第 12 條）"
+  },
+  {
+   "id": "fn029",
+   "input": "blood culture 兩套",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "沒寫 Port-A 就只開周邊，不追問（review.md 第 12 條）"
+  },
+  {
+   "id": "fn030",
+   "input": "周邊血液培養",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "沒寫 Port-A 就只開周邊，不追問（review.md 第 12 條）"
+  },
+  {
+   "id": "fn031",
+   "input": "不要從 Port-A 抽 blood culture",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "negation",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn032",
+   "input": "取消 Port-A 血液培養",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "negation"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn033",
+   "input": "portable CXR",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "img_cxr"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "不能變成 Port-A"
+  },
+  {
+   "id": "fn034",
+   "input": "portable CXR、Port-A culture",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "img_cxr"
+    },
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn035",
+   "input": "從 Port-A 抽 CBC",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_cbc"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "從 Port-A 抽別的血，不是血液培養"
+  },
+  {
+   "id": "fn036",
+   "input": "cefepime 2 g IV，從 Port-A 給",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_cefepime",
+     "dose": {
+      "value": 2,
+      "unit": "g"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "Port-A 是給藥的管路，不是培養也不是檢查"
+  },
+  {
+   "id": "fn037",
+   "input": "量體溫",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_body_temp"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn038",
+   "input": "BT",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_body_temp"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn039",
+   "input": "體溫多少",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_body_temp"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn040",
+   "input": "量肛溫",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_rectal_temp"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn041",
+   "input": "肛溫",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_rectal_temp"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn042",
+   "input": "rectal temperature",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_rectal_temp"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn043",
+   "input": "rectal temp",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_rectal_temp"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn044",
+   "input": "rectal BT",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_rectal_temp"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn045",
+   "input": "從肛門量體溫",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_rectal_temp"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn046",
+   "input": "不要量肛溫",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_rectal_temp",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "negation"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn047",
+   "input": "量體溫，不要量肛溫",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_body_temp"
+    },
+    {
+     "kind": "order",
+     "id": "nurse_rectal_temp",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "order",
+    "negation",
+    "multi"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn048",
+   "input": "看肛門",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "perianal"
+    }
+   ],
+   "tags": [
+    "exam",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "視診"
+  },
+  {
+   "id": "fn049",
+   "input": "看一下肛門周圍",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "perianal"
+    }
+   ],
+   "tags": [
+    "exam",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "視診"
+  },
+  {
+   "id": "fn050",
+   "input": "肛門周圍",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "perianal"
+    }
+   ],
+   "tags": [
+    "exam",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "視診"
+  },
+  {
+   "id": "fn051",
+   "input": "肛門周圍有沒有紅腫",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "perianal"
+    }
+   ],
+   "tags": [
+    "exam",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "視診"
+  },
+  {
+   "id": "fn052",
+   "input": "看會陰部",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "perianal"
+    }
+   ],
+   "tags": [
+    "exam",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "視診"
+  },
+  {
+   "id": "fn053",
+   "input": "perianal",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "perianal"
+    }
+   ],
+   "tags": [
+    "exam",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "視診"
+  },
+  {
+   "id": "fn054",
+   "input": "肛門指診",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "rectal"
+    }
+   ],
+   "tags": [
+    "exam",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "指診"
+  },
+  {
+   "id": "fn055",
+   "input": "DRE",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "rectal"
+    }
+   ],
+   "tags": [
+    "exam",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "指診"
+  },
+  {
+   "id": "fn056",
+   "input": "做肛診",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "rectal"
+    }
+   ],
+   "tags": [
+    "exam",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "指診"
+  },
+  {
+   "id": "fn057",
+   "input": "rectal exam",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "rectal"
+    }
+   ],
+   "tags": [
+    "exam",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "指診"
+  },
+  {
+   "id": "fn058",
+   "input": "PR exam",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "rectal"
+    }
+   ],
+   "tags": [
+    "exam",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "指診"
+  },
+  {
+   "id": "fn059",
+   "input": "肛門會不會痛",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.perianal_pain"
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn060",
+   "input": "排便會不會痛",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.perianal_pain"
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn061",
+   "input": "坐著會痛嗎",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.perianal_pain"
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn062",
+   "input": "肛門周圍會不會痛",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.perianal_pain"
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn063",
+   "input": "看 Port-A",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "lines.site"
+    }
+   ],
+   "tags": [
+    "exam",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "Port-A 是檢查的部位"
+  },
+  {
+   "id": "fn064",
+   "input": "看一下 Port-A",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "lines.site"
+    }
+   ],
+   "tags": [
+    "exam",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "Port-A 是檢查的部位"
+  },
+  {
+   "id": "fn065",
+   "input": "檢查 Port-A 有沒有紅腫",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "lines.site"
+    }
+   ],
+   "tags": [
+    "exam",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "Port-A 是檢查的部位"
+  },
+  {
+   "id": "fn066",
+   "input": "Port-A 有沒有壓痛",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "lines.site"
+    }
+   ],
+   "tags": [
+    "exam",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "Port-A 是檢查的部位"
+  },
+  {
+   "id": "fn067",
+   "input": "Port-A 部位",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "lines.site"
+    }
+   ],
+   "tags": [
+    "exam",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "Port-A 是檢查的部位"
+  },
+  {
+   "id": "fn068",
+   "input": "看人工血管",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "lines.site"
+    }
+   ],
+   "tags": [
+    "exam",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "Port-A 是檢查的部位"
+  },
+  {
+   "id": "fn069",
+   "input": "Port-A 痛不痛",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.catheter_site"
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn070",
+   "input": "Port-A 會不會痛",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.catheter_site"
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn071",
+   "input": "人工血管那裡痛嗎",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.catheter_site"
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn072",
+   "input": "打針的地方會不會痛",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.catheter_site"
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn073",
+   "input": "有沒有 Port-A",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "status.lines"
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn074",
+   "input": "有人工血管嗎",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "status.lines"
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn075",
+   "input": "看口腔黏膜",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "heent.oral"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn076",
+   "input": "口腔",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "heent.oral"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn077",
+   "input": "看喉嚨",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "heent.oral"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn078",
+   "input": "oral mucosa",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "heent.oral"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn079",
+   "input": "口腔黏膜乾不乾",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "volume_status"
+    }
+   ],
+   "tags": [
+    "exam",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "看脫水，不是看口腔潰瘍"
+  },
+  {
+   "id": "fn080",
+   "input": "HEENT",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "heent"
+    }
+   ],
+   "tags": [
+    "exam"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn081",
+   "input": "嘴巴會不會痛",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.mouth_pain"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn082",
+   "input": "喉嚨痛不痛",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.mouth_pain"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn083",
+   "input": "有沒有口破",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.mouth_pain"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn084",
+   "input": "吞東西會不會痛",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.mouth_pain"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn085",
+   "input": "sore throat",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.mouth_pain"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn086",
+   "input": "看皮膚、口腔、肛門周圍、Port-A",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "skin"
+    },
+    {
+     "kind": "exam",
+     "id": "heent.oral"
+    },
+    {
+     "kind": "exam",
+     "id": "perianal"
+    },
+    {
+     "kind": "exam",
+     "id": "lines.site"
+    }
+   ],
+   "tags": [
+    "exam",
+    "multi",
+    "list"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn087",
+   "input": "化療第幾天",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh.cancer"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn088",
+   "input": "病人化療第幾天",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh.cancer"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn089",
+   "input": "化療後第幾天了",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh.cancer"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn090",
+   "input": "什麼時候做化療",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh.cancer"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn091",
+   "input": "上次化療是什麼時候",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh.cancer"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn092",
+   "input": "做什麼化療",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh.cancer"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn093",
+   "input": "化療多久了",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh.cancer"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn094",
+   "input": "化療什麼時候開始的",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh.cancer"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn095",
+   "input": "有沒有癌症",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh.cancer"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn096",
+   "input": "R-CHOP 第幾天",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh.cancer"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn097",
+   "input": "上次的 CBC",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "events.recent_labs"
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "問之前的結果，不是開檢驗"
+  },
+  {
+   "id": "fn098",
+   "input": "上次的 CBC 多少",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "events.recent_labs"
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "問之前的結果，不是開檢驗"
+  },
+  {
+   "id": "fn099",
+   "input": "上次抽血",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "events.recent_labs"
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "問之前的結果，不是開檢驗"
+  },
+  {
+   "id": "fn100",
+   "input": "之前白血球多少",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "events.recent_labs"
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "問之前的結果，不是開檢驗"
+  },
+  {
+   "id": "fn101",
+   "input": "上次的 ANC",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "events.recent_labs"
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "問之前的結果，不是開檢驗"
+  },
+  {
+   "id": "fn102",
+   "input": "最近的 lab",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "events.recent_labs"
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "問之前的結果，不是開檢驗"
+  },
+  {
+   "id": "fn103",
+   "input": "最近的抽血",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "events.recent_labs"
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "問之前的結果，不是開檢驗"
+  },
+  {
+   "id": "fn104",
+   "input": "previous CBC",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "events.recent_labs"
+    }
+   ],
+   "tags": [
+    "history",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "問之前的結果，不是開檢驗"
+  },
+  {
+   "id": "fn105",
+   "input": "抽 CBC",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_cbc"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "仍然是開檢驗"
+  },
+  {
+   "id": "fn106",
+   "input": "重抽 CBC",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_cbc"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "仍然是開檢驗"
+  },
+  {
+   "id": "fn107",
+   "input": "CBC/DC",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_cbc"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "仍然是開檢驗"
+  },
+  {
+   "id": "fn108",
+   "input": "CBC 多少",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_cbc"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "仍然是開檢驗"
+  },
+  {
+   "id": "fn109",
+   "input": "上次的 CBC 多少？再抽一次 CBC",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "events.recent_labs"
+    },
+    {
+     "kind": "order",
+     "id": "lab_cbc"
+    }
+   ],
+   "tags": [
+    "history",
+    "order",
+    "multi",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn110",
+   "input": "抽 lab",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "vague_lab"
+    }
+   ],
+   "tags": [
+    "function",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "不能變成問「最近的 lab」"
+  },
+  {
+   "id": "fn111",
+   "input": "有沒有接觸生病的人",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.sick_contact"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn112",
+   "input": "家人有沒有發燒",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.sick_contact"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn113",
+   "input": "有沒有發燒",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.fever"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn114",
+   "input": "家人有什麼病",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "family"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn115",
+   "input": "有沒有 HIV",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh.immune"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn116",
+   "input": "有沒有吃免疫抑制劑",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh.immune"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn117",
+   "input": "有沒有移植過",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh.immune"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn118",
+   "input": "有沒有 COPD",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh.pulmonary"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn119",
+   "input": "有沒有氣喘",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh.pulmonary"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn120",
+   "input": "會不會喘",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.dyspnea"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn121",
+   "input": "有沒有流鼻血",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.bleeding"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn122",
+   "input": "有沒有血便",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.melena_hematochezia"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn123",
+   "input": "會不會頭暈",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.dizziness"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn124",
+   "input": "有沒有昏倒",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.syncope"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn125",
+   "input": "最近有沒有用抗生素",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "meds.recent_antibiotics"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn126",
+   "input": "有沒有抗藥性菌",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh.prior_cultures"
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn127",
+   "input": "頭暈多久了",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.dizziness",
+     "detail": true
+    }
+   ],
+   "tags": [
+    "history"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn128",
+   "input": "驗 HIV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_hiv"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn129",
+   "input": "會診過敏免疫科",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "consult_allergy"
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "「免疫」不能被當成問免疫狀態"
+  },
+  {
+   "id": "fn130",
+   "input": "有沒有肚子痛、拉肚子、肛門痛",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "ros.abdominal_pain"
+    },
+    {
+     "kind": "history",
+     "id": "ros.diarrhea"
+    },
+    {
+     "kind": "history",
+     "id": "ros.perianal_pain"
+    }
+   ],
+   "tags": [
+    "history",
+    "multi",
+    "list"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn131",
+   "input": "cefepime 2 g IV q8h",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_cefepime",
+     "dose": {
+      "value": 2,
+      "unit": "g"
+     },
+     "route": "IV",
+     "freq": "q8h"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn132",
+   "input": "ceftazidime 2 g IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_ceftazidime",
+     "dose": {
+      "value": 2,
+      "unit": "g"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn133",
+   "input": "Fortum 2 g IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_ceftazidime",
+     "dose": {
+      "value": 2,
+      "unit": "g"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn134",
+   "input": "CAZ 2 g IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_ceftazidime",
+     "dose": {
+      "value": 2,
+      "unit": "g"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn135",
+   "input": "teicoplanin 400 mg IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_teicoplanin",
+     "dose": {
+      "value": 400,
+      "unit": "mg"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn136",
+   "input": "Targocid 400 mg IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_teicoplanin",
+     "dose": {
+      "value": 400,
+      "unit": "mg"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn137",
+   "input": "Tienam 500 mg IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_imipenem",
+     "dose": {
+      "value": 500,
+      "unit": "mg"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn138",
+   "input": "vancomycin 1 g PO",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_vancomycin",
+     "dose": {
+      "value": 1,
+      "unit": "g"
+     },
+     "route": "PO"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn139",
+   "input": "acetaminophen 500 mg PR",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_acetaminophen",
+     "dose": {
+      "value": 500,
+      "unit": "mg"
+     },
+     "route": "PR"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn140",
+   "input": "filgrastim 300 mcg SC",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_gcsf",
+     "dose": {
+      "value": 300,
+      "unit": "mcg"
+     },
+     "route": "SC"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn141",
+   "input": "G-CSF",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_gcsf"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "同時是種類 cls_gcsf，當成藥"
+  },
+  {
+   "id": "fn142",
+   "input": "GCSF",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_gcsf"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "同時是種類 cls_gcsf，當成藥"
+  },
+  {
+   "id": "fn143",
+   "input": "Neupogen",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_gcsf"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "同時是種類 cls_gcsf，當成藥"
+  },
+  {
+   "id": "fn144",
+   "input": "Granocyte",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_gcsf"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "同時是種類 cls_gcsf，當成藥"
+  },
+  {
+   "id": "fn145",
+   "input": "打白血球生成素",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_gcsf"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "同時是種類 cls_gcsf，當成藥"
+  },
+  {
+   "id": "fn146",
+   "input": "白血球增生素",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_gcsf"
+    }
+   ],
+   "tags": [
+    "order"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "同時是種類 cls_gcsf，當成藥"
+  },
+  {
+   "id": "fn147",
+   "input": "要不要打 G-CSF？",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_gcsf",
+     "confirm": true
+    }
+   ],
+   "tags": [
+    "order",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn148",
+   "input": "G-CSF 劑量",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "dose_query",
+     "target": "med_gcsf"
+    }
+   ],
+   "tags": [
+    "dose_query"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn149",
+   "input": "cefepime 劑量",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "dose_query",
+     "target": "med_cefepime"
+    }
+   ],
+   "tags": [
+    "dose_query"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn150",
+   "input": "ceftazidim 2 g IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_ceftazidime",
+     "dose": {
+      "value": 2,
+      "unit": "g"
+     },
+     "route": "IV",
+     "confirm": true
+    }
+   ],
+   "tags": [
+    "typo"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn151",
+   "input": "ceftriaxon 2 g IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_ceftriaxone",
+     "dose": {
+      "value": 2,
+      "unit": "g"
+     },
+     "route": "IV",
+     "confirm": true
+    }
+   ],
+   "tags": [
+    "typo",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "加了 ceftazidime 之後仍然要認成 ceftriaxone"
+  },
+  {
+   "id": "fn152",
+   "input": "targcid 400 mg IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_teicoplanin",
+     "dose": {
+      "value": 400,
+      "unit": "mg"
+     },
+     "route": "IV",
+     "confirm": true
+    }
+   ],
+   "tags": [
+    "typo"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn153",
+   "input": "不要 ceftriaxone，改 cefepime 2 g IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_ceftriaxone",
+     "negated": true
+    },
+    {
+     "kind": "order",
+     "id": "med_cefepime",
+     "dose": {
+      "value": 2,
+      "unit": "g"
+     },
+     "route": "IV",
+     "modify": true
+    }
+   ],
+   "tags": [
+    "negation",
+    "multi",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn154",
+   "input": "不要給 vancomycin",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_vancomycin",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "negation"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn155",
+   "input": "G-CSF 先不用",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_gcsf",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "negation"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn156",
+   "input": "抗綠膿桿菌抗生素",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_antipseudomonal"
+    }
+   ],
+   "tags": [
+    "class",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "不要多算一個籠統的「抗生素」"
+  },
+  {
+   "id": "fn157",
+   "input": "給抗綠膿桿菌的抗生素",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_antipseudomonal"
+    }
+   ],
+   "tags": [
+    "class",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "不要多算一個籠統的「抗生素」"
+  },
+  {
+   "id": "fn158",
+   "input": "給可以涵蓋綠膿桿菌的抗生素",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_antipseudomonal"
+    }
+   ],
+   "tags": [
+    "class",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "不要多算一個籠統的「抗生素」"
+  },
+  {
+   "id": "fn159",
+   "input": "給抗綠膿桿菌 β-lactam",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_antipseudomonal"
+    }
+   ],
+   "tags": [
+    "class",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "不要多算一個籠統的「抗生素」"
+  },
+  {
+   "id": "fn160",
+   "input": "anti-pseudomonal antibiotic",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_antipseudomonal"
+    }
+   ],
+   "tags": [
+    "class",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "不要多算一個籠統的「抗生素」"
+  },
+  {
+   "id": "fn161",
+   "input": "antipseudomonal beta-lactam",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_antipseudomonal"
+    }
+   ],
+   "tags": [
+    "class",
+    "hard"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "不要多算一個籠統的「抗生素」"
+  },
+  {
+   "id": "fn162",
+   "input": "給抗生素",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_antibiotic"
+    }
+   ],
+   "tags": [
+    "class"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn163",
+   "input": "給廣效抗生素",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_broad_spectrum"
+    }
+   ],
+   "tags": [
+    "class"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn164",
+   "input": "broad-spectrum antibiotic",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_broad_spectrum"
+    }
+   ],
+   "tags": [
+    "class"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn165",
+   "input": "給第三代頭孢",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_third_gen_ceph"
+    }
+   ],
+   "tags": [
+    "class"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn166",
+   "input": "抗 MRSA 抗生素",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_anti_mrsa"
+    }
+   ],
+   "tags": [
+    "class"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn167",
+   "input": "給退燒藥",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_antipyretic"
+    }
+   ],
+   "tags": [
+    "class"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn168",
+   "input": "不要給抗 MRSA 抗生素",
+   "level": "clerk",
+   "expect": [
+    {
+     "kind": "class",
+     "id": "cls_anti_mrsa",
+     "negated": true
+    }
+   ],
+   "tags": [
+    "class",
+    "negation"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn169",
+   "input": "血壓掉的話再加 vancomycin",
+   "expect": [
+    {
+     "kind": "condition"
+    }
+   ],
+   "tags": [
+    "condition"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn170",
+   "input": "等報告",
+   "expect": [
+    {
+     "kind": "function",
+     "id": "wait"
+    }
+   ],
+   "tags": [
+    "function"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn171",
+   "input": "病人化療第幾天？有沒有過敏？看一下 Port-A",
+   "expect": [
+    {
+     "kind": "history",
+     "id": "pmh.cancer"
+    },
+    {
+     "kind": "history",
+     "id": "allergy"
+    },
+    {
+     "kind": "exam",
+     "id": "lines.site"
+    }
+   ],
+   "tags": [
+    "multi",
+    "history",
+    "exam"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "標準解法第 1 則"
+  },
+  {
+   "id": "fn172",
+   "input": "周邊血液培養一套、Port-A 血液培養一套、BUN、Cr、肝功能、lactate，cefepime 2 g IV q8h",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_blood_culture"
+    },
+    {
+     "kind": "order",
+     "id": "lab_blood_culture_catheter"
+    },
+    {
+     "kind": "order",
+     "id": "lab_bun"
+    },
+    {
+     "kind": "order",
+     "id": "lab_cr"
+    },
+    {
+     "kind": "order",
+     "id": "lab_liver_panel"
+    },
+    {
+     "kind": "order",
+     "id": "lab_lactate"
+    },
+    {
+     "kind": "order",
+     "id": "med_cefepime",
+     "dose": {
+      "value": 2,
+      "unit": "g"
+     },
+     "route": "IV",
+     "freq": "q8h"
+    }
+   ],
+   "tags": [
+    "multi",
+    "order"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "標準解法第 2 則"
+  },
+  {
+   "id": "fn173",
+   "input": "看口腔黏膜、看肛門周圍、聽呼吸音、CXR、尿液常規、尿液培養",
+   "expect": [
+    {
+     "kind": "exam",
+     "id": "heent.oral"
+    },
+    {
+     "kind": "exam",
+     "id": "perianal"
+    },
+    {
+     "kind": "exam",
+     "id": "lung"
+    },
+    {
+     "kind": "order",
+     "id": "img_cxr"
+    },
+    {
+     "kind": "order",
+     "id": "lab_ua"
+    },
+    {
+     "kind": "order",
+     "id": "lab_urine_culture"
+    }
+   ],
+   "tags": [
+    "multi",
+    "order",
+    "exam"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "標準解法第 3 則"
+  },
+  {
+   "id": "fn174",
+   "input": "確定",
+   "context": {
+    "nurse_last": "醫師，確定要量肛溫嗎？",
+    "pending": {
+     "asking": "confirm",
+     "id": "nurse_rectal_temp"
+    }
+   },
+   "expect": [
+    {
+     "kind": "order",
+     "id": "nurse_rectal_temp"
+    }
+   ],
+   "tags": [
+    "context"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  },
+  {
+   "id": "fn175",
+   "input": "不要",
+   "context": {
+    "nurse_last": "醫師，確定要量肛溫嗎？",
+    "pending": {
+     "asking": "confirm",
+     "id": "nurse_rectal_temp"
+    }
+   },
+   "expect": [
+    {
+     "kind": "function",
+     "id": "confirm_no"
+    }
+   ],
+   "tags": [
+    "context"
+   ],
+   "source": "febrile_neutropenia 2026-12-12"
+  }
+ ]
+}

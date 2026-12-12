@@ -14,7 +14,10 @@
     "amphotericin",
     "ampho B",
     "tPA",
-    "活性碳"
+    "活性碳",
+    "G-CSF",
+    "白血球生成素",
+    "白血球增生素"
    ]
   },
   "欄位": {
@@ -393,11 +396,13 @@
    "members": [
     "med_ceftriaxone",
     "med_vancomycin",
+    "med_teicoplanin",
     "med_ampicillin",
     "med_pip_tazo",
     "med_meropenem",
     "med_cefazolin",
     "med_cefepime",
+    "med_ceftazidime",
     "med_aztreonam",
     "med_levofloxacin",
     "med_metronidazole",
@@ -416,7 +421,14 @@
    "label": "廣效抗生素",
    "terms": [
     "廣效抗生素",
-    "broad spectrum"
+    "broad spectrum",
+    "broad-spectrum",
+    "broad spectrum antibiotic",
+    "broad spectrum antibiotics",
+    "broad-spectrum antibiotic",
+    "broad-spectrum antibiotics",
+    "廣效性抗生素",
+    "廣效的抗生素"
    ],
    "members": [
     "med_pip_tazo",
@@ -427,6 +439,36 @@
    "note": "ertapenem 沒有涵蓋綠膿桿菌，不放進廣效抗生素（fever_obstructive_pyelo review.md 待確認）"
   },
   {
+   "id": "cls_antipseudomonal",
+   "label": "抗綠膿桿菌抗生素",
+   "terms": [
+    "抗綠膿桿菌抗生素",
+    "抗綠膿桿菌的抗生素",
+    "抗綠膿抗生素",
+    "抗綠膿的抗生素",
+    "抗綠膿桿菌",
+    "抗綠膿",
+    "蓋綠膿桿菌的抗生素",
+    "蓋綠膿的抗生素",
+    "cover 綠膿桿菌的抗生素",
+    "cover 綠膿的抗生素",
+    "anti-pseudomonal",
+    "antipseudomonal",
+    "anti-pseudomonal antibiotic",
+    "antipseudomonal antibiotic",
+    "anti-pseudomonal antibiotics",
+    "antipseudomonal antibiotics"
+   ],
+   "members": [
+    "med_cefepime",
+    "med_pip_tazo",
+    "med_meropenem",
+    "med_imipenem",
+    "med_ceftazidime"
+   ],
+   "note": "2026-12-12 febrile_neutropenia 新增，待審核。只收 β-lactam；levofloxacin、amikacin、aztreonam 也有綠膿桿菌活性，但不放（cases/febrile_neutropenia/review.md 第 27 條）"
+  },
+  {
    "id": "cls_cephalosporin",
    "label": "頭孢菌素",
    "terms": [
@@ -435,6 +477,7 @@
    ],
    "members": [
     "med_ceftriaxone",
+    "med_ceftazidime",
     "med_cefazolin",
     "med_cefepime"
    ]
@@ -448,7 +491,8 @@
     "3rd generation cephalosporin"
    ],
    "members": [
-    "med_ceftriaxone"
+    "med_ceftriaxone",
+    "med_ceftazidime"
    ]
   },
   {
@@ -470,10 +514,15 @@
    "terms": [
     "抗MRSA",
     "anti-MRSA",
-    "MRSA coverage"
+    "MRSA coverage",
+    "抗MRSA抗生素",
+    "抗MRSA的抗生素",
+    "anti-MRSA 抗生素",
+    "anti-MRSA antibiotic"
    ],
    "members": [
-    "med_vancomycin"
+    "med_vancomycin",
+    "med_teicoplanin"
    ]
   },
   {
@@ -954,6 +1003,19 @@
     "med_atorvastatin"
    ],
    "note": "目前字庫只有 atorvastatin；其他 statin 補進字庫時再加（2026-12-11 使用者同意）"
+  },
+  {
+   "id": "cls_gcsf",
+   "label": "白血球生成素",
+   "terms": [
+    "G-CSF",
+    "白血球生成素",
+    "白血球增生素"
+   ],
+   "members": [
+    "med_gcsf"
+   ],
+   "note": "2026-12-12 febrile_neutropenia 新增，待審核。三個寫法同時是 med_gcsf 的同義詞，比對器當成藥"
   }
  ]
 }

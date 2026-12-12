@@ -8,7 +8,7 @@
    "unit、ref 有些先從 hyperk_ckd4 病例帶入，其餘待填",
    "turnaround：stat / routine / poc，時間定義在引擎設定"
   ],
-  "status": "72 個檢驗 ID，value 全部待填"
+  "status": "73 個檢驗 ID，value 全部待填"
  },
  "labs": {
   "lab_cbc": {
@@ -417,6 +417,13 @@
   },
   "lab_blood_culture": {
    "name": "blood culture",
+   "value": null,
+   "unit": null,
+   "ref": null,
+   "turnaround": "stat"
+  },
+  "lab_blood_culture_catheter": {
+   "name": "blood culture from catheter",
    "value": null,
    "unit": null,
    "ref": null,
