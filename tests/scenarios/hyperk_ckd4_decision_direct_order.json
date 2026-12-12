@@ -5,6 +5,9 @@
  "mode": "teaching",
  "level": "pgy",
  "seed": 11,
+ "case_patch": {
+  "phases.0.budget": 3
+ },
  "expect_opening": {
   "events_exclude": [
    {
@@ -14,13 +17,13 @@
  },
  "steps": [
   {
-   "input": "有沒有吃什麼藥",
+   "input": "家族史",
    "expect": {
     "delays_applied": [
      {
-      "id": "meds",
-      "relevance": "relevant",
-      "cost": 1
+      "id": "family",
+      "relevance": "non_urgent",
+      "cost": 2
      }
     ],
     "events_include": [
@@ -172,5 +175,6 @@
    "decisions.items.2.trigger": "mistake",
    "decisions.items.3.status": "not_reached"
   }
- }
+ },
+ "note": "第一階段是 urgent，要扣到 2 點才問，額度改 3 讓問家族史（扣 2）只觸發提問、不觸發惡化"
 }

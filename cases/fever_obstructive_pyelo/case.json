@@ -229,9 +229,18 @@
         "fluid_normal_saline",
         "fluid_plasmalyte",
         "fluid_crystalloid_generic",
-        "med_norepinephrine"
+        "med_norepinephrine",
+        "history:cc",
+        "history:hpi.onset",
+        "history:ros.fever",
+        "history:ros.consciousness_change",
+        "history:events.last_seen_well",
+        "history:baseline.mental",
+        "history:pmh",
+        "history:status.lines",
+        "history:status.io"
       ],
-      "focused_note": "選抗生素前問過敏、抗生素史、培養史；找感染源的快速理學檢查（從頭到腳）；輸液、休克時的升壓劑是同時要做的處置",
+      "focused_note": "選抗生素前問過敏、抗生素史、培養史；找感染源的快速理學檢查（從頭到腳）；輸液、休克時的升壓劑是同時要做的處置；主訴、發燒經過、意識變化、過去病史、身上管路是幾秒鐘的確認，不算延誤",
       "budget": 3,
       "budget_note": "比預設寬（review.md 待確認第 7 條）：SSC 2021 是「1 小時內」，比高血鉀 EKG 變化的「幾分鐘」寬；先問一件相關的病史可以，但「先排超音波再等報告」會用完",
       "first_bonus": {
@@ -340,7 +349,7 @@
       "decision_question": {
         "type": "first",
         "speaker": "總醫師",
-        "prompt": "呼吸 24、血壓比平常低、意識混亂。現在最優先要做什麼？",
+        "prompt": "發燒、呼吸快、心跳快，血壓偏低。現在最優先要做什麼？",
         "accept": [
           "med_meropenem",
           "med_ertapenem",
@@ -415,9 +424,21 @@
         "med_norepinephrine",
         "exam:gcs",
         "exam:general",
-        "exam:extremities.perfusion"
+        "exam:extremities.perfusion",
+        "history:cc",
+        "history:hpi.onset",
+        "history:ros.fever",
+        "history:ros.consciousness_change",
+        "history:events.last_seen_well",
+        "history:baseline.mental",
+        "history:pmh",
+        "history:status.lines",
+        "history:status.io",
+        "exam:lines.site",
+        "exam:foley.check",
+        "nurse_hold_med"
       ],
-      "focused_note": "腰痛、泌尿道病史、肋脊角叩痛是安排影像前的快速確認；抗生素給了、燒沒退，重新看意識和灌流是評估的一部分（review.md 第 68 條）",
+      "focused_note": "腰痛、泌尿道病史、肋脊角叩痛是安排影像前的快速確認；抗生素給了、燒沒退，重新看意識和灌流是評估的一部分（review.md 第 68 條）；主訴、過去病史（裡面就有結石、腎盂腎炎）、身上管路是幾秒鐘的確認；停 cefazolin 是回答護理師的問題",
       "budget": 3,
       "budget_note": "同 p2（review.md 待確認第 7 條）",
       "escalation": [
@@ -591,9 +612,21 @@
         "fluid_crystalloid_generic",
         "med_norepinephrine",
         "exam:back.cva",
-        "history:pmh.urologic"
+        "history:pmh.urologic",
+        "history:cc",
+        "history:pmh",
+        "history:ros.urine_output",
+        "history:status.lines",
+        "history:status.io",
+        "exam:lines.site",
+        "exam:foley.check",
+        "exam:abdomen.bladder",
+        "exam:gcs",
+        "exam:general",
+        "exam:extremities.perfusion",
+        "nurse_hold_med"
       ],
-      "focused_note": "引流前的準備（禁食、過敏、抗凝血藥、急救意願、通知家屬）；影像後再補檢查肋脊角叩痛、問結石史（review.md 第 68 條）",
+      "focused_note": "引流前的準備（禁食、過敏、抗凝血藥、急救意願、通知家屬）；影像後再補檢查肋脊角叩痛、問結石史（review.md 第 68 條）；叫 PCN 本來就要等，看管路、尿量、意識、灌流是幾秒鐘的確認，不算延誤",
       "escalation": [
         {
           "when": {
@@ -780,9 +813,11 @@
         "history:allergy",
         "exam:extremities.perfusion",
         "exam:general",
-        "exam:gcs"
+        "exam:gcs",
+        "history:status.lines",
+        "exam:lines.site"
       ],
-      "focused_note": "休克時同時給足輸液、評估轉加護病房",
+      "focused_note": "休克時同時給足輸液、評估轉加護病房；給升壓劑前確認 IV 管路",
       "escalation": [
         {
           "when": {

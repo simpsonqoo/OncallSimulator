@@ -218,7 +218,7 @@ t("perKg", () => eq([perKg("0.5–1 mg/kg IV", 62), perKg("10 U/kg", 62), perKg(
 t("輸入框提示文字", () => eq(inputPlaceholder({ pending: { asking: "dose" } }), "護理師在等你回答（劑量）"));
 t("總醫師的提問放在視窗裡：回答和講解不在對話裡，對話只留摘要卡片", () => {
   const a = createSession(ctx, { caseId: "hyperk_ckd4", mode: "teaching", level: "pgy", seed: 1 });
-  for (const x of ["有沒有吃什麼藥", "不知道", "嗯"]) a.send({ t: "text", text: x });
+  for (const x of ["家族史", "不知道", "嗯"]) a.send({ t: "text", text: x });
   const before = toViews(buildTranscript(a), { ctx, state: a.state });
   const dg0 = before.dialogs.find((d) => d.phase === "p1_call");
   a.send({ t: "choice", ref: "decision:p1_call", answer: "a" });
@@ -230,8 +230,15 @@ t("總醫師的提問放在視窗裡：回答和講解不在對話裡，對話�
   const q = ctx.caseData.phases.find((p) => p.id === "p1_call").decision_question;
   const picked = `選擇 ${choiceOptions(q.choices, 1, "decision:p1_call").find((c) => c.id === "a").label}`;
   return eq([!!dg0 && dg0.done_turn === null, dg.done_turn, summary.length, summary[0].actions[0].label,
-    text(r.views).includes("不知道") || text(r.views).includes(picked), text(dg.views).includes(picked), dg.views.some((v) => v.title === "總醫師的講解")],
-  [true, 4, 1, "看講解", false, true, true]);
+    text(r.views).includes("不知道") || text(r.views).includes(picked), text(dg.views).includes(picked), dg.views.some((v) => v.title === "總醫師的講解"),
+    summary[0].blocks.some((b) => b.text === `你的回答：${picked.replace("選擇 ", "")}. ${q.choices.find((c) => c.id === "a").text}`)],
+  [true, 4, 1, "看講解", false, true, true, true]);
+});
+t("總醫師的提問：摘要卡片在 ✗ 前面寫「你的回答」（自由輸入照原文），才不會像在說提問前那件事做錯", () => {
+  const a = createSession(ctx, { caseId: "hyperk_ckd4", mode: "teaching", level: "pgy", seed: 1 });
+  for (const x of ["家族史", "先重抽 K"]) a.send({ t: "text", text: x });
+  const s = toViews(buildTranscript(a), { ctx, state: a.state }).views.find((v) => v.tone === "decision");
+  return eq(s.blocks.slice(1).map((b) => b.text), ["你的回答：先重抽 K", "不是最優先的處置"]);
 });
 
 t("說「結束」時改問：前面那句系統訊息放進視窗（不被視窗蓋住），回答完再結束就結束", () => {

@@ -137,7 +137,7 @@ s.debrief();                                // 結果、分數、回饋（結束
 規格見 docs/modes.md（提示、即時講解）、docs/pacing.md 第五節（決策點提問）。
 
 - **提示**不是重播的輸入：`session.send` 先用 `metaKind` 判斷（按鈕 hint／undo，或整句被比對器判斷成 hint_request、undo），提示交給 `hintFor`（純函式），紀錄寫進 meta_log；文字的「退回」等於 `undo(1)`，正式模式只回一句話。session 層的回覆用 `fixedReply`（不輪替），不能動到 state 的 rng 和輪替計數
-- **決策點提問**：一則訊息的醫囑處理完、劇情事件之前呼叫 `maybeAsk`，**這次進入階段之後做錯了（`mistakeIn`：扣過延誤額度、或有 minor 以上的 finding）才問**（提問比 rules、結束條件優先，它們等回答完才檢查；護理師的追問含排隊中的、暫停都比提問優先），每筆輸入結束時也呼叫一次（暫停後選「繼續」在這裡問）；說「結束」時 `askBeforeEnd`：還有 required 步驟沒做、當前階段的題目還沒問過，先問、不結束；提問還沒回答時，step.js 把文字交給 `handleDecisionText`：只有功能詞（再說一次、查劑量、結束……）照常處理，其他一律是回答（`recognize` 把比對器的項目轉成 id，再對 accept／expected）。回答完才跑等著的 rules 和結束條件
+- **決策點提問**：一則訊息的醫囑處理完、劇情事件之前呼叫 `maybeAsk`，**這次進入階段之後做錯了（`mistakeIn`：延誤累計扣到門檻（urgent 2 點、immediate 1 點）、或有 minor 以上的 finding）才問**（提問比 rules、結束條件優先，它們等回答完才檢查；護理師的追問含排隊中的、暫停都比提問優先），每筆輸入結束時也呼叫一次（暫停後選「繼續」在這裡問）；說「結束」時 `askBeforeEnd`：還有 required 步驟沒做、當前階段的題目還沒問過，先問、不結束；提問還沒回答時，step.js 把文字交給 `handleDecisionText`：只有功能詞（再說一次、查劑量、結束……）照常處理，其他一律是回答（`recognize` 把比對器的項目轉成 id，再對 accept／expected）。回答完才跑等著的 rules 和結束條件
 - **即時講解**：orders.execute 第一次執行有 feedback 的醫囑時送 `explain`（看 `immediate_feedback`）
 - **理學檢查父主題**：answers.answerExam 在病例沒有這個主題的答案時，合併病例有寫的子主題（`merged`），相關程度看子主題
 

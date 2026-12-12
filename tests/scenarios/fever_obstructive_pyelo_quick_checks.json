@@ -1,0 +1,225 @@
+{
+ "id": "fv_quick_checks",
+ "title": "使用者試玩（2026-12-12）：量完 vital signs 問症狀、問 CV angle tenderness、停 cefazolin、問病史、看管路都不算延誤，總醫師不出來問；相關但可以等的事（咳嗽）扣 1 點也不打斷",
+ "case": "fever_obstructive_pyelo",
+ "mode": "teaching",
+ "level": "clerk",
+ "seed": 1,
+ "note": "原本問「症狀」扣 2、停 cefazolin 扣 1、看管路扣 1，三次都被總醫師打斷；「CV angle tenderness」被聽成會診心臟科",
+ "steps": [
+  {
+   "input": "vital sign",
+   "expect": {
+    "state": {
+     "$.phase": "p2_sepsis"
+    },
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ]
+   }
+  },
+  {
+   "input": "症狀",
+   "expect": {
+    "delays_applied": [],
+    "answered": [
+     {
+      "id": "cc"
+     }
+    ],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "是否有CV angle tenderness",
+   "expect": {
+    "executed": [],
+    "delays_applied": [],
+    "answered": [
+     {
+      "id": "back.cva"
+     }
+    ],
+    "say_includes": [
+     "右側肋脊角明顯叩痛"
+    ],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ]
+   }
+  },
+  {
+   "input": "lactate ringer",
+   "expect": {
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ]
+   }
+  },
+  {
+   "input": "抽 CBC、BUN、Cr、VBG、CRP、blood culture、urine culture",
+   "expect": {
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ]
+   }
+  },
+  {
+   "input": "carbapenem",
+   "expect": {
+    "executed": [
+     "med_meropenem"
+    ],
+    "state": {
+     "$.phase": "p3_source"
+    },
+    "say_includes": [
+     "原本的 cefazolin 要繼續嗎"
+    ],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ]
+   }
+  },
+  {
+   "input": "DC cefazolin",
+   "expect": {
+    "executed": [
+     "nurse_hold_med"
+    ],
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ]
+   }
+  },
+  {
+   "input": "病史",
+   "expect": {
+    "delays_applied": [],
+    "answered": [
+     {
+      "id": "pmh"
+     }
+    ],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ]
+   }
+  },
+  {
+   "input": "腎臟echo",
+   "expect": {
+    "executed": [
+     "img_renal_sono"
+    ],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ]
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "$.phase": "p3_source"
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "$.phase": "p4_drainage"
+    },
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ]
+   }
+  },
+  {
+   "input": "身上管路",
+   "expect": {
+    "delays_applied": [],
+    "answered": [
+     {
+      "id": "status.lines"
+     }
+    ],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.budget": 2
+    }
+   }
+  },
+  {
+   "input": "有沒有咳嗽",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "ros.cough",
+      "relevance": "relevant",
+      "cost": 1
+     }
+    ],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.budget": 1
+    }
+   }
+  },
+  {
+   "input": "會診泌尿科緊急引流",
+   "expect": {
+    "state": {
+     "$.phase": "p5_after"
+    },
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ]
+   }
+  }
+ ],
+ "expect_final": {
+  "done_excludes": [
+   "consult_cv"
+  ]
+ }
+}

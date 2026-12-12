@@ -179,7 +179,7 @@ function decisionSummary(ctx, st) {
     if (!d) {
       if (st.decision?.phase === p.id) return { ...base, status: "pending", trigger: st.decision.why ?? null };
       const reached = st.phase_log.some((x) => x.phase === p.id);
-      return { ...base, status: !reached ? "not_reached" : mistakeIn(st, p.id) ? "not_asked" : "not_needed" };
+      return { ...base, status: !reached ? "not_reached" : mistakeIn(ctx, st, p.id) ? "not_asked" : "not_needed" };
     }
     const fb = q.type === "multi" ? q.feedback ?? (d.correct ? q.feedback_correct : q.feedback_wrong) : firstFeedback(q, d.grade ?? (d.correct ? "correct" : "wrong"));
     return {

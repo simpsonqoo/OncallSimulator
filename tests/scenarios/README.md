@@ -39,7 +39,7 @@
 | hyperk_ckd4_score_kcl_formal.json | PGY 正式 | 補鉀確認後 → 禁忌 critical → 立即結束 |
 | hyperk_ckd4_score_kcl_teaching.json | PGY 教學 | 補鉀確認後 → 暫停 → 退回到確認之前 → 改說不要 |
 | hyperk_ckd4_score_levels_same.json | 三個層級 | 同一段操作在 Clerk、PGY、R 的階段、延誤、額度用完完全相同；只有要負責的範圍不同 |
-| hyperk_ckd4_decision_wrong.json | PGY 教學 | 開場不問；先問用藥、問腎臟病（扣額度）才問 → 答錯（重抽 K、給 insulin）→ 顯示說明；不執行醫囑、K／階段／額度／件數都不變；p3 沒做錯 → not_needed |
+| hyperk_ckd4_decision_wrong.json | PGY 教學 | 開場不問；先問家族史、問腎臟病（扣到門檻）才問 → 答錯（重抽 K、給 insulin）→ 顯示說明；不執行醫囑、K／階段／額度／件數都不變；p3 沒做錯 → not_needed |
 | hyperk_ckd4_decision_correct.json | PGY 教學 | 每個階段做錯才問（問過敏不扣、不問）→ 答對（醫囑、藥物種類「鈣劑」、會診）；說結束時還有必要步驟沒做 → 先問 p4，multi 答到一部分；Kalimate 第一次做有講解，第二次沒有 |
 | hyperk_ckd4_decision_choice.json | PGY 教學 | 「不知道」→ 改選擇題（選項不帶答案）→ 亂答再提示 → 選 a；「給 calcium」歧義 → 選擇題；說「結束」→ 先問 p4，multi 沒有選擇題直接講解 → 再說「結束」→ 還沒寫診斷，護理師先問診斷 → 回答完結束 |
 | hyperk_ckd4_decision_direct_order.json | PGY 教學 | 再說一次、查劑量照常；還沒回答就下醫囑 → 當成回答、不執行；p2 做錯時護理師在追問 → 不問，離開後就不問（not_asked）；p3 問家族史 → 提問等著（pending） |
@@ -86,6 +86,7 @@
 | prohibited_inappropriate、prohibited_tmp_smx_formal、prohibited_tmp_smx_teaching、prohibited_eswl_urs | R／PGY | x_nsaid、x_furosemide（minor）、x_vanco（note）各記一次、0 分、ketorolac 後 Cr 1.6；Baktar 過敏：反問、堅持 → critical −20（正式結束、教學暫停後退回）；ESWL、輸尿管鏡 → x_eswl major −10、不算引流 |
 | uro_before_imaging、uro_after_imaging、uro_same_message_pocus | R 正式 | 會診泌尿科：影像前會診 → 先做影像、不算引流，影像後要再會診一次（先問「還要再聯絡一次嗎」）；影像後直接安排；PCN、DJ 等於會診；會診介入放射科先問；同一則訊息「床邊超音波、會診泌尿科」直接看到影像（等報告的超音波、CT 不算） |
 | bait_analgesic_hit、bait_analgesic_ignored | PGY 正式 | 止痛針誘答（p3 延誤過一次後才出現）：回「好」開 ketorolac、x_nsaid、影像沒做；講別的事失效 |
+| quick_checks | Clerk 教學 | 使用者試玩的操作：問症狀、CV angle tenderness、停 cefazolin、病史、看管路都不扣點；咳嗽扣 1 點也不打斷 |
 | decision_p1 … decision_p6 | PGY 教學 | 每個階段的決策點提問：答對、可接受（p1 問症狀、p2 lactate／輸液、p3 肋脊角叩痛／腎結石病史、p6 輸液）、答錯、選擇題；p5 複選（答到一部分、全部答到） |
 | mechanics_clerk、mechanics_pgy_class | Clerk 正式、PGY 教學 | Clerk 寫藥物種類對到 class_map 的藥（廣效抗生素、第三代頭孢、fluoroquinolone、頭黴素、aminoglycoside、退燒藥、升壓劑、胰島素、NSAID、利尿劑）；「抗生素」太籠統、「頭孢菌素」沒有對應 → 反問；PGY 寫種類要追問藥名 |
 | mech_furosemide_effect | PGY 正式 | furosemide：2 件事後血壓再低一點（SBP −6、DBP −4），記 x_furosemide |

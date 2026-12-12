@@ -233,6 +233,13 @@ function inputView(input, acc, env) {
   acc.push({ kind: "note", tone: "system", text: `（輸入：${JSON.stringify(input)}）` });
 }
 
+/** 決策點提問的回答：自由輸入照原文，選擇題寫「A. 選項內容」 */
+function decisionAnswerText(ev, card) {
+  if (ev.via !== "choice") return ev.answer || "";
+  const o = card?.choices?.options.find((x) => x.id === ev.answer);
+  return o ? (o.label ? `${o.label}. ${o.text}` : o.text) : "";
+}
+
 /** 不認得的事件：照原樣顯示，不讓畫面壞掉 */
 function unknownView(ev, acc) {
   acc.push({ kind: "card", tone: "unknown", title: `（介面還不會畫的事件：${ev.type}）`, blocks: [{ type: "text", text: JSON.stringify(ev), cls: "source" }], actions: [] });
@@ -285,6 +292,9 @@ export function toViews(entries, { ctx, state, asset = (x) => x }) {
       if (e.kind === "event" && e.event.type === "decision_result") {
         dg.done_turn = e.turn;
         const ev = e.event;
+        // 先寫回答了什麼，不然 ✗ 看起來像在說提問前做的那件事做錯了
+        const ans = decisionAnswerText(ev, acc.decisionCards.get(ph));
+        if (ans) dg.summary?.blocks.push({ type: "text", text: `你的回答：${ans}` });
         dg.summary?.blocks.push({ type: "result", correct: ev.correct, partial: ev.grade === "acceptable",
           text: ev.grade === "acceptable" ? "合理，但還不夠" : ev.correct ? (ev.qtype === "multi" ? "全部答到了" : "答對了") : (ev.qtype === "multi" ? "還有漏掉的項目" : "不是最優先的處置") });
         if (dg.summary) dg.summary.actions = [{ label: "看講解", act: { op: "decision_open", phase: ph } }];

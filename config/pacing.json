@@ -81,5 +81,13 @@
   "routine": 4,
   "poc": 0
  },
+ "decision_question": {
+  "說明": "決策點提問（教學模式）：這次進入階段之後累計扣到幾點才問，依階段的急迫程度。urgent 問一件相關的病史、看一眼（1 點）不打斷；immediate 扣到就問。被標錯（minor 以上）照樣會問。exhaust 一律算達到",
+  "min_delay_points": {
+   "immediate": 1,
+   "urgent": 2,
+   "routine": 1
+  }
+ },
  "narrative_minutes_per_action": 1
 }

@@ -1,19 +1,22 @@
 {
  "id": "hk_dq_wrong",
- "title": "教學模式：做錯（先問用藥、問腎臟病）總醫師才出來問 → 答錯 → 顯示說明，不執行醫囑、不影響病情、不扣額度",
+ "title": "教學模式：做錯（先問家族史、問腎臟病）總醫師才出來問 → 答錯 → 顯示說明，不執行醫囑、不影響病情、不扣額度",
  "case": "hyperk_ckd4",
  "mode": "teaching",
  "level": "pgy",
  "seed": 7,
+ "case_patch": {
+  "phases.0.budget": 3
+ },
  "steps": [
   {
-   "input": "有沒有吃什麼藥",
+   "input": "家族史",
    "expect": {
     "delays_applied": [
      {
-      "id": "meds",
-      "relevance": "relevant",
-      "cost": 1
+      "id": "family",
+      "relevance": "non_urgent",
+      "cost": 2
      }
     ],
     "events_include": [
@@ -171,5 +174,6 @@
     "type": "decision"
    }
   ]
- }
+ },
+ "note": "第一階段是 urgent，要扣到 2 點才問，額度改 3 讓問家族史（扣 2）只觸發提問、不觸發惡化"
 }

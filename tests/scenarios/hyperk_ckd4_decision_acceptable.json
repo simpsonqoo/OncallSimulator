@@ -1,20 +1,23 @@
 {
  "id": "hk_dq_acceptable",
- "title": "教學模式：先問用藥（扣額度）→ 總醫師提問，回答「vital signs」算可接受（不算錯），講解提醒 EKG、monitor 要同時做；同時提到 EKG 就是答對；之後 vital signs、EKG、monitor 一起做不扣延誤",
+ "title": "教學模式：先問家族史（扣 2）→ 總醫師提問，回答「vital signs」算可接受（不算錯），講解提醒 EKG、monitor 要同時做；同時提到 EKG 就是答對；之後 vital signs、EKG、monitor 一起做不扣延誤",
  "case": "hyperk_ckd4",
  "mode": "teaching",
  "level": "pgy",
  "seed": 5,
- "note": "依據 UKKA 2026 Guideline 13.2、14.1、14.2（refs/hyperkalemia/）",
+ "case_patch": {
+  "phases.0.budget": 3
+ },
+ "note": "依據 UKKA 2026 Guideline 13.2、14.1、14.2（refs/hyperkalemia/）；第一階段是 urgent，要扣到 2 點才問，額度改 3 讓問家族史（扣 2）只觸發提問、不觸發惡化",
  "steps": [
   {
-   "input": "有沒有吃什麼藥",
+   "input": "家族史",
    "expect": {
     "delays_applied": [
      {
-      "id": "meds",
-      "relevance": "relevant",
-      "cost": 1
+      "id": "family",
+      "relevance": "non_urgent",
+      "cost": 2
      }
     ],
     "events_include": [

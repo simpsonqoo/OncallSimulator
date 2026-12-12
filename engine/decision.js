@@ -1,5 +1,5 @@
 // 決策點提問（只有教學模式）。規格見 docs/pacing.md 第五節。
-// - 做錯才問：這次進入階段之後扣了延誤額度，或有 minor 以上的錯誤（被標錯、暫停）時，
+// - 做錯才問：這次進入階段之後累計扣到門檻（config/pacing.json 的 decision_question.min_delay_points：urgent 2 點、immediate 1 點），或有 minor 以上的錯誤（被標錯、暫停）時，
 //   在這則訊息的醫囑處理完之後、劇情事件之前問。一路做對就不會出現；同一個階段只問一次
 //   護理師正在追問（含排隊中的）、暫停中先不問，追問回答完、選了繼續之後再問；已經離開這個階段就不問了
 // - 說「結束」時，當前階段的提問還沒問過、而且還有必要步驟（required）沒做：先不結束，改問這題（askBeforeEnd）
@@ -31,9 +31,11 @@ function questionEvent(q, d, seed) {
 /** 算「做錯」的錯誤嚴重度（note 只在回饋提，不算） */
 const MISTAKE = new Set(["minor", "major", "critical"]);
 
-/** 這個階段（從 sinceTurn 那則訊息起）有沒有做錯：扣過延誤額度，或有 minor 以上的錯誤 */
-export function mistakeIn(st, phase, sinceTurn = 0) {
-  return st.delays.some((d) => d.phase === phase && d.turn >= sinceTurn)
+/** 這個階段（從 sinceTurn 那則訊息起）有沒有做錯：累計扣到門檻，或有 minor 以上的錯誤。urgent 的階段只問一件相關的事（1 點）不算 */
+export function mistakeIn(ctx, st, phase, sinceTurn = 0) {
+  const points = st.delays.filter((d) => d.phase === phase && d.turn >= sinceTurn)
+    .reduce((sum, d) => sum + (d.cost === "exhaust" ? Infinity : d.cost), 0);
+  return points >= ctx.config.pacing.decision_question.min_delay_points[phaseDef(ctx, phase).urgency]
     || st.findings.some((f) => f.phase === phase && f.turn >= sinceTurn && MISTAKE.has(f.severity));
 }
 
@@ -53,7 +55,7 @@ export function maybeAsk(ctx, st, out) {
   const q = questionOf(ctx, st.phase);
   if (!q || asked(st, st.phase)) return;
   const entry = st.phase_log.filter((p) => p.phase === st.phase).at(-1);
-  if (!entry || !mistakeIn(st, st.phase, entry.turn)) return;
+  if (!entry || !mistakeIn(ctx, st, st.phase, entry.turn)) return;
   ask(ctx, st, out, q, "mistake");
 }
 

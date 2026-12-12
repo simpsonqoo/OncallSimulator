@@ -123,7 +123,7 @@ export function mountDebrief({ root, d, info, nameOf, onAgain, onHome, onShowFix
       d.mode === "teaching" ? h("li", {}, `提示 ${c.hints} 次、退回 ${c.undo} 次`) : null,
       d.decisions?.enabled ? h("li", {}, c.decisions_answered
         ? `總醫師的提問答對 ${c.decisions_correct}／${c.decisions_answered} 題${d.decisions.summary?.first_acceptable ? `（其中 ${d.decisions.summary.first_acceptable} 題是「合理，但還不夠」）` : ""}`
-        : "總醫師沒有出來提問（沒有扣延誤額度、也沒有被標錯）") : null,
+        : "總醫師沒有出來提問（延誤沒有扣到要提醒的程度，也沒有被標錯）") : null,
       ...d.choices.map((x) => h("li", {}, `${nameOf(x.ref)} 判讀：${x.correct ? "正確" : "不正確"}`)))));
 
   if (d.teaching?.key_points?.length) {

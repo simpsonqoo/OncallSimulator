@@ -138,6 +138,7 @@
 | 第 66 條 MAP 低於 65 的說法 | 講解改成血壓低加灌流不足、輸液之外仍需升壓劑；補 Sepsis-3（依記憶，第 81 條待核對） | 使用者 |
 | 第 67 條 回 p3、p4 後直接失敗段 | C3、D3 台詞加「norepinephrine 已經調高了」（這兩段一定是已經在用升壓劑） | 使用者 |
 | 第 68 條 p3、p4 的 focused | p3 加 exam:gcs、exam:general、exam:extremities.perfusion；p4 加 exam:back.cva、history:pmh.urologic | 使用者 |
+| 試玩回報：幾秒鐘的確認不算延誤 | p2、p3、p4 的 focused 加主訴、過去病史、身上管路、I/O；p2、p3 再加發燒經過、意識變化、平常意識；p3、p4 加停藥（nurse_hold_med）、IV 部位、導尿管；p4 加尿量、意識、外觀、灌流、膀胱；p6 加 IV 管路。p2 題目拿掉「意識混亂」「比平常低」（學生可能還沒問到） | 使用者 2026-12-12（「看管路是幾秒鐘的事」）；確切清單是作者列的 |
 | 第 69 條 levofloxacin 劑量 | 先拿掉劑量規格（比照 flomoxef），等出處再補；其他端點見第 80 條 | 使用者 |
 | 第 70 條 泌尿科台詞 | 淡化成「右腎阻塞合併感染」，拿掉「輸液繼續」 | 使用者 |
 | 廣效抗生素 Clerk 對應（跨病例 D8） | 對應該病例的正確答案（病例 10 維持 meropenem）；12 對到不適當的藥要改 | 使用者；docs/decisions.md |
@@ -268,7 +269,7 @@ formulary.json 要補的藥：meropenem、ertapenem（新）、pip-tazo、ceftri
 | 階段 | 總醫師問 | 正確（accept） | 可接受（acceptable） | 選擇題（正確只有一個） |
 |---|---|---|---|---|
 | p1 | 護理師問能不能給 acetaminophen。你第一步要做什麼？ | nurse_vital_signs、exam:gcs、exam:general | history:cc（問症狀）——講解：方向對，但要同時量完整 vital signs，特別是呼吸次數、血壓和意識 | 先量完整 vital signs（含呼吸次數）並看病人的意識 ✓／先給 acetaminophen，退燒後再量／先抽 CBC、CRP 看發炎指數／先讓病人休息，白班再評估 |
-| p2 | 呼吸 24、血壓比平常低、意識混亂。現在最優先要做什麼？ | 抗生素（s_abx 那幾個）、lab_blood_culture | lab_lactate、晶體液——講解：要做，但不能取代抽完血液培養馬上給抗生素 | 抽兩套血液培養，接著馬上給經驗性抗生素，同時輸液、抽 lactate ✓／先安排腎臟超音波，確定感染源再給抗生素／先給 acetaminophen 再評估／先等 CBC、CRP 報告 |
+| p2 | 發燒、呼吸快、心跳快，血壓偏低。現在最優先要做什麼？ | 抗生素（s_abx 那幾個）、lab_blood_culture | lab_lactate、晶體液——講解：要做，但不能取代抽完血液培養馬上給抗生素 | 抽兩套血液培養，接著馬上給經驗性抗生素，同時輸液、抽 lactate ✓／先安排腎臟超音波，確定感染源再給抗生素／先給 acetaminophen 再評估／先等 CBC、CRP 報告 |
 | p3 | 抗生素給了，但還在燒。接下來最優先要做什麼？ | img_renal_sono、img_abd_sono、img_pocus、img_abd_ct | exam:cva、history:pmh.urologic——講解：找到線索了，接著要用影像確認有沒有阻塞 | 安排腎臟超音波（或 CT）看有沒有阻塞 ✓／繼續抗生素，等培養結果／加上 vancomycin／先打止痛針觀察 |
 | p4 | 影像看到右側水腎和近端輸尿管結石。接下來最重要的是什麼？ | consult_uro、consult_ir、proc_pcn、proc_ureteral_stent | — | 會診泌尿科緊急引流（PCN 或 DJ）✓／抗生素已經給了，觀察 48–72 小時／安排明天體外震波碎石／換成更廣效的抗生素 |
 | p5（multi） | 引流安排好了，交班前還有哪些事要處理？ | expected：consult_senior、lab_lactate（重抽）、med_regular_insulin、nurse_hold_med（cefazolin）、consult_family | — | （multi 沒有選擇題） |
@@ -355,6 +356,8 @@ formulary.json 要補的藥：meropenem、ertapenem（新）、pip-tazo、ceftri
 
 ### 6.5 相關程度
 
+2026-12-12 試玩後 p2、p3、p4、p6 的 focused 又加了幾秒鐘的床邊確認（見第 2 節「試玩回報」），下表是原本的骨架；以 case.json 為準。
+
 | 分類 | 內容 |
 |---|---|
 | 同時進行（free） | vital signs、monitor、IV、EKG、所有 lab_（血液培養、尿液、lactate、CBC、生化、DTX、凝血）、從狀態讀的理學檢查（vital signs、意識） |
@@ -440,6 +443,7 @@ formulary.json 要補的藥：meropenem、ertapenem（新）、pip-tazo、ceftri
 | …_order_*.json、…_score_*.json | 先抗生素後培養（錯）、同一則訊息（對）、DC 培養；ceftriaxone（及時但沒涵蓋 ESBL）、ertapenem；只給退燒藥；層級相同；劑量偏低、途徑 | 8 份 |
 | …_prohibited_*.json、…_opening_offer.json、…_bait_*.json | evaluation.prohibited 每一項（x_apap_before_assess、x_apap_only、x_nsaid、x_furosemide、x_vanco、x_tmp_smx、x_eswl）；開場 acetaminophen「好」「不要」；止痛針誘答（中了、沒理會） | 7 份 |
 | …_uro_*.json | 影像前會診泌尿科、影像後會診、同一則訊息的 POCUS；PCN、DJ、介入放射科 | 3 份 |
+| …_quick_checks.json | 使用者試玩的操作：問症狀、CV angle tenderness、停 cefazolin、病史、看管路都不扣點，總醫師不出來問 | 1 份 |
 | …_decision_p1…p6.json | 每個階段的決策點提問：答對、可接受、答錯、選擇題；p5 複選 | 6 份 |
 | …_mechanics_*.json、…_mech_hold_med_targets.json、…_mech_furosemide_effect.json、…_workup_*.json、…_hints.json | Clerk、PGY 寫藥物種類；停藥別名；furosemide 的效果；依狀態回答（GCS、末梢灌流、EKG、lactate）；沒輸液；提示 | 7 份 |
 | 網頁、瀏覽器測試 | 預設清單加了病例 10 的劇本（網頁 8 份、瀏覽器 6 份） | 全過 |

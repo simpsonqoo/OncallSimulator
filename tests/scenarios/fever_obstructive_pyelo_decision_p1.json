@@ -1,20 +1,23 @@
 {
  "id": "fv_dq_p1",
- "title": "決策點提問 p1（教學）：先問咳嗽（扣 1）→ 總醫師問「第一步要做什麼」→ 答對（vital signs）、可接受（問症狀）、答錯（給抗生素）、選擇題",
+ "title": "決策點提問 p1（教學）：先問家族史（扣 2）→ 總醫師問「第一步要做什麼」→ 答對（vital signs）、可接受（問症狀）、答錯（給抗生素）、選擇題",
  "case": "fever_obstructive_pyelo",
  "mode": "teaching",
  "level": "pgy",
  "seed": 1,
- "note": "review.md 6.2：accept＝nurse_vital_signs、exam:gcs、exam:general；acceptable＝history:cc（講解：方向對，要同時量完整 vital signs）；答對不執行醫囑（回答不會執行）",
+ "case_patch": {
+  "phases.0.budget": 3
+ },
+ "note": "review.md 6.2：accept＝nurse_vital_signs、exam:gcs、exam:general；acceptable＝history:cc（講解：方向對，要同時量完整 vital signs）；答對不執行醫囑（回答不會執行）；第一階段是 urgent，要扣到 2 點才問，額度改 3 讓問家族史（扣 2）只觸發提問、不觸發惡化",
  "steps": [
   {
-   "input": "有沒有咳嗽",
+   "input": "家族史",
    "expect": {
     "delays_applied": [
      {
-      "id": "ros.cough",
-      "relevance": "relevant",
-      "cost": 1
+      "id": "family",
+      "relevance": "non_urgent",
+      "cost": 2
      }
     ],
     "events_include": [

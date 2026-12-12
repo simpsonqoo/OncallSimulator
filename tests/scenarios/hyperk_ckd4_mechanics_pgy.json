@@ -38,25 +38,9 @@
       ]
      }
     },
-    "events_include": [
+    "events_exclude": [
      {
-      "type": "decision",
-      "phase": "p1_call",
-      "input": "text"
-     }
-    ]
-   }
-  },
-  {
-   "input": "先做 EKG",
-   "expect": {
-    "executed": [],
-    "counted": 0,
-    "events_include": [
-     {
-      "type": "decision_result",
-      "phase": "p1_call",
-      "correct": true
+      "type": "decision"
      }
     ]
    }
