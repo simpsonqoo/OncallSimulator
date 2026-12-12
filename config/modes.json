@@ -16,7 +16,7 @@
    "all"
   ],
   "on_critical": "pause",
-  "score_label": "教學模式（不列入正式成績）",
+  "score_label": "教學模式",
   "decision_questions": true,
   "on_budget_exhausted": "套用 escalation 並暫停，可以退回或繼續",
   "dose_lookup_counts_as_delay": false

@@ -1,8 +1,65 @@
-// 回饋畫面（簡單版：結果、分數、錯誤）。完整版面（docs/pacing.md 第六節，依階段分組、時間軸）在階段 4 第二步做。
+// 回饋畫面（簡單版：結果、分數、做到了哪些、錯誤）。完整版面（docs/pacing.md 第六節，依階段分組、時間軸）在階段 4 第二步做。
 // 資料全部來自 session.debrief()（engine/scoring.js），這裡只排版。
 import { h } from "./render.js";
 
 const SEVERITY = { critical: "致命錯誤", major: "錯誤", minor: "不理想", note: "備註" };
+
+const GROUPS = [
+  ["key", "最重要"],
+  ["must", "需要做"],
+  ["avoid", "不該做"],
+  ["extra", "加分（沒做不扣分）"],
+];
+// [記號, 樣式, 說明]
+const STATUS = {
+  done: ["✓", "ok", "有做到"],
+  late: ["✗", "bad", "有做，但超過時限"],
+  missed: ["✗", "bad", "沒做到"],
+  violated: ["✗", "bad", "做了"],
+  avoided: ["✓", "ok", "有避開"],
+  skipped: ["－", "na", "沒做"],
+  no_trigger: ["－", "na", "前面的處置沒做，沒有判斷"],
+  not_reached: ["－", "na", "沒進到這個階段，沒有判斷"],
+  not_judged: ["－", "na", "病例提前結束，沒有判斷"],
+};
+const RULES = [
+  "「最重要」是第一優先的處置，以及沒做就是致命錯誤的項目。",
+  "有任何致命錯誤是「未通過」；沒有致命錯誤但有錯誤是「待加強」；兩種都沒有是「通過」。",
+  "百分比＝得分 ÷ 滿分。滿分是「最重要」和「需要做」的分數加總。",
+  "第一優先的事超過時限才做，拿不到那一項的分數。時限看階段和做了幾件會延誤的事，不看分鐘。",
+  "加分項目另外計算，不算進百分比，也不能補回沒做到的事。",
+  "不該做的事、順序、劑量、途徑等錯誤另外扣分，扣幾分寫在下面的錯誤清單。",
+];
+
+/** 清單一項一行；有說明的整行可以點開。有做到、有避開只標 ✓，其他狀況才寫字 */
+function checkRow(x, group) {
+  const [mark, cls, text] = STATUS[x.status] || ["？", "na", x.status];
+  const status = x.status === "done" || x.status === "avoided" ? null : x.kind === "order" && x.status === "violated" ? "順序不對" : text;
+  const points = !x.points ? null : group === "extra" ? `+${x.points}` : `${x.got}／${x.points}`;
+  const line = [
+    h("span", { class: "mark", role: "img", "aria-label": text }, mark),
+    h("span", { class: "label" }, x.label, status ? h("span", { class: "status" }, status) : null),
+    points ? h("span", { class: "pts" }, points) : null,
+  ];
+  return h("li", { class: `check check-${cls}` },
+    x.explanation
+      ? h("details", {}, h("summary", { class: "check-line" }, line), h("div", { class: "explain" }, x.explanation))
+      : h("div", { class: "check-line" }, line));
+}
+
+/** 清單的一欄：最重要｜需要做一排，不該做｜加分一排（窄螢幕疊成一欄） */
+function checkGroup(key, title, items) {
+  if (!items.length) return null;
+  const scored = items.filter((x) => x.points);
+  const sum = (f) => scored.reduce((a, x) => a + x[f], 0);
+  const violated = items.filter((x) => x.status === "violated").length;
+  const note = key === "extra" ? `得到 ${sum("got")} 分`
+    : key === "avoid" ? (violated ? `做了 ${violated} 項` : "都避開了")
+      : scored.length ? `${sum("got")}／${sum("points")} 分` : "";
+  return h("div", { class: `check-group group-${key}` },
+    h("h3", { class: "group-head" }, h("span", {}, title), h("span", { class: "muted small" }, note)),
+    h("ul", { class: "checklist" }, items.map((x) => checkRow(x, key))));
+}
 
 /**
  * opts：{ root, d（debrief 的回傳值）, info: { number, reveal_label, title }, nameOf(id)：醫囑名稱, onAgain(), onHome(),
@@ -13,11 +70,19 @@ const SEVERITY = { critical: "致命錯誤", major: "錯誤", minor: "不理想"
 export function mountDebrief({ root, d, info, nameOf, onAgain, onHome, onShowFix = null, scrollY = 0, onReopen = null, onShowDemo = null }) {
   const sc = d.score;
   const passed = d.result === "通過";
-  const findingRow = (f) => h("li", { class: `finding sev-${f.severity}` },
-    h("span", { class: "sev" }, SEVERITY[f.severity] || f.severity),
-    h("strong", {}, f.label),
-    f.explanation ? h("div", { class: "muted" }, f.explanation) : null,
-    onShowFix && f.fix ? h("button", { type: "button", class: "btn small show-fix", onclick: () => onShowFix(f) }, "看正確做法") : null);
+  // 一筆錯誤一行，點開看說明；致命錯誤的說明直接打開
+  const findingRow = (f) => {
+    const line = [
+      h("span", { class: "sev" }, SEVERITY[f.severity] || f.severity),
+      h("strong", {}, f.label),
+      f.points < 0 ? h("span", { class: "deduct" }, `扣 ${-f.points} 分`) : null,
+    ];
+    return h("li", { class: `finding sev-${f.severity}` },
+      f.explanation
+        ? h("details", { open: f.severity === "critical" }, h("summary", {}, line), h("div", { class: "explain" }, f.explanation))
+        : h("div", {}, line),
+      onShowFix && f.fix ? h("button", { type: "button", class: "btn small show-fix", onclick: () => onShowFix(f) }, "看正確做法") : null);
+  };
 
   const parts = [
     h("header", { class: "debrief-head" },
@@ -28,8 +93,12 @@ export function mountDebrief({ root, d, info, nameOf, onAgain, onHome, onShowFix
       h("div", { class: "result-main" }, d.result),
       h("div", { class: "score" }, `${sc.base}／${sc.max} 分（${sc.percent}%）`, sc.extra ? h("span", { class: "muted" }, `，另有加分 ${sc.extra}`) : null),
       d.labels.score ? h("div", { class: "muted small" }, d.labels.score) : null,
-      d.counts.reopened ? h("div", { class: "muted small" }, `看過回饋後回到醫囑畫面繼續過 ${d.counts.reopened} 次，這是繼續之後的結果（不列入正式成績）`) : null),
+      d.counts.reopened ? h("div", { class: "muted small" }, `看過回饋後回到醫囑畫面繼續過 ${d.counts.reopened} 次，這是繼續之後的結果`) : null),
   ];
+
+  parts.push(h("section", { class: "panel" }, h("h2", {}, "做到了哪些", h("span", { class: "muted small" }, "點項目看說明")),
+    h("div", { class: "check-cols" }, GROUPS.map(([key, title]) => checkGroup(key, title, d.checklist[key]))),
+    h("details", { class: "score-rules" }, h("summary", {}, "評分方式"), h("ul", {}, RULES.map((x) => h("li", {}, x))))));
 
   if (d.top.length) {
     parts.push(h("section", { class: "panel top" }, h("h2", {}, "最重要的問題"), h("ul", { class: "findings" }, d.top.map(findingRow))));

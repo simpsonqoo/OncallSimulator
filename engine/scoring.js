@@ -297,6 +297,67 @@ function fixItems(ctx, st, f) {
 }
 
 /**
+ * 回饋的清單：這個病例要求的每一件事，做到沒、拿幾分。介面只排版，不再判斷。
+ * - key：第一優先步驟、嚴重度 critical 的必要步驟、first_bonus
+ * - must：其他必要步驟、搭配、追蹤、順序、診斷
+ * - avoid：不該做的事
+ * - extra：建議步驟（加分）
+ * key 和 must 的 points 加起來 = 滿分；got 是拿到的分數（扣分記在錯誤上，不在清單）
+ * status：done、late（做了但超過時限）、missed、not_reached（這次沒遇到）、not_judged（病例提前結束）、
+ * no_trigger（搭配、追蹤的前一步沒做）、skipped（建議沒做）、avoided、violated
+ */
+function checklist(ctx, st, dx, notJudged) {
+  const out = { key: [], must: [], avoid: [], extra: [] };
+  const cut = cutOff(ctx, st);
+  const found = (key) => st.findings.find((f) => f.key === key);
+  const push = (group, id, kind, label, status, points = 0, explanation = "") =>
+    out[group].push({ id, kind, label, status, points, got: status === "done" ? points : 0, explanation: explanation || "" });
+  const names = (ids, sep) => ids.map((x) => name(ctx, x)).join(sep);
+
+  for (const s0 of ev(ctx).steps || []) {
+    const s = stepFor(ctx, s0.id, st.level);
+    const ok = stepSatisfied(s, st);
+    const late = !!found(`step:${s.id}`);
+    if (s.class === "recommended") { push("extra", s.id, "step", s.label, ok ? "done" : "skipped", s.points || 0, s.explanation); continue; }
+    if (!MAX_CLASSES.has(s.class)) continue;
+    const status = late ? (ok ? "late" : "missed") : ok ? "done" : cut ? "not_judged" : notJudged.includes(s.id) ? "not_reached" : "missed";
+    push(s.class === "immediate" || s.severity === "critical" ? "key" : "must", s.id, "step", s.label, status, s.points || 0, s.explanation);
+  }
+  for (const p of ctx.caseData.phases || []) {
+    if (!p.first_bonus) continue;
+    const got = st.bonus_log.some((b) => b.phase === p.id && b.got);
+    const reached = st.phase_log.some((x) => x.phase === p.id);
+    push("key", p.id, "first_bonus", p.first_bonus.desc || "第一優先加分", got ? "done" : reached ? "missed" : cut ? "not_judged" : "not_reached", p.first_bonus.points || 0);
+  }
+  for (const kind of ["paired", "follow_up"]) {
+    for (const r0 of ev(ctx)[kind] || []) {
+      const r = ruleFor(ctx, r0, kind, st.level);
+      const w = st.watches.find((x) => x.id === r.id);
+      if (w?.status === "na") continue;
+      const label = r.label || (kind === "paired" ? `${names(r.items, " 要搭配 ")}` : `${name(ctx, r.after)} 之後要追蹤 ${names(r.requires, "、")}`);
+      const status = !w ? "no_trigger" : w.status === "met" ? "done" : w.status === "missed" ? "missed" : "not_judged";
+      push("must", r.id, kind, label, status, r.points || 0, r.explanation);
+    }
+  }
+  for (const o0 of ev(ctx).order || []) {
+    const o = ruleFor(ctx, o0, "order", st.level);
+    const label = o.label ? `順序：避免${o.label}` : `順序：先 ${names(o.before, " 或 ")}，再 ${names(o.after, "、")}`;
+    // 順序規則是「不要做反」：後面那一步沒做就沒有順序可言，不列（列了會像是要求做那一步，例如 Kalimate）。
+    // explanation 是做反時的說明，順序正確時不帶
+    const violated = !!found(`order:${o.id}`);
+    if (violated || o.after.some((x) => st.done[x]?.length)) push("must", o.id, "order", label, violated ? "violated" : "done", 0, violated ? o.explanation : "");
+  }
+  if (dx) push("must", "diagnosis", "diagnosis", "寫出正確診斷", dx.correct ? "done" : "missed", dx.max);
+  for (const x0 of ev(ctx).prohibited || []) {
+    const x = ruleFor(ctx, x0, "prohibited", st.level);
+    if (!x.severity) continue;
+    const label = x.label || names([...(x.trigger?.done || []), ...(x.trigger?.any_done || [])], "、");
+    push("avoid", x.id, "prohibited", label, found(`prohibited:${x.id}`) ? "violated" : "avoided", 0, x.explanation);
+  }
+  return out;
+}
+
+/**
  * 結果、分數、回饋。opts.record：練習紀錄（算退回次數）
  */
 export function score(ctx, st0, opts = {}) {
@@ -349,6 +410,7 @@ export function score(ctx, st0, opts = {}) {
     score: sc,
     findings,
     top: findings.filter((f) => f.severity === "critical"),
+    checklist: checklist(ctx, st, dx, notJudged),
     phases: vs,
     at_end: atEnd,
     end_checks: { immediate: stepStatus("immediate"), required: stepStatus("required"), recommended: stepStatus("recommended"), not_judged: notJudged },

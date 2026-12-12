@@ -208,6 +208,7 @@
 |---|---|
 | result、score | 結果；`{ total, base, max, percent, extra, breakdown: [{ source, ref, label, points }] }`；total 含加分，base = total − extra，percent 用 base 算 |
 | findings、top | 全部錯誤（依嚴重度排序）；critical 的放在 top，回饋最上方顯示。每筆有 `return_to: { keep }`：「補了還算及時」的最後一個時間點（保留前 keep 筆輸入）：第一優先步驟是離開那個階段的那則訊息之前（額度用完的是用完的那則之前），搭配、追蹤、禁忌、劑量是記錄時的 undo_keep，結束時才判斷的是結束之前。每筆也有 `fix: { keep, items }`（沒辦法用多下醫囑改正的是 null，例如禁忌、只看 flag 的步驟）：回饋畫面「看正確做法」顯示原本整串對話，在第 keep 筆之後插進這一則（結果用前 keep 筆接上 `{t:"fix", finding, items}` 重播算出來）。items 是照病例標準寫好的醫囑（標準劑量 `dose.default`、`route.accept` 第一個、`rate.accept_terms` 第一個或 `accept_minutes` 下限）：步驟是 satisfied_by 的醫囑（any_done 取第一個）和要問的病史，劑量、途徑、速度、不完整是同一個醫囑重開，只寫種類是 class_map 對應的醫囑，搭配、追蹤是缺的那幾個，順序是 before 的醫囑 |
+| checklist | 回饋畫面的「做到了哪些」，分四組：`key`（第一優先步驟、critical 的必要步驟、first_bonus）、`must`（其他必要步驟、搭配、追蹤、順序、診斷）、`avoid`（不該做的事）、`extra`（建議步驟）。每一項 `{ id, kind, label, status, points, got, explanation }`，status：done、late（超過時限才做）、missed、violated、avoided、skipped、no_trigger（搭配、追蹤的前一步沒做；順序規則後面那一步沒做的整條不列，順序正確的不帶 explanation）、not_reached（這次沒遇到）、not_judged（病例提前結束）。key 和 must 的 points 加總 = 滿分；搭配、追蹤、順序沒有寫 label 時用醫囑名稱組出來 |
 | phases | 每一次進入階段一段（同一個階段可能進入兩次）：label、situation、how_entered／how_left、first（第一優先有沒有做、有沒有延誤）、actions（你做了：醫囑、病史、理學檢查、等報告，附延誤扣點）、delays、budget、escalations、findings、bonus |
 | at_end、end_checks | 結束時才判斷的錯誤；immediate／required／recommended 步驟的狀態、`not_judged`（病例提前結束，沒有機會做） |
 | relations | 搭配、追蹤的狀態（met、missed、na、not_judged） |

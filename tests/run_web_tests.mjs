@@ -377,6 +377,13 @@ for (const file of playFiles) {
       const v2 = toViews(buildTranscript(b), { ctx: ctxFor(r.sc.case, r.sc.case_patch), state: b.state, asset: (x) => `cases/${r.sc.case}/${x}` }).views;
       return JSON.stringify(v2) === JSON.stringify(r.views) || "畫面不同";
     });
+    // 回饋的清單和分數要對得起來：key、must 的分數加總 = 滿分；拿到的分數 + 扣分 = 不含加分的得分
+    t(`${r.sc.id}／${mode}：回饋清單的分數和總分一致`, () => {
+      const scored = [...r.d.checklist.key, ...r.d.checklist.must];
+      const sum = (xs, f) => xs.reduce((a, x) => a + x[f], 0);
+      const other = r.d.score.breakdown.filter((b) => ["finding", "rule"].includes(b.source));
+      return eq([sum(scored, "points"), sum(scored, "got") + sum(other, "points")], [r.d.score.max, r.d.score.base]);
+    });
     if (mode === "formal") {
       t(`${r.sc.id}／formal：沒有講解、提示、提問、標示`, () => {
         const bad = r.views.filter((v) => ["explain", "hint", "decision", "major", "pause"].includes(v.tone) || (v.tone === "minor"));

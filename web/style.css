@@ -400,6 +400,56 @@ details.card:not([open]) > summary.card-title::after { content: "展開"; }
 .sev-minor { border-color: #c9a64a; } .sev-minor .sev { color: #e6cf8f; background: rgba(201, 166, 74, .14); }
 .sev-note .sev { color: var(--muted); }
 .panel.top { border-color: var(--bad-line); background: linear-gradient(180deg, var(--bad-soft), transparent 70%), var(--surface); }
+.finding .deduct { margin-left: .5rem; font-size: .76rem; color: var(--bad); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.check-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.check-group { border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: .35rem .6rem .2rem; background: rgba(255, 255, 255, .015); }
+.group-head { display: flex; justify-content: space-between; gap: .6rem; font-size: .9rem; font-weight: 700; margin: 0 0 .15rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+.checklist { list-style: none; padding: 0; margin: 0; }
+.checklist > li:last-child { border-bottom: 0; }
+@media (max-width: 640px) { .check-cols { grid-template-columns: minmax(0, 1fr); } }
+.check { border-bottom: 1px solid var(--line-soft); font-size: .86rem; line-height: 1.4; min-width: 0; }
+.check-line { display: flex; gap: .4rem; align-items: baseline; padding: .18rem 0; list-style: none; }
+summary.check-line { cursor: pointer; }
+summary.check-line::-webkit-details-marker { display: none; }
+summary.check-line .label::after { content: " ▸"; color: var(--muted); }
+details[open] > summary.check-line .label::after { content: " ▾"; }
+.check .mark { flex: 0 0 1rem; text-align: center; font-weight: 700; }
+.check .label { flex: 1; min-width: 0; }
+.check .status { margin-left: .4rem; font-size: .74rem; color: var(--muted); }
+.check-ok .mark { color: var(--ok); }
+.check-bad .mark { color: var(--bad); }
+.check-bad .status { color: var(--text-2); }
+.check-na .label, .check-na .mark { color: var(--muted); }
+.check .pts { font-size: .76rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.check .explain { padding: 0 0 .3rem 1.4rem; font-size: .8rem; color: var(--muted); }
+.score-rules { font-size: .82rem; margin-top: .6rem; }
+.score-rules summary { cursor: pointer; color: var(--muted); }
+.score-rules ul { padding-left: 1.2rem; margin: .3rem 0 0; color: var(--text-2); }
+/* 回饋畫面排得緊一點：一個畫面看得到比較多 */
+.debrief { padding-top: 1rem; }
+.debrief .debrief-head { margin-bottom: .6rem; padding: .6rem 1rem; }
+.debrief .debrief-head h1 { font-size: 1.25rem; margin: 0; }
+.debrief .panel { padding: .7rem .9rem; margin-bottom: .6rem; }
+.debrief .panel h2 { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; font-size: 1rem; margin: 0 0 .4rem; }
+.debrief .panel p { margin: .2rem 0; }
+.debrief .result { margin-top: 0; }
+.debrief .result-main { font-size: 1.25rem; }
+.debrief .findings { gap: .35rem; font-size: .86rem; }
+.debrief .finding { display: flex; gap: .5rem; align-items: flex-start; padding: 0 0 0 .6rem; }
+.debrief .finding > :first-child { flex: 1; min-width: 0; }
+.finding summary { cursor: pointer; }
+.finding .explain { font-size: .8rem; color: var(--muted); padding: .1rem 0 .2rem; }
+.debrief .counts { display: flex; flex-wrap: wrap; gap: .1rem 1.2rem; padding: 0; list-style: none; font-size: .84rem; color: var(--text-2); }
+.debrief .finding .show-fix { margin: 0; flex: none; font-size: .76rem; padding: .05rem .45rem; }
+/* 回饋畫面的配色壓低：顏色只用來標「沒做到、做錯」和結果，其他用灰階 */
+.debrief { --ok: #8e9aab; --bad: #c98a86; --bad-soft: rgba(201, 138, 134, .1); --bad-line: rgba(201, 138, 134, .3); }
+.debrief .debrief-head { background: var(--surface); box-shadow: none; }
+.debrief .panel { box-shadow: none; }
+.debrief .panel.top { background: var(--surface); border-color: var(--bad-line); }
+.debrief .finding { border-left-width: 2px; border-color: var(--line-strong); }
+.debrief .finding.sev-critical { border-color: var(--bad); }
+.debrief .finding .sev { background: var(--surface-3); color: var(--text-2); }
+.debrief .finding.sev-critical .sev { background: var(--bad-soft); color: var(--bad); }
 .counts { margin: 0; padding-left: 1.2rem; }
 .counts li::marker { color: var(--muted); }
 
