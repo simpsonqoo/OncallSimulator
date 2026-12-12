@@ -20,7 +20,9 @@ export function mountStart({ root, shared, catalog, selection, store, onStart, o
   const allowed = selection.allowed_status || ["ready"];
   const cases = catalog.cases.filter((c) => allowed.includes(c.status));
   const levelOpts = Object.entries(shared.levels.levels).map(([k, v]) => [k, v.label || k]);
-  const modeOpts = ["teaching", "formal"].filter((m) => shared.modes[m]).map((m) => [m, shared.modes[m].label || m]);
+  // 示範模式不是引擎的模式（不在 config/modes.json）：直接看病例的示範參考，不存檔
+  const modeOpts = [...["teaching", "formal"].filter((m) => shared.modes[m]).map((m) => [m, shared.modes[m].label || m]), ["demo", "示範模式"]];
+  const modeHelp = { teaching: "有提示、可以退回，做完一步馬上講解。", formal: "沒有提示、不能退回，講解全部留到回饋。", demo: "選一個病例，直接看標準做法從頭到尾的問答，只能看。" };
 
   const figure = doctorFigure(); // 重畫時沿用同一個，動畫不會重來
 
@@ -28,6 +30,8 @@ export function mountStart({ root, shared, catalog, selection, store, onStart, o
     const p = store.prefs();
     const set = (patch) => { store.savePrefs(patch); draw(); };
     const cur = store.current();
+    const demo = p.mode === "demo";
+    const locked = !!cur && !demo; // 看示範不存檔，有沒結束的練習也可以看
     const parts = [];
 
     if (message) parts.push(h("p", { class: "notice" }, message));
@@ -44,12 +48,13 @@ export function mountStart({ root, shared, catalog, selection, store, onStart, o
     parts.push(h("section", { class: "panel settings" },
       h("h2", { class: "panel-title" }, h("span", { class: "step" }, "1"), "設定"),
       h("div", { class: "settings-grid" },
-        h("div", { class: "field" }, h("div", { class: "field-label" }, "層級"), segmented("level", levelOpts, p.level, (v) => set({ level: v }))),
+        h("div", { class: "field" }, h("div", { class: "field-label" }, "層級"), segmented("level", levelOpts, p.level, (v) => set({ level: v })),
+          h("p", { class: "muted small field-help level-help" }, shared.levels.levels[p.level]?.description || "")),
         h("div", { class: "field" }, h("div", { class: "field-label" }, "練習模式"), segmented("mode", modeOpts, p.mode, (v) => set({ mode: v })),
-          h("p", { class: "muted small field-help" }, p.mode === "teaching" ? "有提示、可以退回，做完一步馬上講解。" : "沒有提示、不能退回，講解全部留到回饋。")),
-        h("div", { class: "field" }, h("div", { class: "field-label" }, "選題方式"), segmented("pick", [["self", "自己選"], ["random", "隨機抽"]], p.pick, (v) => set({ pick: v }))))));
+          h("p", { class: "muted small field-help" }, modeHelp[p.mode] || "")),
+        demo ? null : h("div", { class: "field" }, h("div", { class: "field-label" }, "選題方式"), segmented("pick", [["self", "自己選"], ["random", "隨機抽"]], p.pick, (v) => set({ pick: v }))))));
 
-    if (p.pick === "self") {
+    if (p.pick === "self" || demo) {
       const sel = selection.self_select || {};
       parts.push(h("section", { class: "panel" },
         h("h2", { class: "panel-title" }, h("span", { class: "step" }, "2"), "選病例", h("span", { class: "panel-count" }, `${cases.length} 題`)),
@@ -58,8 +63,8 @@ export function mountStart({ root, shared, catalog, selection, store, onStart, o
           toggle("顯示難度", p.show_difficulty, (v) => set({ show_difficulty: v })),
           toggle("顯示預估時間", p.show_est, (v) => set({ show_est: v }))),
         cases.length ? h("div", { class: "case-grid" }, cases.map((c) => h("button", {
-          type: "button", class: "case-btn", disabled: !!cur, title: cur ? "先繼續或放棄上次的練習" : null,
-          onclick: () => onStart({ caseId: c.case_id, number: c.number, pick: "self" }),
+          type: "button", class: "case-btn", disabled: locked, title: locked ? "先繼續或放棄上次的練習" : null,
+          onclick: () => onStart({ caseId: c.case_id, number: c.number, pick: "self", demo }),
         },
           h("span", { class: "case-num" }, h("span", { class: "case-kicker" }, "病例"), h("strong", {}, c.number)),
           p.show_cc && c.chief_complaint ? h("span", { class: "case-cc" }, c.chief_complaint) : null,

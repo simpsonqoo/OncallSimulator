@@ -243,7 +243,10 @@ ul.plain li { padding: .2rem .3rem; border-bottom: 1px solid var(--line-soft); }
 .badge.mode-formal { background: var(--bad-soft); color: var(--bad); border-color: var(--bad-line); }
 .badge.mode-demo { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-line); }
 .clock { font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.chart { display: flex; gap: .2rem 1rem; flex-wrap: wrap; font-size: .85rem; margin-top: .25rem; color: var(--text-2); }
+.chart { display: flex; flex-wrap: wrap; gap: .25rem .35rem; font-size: .82rem; line-height: 1.4; margin-top: .35rem; color: var(--text); }
+.pt-box { padding: 0 .45rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-2); }
+.pt-label { margin-right: .4rem; font-size: .72rem; font-weight: 600; color: var(--muted); }
+.pt-allergy { color: var(--warn); border-color: var(--warn-line); }
 
 .chat { flex: 1; overflow-y: auto; padding: 1.2rem 1.2rem 1.4rem; display: flex; flex-direction: column; gap: .65rem; }
 .chat > * { flex-shrink: 0; } /* 內容超出時不要把卡片壓扁 */

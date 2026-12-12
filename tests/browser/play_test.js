@@ -221,6 +221,10 @@ async function main() {
     else { log.push(`第 ${i + 1} 步：介面沒有對應的操作 ${JSON.stringify(inp)}（引擎直接送）`); session.send(inp); }
   }
 
+  // 自己結束的要直接進回饋；其他結束方式要留在對話畫面
+  const byUser = session.state.ended?.reason === "user_end";
+  if (byUser !== debriefCalled) errors.push(byUser ? "自己結束後沒有直接進回饋" : "不是自己結束卻直接進了回饋");
+
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   if (!same(session.record.inputs, direct.record.inputs)) errors.push(`經過介面的輸入和直接送的不一樣：\n${JSON.stringify(session.record.inputs)}\n${JSON.stringify(direct.record.inputs)}`);
   if (!same(session.state, direct.state)) errors.push("經過介面的 state 和直接送的不一樣");

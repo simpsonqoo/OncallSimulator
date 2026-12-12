@@ -17,15 +17,18 @@ function narrativeTime(setting, minutes) {
   return `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
 }
 
-function patientLine(p) {
-  if (!p) return "";
-  return [
-    p.bed ? `${p.bed} 床` : null,
-    [p.age ? `${p.age} 歲` : null, p.sex].filter(Boolean).join(""),
-    p.weight_kg ? `${p.weight_kg} kg` : null,
-    p.allergy ? `過敏：${p.allergy}` : null,
-    p.admission_dx ? `入院診斷：${p.admission_dx}` : null,
-  ].filter(Boolean).join("・");
+/** 病人資料列：每一項一個框，排不下才換行（盡量不超過兩行，留空間給對話） */
+function patientInfo(p) {
+  if (!p) return null;
+  const box = (label, value, cls = "") => value
+    ? h("span", { class: `pt-box ${cls}` }, label ? h("span", { class: "pt-label" }, label) : null, value)
+    : null;
+  return h("div", { class: "chart" },
+    box(null, p.bed ? `${p.bed} 床` : null),
+    box(null, [p.age ? `${p.age} 歲` : null, p.sex].filter(Boolean).join(" ")),
+    box(null, p.weight_kg ? `${p.weight_kg} kg` : null),
+    box("入院診斷", p.admission_dx),
+    box("過敏", p.allergy, p.allergy && !p.allergy.startsWith("無") ? "pt-allergy" : ""));
 }
 
 /**
@@ -33,10 +36,12 @@ function patientLine(p) {
  * session, meta: { caseId, number }, labels: { mode, level }, save(), onDebrief(), onLeave(),
  * preview（從回饋畫面進來，只能看，不能輸入、不存檔。共同欄位：onBack()「回到檢討」、onReopen()「回到醫囑」（沒給就不顯示）
  *   - 看正確做法：{ finding, at, turn }。session 是原本的練習，畫面是原本整串對話，在第 at 筆輸入之後插進 turn（{ input, events }：正確醫囑和它的結果）
- *   - 示範參考：{ demo: true }。session 是病例 debrief.demo 重播出來的標準問答（engine/session.js 的 demoRecord），從頭看起） }
+ *   - 示範參考：{ demo: true }。session 是病例 debrief.demo 重播出來的標準問答（engine/session.js 的 demoRecord），從頭看起；
+ *     從開始畫面的示範模式進來另外給 fromStart（返回鍵寫「回到首頁」） }
  */
 export function mountPlay({ root, ctx, orders, quickOrders = null, session, meta, labels, save, onDebrief, onLeave, preview = null }) {
   const cd = ctx.caseData;
+  const backLabel = preview?.fromStart ? "回到首頁" : "回到檢討";
   const teaching = () => !!modeSetting(ctx, session.state, "hints");
   const canUndo = () => !!modeSetting(ctx, session.state, "undo");
   const canLookup = () => modeSetting(ctx, session.state, "dose_lookup") !== false;
@@ -58,10 +63,10 @@ export function mountPlay({ root, ctx, orders, quickOrders = null, session, meta
       clock,
       chartToggle,
       preview
-        ? h("button", { type: "button", class: "btn ghost small", onclick: () => preview.onBack() }, "回到檢討")
+        ? h("button", { type: "button", class: "btn ghost small", onclick: () => preview.onBack() }, backLabel)
         : h("button", { type: "button", class: "btn ghost small", onclick: () => onLeave() }, "離開")),
     // 床號、基本資料和入院診斷（交班單上看得到的）；病房、過去病史要自己問（patient.ward、admission_reason 不顯示）
-    h("div", { class: "chart" }, h("span", {}, patientLine(cd.patient))));
+    patientInfo(cd.patient));
   const chat = h("div", { class: "chat", "aria-live": "polite" });
   const transientBox = h("div", { class: "transient" });
   const input = h("textarea", { class: "input", rows: "2", autocomplete: "off", spellcheck: "false" });
@@ -82,14 +87,14 @@ export function mountPlay({ root, ctx, orders, quickOrders = null, session, meta
     preview.demo
       ? h("div", {},
         h("strong", {}, "示範參考：標準做法"),
-        h("div", { class: "muted small" }, "照標準做法從頭到尾的問答和護理師的回覆，只能看。和你這次的對話無關，不影響成績。"))
+        h("div", { class: "muted small" }, preview.fromStart ? "照標準做法從頭到尾的問答和護理師的回覆，只能看。" : "照標準做法從頭到尾的問答和護理師的回覆，只能看。和你這次的對話無關，不影響成績。"))
       : h("div", {},
         h("strong", {}, `正確做法：${preview.finding.label}`),
         h("div", { class: "muted small" }, "綠色那則是插在正確位置的正確醫囑和護理師的回覆；其他都是你原本的對話。只是示範，不影響這次的成績。"),
         preview.finding.explanation ? h("div", { class: "small" }, preview.finding.explanation) : null),
     h("div", { class: "preview-actions" },
       preview.onReopen ? h("button", { type: "button", class: "btn", onclick: () => preview.onReopen() }, "回到醫囑") : null,
-      h("button", { type: "button", class: "btn primary", onclick: () => preview.onBack() }, "回到檢討"))) : null;
+      h("button", { type: "button", class: "btn primary", onclick: () => preview.onBack() }, backLabel))) : null;
   const dock = h("footer", { class: "dock" }, transientBox, inputRow, tools, endRow, previewRow);
   const aside = h("aside", { class: "chart-panel", "aria-label": "目前已知資料" });
   const main = h("div", { class: "play-main" }, chat, dock);
@@ -390,11 +395,14 @@ export function mountPlay({ root, ctx, orders, quickOrders = null, session, meta
    * 不在時間軸上，只在輸入框上方暫時顯示；提示本身已經在 meta_log，會畫在時間軸上
    */
   function act(fn) {
+    const wasEnded = !!session.state.ended;
     let r;
     try { r = fn(); } catch (e) { console.error(e); r = { events: [{ type: "say", speaker: "system", text: `（程式出錯：${e.message}）` }], trace: null }; }
     const transient = r && r.trace === null ? (r.events || []).filter((e) => e.type === "say").map((e) => e.text) : [];
     save();
     refresh(transient);
+    // 自己結束的直接進回饋；病例失敗、被迫結束的留在對話畫面，看完護理師最後說的話再按「看回饋」
+    if (!preview && !wasEnded && session.state.ended?.reason === "user_end") onDebrief();
   }
 
   /** 右邊欄：目前已知資料。最後一筆輸入得到的資料標「新」 */

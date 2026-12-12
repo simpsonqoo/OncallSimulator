@@ -50,7 +50,23 @@ async function main() {
     });
   }
 
-  async function startNew({ caseId, random, pick }) {
+  /** 開始畫面的示範模式：直接顯示病例的示範參考（唯讀、不存檔、不動進行中的練習） */
+  async function startDemo({ caseId }) {
+    const ctx = await contextFor(shared, caseId);
+    const record = demoRecord(ctx, { caseId, level: store.prefs().level });
+    if (!record) throw new Error("這個病例還沒有示範參考");
+    const session = createSession(ctx, null, record);
+    mountPlay({
+      root, ctx, orders: shared.orders.orders, quickOrders, session,
+      meta: { caseId, number: entryOf(caseId).number }, labels: labelsOf(record),
+      save: () => {}, onDebrief: () => {}, onLeave: () => {},
+      preview: { demo: true, fromStart: true, onBack: () => home() },
+    });
+    window.scrollTo(0, 0);
+  }
+
+  async function startNew({ caseId, random, pick, demo }) {
+    if (demo) return startDemo({ caseId });
     const p = store.prefs();
     const allowed = (selection.allowed_status || ["ready"]);
     if (random) {

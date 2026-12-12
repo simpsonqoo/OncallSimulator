@@ -6,6 +6,7 @@
  "levels": {
   "clerk": {
    "label": "Clerk",
+   "description": "藥只要寫種類就可以（寫藥名也可以），劑量和途徑自動用標準值。",
    "framing": "跟學長報告處置",
    "order_specificity": "class_or_name",
    "autocomplete": false,
@@ -32,6 +33,7 @@
   },
   "pgy": {
    "label": "PGY",
+   "description": "藥要寫藥名；劑量沒寫，護理師會追問。",
    "framing": "自己下醫囑",
    "order_specificity": "name",
    "autocomplete": true,
@@ -63,6 +65,7 @@
   },
   "r": {
    "label": "R 以上",
+   "description": "藥名、劑量、途徑都要寫；沒寫會記「醫囑不完整」。",
    "framing": "自己下醫囑",
    "order_specificity": "name",
    "autocomplete": true,
