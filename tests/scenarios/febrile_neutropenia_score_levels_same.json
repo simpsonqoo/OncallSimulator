@@ -1,0 +1,89 @@
+{
+ "id": "fn_levels_same",
+ "title": "同一段操作在三個層級的階段、延誤完全相同：先問咳嗽、聽心音（各扣 1）再照標準做",
+ "case": "febrile_neutropenia",
+ "mode": "formal",
+ "levels": [
+  "clerk",
+  "pgy",
+  "r"
+ ],
+ "same_across_levels": [
+  "phase_log",
+  "delays",
+  "exhaustions"
+ ],
+ "seed": 1,
+ "note": "沒有 first_bonus：Clerk 60/70、PGY 71/81、R 74/84",
+ "steps": [
+  {
+   "input": "有沒有咳嗽",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "ros.cough",
+      "relevance": "relevant",
+      "cost": 1
+     }
+    ]
+   }
+  },
+  {
+   "input": "聽心音",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "heart",
+      "relevance": "relevant",
+      "cost": 1
+     }
+    ],
+    "state": {
+     "$.budget": 1
+    }
+   }
+  },
+  {
+   "input": "病人化療第幾天？有沒有過敏？看一下 Port-A",
+   "expect": {
+    "delays_applied": []
+   }
+  },
+  {
+   "input": "周邊血液培養一套、Port-A 血液培養一套、BUN、Cr、肝功能、lactate，cefepime 2 g IV",
+   "expect": {}
+  },
+  {
+   "input": "看口腔黏膜、看肛門周圍、聽呼吸音、CXR、尿液常規、尿液培養",
+   "expect": {}
+  },
+  {
+   "input": "febrile neutropenia，MASCC 23 分",
+   "expect": {}
+  },
+  {
+   "input": "結束",
+   "expect": {}
+  }
+ ],
+ "expect_final_by_level": {
+  "clerk": {
+   "result": "通過",
+   "max": 70,
+   "percent": 86,
+   "findings_exact": []
+  },
+  "pgy": {
+   "result": "通過",
+   "max": 81,
+   "percent": 88,
+   "findings_exact": []
+  },
+  "r": {
+   "result": "通過",
+   "max": 84,
+   "percent": 88,
+   "findings_exact": []
+  }
+ }
+}

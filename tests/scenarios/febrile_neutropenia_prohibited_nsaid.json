@@ -1,0 +1,46 @@
+{
+ "id": "fn_x_nsaid",
+ "title": "ketorolac 退燒 → minor 0 分；再 2 件事後體溫 −0.6，其他不變；teicoplanin 同 vancomycin",
+ "case": "febrile_neutropenia",
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "周邊血液培養一套、Port-A 血液培養一套、BUN、Cr、肝功能、lactate，cefepime 2 g IV",
+   "expect": {}
+  },
+  {
+   "input": "ketorolac 30 mg IV",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "prohibited:x_nsaid",
+      "severity": "minor"
+     }
+    ]
+   }
+  },
+  {
+   "input": "CRP、EKG",
+   "expect": {
+    "state": {
+     "vitals.BT": 37.7,
+     "vitals.HR": 104,
+     "fever_state": "s0"
+    }
+   }
+  },
+  {
+   "input": "teicoplanin 400 mg IV",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "prohibited:x_vanco_no_indication",
+      "severity": "major"
+     }
+    ]
+   }
+  }
+ ]
+}

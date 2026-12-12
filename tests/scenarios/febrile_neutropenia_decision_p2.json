@@ -1,0 +1,70 @@
+{
+ "id": "fn_dq_p2",
+ "title": "決策點 p2（教學，複選）：抗生素後做肛門指診（major）→ 提問 → 答到一部分、全部答到",
+ "case": "febrile_neutropenia",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "周邊血液培養一套、Port-A 血液培養一套、BUN、Cr、肝功能、lactate，cefepime 2 g IV",
+   "expect": {
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ]
+   }
+  },
+  {
+   "input": "肛門指診",
+   "expect": {
+    "events_include": [
+     {
+      "type": "flag",
+      "severity": "major"
+     },
+     {
+      "type": "decision",
+      "phase": "p2_workup",
+      "qtype": "multi"
+     }
+    ]
+   }
+  },
+  {
+   "input": "看口腔、CXR",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p2_workup",
+      "correct": false
+     }
+    ],
+    "say_includes": [
+     "從頭到腳找感染源"
+    ]
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "看 Port-A、看口腔、看肛門、CXR",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p2_workup",
+      "correct": true
+     }
+    ]
+   }
+  }
+ ]
+}

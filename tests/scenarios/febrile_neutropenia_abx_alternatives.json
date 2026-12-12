@@ -1,0 +1,98 @@
+{
+ "id": "fn_abx_alternatives",
+ "title": "其他抗綠膿桿菌 β-lactam 都算選對：pip-tazo 沒有備註，meropenem、imipenem、ceftazidime 只記 note、通過 100%",
+ "case": "febrile_neutropenia",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "病人化療第幾天？有沒有過敏？看一下 Port-A",
+   "expect": {}
+  },
+  {
+   "input": "周邊血液培養一套、Port-A 血液培養一套、BUN、Cr、肝功能、lactate，piperacillin/tazobactam 4.5 g IV",
+   "expect": {
+    "findings_new": [],
+    "state": {
+     "flags.antipseudo_given": true,
+     "$.phase": "p2_workup"
+    }
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "周邊血液培養一套、Port-A 血液培養一套、BUN、Cr、肝功能、lactate，imipenem 500 mg IV",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "prohibited:x_carbapenem_stable",
+      "severity": "note"
+     }
+    ],
+    "state": {
+     "flags.antipseudo_given": true
+    }
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "周邊血液培養一套、Port-A 血液培養一套、BUN、Cr、肝功能、lactate，ceftazidime 2 g IV",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "prohibited:x_ceftazidime_note",
+      "severity": "note"
+     }
+    ],
+    "state": {
+     "flags.antipseudo_given": true
+    }
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "周邊血液培養一套、Port-A 血液培養一套、BUN、Cr、肝功能、lactate，meropenem 1 g IV",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "prohibited:x_carbapenem_stable",
+      "severity": "note"
+     }
+    ],
+    "state": {
+     "flags.antipseudo_given": true
+    }
+   }
+  },
+  {
+   "input": "看口腔黏膜、看肛門周圍、聽呼吸音、CXR、尿液常規、尿液培養",
+   "expect": {
+    "say_includes": [
+     "12 床抗生素滴完了，病人說比較不冷了"
+    ]
+   }
+  },
+  {
+   "input": "febrile neutropenia，MASCC 23 分",
+   "expect": {}
+  },
+  {
+   "input": "結束",
+   "expect": {}
+  }
+ ],
+ "expect_final": {
+  "result": "通過",
+  "percent": 100,
+  "findings_exact": [
+   "prohibited:x_carbapenem_stable:note"
+  ]
+ }
+}

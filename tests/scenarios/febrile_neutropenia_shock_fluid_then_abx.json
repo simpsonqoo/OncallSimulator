@@ -1,0 +1,175 @@
+{
+ "id": "fn_shock_fluid_abx",
+ "title": "休克（教學）：先輸液（病情還沒變）→ 給抗生素 → 兩個都給了才好轉，直接到 p2、不進 p3",
+ "case": "febrile_neutropenia",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "等 CBC",
+   "expect": {
+    "counted": 1,
+    "delays_applied": [
+     {
+      "id": "wait",
+      "relevance": "non_urgent",
+      "cost": 2
+     }
+    ],
+    "findings_new": [],
+    "state": {
+     "$.budget": 1,
+     "$.phase": "p1_fever_call"
+    },
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p1_fever_call"
+     }
+    ]
+   }
+  },
+  {
+   "input": "cefepime",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p1_fever_call",
+      "grade": "correct"
+     }
+    ]
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "step:s_abx",
+      "severity": "critical"
+     }
+    ],
+    "events_include": [
+     {
+      "type": "pause"
+     }
+    ],
+    "state": {
+     "$.paused.reason": "critical_delay",
+     "fever_state": "d1"
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {
+    "state": {
+     "$.paused": null,
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "$.budget": 1
+    }
+   }
+  },
+  {
+   "input": "有沒有咳嗽",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "ros.cough",
+      "relevance": "relevant",
+      "cost": 1
+     }
+    ],
+    "events_include": [
+     {
+      "type": "pause"
+     }
+    ],
+    "say_includes": [
+     "血壓掉到 86/48，呼吸變快，要大聲叫她才回答"
+    ],
+    "state": {
+     "fever_state": "d2",
+     "flags.septic_shock": true,
+     "vitals.SBP": 86,
+     "vitals.HR": 128,
+     "lactate": 4.1,
+     "$.phase": "p1_fever_call"
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {
+    "state": {
+     "$.paused": null,
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "LR 1000 mL IV",
+   "expect": {
+    "delays_applied": [],
+    "state": {
+     "$.phase": "p1_fever_call",
+     "fever_state": "d2",
+     "vitals.SBP": 86,
+     "flags.shock_fluid_given": true
+    }
+   }
+  },
+  {
+   "input": "周邊血液培養、Port-A 血液培養，cefepime 2 g IV",
+   "expect": {
+    "findings_new": [],
+    "state": {
+     "fever_state": "shock_fluid",
+     "vitals.SBP": 100,
+     "vitals.HR": 110,
+     "lactate": 2.6,
+     "$.phase": "p2_workup",
+     "flags.shock_fluid_given": true
+    }
+   }
+  },
+  {
+   "input": "看口腔黏膜、看肛門周圍、聽呼吸音、CXR、尿液常規、尿液培養",
+   "expect": {
+    "say_includes": [
+     "血壓穩住了，110/66"
+    ],
+    "state": {
+     "fever_state": "shock_ok",
+     "vitals.SBP": 110,
+     "vitals.BT": 37.9,
+     "flags.abx_effect": true
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "findings_exclude": [
+   {
+    "key": "step:s_fluid"
+   }
+  ]
+ }
+}

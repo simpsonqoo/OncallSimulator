@@ -1,0 +1,62 @@
+{
+ "id": "fn_mech_pgy_class",
+ "title": "PGY 寫種類要追問藥名；寫藥名沒寫劑量要追問劑量",
+ "case": "febrile_neutropenia",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "note": "先給抗生素沒抽培養，順便記順序錯誤",
+ "steps": [
+  {
+   "input": "給抗綠膿桿菌抗生素",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "say_includes": [
+     "抗綠膿桿菌抗生素"
+    ],
+    "findings_new": []
+   }
+  },
+  {
+   "input": "cefepime",
+   "expect": {
+    "executed": [],
+    "pending": {
+     "asking": "dose",
+     "id": "med_cefepime"
+    },
+    "say_includes": [
+     "cefepime 要給多少"
+    ]
+   }
+  },
+  {
+   "input": "2 g",
+   "expect": {
+    "executed": [
+     "med_cefepime"
+    ],
+    "done_record": {
+     "med_cefepime": {
+      "dose": {
+       "value": 2,
+       "unit": "g"
+      },
+      "route": "IV"
+     }
+    },
+    "findings_new": [
+     {
+      "key": "order:o_culture_before_abx",
+      "severity": "major"
+     },
+     {
+      "key": "order:o_port_culture_before_abx",
+      "severity": "note"
+     }
+    ]
+   }
+  }
+ ]
+}

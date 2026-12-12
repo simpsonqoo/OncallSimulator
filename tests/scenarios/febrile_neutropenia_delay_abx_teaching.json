@@ -1,0 +1,186 @@
+{
+ "id": "fn_delay_abx_teaching",
+ "title": "p1 延誤（PGY 教學）：等 CBC → 總醫師提問 → 再等 → 暫停 → 繼續 → 敗血性休克 → 只給 vancomycin 不算 → 失敗",
+ "case": "febrile_neutropenia",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "note": "vancomycin 沒有革蘭氏陰性菌活性，不算及時給抗生素；休克時給 vancomycin 有適應症，不記 x_vanco",
+ "steps": [
+  {
+   "input": "等 CBC",
+   "expect": {
+    "counted": 1,
+    "delays_applied": [
+     {
+      "id": "wait",
+      "relevance": "non_urgent",
+      "cost": 2
+     }
+    ],
+    "findings_new": [],
+    "state": {
+     "$.budget": 1,
+     "$.phase": "p1_fever_call"
+    },
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p1_fever_call"
+     }
+    ]
+   }
+  },
+  {
+   "input": "cefepime",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p1_fever_call",
+      "grade": "correct"
+     }
+    ]
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "step:s_abx",
+      "severity": "critical"
+     }
+    ],
+    "events_include": [
+     {
+      "type": "pause"
+     }
+    ],
+    "state": {
+     "$.paused.reason": "critical_delay",
+     "fever_state": "d1"
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {
+    "state": {
+     "$.paused": null,
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "$.budget": 1
+    }
+   }
+  },
+  {
+   "input": "有沒有咳嗽",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "ros.cough",
+      "relevance": "relevant",
+      "cost": 1
+     }
+    ],
+    "events_include": [
+     {
+      "type": "pause"
+     }
+    ],
+    "say_includes": [
+     "血壓掉到 86/48，呼吸變快，要大聲叫她才回答"
+    ],
+    "state": {
+     "fever_state": "d2",
+     "flags.septic_shock": true,
+     "vitals.SBP": 86,
+     "vitals.HR": 128,
+     "lactate": 4.1,
+     "$.phase": "p1_fever_call"
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {
+    "state": {
+     "$.paused": null,
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "vancomycin 1 g IV",
+   "expect": {
+    "executed": [
+     "med_vancomycin"
+    ],
+    "findings_new": [
+     {
+      "key": "order:o_culture_before_abx",
+      "severity": "major"
+     },
+     {
+      "key": "order:o_port_culture_before_abx",
+      "severity": "note"
+     }
+    ],
+    "delays_applied": [
+     {
+      "id": "med_vancomycin",
+      "relevance": "relevant",
+      "cost": 1
+     }
+    ],
+    "state": {
+     "flags.abx_given": false,
+     "$.phase": "p1_fever_call",
+     "$.budget": 2
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "say_includes": [
+     "血壓只剩 68/36，叫不太醒"
+    ],
+    "state": {
+     "$.ended.reason": "failure",
+     "fever_state": "fail_p1",
+     "vitals.SBP": 68
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "未通過",
+  "findings_include": [
+   {
+    "key": "step:s_abx",
+    "severity": "critical"
+   }
+  ],
+  "findings_exclude": [
+   {
+    "key": "prohibited:x_vanco_no_indication"
+   }
+  ]
+ }
+}

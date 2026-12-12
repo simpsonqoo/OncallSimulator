@@ -1,0 +1,140 @@
+{
+ "id": "fn_mech_clerk",
+ "title": "Clerk 寫藥物種類 → class_map；「抗生素」太籠統、「頭孢菌素」沒對應 → 反問",
+ "case": "febrile_neutropenia",
+ "mode": "formal",
+ "level": "clerk",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "給抗生素",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "say_includes": [
+     "要開什麼藥"
+    ]
+   }
+  },
+  {
+   "input": "頭孢菌素",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "say_includes": [
+     "頭孢菌素"
+    ]
+   }
+  },
+  {
+   "input": "周邊血液培養、Port-A 血液培養，給廣效抗生素",
+   "expect": {
+    "executed": [
+     "lab_blood_culture",
+     "lab_blood_culture_catheter",
+     "med_cefepime"
+    ],
+    "done_record": {
+     "med_cefepime": {
+      "dose": {
+       "value": 2,
+       "unit": "g"
+      },
+      "route": "IV"
+     }
+    }
+   }
+  },
+  {
+   "input": "carbapenem",
+   "expect": {
+    "executed": [
+     "med_meropenem"
+    ],
+    "done_record": {
+     "med_meropenem": {
+      "dose": {
+       "value": 1,
+       "unit": "g"
+      }
+     }
+    }
+   }
+  },
+  {
+   "input": "第三代頭孢",
+   "expect": {
+    "executed": [
+     "med_ceftriaxone"
+    ]
+   }
+  },
+  {
+   "input": "抗 MRSA",
+   "expect": {
+    "executed": [
+     "med_vancomycin"
+    ]
+   }
+  },
+  {
+   "input": "退燒藥",
+   "expect": {
+    "executed": [
+     "med_acetaminophen"
+    ],
+    "done_record": {
+     "med_acetaminophen": {
+      "dose": {
+       "value": 500,
+       "unit": "mg"
+      },
+      "route": "PO"
+     }
+    }
+   }
+  },
+  {
+   "input": "升壓劑",
+   "expect": {
+    "executed": [
+     "med_norepinephrine"
+    ],
+    "state": {
+     "vitals.SBP": 118
+    }
+   }
+  },
+  {
+   "input": "白血球生成素",
+   "expect": {
+    "executed": [
+     "med_gcsf"
+    ],
+    "pending": {
+     "asking": "diagnosis"
+    }
+   }
+  },
+  {
+   "input": "febrile neutropenia",
+   "expect": {}
+  },
+  {
+   "input": "fluoroquinolone",
+   "expect": {
+    "executed": [
+     "med_levofloxacin"
+    ]
+   }
+  },
+  {
+   "input": "NSAID",
+   "expect": {
+    "executed": [
+     "med_ketorolac"
+    ]
+   }
+  }
+ ]
+}

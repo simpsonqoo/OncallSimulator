@@ -1,0 +1,172 @@
+{
+ "id": "fn_hints_shock",
+ "title": "休克、抗生素已經給了：提示先講輸液，給了之後回到原本的順序",
+ "case": "febrile_neutropenia",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "等 CBC",
+   "expect": {
+    "counted": 1,
+    "delays_applied": [
+     {
+      "id": "wait",
+      "relevance": "non_urgent",
+      "cost": 2
+     }
+    ],
+    "findings_new": [],
+    "state": {
+     "$.budget": 1,
+     "$.phase": "p1_fever_call"
+    },
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p1_fever_call"
+     }
+    ]
+   }
+  },
+  {
+   "input": "cefepime",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p1_fever_call",
+      "grade": "correct"
+     }
+    ]
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "step:s_abx",
+      "severity": "critical"
+     }
+    ],
+    "events_include": [
+     {
+      "type": "pause"
+     }
+    ],
+    "state": {
+     "$.paused.reason": "critical_delay",
+     "fever_state": "d1"
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {
+    "state": {
+     "$.paused": null,
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "$.budget": 1
+    }
+   }
+  },
+  {
+   "input": "有沒有咳嗽",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "ros.cough",
+      "relevance": "relevant",
+      "cost": 1
+     }
+    ],
+    "events_include": [
+     {
+      "type": "pause"
+     }
+    ],
+    "say_includes": [
+     "血壓掉到 86/48，呼吸變快，要大聲叫她才回答"
+    ],
+    "state": {
+     "fever_state": "d2",
+     "flags.septic_shock": true,
+     "vitals.SBP": 86,
+     "vitals.HR": 128,
+     "lactate": 4.1,
+     "$.phase": "p1_fever_call"
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {
+    "state": {
+     "$.paused": null,
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "history:pmh.cancer",
+      "level": 1
+     }
+    ]
+   }
+  },
+  {
+   "input": "周邊血液培養、Port-A 血液培養，cefepime 2 g IV",
+   "expect": {}
+  },
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "fluid_crystalloid_generic",
+      "level": 1
+     }
+    ]
+   }
+  },
+  {
+   "input": "LR 1000 mL IV",
+   "expect": {}
+  },
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "exam:lines.site",
+      "level": 1
+     }
+    ]
+   }
+  }
+ ]
+}

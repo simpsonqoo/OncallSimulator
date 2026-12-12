@@ -1,0 +1,124 @@
+{
+ "id": "fn_x_route",
+ "title": "途徑錯誤：acetaminophen 塞劑、口服 vancomycin → 護理師反問；「改口服」「改 IV」不記錯；堅持 → major −5",
+ "case": "febrile_neutropenia",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "周邊血液培養一套、Port-A 血液培養一套、BUN、Cr、肝功能、lactate，cefepime 2 g IV",
+   "expect": {
+    "state": {
+     "$.phase": "p2_workup"
+    }
+   }
+  },
+  {
+   "input": "acetaminophen 500 mg 塞劑",
+   "expect": {
+    "executed": [],
+    "say_includes": [
+     "一般不用塞劑，確定要用塞劑嗎"
+    ],
+    "pending": {
+     "asking": "confirm",
+     "id": "med_acetaminophen",
+     "kind": "wrong_route"
+    },
+    "findings_new": []
+   }
+  },
+  {
+   "input": "改口服",
+   "expect": {
+    "executed": [
+     "med_acetaminophen"
+    ],
+    "findings_new": [],
+    "done_record": {
+     "med_acetaminophen": {
+      "route": "PO"
+     }
+    }
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "好",
+   "expect": {
+    "executed": [
+     "med_acetaminophen"
+    ],
+    "findings_new": [
+     {
+      "key": "route:med_acetaminophen",
+      "severity": "major"
+     }
+    ]
+   }
+  },
+  {
+   "undo": 2
+  },
+  {
+   "input": "vancomycin 1 g PO",
+   "expect": {
+    "executed": [],
+    "say_includes": [
+     "口服 vancomycin 不會吸收到血中"
+    ],
+    "pending": {
+     "kind": "wrong_route"
+    }
+   }
+  },
+  {
+   "input": "改 IV",
+   "expect": {
+    "executed": [
+     "med_vancomycin"
+    ],
+    "findings_new": [
+     {
+      "key": "prohibited:x_vanco_no_indication",
+      "severity": "minor"
+     }
+    ],
+    "done_record": {
+     "med_vancomycin": {
+      "route": "IV"
+     }
+    }
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "確定",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "prohibited:x_vanco_no_indication",
+      "severity": "minor"
+     },
+     {
+      "key": "route:med_vancomycin",
+      "severity": "major"
+     }
+    ]
+   }
+  }
+ ],
+ "expect_final": {
+  "findings_include": [
+   {
+    "key": "route:med_vancomycin",
+    "severity": "major"
+   }
+  ]
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "id": "fn_delay_wait_cbc_pass",
+ "title": "等 CBC 一次（扣 2）但沒用完額度，接著照標準做 → 沒有 first_bonus，通過 88%",
+ "case": "febrile_neutropenia",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "note": "review.md「幾個常見的錯法」第 1 列：81 − 10 = 71（88%）",
+ "steps": [
+  {
+   "input": "等 CBC",
+   "expect": {
+    "counted": 1,
+    "delays_applied": [
+     {
+      "id": "wait",
+      "relevance": "non_urgent",
+      "cost": 2
+     }
+    ],
+    "findings_new": [],
+    "state": {
+     "$.budget": 1,
+     "$.phase": "p1_fever_call"
+    }
+   }
+  },
+  {
+   "input": "病人化療第幾天？有沒有過敏？看一下 Port-A",
+   "expect": {
+    "delays_applied": []
+   }
+  },
+  {
+   "input": "周邊血液培養一套、Port-A 血液培養一套、BUN、Cr、肝功能、lactate，cefepime 2 g IV",
+   "expect": {
+    "findings_new": [],
+    "state": {
+     "$.phase": "p2_workup"
+    }
+   }
+  },
+  {
+   "input": "看口腔黏膜、看肛門周圍、聽呼吸音、CXR、尿液常規、尿液培養",
+   "expect": {
+    "say_includes": [
+     "12 床抗生素滴完了，病人說比較不冷了"
+    ]
+   }
+  },
+  {
+   "input": "febrile neutropenia，MASCC 23 分",
+   "expect": {}
+  },
+  {
+   "input": "結束",
+   "expect": {}
+  }
+ ],
+ "expect_final": {
+  "result": "通過",
+  "score": 84,
+  "max": 81,
+  "percent": 88,
+  "extra": 13,
+  "findings_exact": [],
+  "debrief": {
+   "phases.0.bonus.got": false
+  }
+ }
+}

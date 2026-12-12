@@ -3878,6 +3878,52 @@
    ],
    "source": "febrile_neutropenia 2026-12-12",
    "note": "危險醫囑的反問不能因為講了途徑就當成確認（守住的反例）"
+  },
+  {
+   "id": "fn226",
+   "input": "piperacillin/tazobactam 4.5 g IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "med_pip_tazo",
+     "dose": {
+      "value": 4.5,
+      "unit": "g"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "dose"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "仿單和回饋文字的寫法，斜線不能切開"
+  },
+  {
+   "id": "fn227",
+   "input": "Cr、piperacillin/tazobactam 4.5 g IV",
+   "expect": [
+    {
+     "kind": "order",
+     "id": "lab_cr"
+    },
+    {
+     "kind": "order",
+     "id": "med_pip_tazo",
+     "dose": {
+      "value": 4.5,
+      "unit": "g"
+     },
+     "route": "IV"
+    }
+   ],
+   "tags": [
+    "order",
+    "multi"
+   ],
+   "source": "febrile_neutropenia 2026-12-12",
+   "note": "同上，前面有別的醫囑"
   }
  ]
 }

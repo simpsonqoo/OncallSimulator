@@ -3,7 +3,7 @@
 用 macOS 內建的 JavaScriptCore（jsc），沒有的話用 Node.js。
 
 用法：python3 tools/run_web_tests.py [-v] [劇本檔名 ...]
-  沒給劇本：玩 hyperk_ckd4 的標準解法（PGY、R）和 fever_obstructive_pyelo 的幾份劇本
+  沒給劇本：玩 hyperk_ckd4 的標準解法（PGY、R）和 fever_obstructive_pyelo、febrile_neutropenia 的幾份劇本
   -v  印出每一項測試，和從頭玩的整串對話（純文字）
 只用 Python 標準函式庫。
 """
@@ -26,6 +26,10 @@ DEFAULT_PLAYS = [
     "fever_obstructive_pyelo_standard_pgy.json", "fever_obstructive_pyelo_standard_r.json", "fever_obstructive_pyelo_standard_clerk.json",
     "fever_obstructive_pyelo_route_p2_shock_back.json", "fever_obstructive_pyelo_workup_by_state.json",
     "fever_obstructive_pyelo_hints.json", "fever_obstructive_pyelo_decision_p6.json", "fever_obstructive_pyelo_delay_abx_teaching.json",
+    # febrile_neutropenia（病例 11）
+    "febrile_neutropenia_standard_pgy.json", "febrile_neutropenia_standard_r.json", "febrile_neutropenia_standard_clerk.json",
+    "febrile_neutropenia_shock_abx_then_fluid.json", "febrile_neutropenia_workup_by_state.json", "febrile_neutropenia_hints.json",
+    "febrile_neutropenia_decision_p3.json", "febrile_neutropenia_delay_abx_teaching.json",
 ]
 
 

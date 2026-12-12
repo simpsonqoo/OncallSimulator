@@ -1,0 +1,69 @@
+{
+ "id": "fn_delay_abx_formal",
+ "title": "p1 延誤（PGY 正式）：等 CBC（扣 2）→ 問咳嗽（扣 1）→ 額度 3 用完 → d1 → 結束",
+ "case": "febrile_neutropenia",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "note": "「等 CBC」是本例的主要陷阱（review.md 第 36 條）",
+ "steps": [
+  {
+   "input": "等 CBC",
+   "expect": {
+    "counted": 1,
+    "delays_applied": [
+     {
+      "id": "wait",
+      "relevance": "non_urgent",
+      "cost": 2
+     }
+    ],
+    "findings_new": [],
+    "state": {
+     "$.budget": 1,
+     "$.phase": "p1_fever_call"
+    }
+   }
+  },
+  {
+   "input": "有沒有咳嗽",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "ros.cough",
+      "relevance": "relevant",
+      "cost": 1
+     }
+    ],
+    "findings_new": [
+     {
+      "key": "step:s_abx",
+      "severity": "critical"
+     }
+    ],
+    "say_includes": [
+     "12 床開始發抖，一直說好冷，耳溫 39.2，心跳 118"
+    ],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.ended.reason": "critical_delay",
+     "fever_state": "d1",
+     "vitals.BT": 39.2,
+     "vitals.SBP": 108
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "未通過",
+  "max": 81,
+  "percent": 0,
+  "findings_exact": [
+   "step:s_abx:critical"
+  ]
+ }
+}

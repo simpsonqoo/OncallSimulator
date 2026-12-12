@@ -1,0 +1,62 @@
+{
+ "id": "fn_antipyretic_only",
+ "title": "只給 acetaminophen 就結束 → s_abx critical、回饋多一句 x_antipyretic_only（note）",
+ "case": "febrile_neutropenia",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "acetaminophen 500 mg PO",
+   "expect": {
+    "executed": [
+     "med_acetaminophen"
+    ],
+    "findings_new": [],
+    "delays_applied": [
+     {
+      "id": "med_acetaminophen",
+      "relevance": "relevant",
+      "cost": 1
+     }
+    ],
+    "state": {
+     "$.phase": "p1_fever_call"
+    }
+   }
+  },
+  {
+   "input": "結束",
+   "expect": {
+    "pending": {
+     "asking": "diagnosis"
+    }
+   }
+  },
+  {
+   "input": "感冒",
+   "expect": {}
+  }
+ ],
+ "expect_final": {
+  "result": "未通過",
+  "findings_include": [
+   {
+    "key": "step:s_abx",
+    "severity": "critical"
+   },
+   {
+    "key": "prohibited:x_antipyretic_only",
+    "severity": "note"
+   }
+  ],
+  "findings_exclude": [
+   {
+    "key": "step:s_fluid"
+   }
+  ],
+  "debrief": {
+   "diagnosis.correct": false
+  }
+ }
+}

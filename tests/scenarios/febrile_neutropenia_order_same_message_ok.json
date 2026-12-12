@@ -1,0 +1,79 @@
+{
+ "id": "fn_order_same_message",
+ "title": "順序：同一則訊息裡抗生素寫在培養前面 → 算對；只先抽其中一處 → 不記 major",
+ "case": "febrile_neutropenia",
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "note": "「blood culture ×2」沒寫部位只算周邊，護理師不追問 Port-A（決定紀錄原第 12 條）；看 Port-A 那一套要自己開",
+ "steps": [
+  {
+   "input": "cefepime 2 g IV、周邊血液培養、Port-A 血液培養",
+   "expect": {
+    "executed": [
+     "med_cefepime",
+     "lab_blood_culture",
+     "lab_blood_culture_catheter"
+    ],
+    "findings_new": []
+   }
+  },
+  {
+   "undo": 1
+  },
+  {
+   "input": "Port-A 血液培養",
+   "expect": {
+    "executed": [
+     "lab_blood_culture_catheter"
+    ],
+    "say_includes": [
+     "從 Port-A 抽了一套"
+    ]
+   }
+  },
+  {
+   "input": "cefepime 2 g IV",
+   "expect": {
+    "findings_new": []
+   }
+  },
+  {
+   "undo": 2
+  },
+  {
+   "input": "blood culture ×2",
+   "expect": {
+    "executed": [
+     "lab_blood_culture"
+    ],
+    "pending": null,
+    "say_includes": [
+     "從手上抽好血液培養了"
+    ],
+    "say_excludes": [
+     "Port-A"
+    ]
+   }
+  },
+  {
+   "input": "cefepime 2 g IV",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "order:o_port_culture_before_abx",
+      "severity": "note"
+     }
+    ]
+   }
+  }
+ ],
+ "expect_final": {
+  "findings_include": [
+   {
+    "key": "step:s_bc_port",
+    "severity": "major"
+   }
+  ]
+ }
+}

@@ -1,0 +1,157 @@
+{
+ "id": "fn_hints",
+ "title": "提示依 hints.order：化療 → Port-A → 周邊培養 → Port-A 培養 → cefepime（ceftriaxone 不算做完）→ 口腔",
+ "case": "febrile_neutropenia",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "history:pmh.cancer",
+      "level": 1
+     }
+    ],
+    "state": {
+     "$.n_actions": 0
+    }
+   }
+  },
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "history:pmh.cancer",
+      "level": 2
+     }
+    ]
+   }
+  },
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "history:pmh.cancer",
+      "level": 3
+     }
+    ]
+   }
+  },
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "history:pmh.cancer",
+      "level": 3
+     }
+    ]
+   }
+  },
+  {
+   "input": "化療第幾天",
+   "expect": {}
+  },
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "exam:lines.site",
+      "level": 1
+     }
+    ]
+   }
+  },
+  {
+   "input": "看 Port-A",
+   "expect": {}
+  },
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "lab_blood_culture",
+      "level": 1
+     }
+    ]
+   }
+  },
+  {
+   "input": "blood culture",
+   "expect": {}
+  },
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "lab_blood_culture_catheter",
+      "level": 1
+     }
+    ]
+   }
+  },
+  {
+   "input": "Port-A 血液培養",
+   "expect": {}
+  },
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "med_cefepime",
+      "level": 1
+     }
+    ]
+   }
+  },
+  {
+   "input": "ceftriaxone 2 g IV",
+   "expect": {}
+  },
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "med_cefepime",
+      "level": 2
+     }
+    ]
+   }
+  },
+  {
+   "input": "cefepime 2 g IV",
+   "expect": {}
+  },
+  {
+   "input": "提示",
+   "expect": {
+    "events_include": [
+     {
+      "type": "hint",
+      "step": "exam:heent.oral",
+      "level": 1
+     }
+    ]
+   }
+  }
+ ]
+}

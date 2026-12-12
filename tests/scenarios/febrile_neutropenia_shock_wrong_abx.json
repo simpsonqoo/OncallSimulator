@@ -1,0 +1,184 @@
+{
+ "id": "fn_shock_wrong_abx",
+ "title": "休克、只給 ceftriaxone 加輸液：血壓回升但還在燒，護理師回報；換 cefepime 才好轉",
+ "case": "febrile_neutropenia",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "等 CBC",
+   "expect": {
+    "counted": 1,
+    "delays_applied": [
+     {
+      "id": "wait",
+      "relevance": "non_urgent",
+      "cost": 2
+     }
+    ],
+    "findings_new": [],
+    "state": {
+     "$.budget": 1,
+     "$.phase": "p1_fever_call"
+    },
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p1_fever_call"
+     }
+    ]
+   }
+  },
+  {
+   "input": "cefepime",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p1_fever_call",
+      "grade": "correct"
+     }
+    ]
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "step:s_abx",
+      "severity": "critical"
+     }
+    ],
+    "events_include": [
+     {
+      "type": "pause"
+     }
+    ],
+    "state": {
+     "$.paused.reason": "critical_delay",
+     "fever_state": "d1"
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {
+    "state": {
+     "$.paused": null,
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "$.budget": 1
+    }
+   }
+  },
+  {
+   "input": "有沒有咳嗽",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "ros.cough",
+      "relevance": "relevant",
+      "cost": 1
+     }
+    ],
+    "events_include": [
+     {
+      "type": "pause"
+     }
+    ],
+    "say_includes": [
+     "血壓掉到 86/48，呼吸變快，要大聲叫她才回答"
+    ],
+    "state": {
+     "fever_state": "d2",
+     "flags.septic_shock": true,
+     "vitals.SBP": 86,
+     "vitals.HR": 128,
+     "lactate": 4.1,
+     "$.phase": "p1_fever_call"
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {
+    "state": {
+     "$.paused": null,
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "周邊血液培養、Port-A 血液培養，ceftriaxone 2 g IV",
+   "expect": {
+    "state": {
+     "$.phase": "p3_shock"
+    }
+   }
+  },
+  {
+   "input": "LR 1000 mL IV",
+   "expect": {
+    "state": {
+     "fever_state": "shock_fluid",
+     "vitals.SBP": 100,
+     "vitals.HR": 110,
+     "lactate": 2.6,
+     "$.phase": "p2_workup",
+     "flags.shock_fluid_given": true
+    }
+   }
+  },
+  {
+   "input": "看口腔、看肛門、聽呼吸音、CXR、尿液常規",
+   "expect": {
+    "say_includes": [
+     "血壓 100/60，還是在發燒，耳溫 38.6"
+    ],
+    "say_excludes": [
+     "她說還是很冷"
+    ],
+    "state": {
+     "fever_state": "shock_fluid",
+     "flags.abx_effect": false
+    }
+   }
+  },
+  {
+   "input": "cefepime 2 g IV",
+   "expect": {
+    "findings_new": []
+   }
+  },
+  {
+   "input": "lactate、Cr、CRP、PCT、EKG、看 Port-A",
+   "expect": {
+    "say_includes": [
+     "血壓穩住了，110/66"
+    ],
+    "state": {
+     "fever_state": "shock_ok",
+     "vitals.SBP": 110,
+     "vitals.BT": 37.9,
+     "flags.abx_effect": true
+    }
+   }
+  }
+ ]
+}

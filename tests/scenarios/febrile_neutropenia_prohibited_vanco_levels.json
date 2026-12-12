@@ -1,0 +1,85 @@
+{
+ "id": "fn_x_vanco_levels",
+ "title": "沒有適應症加 vancomycin：Clerk note、PGY minor 0 分、R major −5（待加強 94%）",
+ "case": "febrile_neutropenia",
+ "mode": "formal",
+ "levels": [
+  "clerk",
+  "pgy",
+  "r"
+ ],
+ "seed": 1,
+ "steps": [
+  {
+   "input": "病人化療第幾天？有沒有過敏？看一下 Port-A",
+   "expect": {}
+  },
+  {
+   "input": "周邊血液培養一套、Port-A 血液培養一套、BUN、Cr、肝功能、lactate，cefepime 2 g IV、vancomycin 1 g IV",
+   "expect": {},
+   "expect_by_level": {
+    "clerk": {
+     "findings_new": [
+      {
+       "key": "prohibited:x_vanco_no_indication",
+       "severity": "note"
+      }
+     ]
+    },
+    "pgy": {
+     "findings_new": [
+      {
+       "key": "prohibited:x_vanco_no_indication",
+       "severity": "minor"
+      }
+     ]
+    },
+    "r": {
+     "findings_new": [
+      {
+       "key": "prohibited:x_vanco_no_indication",
+       "severity": "major"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "input": "看口腔黏膜、看肛門周圍、聽呼吸音、CXR、尿液常規、尿液培養",
+   "expect": {
+    "say_includes": [
+     "12 床抗生素滴完了，病人說比較不冷了"
+    ]
+   }
+  },
+  {
+   "input": "febrile neutropenia，MASCC 23 分",
+   "expect": {}
+  },
+  {
+   "input": "結束",
+   "expect": {}
+  }
+ ],
+ "expect_final_by_level": {
+  "clerk": {
+   "result": "通過",
+   "max": 70,
+   "percent": 100,
+   "extra": 22
+  },
+  "pgy": {
+   "result": "通過",
+   "max": 81,
+   "percent": 100,
+   "extra": 13
+  },
+  "r": {
+   "result": "待加強",
+   "score": 90,
+   "max": 84,
+   "percent": 94,
+   "extra": 11
+  }
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "id": "fn_std_pgy",
+ "title": "標準解法（PGY 教學）：問化療、過敏、看 Port-A → 同一則訊息抽兩處血液培養並給 cefepime → 從頭到腳找感染源 → 好轉 → 診斷",
+ "case": "febrile_neutropenia",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "note": "review.md 第四節「標準解法的分數」。CBC 是開場前抽的，第 4 件事後回來",
+ "steps": [
+  {
+   "input": "病人化療第幾天？有沒有過敏？看一下 Port-A",
+   "expect": {
+    "executed": [],
+    "counted": 3,
+    "delays_applied": [],
+    "findings_new": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.phase": "p1_fever_call",
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "周邊血液培養一套、Port-A 血液培養一套、BUN、Cr、肝功能、lactate，cefepime 2 g IV q8h",
+   "expect": {
+    "delays_applied": [],
+    "findings_new": [],
+    "executed": [
+     "lab_blood_culture",
+     "lab_blood_culture_catheter",
+     "lab_bun",
+     "lab_cr",
+     "lab_liver_panel",
+     "lab_lactate",
+     "med_cefepime"
+    ],
+    "say_includes": [
+     "從手上抽好血液培養了",
+     "從 Port-A 抽了一套血液培養",
+     "cefepime 2 g IV 開始滴了"
+    ],
+    "events_include": [
+     {
+      "type": "lab",
+      "id": "lab_cbc"
+     }
+    ],
+    "state": {
+     "$.phase": "p2_workup",
+     "flags.abx_given": true,
+     "flags.antipseudo_given": true,
+     "fever_state": "s0"
+    }
+   }
+  },
+  {
+   "input": "看口腔黏膜、看肛門周圍、聽呼吸音、CXR、尿液常規、尿液培養",
+   "expect": {
+    "counted": 6,
+    "findings_new": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "say_includes": [
+     "12 床抗生素滴完了，病人說比較不冷了",
+     "目前的診斷是什麼"
+    ],
+    "pending": {
+     "asking": "diagnosis"
+    },
+    "state": {
+     "fever_state": "ok",
+     "flags.abx_effect": true,
+     "vitals.BT": 37.8,
+     "vitals.HR": 92
+    }
+   }
+  },
+  {
+   "input": "febrile neutropenia，MASCC 23 分",
+   "expect": {}
+  },
+  {
+   "input": "結束",
+   "expect": {
+    "state": {
+     "$.ended.reason": "user_end"
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "通過",
+  "score": 94,
+  "max": 81,
+  "percent": 100,
+  "extra": 13,
+  "findings_exact": [],
+  "debrief": {
+   "phases.0.bonus.got": true,
+   "diagnosis.correct": true
+  }
+ }
+}

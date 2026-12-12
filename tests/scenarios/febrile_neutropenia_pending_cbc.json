@@ -1,0 +1,68 @@
+{
+ "id": "fn_pending_cbc",
+ "title": "開場前抽的 CBC：再開（CBC、ANC）護理師說還在跑、不算一件事；第 4 件事後回來；之後再開就是重抽",
+ "case": "febrile_neutropenia",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "CBC",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "say_includes": [
+     "CBC 傍晚已經抽了"
+    ]
+   }
+  },
+  {
+   "input": "驗 ANC",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "say_includes": [
+     "CBC 傍晚已經抽了"
+    ]
+   }
+  },
+  {
+   "input": "病人化療第幾天？有沒有過敏？看一下 Port-A",
+   "expect": {
+    "events_exclude": [
+     {
+      "type": "lab",
+      "id": "lab_cbc"
+     }
+    ]
+   }
+  },
+  {
+   "input": "上次的 CBC",
+   "expect": {
+    "answered": [
+     {
+      "id": "events.recent_labs"
+     }
+    ],
+    "events_include": [
+     {
+      "type": "lab",
+      "id": "lab_cbc"
+     }
+    ],
+    "say_includes": [
+     "3 天前的 CBC"
+    ]
+   }
+  },
+  {
+   "input": "CBC",
+   "expect": {
+    "executed": [
+     "lab_cbc"
+    ]
+   }
+  }
+ ]
+}

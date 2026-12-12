@@ -1,0 +1,251 @@
+{
+ "id": "fn_quick_checks",
+ "title": "選藥要知道的事和幾秒鐘的床邊確認不扣額度、總醫師不打斷；咳嗽只扣 1",
+ "case": "febrile_neutropenia",
+ "mode": "teaching",
+ "level": "clerk",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "病人哪裡不舒服",
+   "expect": {
+    "answered": [
+     {
+      "id": "cc"
+     }
+    ],
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "什麼時候開始燒",
+   "expect": {
+    "answered": [
+     {
+      "id": "hpi.onset"
+     }
+    ],
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "以前有什麼病",
+   "expect": {
+    "answered": [
+     {
+      "id": "pmh"
+     }
+    ],
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "上次的 CBC",
+   "expect": {
+    "answered": [
+     {
+      "id": "events.recent_labs"
+     }
+    ],
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "最近用過什麼抗生素",
+   "expect": {
+    "answered": [
+     {
+      "id": "meds.recent_antibiotics"
+     }
+    ],
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "以前培養長過什麼菌",
+   "expect": {
+    "answered": [
+     {
+      "id": "pmh.prior_cultures"
+     }
+    ],
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "Port-A 會不會痛",
+   "expect": {
+    "answered": [
+     {
+      "id": "ros.catheter_site"
+     }
+    ],
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "有什麼管路",
+   "expect": {
+    "answered": [
+     {
+      "id": "status.lines"
+     }
+    ],
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "看 GCS",
+   "expect": {
+    "answered": [
+     {
+      "id": "gcs"
+     }
+    ],
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "看末梢灌流",
+   "expect": {
+    "answered": [
+     {
+      "id": "extremities.perfusion"
+     }
+    ],
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "看 Port-A",
+   "expect": {
+    "answered": [
+     {
+      "id": "lines.site"
+     }
+    ],
+    "delays_applied": [],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ],
+    "state": {
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "量 vital signs、EKG、接 monitor",
+   "expect": {
+    "delays_applied": []
+   }
+  },
+  {
+   "input": "有沒有咳嗽",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "ros.cough",
+      "relevance": "relevant",
+      "cost": 1
+     }
+    ],
+    "events_exclude": [
+     {
+      "type": "decision"
+     }
+    ]
+   }
+  },
+  {
+   "input": "周邊血液培養、Port-A 血液培養，cefepime 2 g IV",
+   "expect": {
+    "findings_new": [],
+    "state": {
+     "$.phase": "p2_workup"
+    }
+   }
+  }
+ ]
+}

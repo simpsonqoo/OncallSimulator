@@ -1,0 +1,68 @@
+{
+ "id": "fn_abx_wrong_keep",
+ "title": "ceftriaxone 沒換藥：算及時、不會休克，但燒不退、不問診斷 → 少「選對」10 分，待加強 88%",
+ "case": "febrile_neutropenia",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "病人化療第幾天？有沒有過敏？看一下 Port-A",
+   "expect": {}
+  },
+  {
+   "input": "周邊血液培養一套、Port-A 血液培養一套、BUN、Cr、肝功能、lactate，ceftriaxone 2 g IV",
+   "expect": {
+    "findings_new": [],
+    "state": {
+     "$.phase": "p2_workup",
+     "flags.abx_given": true,
+     "flags.antipseudo_given": false
+    }
+   }
+  },
+  {
+   "input": "看口腔黏膜、看肛門周圍、聽呼吸音、CXR、尿液常規、尿液培養",
+   "expect": {
+    "say_includes": [
+     "還是在發燒，耳溫 38.9，心跳 112，她說還是很冷"
+    ],
+    "say_excludes": [
+     "目前的診斷是什麼"
+    ],
+    "pending": null,
+    "state": {
+     "fever_state": "wrong_abx",
+     "vitals.SBP": 112,
+     "flags.septic_shock": false
+    }
+   }
+  },
+  {
+   "input": "結束",
+   "expect": {
+    "pending": {
+     "asking": "diagnosis"
+    }
+   }
+  },
+  {
+   "input": "febrile neutropenia，MASCC 23 分",
+   "expect": {
+    "state": {
+     "$.ended.reason": "user_end"
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "待加強",
+  "score": 84,
+  "max": 81,
+  "percent": 88,
+  "extra": 13,
+  "findings_exact": [
+   "step:s_abx_antipseudo:major"
+  ]
+ }
+}

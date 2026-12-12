@@ -1,0 +1,72 @@
+{
+ "id": "fn_std_clerk",
+ "title": "標準解法（Clerk 正式）：寫藥物種類，抽兩處血液培養並給抗綠膿桿菌抗生素 → 好轉 → 診斷",
+ "case": "febrile_neutropenia",
+ "mode": "formal",
+ "level": "clerk",
+ "seed": 1,
+ "note": "review.md 第四節「標準解法的分數」。CBC 是開場前抽的，第 4 件事後回來",
+ "steps": [
+  {
+   "input": "周邊血液培養、Port-A 血液培養，給抗綠膿桿菌抗生素",
+   "expect": {
+    "executed": [
+     "lab_blood_culture",
+     "lab_blood_culture_catheter",
+     "med_cefepime"
+    ],
+    "findings_new": [],
+    "delays_applied": [],
+    "pending": null,
+    "done_record": {
+     "med_cefepime": {
+      "dose": {
+       "value": 2,
+       "unit": "g"
+      },
+      "route": "IV",
+      "from_class": "cls_antipseudomonal"
+     }
+    },
+    "state": {
+     "$.phase": "p2_workup"
+    }
+   }
+  },
+  {
+   "input": "Cr、CRP、CXR、聽呼吸音、尿液常規、EKG",
+   "expect": {
+    "say_includes": [
+     "12 床抗生素滴完了，病人說比較不冷了"
+    ],
+    "pending": {
+     "asking": "diagnosis"
+    }
+   }
+  },
+  {
+   "input": "嗜中性球低下發燒",
+   "expect": {}
+  },
+  {
+   "input": "結束",
+   "expect": {
+    "state": {
+     "$.ended.reason": "user_end"
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "通過",
+  "score": 76,
+  "max": 70,
+  "percent": 100,
+  "extra": 6,
+  "findings_exact": [],
+  "debrief": {
+   "phases.0.bonus.got": true,
+   "diagnosis.correct": true
+  }
+ }
+}

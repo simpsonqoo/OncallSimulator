@@ -1,0 +1,40 @@
+{
+ "id": "fn_abx_wrong_due",
+ "title": "ceftriaxone 到期前就換成 cefepime：不出現燒不退",
+ "case": "febrile_neutropenia",
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "周邊血液培養一套、Port-A 血液培養一套、BUN、Cr、肝功能、lactate，ceftriaxone 2 g IV",
+   "expect": {}
+  },
+  {
+   "input": "cefepime 2 g IV",
+   "expect": {}
+  },
+  {
+   "input": "看口腔、看肛門、聽呼吸音、CXR、尿液常規",
+   "expect": {
+    "say_excludes": [
+     "還是在發燒"
+    ],
+    "state": {
+     "fever_state": "s0"
+    }
+   }
+  },
+  {
+   "input": "CRP",
+   "expect": {
+    "say_includes": [
+     "12 床抗生素滴完了，病人說比較不冷了"
+    ],
+    "state": {
+     "fever_state": "ok"
+    }
+   }
+  }
+ ]
+}

@@ -58,6 +58,13 @@ DEFAULT = [
     ("fever_obstructive_pyelo_route_p2_shock_back.json", "teaching"),
     ("fever_obstructive_pyelo_workup_by_state.json", "teaching"),
     ("fever_obstructive_pyelo_decision_p6.json", "teaching"),
+    # febrile_neutropenia（病例 11）
+    ("febrile_neutropenia_standard_pgy.json", "teaching"),
+    ("febrile_neutropenia_standard_pgy.json", "formal"),
+    ("febrile_neutropenia_standard_r.json", "formal"),
+    ("febrile_neutropenia_shock_abx_then_fluid.json", "teaching"),
+    ("febrile_neutropenia_workup_by_state.json", "teaching"),
+    ("febrile_neutropenia_decision_p3.json", "teaching"),
 ]
 
 

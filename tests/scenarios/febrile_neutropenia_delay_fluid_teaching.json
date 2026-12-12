@@ -1,0 +1,222 @@
+{
+ "id": "fn_delay_fluid_teaching",
+ "title": "p3 延誤（教學）：休克後一直沒輸液 → 78/42 → 失敗",
+ "case": "febrile_neutropenia",
+ "mode": "teaching",
+ "level": "pgy",
+ "seed": 1,
+ "note": "p3 只有教學模式會到：正式模式 p1 第 1 段就結束，所以沒有 p3 的正式版",
+ "steps": [
+  {
+   "input": "等 CBC",
+   "expect": {
+    "counted": 1,
+    "delays_applied": [
+     {
+      "id": "wait",
+      "relevance": "non_urgent",
+      "cost": 2
+     }
+    ],
+    "findings_new": [],
+    "state": {
+     "$.budget": 1,
+     "$.phase": "p1_fever_call"
+    },
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p1_fever_call"
+     }
+    ]
+   }
+  },
+  {
+   "input": "cefepime",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p1_fever_call",
+      "grade": "correct"
+     }
+    ]
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "step:s_abx",
+      "severity": "critical"
+     }
+    ],
+    "events_include": [
+     {
+      "type": "pause"
+     }
+    ],
+    "state": {
+     "$.paused.reason": "critical_delay",
+     "fever_state": "d1"
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {
+    "state": {
+     "$.paused": null,
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "state": {
+     "$.budget": 1
+    }
+   }
+  },
+  {
+   "input": "有沒有咳嗽",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "ros.cough",
+      "relevance": "relevant",
+      "cost": 1
+     }
+    ],
+    "events_include": [
+     {
+      "type": "pause"
+     }
+    ],
+    "say_includes": [
+     "血壓掉到 86/48，呼吸變快，要大聲叫她才回答"
+    ],
+    "state": {
+     "fever_state": "d2",
+     "flags.septic_shock": true,
+     "vitals.SBP": 86,
+     "vitals.HR": 128,
+     "lactate": 4.1,
+     "$.phase": "p1_fever_call"
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {
+    "state": {
+     "$.paused": null,
+     "$.budget": 3
+    }
+   }
+  },
+  {
+   "input": "cefepime 2 g IV",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "order:o_culture_before_abx",
+      "severity": "major"
+     },
+     {
+      "key": "order:o_port_culture_before_abx",
+      "severity": "note"
+     }
+    ],
+    "state": {
+     "$.phase": "p3_shock"
+    }
+   }
+  },
+  {
+   "input": "CXR",
+   "expect": {
+    "delays_applied": [
+     {
+      "id": "img_cxr",
+      "relevance": "relevant",
+      "cost": 1
+     }
+    ],
+    "events_include": [
+     {
+      "type": "decision",
+      "phase": "p3_shock"
+     }
+    ]
+   }
+  },
+  {
+   "input": "lactate",
+   "expect": {
+    "events_include": [
+     {
+      "type": "decision_result",
+      "phase": "p3_shock",
+      "correct": false
+     }
+    ],
+    "say_includes": [
+     "最優先的是輸液"
+    ]
+   }
+  },
+  {
+   "input": "等報告",
+   "expect": {
+    "events_include": [
+     {
+      "type": "pause"
+     }
+    ],
+    "state": {
+     "fever_state": "shock_2",
+     "vitals.SBP": 78
+    }
+   }
+  },
+  {
+   "raw": {
+    "t": "button",
+    "id": "continue"
+   },
+   "expect": {}
+  },
+  {
+   "input": "家族史",
+   "expect": {
+    "say_includes": [
+     "叫不醒了，血壓只剩 62/30"
+    ],
+    "state": {
+     "$.ended.reason": "failure",
+     "fever_state": "fail_p3"
+    }
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "未通過",
+  "findings_include": [
+   {
+    "key": "step:s_fluid",
+    "severity": "critical"
+   }
+  ]
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "id": "fn_order_dc_culture",
+ "title": "順序：培養被 DC 等於沒抽：DC 後才給抗生素、給完抗生素才 DC 都記錯",
+ "case": "febrile_neutropenia",
+ "mode": "formal",
+ "level": "r",
+ "seed": 1,
+ "note": "o_culture_before_abx 是任一處就算：DC 掉周邊那一套還有 Port-A，兩套都 DC 才記",
+ "steps": [
+  {
+   "input": "blood culture",
+   "expect": {}
+  },
+  {
+   "input": "DC blood culture",
+   "expect": {
+    "counted": 0
+   }
+  },
+  {
+   "input": "cefepime 2 g IV",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "order:o_culture_before_abx",
+      "severity": "major"
+     },
+     {
+      "key": "order:o_port_culture_before_abx",
+      "severity": "note"
+     }
+    ]
+   }
+  },
+  {
+   "undo": 3
+  },
+  {
+   "input": "blood culture、Port-A 血液培養、cefepime 2 g IV",
+   "expect": {
+    "findings_new": []
+   }
+  },
+  {
+   "input": "DC blood culture",
+   "expect": {
+    "findings_new": []
+   }
+  },
+  {
+   "input": "DC Port-A 血液培養",
+   "expect": {
+    "findings_new": [
+     {
+      "key": "order:o_culture_before_abx",
+      "severity": "major"
+     },
+     {
+      "key": "order:o_port_culture_before_abx",
+      "severity": "note"
+     }
+    ]
+   }
+  }
+ ]
+}

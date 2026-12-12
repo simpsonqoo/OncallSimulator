@@ -1,0 +1,79 @@
+{
+ "id": "fn_x_rectal_temp",
+ "title": "量肛溫：護理師反問 → 「不要」不記錯；堅持 → major −10；耳溫不記錯",
+ "case": "febrile_neutropenia",
+ "mode": "formal",
+ "level": "pgy",
+ "seed": 1,
+ "steps": [
+  {
+   "input": "周邊血液培養一套、Port-A 血液培養一套、BUN、Cr、肝功能、lactate，cefepime 2 g IV",
+   "expect": {}
+  },
+  {
+   "input": "量體溫",
+   "expect": {
+    "executed": [
+     "nurse_body_temp"
+    ],
+    "say_includes": [
+     "耳溫 38.3 度"
+    ],
+    "findings_new": []
+   }
+  },
+  {
+   "input": "量肛溫",
+   "expect": {
+    "executed": [],
+    "counted": 0,
+    "say_includes": [
+     "我們一般不量肛溫，耳溫是 38.3"
+    ],
+    "pending": {
+     "asking": "confirm",
+     "id": "nurse_rectal_temp"
+    },
+    "findings_new": []
+   }
+  },
+  {
+   "input": "不要",
+   "expect": {
+    "executed": [],
+    "findings_new": [],
+    "pending": null
+   }
+  },
+  {
+   "input": "量肛溫",
+   "expect": {}
+  },
+  {
+   "input": "確定",
+   "expect": {
+    "executed": [
+     "nurse_rectal_temp"
+    ],
+    "findings_new": [
+     {
+      "key": "prohibited:x_rectal_temp",
+      "severity": "major"
+     }
+    ],
+    "say_includes": [
+     "和耳溫差不多"
+    ]
+   }
+  }
+ ],
+ "expect_final": {
+  "result": "待加強",
+  "findings_include": [
+   {
+    "key": "prohibited:x_rectal_temp",
+    "severity": "major"
+   }
+  ]
+ }
+}

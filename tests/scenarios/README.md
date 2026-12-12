@@ -95,6 +95,29 @@
 | pacing_focused_p3_p4 | PGY 正式 | p3 抗生素後看 GCS、一般外觀、末梢灌流不扣額度；p4 影像後補檢查肋脊角叩痛、問結石史不扣額度（review.md 第 68 條） |
 | hints | PGY 教學 | 提示依 hints.order；做完換下一步從第 1 層；ceftriaxone 沒涵蓋 ESBL，meropenem 那步還沒做完 |
 
+### febrile_neutropenia（病例 11，第 8 步，2026-12-12）
+
+預期結果依 cases/febrile_neutropenia/review.md 第四節（階段表、步驟表、標準解法的分數、常見的錯法）手算，不是照引擎輸出抄。檔名都是 `febrile_neutropenia_<名稱>.json`。
+
+| 名稱 | 層級／模式 | 內容 |
+|---|---|---|
+| standard_pgy、standard_r、standard_clerk | PGY 教學、R 正式、Clerk 正式 | 標準解法：PGY 81／81、R 84／84、Clerk 70／70（額外加分 13、11、6）；Clerk 那份寫「抗綠膿桿菌抗生素」 |
+| delay_abx_formal、delay_abx_teaching | PGY | p1（額度 3）「等 CBC」扣 2、咳嗽扣 1 → s_abx critical：正式結束；教學暫停、提問、繼續 → 休克 → 只給 vancomycin 不算 → 失敗 |
+| delay_wait_cbc_pass | PGY 正式 | 等一次 CBC、沒用完額度 → 沒有 first_bonus，通過 88% |
+| delay_fluid_teaching | PGY 教學 | p3（額度 2）沒輸液 → 78/42 → 失敗。p3 沒有正式版：正式模式在 p1 第 1 段就結束 |
+| shock_abx_then_fluid、shock_fluid_then_abx、shock_late_fluid、shock_ne_first、shock_early_fluid_not_count、shock_wrong_abx | PGY 教學 | 休克分支：先抗生素後輸液（進 p3）、先輸液後抗生素（直接 p2）、抗生素到期時還沒輸液、只給 norepinephrine（92/52）、休克前的輸液不算、只給 ceftriaxone |
+| abx_wrong_keep、abx_wrong_switch、abx_wrong_due_after_switch | PGY、R 正式 | ceftriaxone 燒不退、不問診斷（待加強 88%）；換 cefepime 後好轉（100%）；到期前就換藥，不出現燒不退 |
+| abx_alternatives | PGY 正式 | pip/tazo 沒有備註；meropenem、imipenem、ceftazidime 記 note，仍是 100% |
+| order_abx_then_culture、order_same_message_ok、order_dc_culture | R 正式 | 先給抗生素才抽培養 major −10；同一則訊息算對、任一處先抽就不記 major；「blood culture ×2」只算周邊；培養 DC 掉等於沒抽 |
+| prohibited_rectal_exam、prohibited_rectal_temp、prohibited_route | R、PGY 正式 | 肛門指診（否定句不做）、量肛溫（反問，拒絕或堅持）、塞劑和口服 vancomycin（反問後「改口服」「改 IV」不記錯，堅持 major −5） |
+| prohibited_vanco_levels、prohibited_nsaid | 三個層級、R 正式 | 沒適應症加 vancomycin：Clerk note、PGY minor 0、R major −5（94%）；ketorolac minor 0；teicoplanin 同 vancomycin |
+| score_antipyretic_only、score_dose_low、score_levels_same | PGY；PGY、R；三個層級（正式） | 只給退燒藥；cefepime 1 g、pip/tazo 3.375 g 反問後堅持；三個層級的階段和延誤相同 |
+| decision_p1、decision_p2、decision_p3 | PGY 教學 | 決策點提問：答對、可接受、答錯、選擇題；p2 複選 |
+| pending_cbc | PGY 正式 | 開場前抽的 CBC：再開不算一件事，第 4 件事後回來 |
+| mechanics_clerk、mechanics_pgy_class | Clerk 正式、PGY 教學 | 藥物種類對應；PGY 寫種類、沒寫劑量要追問 |
+| workup_by_state、quick_checks | PGY、Clerk 教學 | GCS、灌流、lactate、ABG、EKG、POCUS 隨狀態改變；床邊確認和選藥要知道的病史不扣額度 |
+| hints、hints_shock | PGY 教學 | 提示順序；休克時先提示輸液 |
+
 教學模式做錯時（扣延誤額度、被標錯、暫停後選繼續）總醫師會出來問決策點提問，下一則文字就是回答，所以教學模式的劇本在做錯的那一步後面插了一步回答。
 
 ## 格式
