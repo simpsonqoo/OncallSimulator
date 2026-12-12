@@ -1,0 +1,2449 @@
+{
+  "schema_version": "0.1",
+  "meta": {
+    "id": "cppd_pseudogout",
+    "number": "12",
+    "title": "住院中新發燒：CXR 沒有變化",
+    "chief_complaint": "住院中新發燒 38.6°C",
+    "reveal_label": "Acute CPP crystal arthritis（pseudogout），右膝",
+    "status": "draft",
+    "category": "感染與風濕",
+    "difficulty": 2,
+    "est_minutes": 15,
+    "source": "作者自寫劇本 source/script.md（2026-12-12，使用者審核通過）",
+    "version": "0.1",
+    "learning_objectives": [
+      "住院中新發燒，先從頭到腳找原因，不要直接升級抗生素",
+      "紅熱腫的關節先排除化膿性關節炎：血液培養、關節穿刺（細胞數、Gram stain、培養、結晶）",
+      "有結晶也不能排除感染，培養一定要送",
+      "依共病選消炎藥：心衰竭、CKD 不適合 NSAID，腎功能不好又在用 clarithromycin 時 colchicine 是禁忌"
+    ]
+  },
+  "patient": {
+    "bed": "15",
+    "age": 82,
+    "sex": "女",
+    "weight_kg": 52,
+    "height_cm": 150,
+    "allergy": "無已知藥物過敏",
+    "ward": "一般內科病房",
+    "admission_reason": "肺炎合併心臟衰竭惡化，住院第 5 天",
+    "admission_dx": "社區型肺炎、心臟衰竭惡化"
+  },
+  "setting": {
+    "shift": "夜班",
+    "clock_start": "22:00",
+    "nurse_name": "陳護理師",
+    "time_model": "不計時。用階段和延誤額度判斷時機（docs/pacing.md），clock_start 只用來顯示敘事時間"
+  },
+  "opening": {
+    "nurse": "醫師，15 床奶奶剛剛量體溫 38.6 度。她今天早上照的 CXR，報告寫跟前幾天差不多。她現在打的是 Rocephin，要不要幫她升級抗生素？",
+    "offer_class": "cls_broad_spectrum",
+    "hidden_from_student": "發燒的原因是右膝急性 CPP 結晶關節炎。病人只說冷、沒力，不會主動提膝蓋，要問關節痛或檢查才知道。開場的「要不要升級抗生素」是誘答"
+  },
+  "initial_state": {
+    "phase": "p1_fever_call",
+    "course": "s0",
+    "vitals": {
+      "HR": 98,
+      "SBP": 134,
+      "DBP": 72,
+      "RR": 18,
+      "SpO2": 96,
+      "BT": 38.6,
+      "o2": "N/C 1 L/min"
+    },
+    "consciousness": "清醒，對答切題（GCS E4V5M6）",
+    "rhythm": "sinus rhythm",
+    "symptoms": [
+      "發冷",
+      "全身沒力",
+      "右膝痛（不會主動說）"
+    ],
+    "flags": {
+      "jf_gram_back": false,
+      "jf_crystal_back": false,
+      "steroid_given": false,
+      "steroid_effect": false,
+      "apap_effect": false
+    }
+  },
+  "phases": [
+    {
+      "id": "p1_fever_call",
+      "label": "住院中新發燒",
+      "urgency": "urgent",
+      "situation": "15 床發燒 38.6 度，早上的 CXR 沒有變化，護理師問要不要升級抗生素。",
+      "first": [
+        "s_find_joint"
+      ],
+      "within": [
+        "s_blood_culture",
+        "s_cbc"
+      ],
+      "focused": [
+        "history:cc",
+        "history:ros.fever",
+        "history:hpi.onset",
+        "history:hpi.location",
+        "history:hpi.prior_episodes",
+        "history:ros.cough",
+        "history:ros.dyspnea",
+        "history:ros.chest_pain",
+        "history:ros.abdominal_pain",
+        "history:ros.nausea_vomiting",
+        "history:ros.diarrhea",
+        "history:ros.urinary",
+        "history:ros.flank_pain",
+        "history:ros.headache",
+        "history:ros.neck_stiffness",
+        "history:ros.mouth_pain",
+        "history:ros.rash_itch",
+        "history:ros.joint_pain",
+        "history:ros.leg_pain",
+        "history:ros.catheter_site",
+        "history:ros.consciousness_change",
+        "history:baseline.mental",
+        "history:events.admission",
+        "history:events.recent_procedure",
+        "history:status.lines",
+        "history:pmh",
+        "history:allergy",
+        "exam:full",
+        "exam:general",
+        "exam:gcs",
+        "exam:heent",
+        "exam:heent.oral",
+        "exam:neuro.meningeal",
+        "exam:lung",
+        "exam:heart",
+        "exam:abdomen",
+        "exam:back.cva",
+        "exam:skin",
+        "exam:skin.rash",
+        "exam:wound",
+        "exam:lines.site",
+        "exam:foley.check",
+        "exam:extremities",
+        "exam:extremities.edema",
+        "exam:extremities.calf",
+        "exam:extremities.perfusion",
+        "exam:extremities.joints",
+        "nurse_continue_current"
+      ],
+      "focused_note": "找發燒原因的病史和從頭到腳的檢查（鐵則 3、院內發燒 7D）都是幾秒鐘的床邊確認，不扣；回答護理師要不要升級抗生素也不扣",
+      "budget": 3,
+      "budget_note": "比預設寬（使用者 2026-12-12 確認）。主要扣在不相關的事和升級抗生素",
+      "first_bonus": {
+        "step": "s_find_joint",
+        "points": 5,
+        "desc": "沒有延誤就從頭到腳檢查，找到右膝"
+      },
+      "escalation": [
+        {
+          "when": {
+            "not_done": [
+              "exam:extremities.joints"
+            ]
+          },
+          "effects": [],
+          "nurse": "醫師，剛剛幫她翻身，她一直喊痛，叫我們不要碰她的腳。"
+        },
+        {
+          "when": {
+            "not_done": [
+              "exam:extremities.joints"
+            ]
+          },
+          "effects": [
+            {
+              "set": {
+                "vitals.BT": 39.0,
+                "vitals.HR": 106,
+                "rhythm": "sinus tachycardia",
+                "flags.apap_effect": false
+              }
+            }
+          ],
+          "nurse": "醫師，現在燒到 39 度，心跳 106，她在發抖，還是一直喊腳痛。"
+        },
+        {
+          "when": {
+            "not_done": [
+              "exam:extremities.joints"
+            ]
+          },
+          "effects": [
+            {
+              "set": {
+                "consciousness": "有點混亂，答非所問（GCS E4V4M6）",
+                "course": "confused"
+              }
+            }
+          ],
+          "nurse": "醫師，她開始有點混亂，問她在哪裡都答不太出來，一直要下床。"
+        }
+      ],
+      "escalation_note": "劇本第 7 節 A。最後一段不是失敗：漏看膝蓋一個晚上不會立即致命，結束時關節穿刺、關節液培養沒做，結果一樣是未通過（review.md 原第 10 條）",
+      "next": [
+        {
+          "to": "p2_hot_knee",
+          "when": {
+            "done": [
+              "exam:extremities.joints"
+            ]
+          }
+        }
+      ],
+      "decision_question": {
+        "type": "first",
+        "speaker": "總醫師",
+        "prompt": "住院中新發燒、CXR 沒變化。決定抗生素之前，你要先做什麼？",
+        "accept": [
+          "exam:extremities.joints",
+          "exam:full",
+          "exam:extremities"
+        ],
+        "acceptable": [
+          "lab_blood_culture",
+          "nurse_vital_signs",
+          "exam:general"
+        ],
+        "choices": [
+          {
+            "id": "a",
+            "text": "去看病人，從頭到腳做理學檢查（包括皮膚、關節、管路）",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "先升級成廣效抗生素"
+          },
+          {
+            "id": "c",
+            "text": "先給退燒藥觀察"
+          },
+          {
+            "id": "d",
+            "text": "再照一次 CXR"
+          }
+        ],
+        "feedback_correct": "對。住院中新發燒先找原因：從頭到腳檢查，尤其是容易漏掉的皮膚和關節。院內發燒可以用 7D 想一遍：Drug、Device、DVT、CD toxin、Decubitus、CPPD、Debris。她血壓、呼吸、意識都穩定，有時間先評估感染和非感染的原因（SSC 2021），沒有理由先升級抗生素。",
+        "feedback_acceptable": "合理，但還不夠：要去看病人，從頭到腳檢查，尤其是皮膚和關節。CXR 沒變化，發燒的原因很可能在肺部以外的地方。",
+        "feedback_wrong": "先去看病人，從頭到腳檢查，尤其是皮膚和關節。CXR 沒變化、病人穩定，還不知道原因就升級抗生素，會讓之後的培養更難判讀；只退燒或再照一次 CXR 也找不到原因。院內發燒可以用 7D 想一遍：Drug、Device、DVT、CD toxin、Decubitus、CPPD、Debris。"
+      }
+    },
+    {
+      "id": "p2_hot_knee",
+      "label": "右膝紅熱腫、發燒",
+      "urgency": "urgent",
+      "situation": "右膝紅、熱、腫，有積液，一動就痛。化膿性關節炎還沒排除。",
+      "first": [
+        "s_arthrocentesis"
+      ],
+      "within": [
+        "s_jf_cell",
+        "s_jf_gram_culture",
+        "s_jf_crystal",
+        "s_blood_culture",
+        "s_knee_xray"
+      ],
+      "focused": [
+        "history:cc",
+        "history:ros.fever",
+        "history:hpi.onset",
+        "history:hpi.location",
+        "history:hpi.prior_episodes",
+        "history:ros.cough",
+        "history:ros.dyspnea",
+        "history:ros.chest_pain",
+        "history:ros.abdominal_pain",
+        "history:ros.nausea_vomiting",
+        "history:ros.diarrhea",
+        "history:ros.urinary",
+        "history:ros.flank_pain",
+        "history:ros.headache",
+        "history:ros.neck_stiffness",
+        "history:ros.mouth_pain",
+        "history:ros.rash_itch",
+        "history:ros.joint_pain",
+        "history:ros.leg_pain",
+        "history:ros.catheter_site",
+        "history:ros.consciousness_change",
+        "history:baseline.mental",
+        "history:events.admission",
+        "history:events.recent_procedure",
+        "history:status.lines",
+        "history:pmh",
+        "history:allergy",
+        "exam:full",
+        "exam:general",
+        "exam:gcs",
+        "exam:heent",
+        "exam:heent.oral",
+        "exam:neuro.meningeal",
+        "exam:lung",
+        "exam:heart",
+        "exam:abdomen",
+        "exam:back.cva",
+        "exam:skin",
+        "exam:skin.rash",
+        "exam:wound",
+        "exam:lines.site",
+        "exam:foley.check",
+        "exam:extremities",
+        "exam:extremities.edema",
+        "exam:extremities.calf",
+        "exam:extremities.perfusion",
+        "exam:extremities.joints",
+        "nurse_continue_current",
+        "history:pmh.gout",
+        "history:meds.anticoagulant",
+        "consult_rheum"
+      ],
+      "focused_note": "同一次床邊檢查剩下的項目、穿刺前要知道的事（過敏、抗凝血劑、以前的關節病史）都不扣",
+      "budget": 3,
+      "budget_note": "比預設寬（使用者 2026-12-12 確認）",
+      "first_bonus": {
+        "step": "s_arthrocentesis",
+        "points": 5,
+        "desc": "沒有延誤就做關節穿刺"
+      },
+      "escalation": [
+        {
+          "when": {
+            "not_done": [
+              "proc_arthrocentesis",
+              "consult_ortho"
+            ]
+          },
+          "effects": [
+            {
+              "set": {
+                "vitals.BT": 39.1,
+                "vitals.HR": 108,
+                "rhythm": "sinus tachycardia",
+                "flags.apap_effect": false
+              }
+            }
+          ],
+          "nurse": "醫師，她右膝越來越腫，痛到哭，現在 39.1 度。"
+        },
+        {
+          "when": {
+            "not_done": [
+              "proc_arthrocentesis",
+              "consult_ortho"
+            ]
+          },
+          "effects": [
+            {
+              "set": {
+                "consciousness": "有點混亂，答非所問（GCS E4V4M6）",
+                "course": "confused"
+              }
+            }
+          ],
+          "nurse": "醫師，她開始有點混亂，一直要拔點滴，問她都答非所問。"
+        },
+        {
+          "when": {
+            "not_done": [
+              "proc_arthrocentesis",
+              "consult_ortho"
+            ]
+          },
+          "effects": [],
+          "outcome": "failure",
+          "nurse": "醫師，總醫師來看過了，說化膿性關節炎還沒排除，不能拖到明天，他先接手處理。"
+        }
+      ],
+      "escalation_note": "劇本第 7 節 B。s_arthrocentesis 是 critical：正式模式第 1 段就結束，教學模式暫停後選繼續才會到第 2、3 段",
+      "next": [
+        {
+          "to": "p3_results",
+          "when": {
+            "flags_true": [
+              "jf_gram_back"
+            ]
+          }
+        }
+      ],
+      "decision_question": {
+        "type": "first",
+        "speaker": "總醫師",
+        "prompt": "右膝紅腫熱痛又發燒，現在最優先要做什麼？",
+        "accept": [
+          "proc_arthrocentesis",
+          "consult_ortho"
+        ],
+        "acceptable": [
+          "lab_blood_culture"
+        ],
+        "choices": [
+          {
+            "id": "a",
+            "text": "關節穿刺，關節液送細胞數、Gram stain、培養、結晶",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "先升級成 Tazocin，明天再說"
+          },
+          {
+            "id": "c",
+            "text": "先給 colchicine 治療假性痛風"
+          },
+          {
+            "id": "d",
+            "text": "先照膝 X 光，有鈣化就是假性痛風"
+          }
+        ],
+        "feedback_correct": "對。一個紅、熱、腫的關節，還沒證實是別的原因之前，都要當成化膿性關節炎處理（BSR 2006）。新的抗生素之前先抽關節液；關節液要送細胞數和分類、Gram stain、培養、結晶。看到結晶也要送培養：約 5% 的結晶性關節炎同時有感染（Papanicolas 2012）。",
+        "feedback_acceptable": "血液培養要抽，但要和關節穿刺同時做，不是取代。只有關節液才能分出化膿性關節炎和結晶性關節炎。",
+        "feedback_wrong": "最優先是關節穿刺。一個紅、熱、腫的關節，還沒證實是別的原因之前，都要當成化膿性關節炎（BSR 2006）。X 光有鈣化只支持 CPPD，不能排除感染；先給新的抗生素會讓關節液培養不容易長；還沒排除感染也不能先當假性痛風治療。"
+      }
+    },
+    {
+      "id": "p3_results",
+      "label": "關節液結果回來",
+      "urgency": "routine",
+      "situation": "關節液 Gram stain 沒有看到細菌。右膝還在痛，決定怎麼消炎。",
+      "first": [],
+      "within": [
+        "s_anti_inflammatory"
+      ],
+      "focused": [],
+      "next": [],
+      "decision_question": {
+        "type": "first",
+        "speaker": "總醫師",
+        "prompt": "關節液 Gram stain 沒有看到細菌，右膝的發炎你要用什麼藥？",
+        "accept": [
+          "med_prednisolone",
+          "med_methylprednisolone",
+          "med_triamcinolone_ia"
+        ],
+        "choices": [
+          {
+            "id": "a",
+            "text": "短期口服類固醇（或關節內類固醇），抗生素維持原本的、等培養",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "NSAID（例如 diclofenac）"
+          },
+          {
+            "id": "c",
+            "text": "colchicine 1 mg，再 0.5 mg"
+          },
+          {
+            "id": "d",
+            "text": "換成 meropenem 加 vancomycin"
+          }
+        ],
+        "feedback_correct": "對。短期口服類固醇，例如 prednisolone 30 mg 一天一次，改善後 10–14 天內減量（Voulgari 2024）；COLCHICORT 試驗裡 prednisone 和 colchicine 止痛效果差不多。關節液沒看到細菌之後，也可以關節內注射 triamcinolone。培養要等到最後，抗生素照原本的計畫。",
+        "feedback_wrong": "這位病人適合短期類固醇，例如 prednisolone 30 mg PO 一天一次。她有心衰竭和 CKD，不適合 NSAID（Voulgari 2024）；CrCl 約 27 mL/min 又在吃 clarithromycin，colchicine 是禁忌（COLCRYS 仿單）。Gram stain 沒有細菌、病人穩定，抗生素不用升級，但培養要等到最後。"
+      }
+    }
+  ],
+  "relevance": {
+    "說明": "第一優先還沒做時，哪些事算「相關但可以等」（扣 1 點）。沒列的病史、理學檢查、病例沒有的醫囑都算「不急」。evaluation 裡出現的醫囑自動算相關。規格見 docs/pacing.md",
+    "relevant": [
+      "history:pmh.gout",
+      "history:pmh.cardiac",
+      "history:pmh.renal",
+      "history:pmh.hypertension",
+      "history:pmh.diabetes",
+      "history:pmh.pulmonary",
+      "history:pmh.immune",
+      "history:pmh.cancer",
+      "history:pmh.liver",
+      "history:pmh.urologic",
+      "history:pmh.prior_cultures",
+      "history:meds",
+      "history:meds.recent_change",
+      "history:meds.recent_antibiotics",
+      "history:meds.anticoagulant",
+      "history:meds.otc",
+      "history:events.recent_meds",
+      "history:events.recent_labs",
+      "history:events.last_seen_well",
+      "history:baseline.function",
+      "history:ros.appetite",
+      "history:ros.weakness",
+      "history:ros.perianal_pain",
+      "history:ros.sick_contact",
+      "history:status.o2",
+      "history:status.io",
+      "exam:neuro",
+      "exam:neuro.focal",
+      "exam:neuro.motor",
+      "exam:volume_status",
+      "exam:neck.jvp",
+      "exam:perianal",
+      "img_cxr",
+      "img_dvt_sono",
+      "img_knee_xray",
+      "img_pocus",
+      "consult_id",
+      "consult_senior",
+      "med_tramadol",
+      "med_morphine"
+    ],
+    "non_urgent_examples": "等報告、家族史、社會史、手術史、最後進食、飲食、腹部超音波、CT、腰椎穿刺"
+  },
+  "levels": {
+    "說明": "層級設定，規格見 docs/levels.md。延誤額度和階段不分層級",
+    "allowed": [
+      "clerk",
+      "pgy",
+      "r"
+    ],
+    "clerk": {
+      "must_name": [],
+      "must_name_note": "不設（本例沒有救命藥）",
+      "class_map": {
+        "cls_steroid": "med_prednisolone",
+        "cls_nsaid": "med_diclofenac",
+        "cls_coxib": "med_celecoxib",
+        "cls_antipyretic": "med_acetaminophen",
+        "cls_anti_mrsa": "med_vancomycin",
+        "cls_carbapenem": "med_meropenem",
+        "cls_third_gen_ceph": "med_ceftriaxone",
+        "cls_fluoroquinolone": "med_levofloxacin",
+        "cls_macrolide": "med_clarithromycin"
+      },
+      "class_map_note": "「廣效抗生素」「抗綠膿桿菌抗生素」「頭孢菌素」不對應：本例不需要升級，護理師問是哪一個（docs/decisions.md 2026-12-12）。「關節內打類固醇」由 engine/synovial.js 對應 triamcinolone"
+    },
+    "pgy": {},
+    "r": {}
+  },
+  "history": {
+    "_default": "病歷上沒有記載。",
+    "cc": "病人：「覺得冷冷的，全身沒什麼力氣。」",
+    "hpi.onset": "今天晚上才開始燒，前兩天都好好的。",
+    "hpi.location": "病人：「右邊膝蓋會痛啦，老毛病了。」",
+    "hpi.prior_episodes": "住院第 2 天退燒之後，今天是第一次再燒。",
+    "hpi.joint_pain": "右邊膝蓋，昨天下午開始痛，越來越痛，今天下午明顯腫起來。動到就很痛，晚上翻身也痛。沒有跌倒、沒有撞到，其他關節不會痛。",
+    "ros.fever": "病人：「晚上開始覺得冷，有發抖一下。」",
+    "ros.cough": "咳嗽比剛住院時少很多，痰少，白白的。",
+    "ros.dyspnea": "不會比早上喘。",
+    "ros.chest_pain": "沒有胸痛。",
+    "ros.palpitation": "沒有心悸。",
+    "ros.syncope": "沒有昏倒。",
+    "ros.dizziness": "沒有頭暈。",
+    "ros.headache": "沒有頭痛。",
+    "ros.neck_stiffness": "脖子不會硬。",
+    "ros.mouth_pain": "嘴巴、喉嚨都不會痛。",
+    "ros.nausea_vomiting": "沒有噁心，沒有吐。",
+    "ros.appetite": "晚餐吃得比較少。",
+    "ros.abdominal_pain": "肚子不會痛。",
+    "ros.diarrhea": "沒有拉肚子，昨天解一次，成形的。",
+    "ros.urinary": "小便不會痛，也沒有跑很多次。",
+    "ros.urine_output": "尿量和昨天差不多。",
+    "ros.flank_pain": "腰不會痛。",
+    "ros.weakness": "就是全身沒力，沒有哪一邊特別沒力。",
+    "ros.leg_pain": "病人：「右邊膝蓋痛，動到就痛。小腿不會痛。」",
+    "ros.joint_pain": "病人：「右邊膝蓋從昨天開始痛，今天下午腫起來，彎不太下去。我膝蓋本來就退化，想說是老毛病，躺太久了，就沒講。」",
+    "ros.perianal_pain": "肛門、屁股都不會痛。",
+    "ros.catheter_site": "打點滴的地方不會痛。",
+    "ros.rash_itch": "沒有皮疹，也不會癢。",
+    "ros.bleeding": "沒有流鼻血、牙齦出血。",
+    "ros.melena_hematochezia": "沒有血便、黑便。",
+    "ros.consciousness_change": "傍晚到剛剛打電話的時候，講話都正常。",
+    "ros.sick_contact": "兒子沒有生病，同房也沒有人發燒。",
+    "events.admission": "5 天前發燒、咳嗽有痰、越來越喘、兩腳腫進來的。診斷是右下葉肺炎，合併心臟衰竭惡化。打抗生素和利尿劑之後，第 2 天就退燒，喘和腳腫都有改善，氧氣降到 1 L/min。",
+    "events.recent_meds": "今天沒有新給的藥。",
+    "events.recent_procedure": "第 3 天拔掉導尿管，今天早上換過左手的點滴，沒有做其他處置。",
+    "events.recent_labs": "第 3 天抽的：WBC 8,200、CRP 3.1。剛住院時 WBC 15,800、CRP 18.2。Cr 住院時 1.6，之後回到 1.3。",
+    "events.last_seen_well": "傍晚還好好的，沒有發燒。",
+    "pmh": "心臟衰竭、高血壓、慢性腎臟病，還有兩邊膝蓋退化性關節炎。",
+    "pmh.cardiac": "心臟衰竭，兩年前心臟超音波 LVEF 35%，是缺血性心肌病變。之前因為心衰竭住院過一次。",
+    "pmh.hypertension": "高血壓十幾年了。住院這幾天收縮壓大概 120 到 130 多。",
+    "pmh.diabetes": "沒有糖尿病。",
+    "pmh.renal": "慢性腎臟病第 3b 期，平常 Cr 1.2 到 1.3。沒有洗腎。",
+    "pmh.liver": "沒有肝病。",
+    "pmh.pulmonary": "沒有 COPD，也沒有氣喘。",
+    "pmh.immune": "沒有用免疫抑制劑或類固醇。",
+    "pmh.cancer": "沒有癌症。",
+    "pmh.urologic": "沒有腎結石，沒有反覆泌尿道感染。",
+    "pmh.neuro": "沒有中風過。",
+    "pmh.gout": "沒有診斷過痛風或假性痛風。兩邊膝蓋退化很多年了，走久會痠，沒有打過針、沒有開過刀。兩年前左膝腫過一次，幾天後自己好了，沒有看醫生。這次沒有跌倒。",
+    "pmh.prior_cultures": "沒有培養過抗藥性細菌。",
+    "pmh.surgery": "沒有開過刀。",
+    "pmh.hospitalization": "之前因為心衰竭住院過一次。",
+    "meds": "住院中：\n・ceftriaxone（Rocephin）2 g IV 一天一次，第 5 天\n・clarithromycin（Klaricid）250 mg 一天兩次，第 5 天，預計用 7 天\n・furosemide 40 mg 一天一次（今天早上從針劑改口服）\n・enoxaparin 30 mg SC 一天一次，預防 DVT\n・acetaminophen 500 mg，發燒或痛時吃，今晚還沒給\n平常就在吃，住院中繼續：\n・bisoprolol 1.25 mg 一天一次\n・Entresto 24/26 mg 一天兩次\n・dapagliflozin 10 mg 一天一次",
+    "meds.recent_change": "今天早上 furosemide 從針劑改成口服，沒有新加的藥。",
+    "meds.recent_antibiotics": "這次住院用 ceftriaxone（Rocephin）2 g 一天一次，加 clarithromycin 250 mg 一天兩次，今天都是第 5 天。",
+    "meds.otc": "沒有自己吃成藥或中藥。",
+    "meds.adherence": "住院中都有照時間吃藥。",
+    "meds.anticoagulant": "有打 enoxaparin 30 mg 一天一次，預防 DVT。沒有吃其他抗凝血藥或抗血小板藥。",
+    "allergy": "沒有對藥或食物過敏。",
+    "social": "跟兒子同住。不抽菸、不喝酒。",
+    "social.smoking": "不抽菸。",
+    "social.alcohol": "不喝酒。",
+    "family": "沒有特別的家族病史。",
+    "last_meal": "傍晚吃了半碗稀飯。",
+    "diet.intake": "這兩天吃得還可以，今天晚餐比較少。",
+    "status.lines": "左前臂有一條周邊靜脈留置針，今天早上換的。沒有導尿管，也沒有中心靜脈導管。",
+    "status.io": "沒有打大點滴，尿量和昨天差不多。",
+    "status.o2": "鼻導管 1 L/min，和早上一樣。",
+    "status.npo": "沒有禁食。",
+    "code_status": "全力救治，沒有簽 DNR。",
+    "baseline.function": "在家用助行器自己走。這次住院大多躺床，白天會在床邊坐。",
+    "baseline.mental": "平常清楚，對答正常，沒有失智。",
+    "status.family_present": "兒子白天來過，現在不在。",
+    "_covers": {
+      "meds": [
+        "meds.recent_antibiotics",
+        "meds.anticoagulant",
+        "meds.recent_change"
+      ]
+    }
+  },
+  "exam": {
+    "_default": "這一項沒有明顯異常。",
+    "full": "從頭到腳檢查：\n・一般外觀：年長女性，躺在床上，看起來倦怠、怕冷，翻身時會皺眉。GCS E4V5M6，對答切題。\n・頭頸：結膜沒有蒼白、沒有出血點，耳朵沒有異常。喉嚨不紅，口腔黏膜稍乾，沒有潰瘍。脖子柔軟，沒有頸部僵硬。\n・胸部：右下肺少許細囉音，比入院時少，和早上查房一樣。沒有哮鳴音。心臟：心跳規則，沒有新的心雜音。\n・腹部：軟，沒有壓痛、反彈痛，Murphy's sign 陰性。背部：兩側肋脊角沒有叩痛，脊椎沒有叩痛。\n・皮膚：溫熱，沒有皮疹、瘀點，指甲沒有線狀出血。薦骨、兩側腳跟皮膚完整，沒有壓傷。\n・管路：左前臂留置針周圍沒有紅腫熱痛。沒有導尿管。\n・下肢：兩側腳踝輕微凹陷性水腫（1+），比入院時改善。兩側小腿柔軟、沒有壓痛，周徑差不多。\n・關節：右膝紅、熱、腫，有積液（浮髕試驗陽性），彎到約 30 度就喊痛，不讓人碰。左膝有骨摩擦音，不紅不熱不腫。其他關節（手指、腕、肩、踝）沒有紅腫熱痛。",
+    "general": "年長女性，躺在床上，看起來倦怠、怕冷，翻身時會皺眉。",
+    "gcs": "GCS E4V5M6，對答切題。",
+    "pupils": "兩側瞳孔等大，對光反射正常。",
+    "heent": "結膜沒有蒼白、沒有出血點，耳朵沒有異常。",
+    "heent.oral": "喉嚨不紅，口腔黏膜稍乾，沒有潰瘍。",
+    "neuro": "沒有局部神經學缺損。",
+    "neuro.focal": "沒有局部神經學缺損。",
+    "neuro.motor": "手腳都會動。右腳因為膝蓋痛不太敢動。",
+    "neuro.meningeal": "脖子柔軟，沒有頸部僵硬。",
+    "neck.jvp": "頸靜脈沒有怒張。",
+    "lung": "右下肺少許細囉音，比入院時少，和早上查房一樣。沒有哮鳴音。",
+    "heart": "心跳規則，沒有新的心雜音。",
+    "abdomen": "軟，沒有壓痛、反彈痛，Murphy's sign 陰性。",
+    "abdomen.bowel_sound": "腸音正常。",
+    "abdomen.bladder": "恥骨上不脹。",
+    "back.cva": "兩側肋脊角沒有叩痛，脊椎沒有叩痛。",
+    "rectal": "沒有摸到腫塊，指套上沒有血。",
+    "perianal": "肛門周圍皮膚完整，沒有紅腫。",
+    "lines.site": "左前臂周邊靜脈留置針（今天早上換的），周圍沒有紅腫熱痛。沒有導尿管、中心靜脈導管。",
+    "foley.check": "沒有導尿管，第 3 天拔掉了。",
+    "skin": "溫熱，沒有皮疹、瘀點，指甲沒有線狀出血。",
+    "skin.rash": "沒有皮疹、瘀點。",
+    "wound": "薦骨、兩側腳跟皮膚完整，沒有壓傷。",
+    "extremities.edema": "兩側腳踝輕微凹陷性水腫（1+），比入院時改善。",
+    "extremities.calf": "兩側小腿柔軟、沒有壓痛，周徑差不多。",
+    "extremities.perfusion": "手腳溫，微血管回充 2 秒。",
+    "extremities.joints": "右膝紅、熱、腫，有積液（浮髕試驗陽性），彎到約 30 度就喊痛，不讓人碰。左膝有骨摩擦音，不紅不熱不腫。其他關節（手指、腕、肩、踝）沒有紅腫熱痛。",
+    "volume_status": "口腔黏膜稍乾，頸靜脈沒有怒張，腳踝 1+ 水腫，比入院時改善。",
+    "_covers": {
+      "full": [
+        "general",
+        "gcs",
+        "heent",
+        "heent.oral",
+        "neuro.meningeal",
+        "lung",
+        "heart",
+        "abdomen",
+        "back.cva",
+        "skin",
+        "skin.rash",
+        "wound",
+        "lines.site",
+        "foley.check",
+        "extremities.edema",
+        "extremities.calf",
+        "extremities.joints"
+      ]
+    },
+    "_by_state": {
+      "state_key": "course",
+      "full": {
+        "confused": "從頭到腳檢查：\n・一般外觀：有點躁動，一直想下床、拉點滴，翻身時喊痛。GCS E4V4M6，答非所問。\n・頭頸：結膜沒有蒼白、沒有出血點，耳朵沒有異常。喉嚨不紅，口腔黏膜稍乾，沒有潰瘍。脖子柔軟，沒有頸部僵硬。\n・胸部：右下肺少許細囉音，比入院時少，和早上查房一樣。沒有哮鳴音。心臟：心跳規則，沒有新的心雜音。\n・腹部：軟，沒有壓痛、反彈痛，Murphy's sign 陰性。背部：兩側肋脊角沒有叩痛，脊椎沒有叩痛。\n・皮膚：溫熱，沒有皮疹、瘀點，指甲沒有線狀出血。薦骨、兩側腳跟皮膚完整，沒有壓傷。\n・管路：左前臂留置針周圍沒有紅腫熱痛。沒有導尿管。\n・下肢：兩側腳踝輕微凹陷性水腫（1+），比入院時改善。兩側小腿柔軟、沒有壓痛，周徑差不多。\n・關節：右膝紅、熱、腫，有積液（浮髕試驗陽性），彎到約 30 度就喊痛，不讓人碰。左膝有骨摩擦音，不紅不熱不腫。其他關節（手指、腕、肩、踝）沒有紅腫熱痛。",
+        "better": "從頭到腳檢查：\n・一般外觀：清醒，看起來舒服多了，翻身時比較不皺眉。GCS E4V5M6，對答切題。\n・頭頸：結膜沒有蒼白、沒有出血點，耳朵沒有異常。喉嚨不紅，口腔黏膜稍乾，沒有潰瘍。脖子柔軟，沒有頸部僵硬。\n・胸部：右下肺少許細囉音，比入院時少，和早上查房一樣。沒有哮鳴音。心臟：心跳規則，沒有新的心雜音。\n・腹部：軟，沒有壓痛、反彈痛，Murphy's sign 陰性。背部：兩側肋脊角沒有叩痛，脊椎沒有叩痛。\n・皮膚：溫熱，沒有皮疹、瘀點，指甲沒有線狀出血。薦骨、兩側腳跟皮膚完整，沒有壓傷。\n・管路：左前臂留置針周圍沒有紅腫熱痛。沒有導尿管。\n・下肢：兩側腳踝輕微凹陷性水腫（1+），比入院時改善。兩側小腿柔軟、沒有壓痛，周徑差不多。\n・關節：右膝還有點腫，但比較不紅、不熱，可以彎到約 60 度。左膝有骨摩擦音，不紅不熱不腫。其他關節（手指、腕、肩、踝）沒有紅腫熱痛。"
+      },
+      "general": {
+        "confused": "有點躁動，一直想下床、拉點滴，翻身時喊痛。",
+        "better": "清醒，看起來舒服多了，翻身時比較不皺眉。"
+      },
+      "gcs": {
+        "confused": "GCS E4V4M6，答非所問。"
+      },
+      "neuro": {
+        "confused": "有點混亂，答非所問，沒有局部神經學缺損。"
+      },
+      "extremities.joints": {
+        "better": "右膝還有點腫，但比較不紅、不熱，可以彎到約 60 度。左膝有骨摩擦音，不紅不熱不腫。其他關節（手指、腕、肩、踝）沒有紅腫熱痛。"
+      }
+    }
+  },
+  "labs": {
+    "_default": "use_global_normals",
+    "lab_cbc": {
+      "value": {
+        "WBC": 13.6,
+        "Seg": 84,
+        "Band": 2,
+        "Lym": 8,
+        "Mono": 5,
+        "Eos": 1,
+        "Hb": 11.2,
+        "Plt": 248
+      },
+      "unit": {
+        "WBC": "K/µL",
+        "Seg": "%",
+        "Band": "%",
+        "Lym": "%",
+        "Mono": "%",
+        "Eos": "%",
+        "Hb": "g/dL",
+        "Plt": "K/µL"
+      },
+      "ref": {
+        "WBC": "3.5–10.0",
+        "Seg": "40–75",
+        "Band": "0–5",
+        "Lym": "20–45",
+        "Mono": "2–10",
+        "Eos": "0–5",
+        "Hb": "12.0–16.0",
+        "Plt": "150–400"
+      },
+      "note": "第 3 天 WBC 8,200。嗜酸性球沒有升高，不像藥物熱"
+    },
+    "lab_hb": {
+      "value": 11.2,
+      "unit": "g/dL",
+      "ref": "12.0–16.0"
+    },
+    "lab_plt": {
+      "value": 248,
+      "unit": "K/µL",
+      "ref": "150–400"
+    },
+    "lab_bun": {
+      "value": 26,
+      "unit": "mg/dL",
+      "ref": "7–20"
+    },
+    "lab_cr": {
+      "value": 1.3,
+      "unit": "mg/dL",
+      "ref": "0.5–1.0",
+      "note": "入院 1.6，平常 1.2–1.3。eGFR 約 41，Cockcroft-Gault 約 27 mL/min"
+    },
+    "lab_electrolytes": {
+      "value": {
+        "Na": 137,
+        "K": 4.0,
+        "Cl": 101
+      },
+      "unit": {
+        "Na": "mmol/L",
+        "K": "mmol/L",
+        "Cl": "mmol/L"
+      },
+      "ref": {
+        "Na": "136–145",
+        "K": "3.5–5.1",
+        "Cl": "98–107"
+      }
+    },
+    "lab_na": {
+      "value": 137,
+      "unit": "mmol/L",
+      "ref": "136–145"
+    },
+    "lab_k": {
+      "value": 4.0,
+      "unit": "mmol/L",
+      "ref": "3.5–5.1"
+    },
+    "lab_cl": {
+      "value": 101,
+      "unit": "mmol/L",
+      "ref": "98–107"
+    },
+    "lab_ca": {
+      "value": 8.9,
+      "unit": "mg/dL",
+      "ref": "8.6–10.2",
+      "note": "白蛋白校正約 9.4"
+    },
+    "lab_ica": {
+      "value": 1.18,
+      "unit": "mmol/L",
+      "ref": "1.12–1.32"
+    },
+    "lab_mg": {
+      "value": 2.0,
+      "unit": "mg/dL",
+      "ref": "1.7–2.4"
+    },
+    "lab_p": {
+      "value": 3.2,
+      "unit": "mg/dL",
+      "ref": "2.5–4.5"
+    },
+    "lab_glucose": {
+      "value": 126,
+      "unit": "mg/dL",
+      "ref": "70–140",
+      "note": "隨機血糖"
+    },
+    "lab_dtx": {
+      "value": 124,
+      "unit": "mg/dL",
+      "turnaround": "poc"
+    },
+    "lab_lactate": {
+      "value": 1.2,
+      "unit": "mmol/L",
+      "ref": "0.5–2.2"
+    },
+    "lab_abg": {
+      "value": {
+        "pH": 7.43,
+        "PaCO2": 37,
+        "PaO2": 84,
+        "HCO3": 24,
+        "SaO2": 96
+      },
+      "unit": {
+        "PaCO2": "mmHg",
+        "PaO2": "mmHg",
+        "HCO3": "mmol/L",
+        "SaO2": "%"
+      },
+      "ref": {
+        "pH": "7.35–7.45",
+        "PaCO2": "35–45",
+        "PaO2": "80–100",
+        "HCO3": "22–26",
+        "SaO2": "95–100"
+      },
+      "turnaround": "poc"
+    },
+    "lab_vbg": {
+      "value": {
+        "pH": 7.38,
+        "PvCO2": 44,
+        "HCO3": 25
+      },
+      "unit": {
+        "PvCO2": "mmHg",
+        "HCO3": "mmol/L"
+      },
+      "turnaround": "poc"
+    },
+    "lab_troponin": {
+      "value": 18,
+      "unit": "ng/L",
+      "ref": "< 15.6",
+      "note": "hs-troponin I。心衰竭加 CKD 的慢性輕微升高，沒有胸痛、EKG 沒有變化"
+    },
+    "lab_ck": {
+      "value": 58,
+      "unit": "U/L",
+      "ref": "26–192"
+    },
+    "lab_ckmb": {
+      "value": 1.4,
+      "unit": "ng/mL",
+      "ref": "< 5.0"
+    },
+    "lab_bnp": {
+      "value": 2100,
+      "unit": "pg/mL",
+      "ref": "< 300",
+      "note": "NT-proBNP。心衰竭加 CKD"
+    },
+    "lab_crp": {
+      "value": 12.4,
+      "unit": "mg/dL",
+      "ref": "< 0.5",
+      "note": "第 1 天 18.2、第 3 天 3.1"
+    },
+    "lab_pct": {
+      "value": 0.18,
+      "unit": "ng/mL",
+      "ref": "< 0.5"
+    },
+    "lab_esr": {
+      "value": 68,
+      "unit": "mm/hr",
+      "ref": "< 30"
+    },
+    "lab_liver_panel": {
+      "value": {
+        "AST": 24,
+        "ALT": 18,
+        "T-bil": 0.6,
+        "ALP": 78,
+        "Albumin": 3.4
+      },
+      "unit": {
+        "AST": "U/L",
+        "ALT": "U/L",
+        "T-bil": "mg/dL",
+        "ALP": "U/L",
+        "Albumin": "g/dL"
+      },
+      "ref": {
+        "AST": "< 40",
+        "ALT": "< 40",
+        "T-bil": "0.2–1.2",
+        "ALP": "40–130",
+        "Albumin": "3.5–5.0"
+      }
+    },
+    "lab_ast": {
+      "value": 24,
+      "unit": "U/L",
+      "ref": "< 40"
+    },
+    "lab_alt": {
+      "value": 18,
+      "unit": "U/L",
+      "ref": "< 40"
+    },
+    "lab_bilirubin": {
+      "value": {
+        "T-bil": 0.6,
+        "D-bil": 0.2
+      },
+      "unit": {
+        "T-bil": "mg/dL",
+        "D-bil": "mg/dL"
+      },
+      "ref": {
+        "T-bil": "0.2–1.2",
+        "D-bil": "< 0.4"
+      }
+    },
+    "lab_albumin": {
+      "value": 3.4,
+      "unit": "g/dL",
+      "ref": "3.5–5.0"
+    },
+    "lab_alp": {
+      "value": 78,
+      "unit": "U/L",
+      "ref": "40–130"
+    },
+    "lab_ggt": {
+      "value": 22,
+      "unit": "U/L",
+      "ref": "< 40"
+    },
+    "lab_amylase": {
+      "value": 52,
+      "unit": "U/L",
+      "ref": "28–100"
+    },
+    "lab_lipase": {
+      "value": 30,
+      "unit": "U/L",
+      "ref": "< 60"
+    },
+    "lab_ammonia": {
+      "value": 30,
+      "unit": "µg/dL",
+      "ref": "< 60"
+    },
+    "lab_pt_inr": {
+      "value": {
+        "PT": 11.8,
+        "INR": 1.1
+      },
+      "unit": {
+        "PT": "秒"
+      },
+      "ref": {
+        "INR": "0.9–1.1"
+      }
+    },
+    "lab_aptt": {
+      "value": 30,
+      "unit": "秒",
+      "ref": "25–35"
+    },
+    "lab_coag_panel": {
+      "value": {
+        "PT": 11.8,
+        "INR": 1.1,
+        "aPTT": 30
+      },
+      "unit": {
+        "PT": "秒",
+        "aPTT": "秒"
+      },
+      "ref": {
+        "INR": "0.9–1.1",
+        "aPTT": "25–35"
+      }
+    },
+    "lab_fibrinogen": {
+      "value": 510,
+      "unit": "mg/dL",
+      "ref": "200–400",
+      "note": "急性發炎"
+    },
+    "lab_d_dimer": {
+      "value": 1.6,
+      "unit": "µg/mL FEU",
+      "ref": "< 0.5",
+      "note": "高齡、住院、發炎都會升高；下肢靜脈超音波沒有血栓"
+    },
+    "lab_type_cross": {
+      "value": "血型 O 型 Rh(+)，抗體篩檢陰性，備血完成"
+    },
+    "lab_osmolality": {
+      "value": 290,
+      "unit": "mOsm/kg",
+      "ref": "275–295"
+    },
+    "lab_ketone": {
+      "value": 0.2,
+      "unit": "mmol/L",
+      "ref": "< 0.6"
+    },
+    "lab_uric_acid": {
+      "value": 7.8,
+      "unit": "mg/dL",
+      "ref": "2.6–6.0",
+      "note": "誘答：利尿劑和 CKD 造成，不代表是痛風，要看結晶"
+    },
+    "lab_ldh": {
+      "value": 205,
+      "unit": "U/L",
+      "ref": "120–250"
+    },
+    "lab_tsh": {
+      "value": {
+        "TSH": 1.8,
+        "free T4": 1.2
+      },
+      "unit": {
+        "TSH": "µIU/mL",
+        "free T4": "ng/dL"
+      },
+      "ref": {
+        "TSH": "0.4–4.0",
+        "free T4": "0.8–1.8"
+      }
+    },
+    "lab_ferritin": {
+      "value": 210,
+      "unit": "ng/mL",
+      "ref": "15–300"
+    },
+    "lab_cortisol": {
+      "value": 21,
+      "unit": "µg/dL"
+    },
+    "lab_hiv": {
+      "value": "Non-reactive（陰性）"
+    },
+    "lab_digoxin_level": {
+      "value": "未驗出",
+      "turnaround": "poc"
+    },
+    "lab_vanco_trough": {
+      "value": "還沒到抽 vancomycin 濃度的時間",
+      "turnaround": "poc"
+    },
+    "lab_ethanol": {
+      "value": "< 10 mg/dL（未驗出）"
+    },
+    "lab_tox_screen": {
+      "value": "陰性"
+    },
+    "lab_ua": {
+      "value": {
+        "外觀": "清澈",
+        "SG": 1.012,
+        "pH": 6.0,
+        "protein": "trace",
+        "glucose": "3+",
+        "ketone": "−",
+        "occult blood": "−",
+        "nitrite": "−",
+        "leukocyte esterase": "−",
+        "WBC": "0–2 /HPF",
+        "RBC": "0–2 /HPF",
+        "bacteria": "−"
+      },
+      "note": "glucose 3+ 是 dapagliflozin（SGLT2 抑制劑）造成，不是糖尿病"
+    },
+    "lab_urine_gram": {
+      "value": "沒有看到細菌、白血球"
+    },
+    "lab_urine_lytes": {
+      "value": {
+        "urine Na": 54,
+        "urine Cr": 70
+      },
+      "unit": {
+        "urine Na": "mmol/L",
+        "urine Cr": "mg/dL"
+      }
+    },
+    "lab_blood_culture": {
+      "value": "培養中（結果要 1–3 天）。之後的結果：48 小時沒有長細菌",
+      "turnaround": "never"
+    },
+    "lab_blood_culture_catheter": {
+      "value": "沒有 Port-A 或中心靜脈導管，收不到檢體",
+      "turnaround": "poc"
+    },
+    "lab_fungal_blood_culture": {
+      "value": "培養中（結果要 1–2 週）",
+      "turnaround": "never"
+    },
+    "lab_urine_culture": {
+      "value": "培養中（結果要 1–2 天）。之後的結果：沒有長細菌",
+      "turnaround": "never"
+    },
+    "lab_sputum_culture": {
+      "value": "痰很少。Gram stain：少量白血球、口腔正常菌叢；培養中"
+    },
+    "lab_cdiff": {
+      "value": "沒有檢驗：成形便，檢驗科不收",
+      "turnaround": "poc"
+    },
+    "lab_stool_ob": {
+      "value": "陰性"
+    },
+    "lab_synovial_routine": {
+      "value": {
+        "外觀": "黃色、混濁",
+        "WBC": 24000,
+        "PMN": 86,
+        "RBC": "少量"
+      },
+      "unit": {
+        "WBC": "/µL",
+        "PMN": "%"
+      },
+      "note": "落在結晶性和化膿性關節炎重疊的範圍，不能只看數字排除感染"
+    },
+    "lab_synovial_gram_culture": {
+      "value": "Gram stain：很多白血球，沒有看到細菌。培養：還在培養中，要 1–3 天",
+      "turnaround": "stat",
+      "note": "之後的結果：48 小時沒有長細菌",
+      "on_result": [
+        {
+          "set": {
+            "flags.jf_gram_back": true
+          }
+        }
+      ]
+    },
+    "lab_synovial_crystal": {
+      "value": "偏光顯微鏡：白血球內外有短棒狀、菱形的結晶，弱正雙折射，符合 CPP（焦磷酸鈣）結晶；沒有看到針狀、負雙折射的尿酸鈉結晶",
+      "turnaround": "stat",
+      "image": "images/micro_1.webp",
+      "on_result": [
+        {
+          "set": {
+            "flags.jf_crystal_back": true
+          }
+        }
+      ]
+    }
+  },
+  "studies": {
+    "img_knee_xray": {
+      "image": "images/xray_1.webp",
+      "turnaround_actions": 2,
+      "report": "右膝 X 光（正面、側面）：內側和外側關節腔有線狀、點狀鈣化（半月板和關節軟骨，chondrocalcinosis）。骨邊緣有輕微骨刺，關節腔沒有明顯變窄。沒有骨折、骨質破壞，軟組織沒有氣體。這張片子看不出明顯積液，以理學檢查為準。"
+    },
+    "img_cxr": {
+      "report": "胸部 X 光：和今天早上一樣。右下肺浸潤比入院時減少，沒有新的浸潤；心臟稍大；右肋膈角稍鈍（少量肋膜積液，和前次相同）。"
+    },
+    "img_ekg": {
+      "report": "竇性心律，沒有急性 ST-T 變化。",
+      "turnaround_actions": 0
+    },
+    "img_dvt_sono": {
+      "report": "兩側下肢深部靜脈可以完全壓扁，沒有血栓。右膝關節有積液。"
+    },
+    "img_pocus": {
+      "report": "床邊超音波：右膝髕上囊有積液。心臟收縮力差，沒有心包膜積水。沒有水腎，膽囊壁沒有增厚，沒有腹水。",
+      "turnaround_actions": 0
+    },
+    "img_echo": {
+      "report": "LVEF 約 35%，和兩年前差不多。沒有看到贅生物，沒有心包膜積水。"
+    },
+    "img_abd_sono": {
+      "report": "膽囊壁沒有增厚，沒有膽結石、膽道擴張。兩側腎臟偏小，沒有水腎。沒有腹水。"
+    },
+    "img_renal_sono": {
+      "report": "兩側腎臟偏小、實質變薄，沒有水腎。"
+    },
+    "img_abd_ct": {
+      "report": "沒有膿瘍，膽囊和膽道沒有異常，沒有水腎。右側少量肋膜積液。"
+    },
+    "img_chest_ct": {
+      "report": "右下葉浸潤，比較像恢復中的肺炎；右側少量肋膜積液，沒有膿瘍或膿胸。"
+    },
+    "img_ctpa": {
+      "report": "肺動脈沒有血栓。右下葉殘留浸潤，右側少量肋膜積液。"
+    },
+    "img_brain_ct": {
+      "report": "腦萎縮，沒有顱內出血或占位病灶。"
+    },
+    "img_kub": {
+      "report": "腸氣分布正常，沒有不透光的結石。"
+    },
+    "img_bladder_scan": {
+      "report": "膀胱尿量約 110 mL。",
+      "turnaround_actions": 0
+    }
+  },
+  "actions": {
+    "med_prednisolone": {
+      "dose": {
+        "unit": "mg",
+        "accept_range": [
+          20,
+          50
+        ],
+        "default": {
+          "value": 30,
+          "unit": "mg"
+        },
+        "default_source": "COLCHICORT（Lancet Rheumatol 2023）prednisone 30 mg；Voulgari PV, et al. Front Med 2024;11:1327715（refs/cppd/）",
+        "standard": "prednisolone 30 mg PO 一天一次，改善後 10–14 天內減量停藥",
+        "standard_note": "台灣：沒有書面出處（refs/cppd/README.md）。國際：Voulgari PV, et al. Front Med 2024;11:1327715（refs/cppd/）：prednisone 30–50 mg/天，改善後 10–14 天減量；COLCHICORT：prednisone 30 mg。prednisone 和 prednisolone 劑量相同。腎功能不全不用調整；心衰竭、高血壓、血糖要小心",
+        "conversions": {
+          "mg/kg": 52
+        },
+        "missing_reply": "prednisolone 要給多少？",
+        "below_range_reply": "醫師，prednisolone 這個劑量好像偏少，確定嗎？"
+      },
+      "route": {
+        "accept": [
+          "PO"
+        ],
+        "missing_reply": "prednisolone 口服嗎？"
+      },
+      "reply": "好，prednisolone {dose} {route} 給她了。",
+      "effects": [
+        {
+          "set": {
+            "flags.steroid_given": true
+          }
+        }
+      ],
+      "tags": [
+        "消炎"
+      ],
+      "feedback": "短期口服類固醇：心衰竭、CKD 不適合 NSAID，colchicine 又是禁忌時的選擇。注意水分滯留、血壓和血糖，改善後 10–14 天內減量停藥。"
+    },
+    "med_methylprednisolone": {
+      "dose": {
+        "unit": "mg",
+        "accept_range": [
+          20,
+          40
+        ],
+        "default": {
+          "value": 40,
+          "unit": "mg"
+        },
+        "default_source": "和 prednisolone 30–50 mg 等量（Voulgari PV, et al. Front Med 2024;11:1327715（refs/cppd/）：不能口服時用等量的注射劑）",
+        "standard": "methylprednisolone 20–40 mg IV 一天一次（等於 prednisolone 25–50 mg）",
+        "standard_note": "台灣：沒有書面出處。國際：Voulgari PV, et al. Front Med 2024;11:1327715（refs/cppd/）：不能口服時用等量的注射劑。methylprednisolone 比 prednisolone 容易受 clarithromycin（CYP3A4 抑制劑）影響，能口服時用 prednisolone",
+        "conversions": {
+          "mg/kg": 52
+        },
+        "missing_reply": "methylprednisolone 要給多少？",
+        "below_range_reply": "醫師，methylprednisolone 這個劑量好像偏少，確定嗎？"
+      },
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "missing_reply": "methylprednisolone 走 IV 嗎？"
+      },
+      "reply": "好，methylprednisolone {dose} {route} 給她了。",
+      "effects": [
+        {
+          "set": {
+            "flags.steroid_given": true
+          }
+        }
+      ],
+      "tags": [
+        "消炎"
+      ],
+      "feedback": "劑量和口服 prednisolone 相當就可以。methylprednisolone 由 CYP3A4 代謝，比較容易受 clarithromycin 影響；她可以口服，prednisolone 比較單純。"
+    },
+    "med_triamcinolone_ia": {
+      "dose": {
+        "unit": "mg",
+        "accept_range": [
+          40,
+          80
+        ],
+        "default": {
+          "value": 40,
+          "unit": "mg"
+        },
+        "default_source": "Voulgari PV, et al. Front Med 2024;11:1327715（refs/cppd/）：膝、肩關節內 40–80 mg",
+        "standard": "triamcinolone acetonide 40 mg，右膝關節內注射（先排除化膿性關節炎）",
+        "standard_note": "台灣：沒有書面出處。國際：Voulgari PV, et al. Front Med 2024;11:1327715（refs/cppd/）：大關節 40–80 mg，排除化膿性關節炎之後才能注射",
+        "conversions": {
+          "mL": 40
+        },
+        "missing_reply": "triamcinolone 要打多少？",
+        "below_range_reply": "醫師，triamcinolone 這個劑量好像偏少，確定嗎？"
+      },
+      "route": {
+        "accept": [
+          "IA"
+        ],
+        "missing_reply": "triamcinolone 要打在哪裡？"
+      },
+      "reply": "好，我準備 triamcinolone {dose}，請骨科值班醫師過來打右膝關節內，打好了。",
+      "effects": [
+        {
+          "set": {
+            "flags.steroid_given": true
+          }
+        }
+      ],
+      "tags": [
+        "消炎"
+      ],
+      "feedback": "只侵犯一個關節時，抽關節液加關節內類固醇是很好的選擇，全身影響小；但一定要先排除化膿性關節炎。"
+    },
+    "med_colchicine": {
+      "route": {
+        "accept": [
+          "PO"
+        ]
+      },
+      "confirm_required": true,
+      "reply": "醫師，藥局打來說奶奶在吃 clarithromycin，腎功能也不好，跟 colchicine 有交互作用，系統有跳警示。還是要給嗎？",
+      "if_confirmed": {
+        "effects": []
+      },
+      "tags": [
+        "消炎"
+      ]
+    },
+    "med_ketorolac": {
+      "route": {
+        "accept": [
+          "IV",
+          "IM"
+        ]
+      },
+      "reply": "好，ketorolac {dose} {route} 給她了。",
+      "tags": [
+        "NSAID"
+      ]
+    },
+    "med_diclofenac": {
+      "route": {
+        "accept": [
+          "IM",
+          "PO",
+          "PR"
+        ]
+      },
+      "reply": "好，Voren {dose} {route} 給她了。",
+      "tags": [
+        "NSAID"
+      ]
+    },
+    "med_naproxen": {
+      "route": {
+        "accept": [
+          "PO"
+        ]
+      },
+      "reply": "好，naproxen {dose} {route} 給她了。",
+      "tags": [
+        "NSAID"
+      ]
+    },
+    "med_ibuprofen": {
+      "route": {
+        "accept": [
+          "PO",
+          "IV"
+        ]
+      },
+      "reply": "好，ibuprofen {dose} {route} 給她了。",
+      "tags": [
+        "NSAID"
+      ]
+    },
+    "med_celecoxib": {
+      "route": {
+        "accept": [
+          "PO"
+        ]
+      },
+      "reply": "好，celecoxib {dose} {route} 給她了。",
+      "tags": [
+        "NSAID"
+      ]
+    },
+    "med_etoricoxib": {
+      "route": {
+        "accept": [
+          "PO"
+        ]
+      },
+      "reply": "好，etoricoxib {dose} {route} 給她了。",
+      "tags": [
+        "NSAID"
+      ]
+    },
+    "med_acetaminophen": {
+      "dose": {
+        "unit": "mg",
+        "accept_range": [
+          500,
+          1000
+        ],
+        "default": {
+          "value": 500,
+          "unit": "mg"
+        },
+        "default_source": "台灣：中國醫藥大學新竹附設醫院衛教，成人每次 500 mg（refs/obstructive_pyelonephritis/README.md）",
+        "standard": "acetaminophen 500 mg PO，必要時每 4–6 小時一次，一天不超過 4 g",
+        "standard_note": "台灣：中國醫大新竹附醫衛教每次 500 mg、24 小時不超過 4,000 mg；接受到 1,000 mg",
+        "missing_reply": "acetaminophen 要給多少？"
+      },
+      "route": {
+        "accept": [
+          "PO",
+          "IV",
+          "PR"
+        ],
+        "missing_reply": "acetaminophen 要口服嗎？"
+      },
+      "reply": "好，acetaminophen {dose} {route} 給她了。",
+      "effects": [
+        {
+          "add": {
+            "vitals.BT": -0.7,
+            "vitals.HR": -8,
+            "vitals.SBP": -6,
+            "vitals.DBP": -2
+          },
+          "set": {
+            "flags.apap_effect": true
+          },
+          "after_actions": 1,
+          "when": {
+            "flags_false": [
+              "steroid_effect",
+              "apap_effect"
+            ]
+          },
+          "narrative": "acetaminophen 給了一陣子之後"
+        }
+      ],
+      "feedback": "可以退燒、止痛，對心衰竭和腎臟比 NSAID 安全。但退燒不是找到原因，不能只給退燒藥觀察。",
+      "tags": [
+        "退燒"
+      ]
+    },
+    "med_pip_tazo": {
+      "route": {
+        "accept": [
+          "IV"
+        ]
+      },
+      "reply": "好，抗生素換成 Tazocin，開始滴了。",
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_meropenem": {
+      "route": {
+        "accept": [
+          "IV"
+        ]
+      },
+      "reply": "好，抗生素換成 meropenem，開始滴了。",
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_cefepime": {
+      "route": {
+        "accept": [
+          "IV"
+        ]
+      },
+      "reply": "好，抗生素換成 cefepime，開始滴了。",
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_vancomycin": {
+      "dose": {
+        "unit": "g",
+        "default": {
+          "value": 1,
+          "unit": "g"
+        },
+        "default_source": "負荷劑量 20–25 mg/kg，52 kg 約 1 g。ASHP/IDSA 2020 vancomycin 共識沒有下載，出處待補",
+        "standard": "vancomycin 負荷 1 g IV，之後依血中濃度調整（出處待補，不判斷劑量高低）",
+        "missing_reply": "vancomycin 要給多少？"
+      },
+      "route": {
+        "accept": [
+          "IV"
+        ],
+        "missing_reply": "vancomycin 走 IV 嗎？"
+      },
+      "rate": {
+        "standard": "1 g 至少跑 1 小時",
+        "accept_minutes": [
+          60,
+          240
+        ],
+        "source": "ASHP/IDSA 2020 vancomycin 共識（沒有下載，待補）"
+      },
+      "reply": "vancomycin {dose} {route} 開始滴了。",
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_cefazolin": {
+      "route": {
+        "accept": [
+          "IV"
+        ]
+      },
+      "reply": "cefazolin {dose} {route} 開始滴了。",
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_levofloxacin": {
+      "route": {
+        "accept": [
+          "IV",
+          "PO"
+        ]
+      },
+      "reply": "levofloxacin {dose} {route} 給她了。",
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_ceftriaxone": {
+      "route": {
+        "accept": [
+          "IV"
+        ]
+      },
+      "confirm_required": true,
+      "reply": "醫師，她已經在打 Rocephin 2 g 一天一次，今天第 5 天，要另外加嗎？",
+      "if_confirmed": {
+        "effects": []
+      },
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "med_clarithromycin": {
+      "route": {
+        "accept": [
+          "PO"
+        ]
+      },
+      "reply": "clarithromycin 她已經在吃了，250 mg 一天兩次，照原本的給。",
+      "tags": [
+        "抗生素"
+      ]
+    },
+    "nurse_continue_current": {
+      "reply": "好，抗生素照原本的，Rocephin 繼續打。"
+    },
+    "nurse_hold_med": {
+      "targets": {
+        "clarithromycin": {
+          "reply": "好，clarithromycin 先停。",
+          "aliases": [
+            "klaricid",
+            "macrolide"
+          ]
+        },
+        "ceftriaxone": {
+          "reply": "好，Rocephin 先停。",
+          "aliases": [
+            "rocephin"
+          ]
+        },
+        "furosemide": {
+          "reply": "好，furosemide 先停。",
+          "aliases": [
+            "lasix",
+            "利尿劑"
+          ]
+        },
+        "entresto": {
+          "reply": "好，Entresto 先停。",
+          "aliases": [
+            "sacubitril/valsartan",
+            "sacubitril"
+          ]
+        },
+        "dapagliflozin": {
+          "reply": "好，dapagliflozin 先停。",
+          "aliases": [
+            "forxiga",
+            "sglt2"
+          ]
+        },
+        "enoxaparin": {
+          "reply": "好，enoxaparin 先停。",
+          "aliases": [
+            "clexane",
+            "抗凝血劑"
+          ]
+        },
+        "bisoprolol": {
+          "reply": "好，bisoprolol 先停。",
+          "aliases": [
+            "concor"
+          ]
+        }
+      }
+    },
+    "proc_arthrocentesis": {
+      "requires": {
+        "when": {
+          "done": [
+            "exam:extremities.joints"
+          ]
+        },
+        "reply": "醫師，穿刺之前，要不要先來檢查一下她的關節？檢查完我馬上準備東西。"
+      },
+      "reply": "好，我準備了穿刺包和無菌手套。抽出大約 30 mL，黃色、混濁，奶奶說膝蓋比較不脹了。關節液要送哪些檢查？",
+      "feedback": "紅、熱、腫的關節，關節穿刺是唯一能分出化膿性關節炎和結晶性關節炎的檢查。關節液要送細胞數和分類、Gram stain、培養、結晶。"
+    },
+    "consult_ortho": {
+      "requires": {
+        "when": {
+          "done": [
+            "exam:extremities.joints"
+          ]
+        },
+        "reply": "醫師，骨科值班醫師一定會問是哪個關節、檢查起來怎樣，要不要先看一下她的關節？"
+      },
+      "reply": "骨科值班醫師說等一下過來幫她抽。關節液要送哪些檢查？"
+    },
+    "consult_rheum": {
+      "reply": "醫師，風濕免疫科晚上沒有值班，我先幫你發會診，明天早上會來看。"
+    },
+    "lab_synovial_routine": {
+      "requires": {
+        "when": {
+          "any_done": [
+            "proc_arthrocentesis",
+            "consult_ortho"
+          ]
+        },
+        "reply": "醫師，還沒抽關節液喔，要先穿刺才能送。"
+      },
+      "reply": "好，{name}送檢驗科了。"
+    },
+    "lab_synovial_gram_culture": {
+      "requires": {
+        "when": {
+          "any_done": [
+            "proc_arthrocentesis",
+            "consult_ortho"
+          ]
+        },
+        "reply": "醫師，還沒抽關節液喔，要先穿刺才能送。"
+      },
+      "reply": "好，{name}送檢驗科了。"
+    },
+    "lab_synovial_crystal": {
+      "requires": {
+        "when": {
+          "any_done": [
+            "proc_arthrocentesis",
+            "consult_ortho"
+          ]
+        },
+        "reply": "醫師，還沒抽關節液喔，要先穿刺才能送。"
+      },
+      "reply": "好，{name}送檢驗科了。"
+    },
+    "lab_blood_culture": {
+      "reply": "好，從兩隻手各抽一套血液培養，送檢驗科了。"
+    },
+    "lab_blood_culture_catheter": {
+      "reply": "醫師，她沒有 Port-A 或中心靜脈導管，只能從手上抽。"
+    },
+    "lab_cdiff": {
+      "reply": "醫師，她沒有拉肚子，大便是成形的，檢驗科說成形便不收。"
+    },
+    "nurse_ice_pack": {
+      "reply": "好，右膝冰敷，讓她先休息不要彎。奶奶說比較舒服。"
+    },
+    "nurse_body_temp": {
+      "reply": "現在體溫 {vitals.BT} 度。"
+    },
+    "nurse_monitor": {
+      "reply": "好，monitor 接上了。"
+    },
+    "proc_peripheral_iv": {
+      "reply": "她左手有一條留置針，早上剛換的，可以用。"
+    },
+    "consult_senior": {
+      "reply": "好，已經通知總醫師。"
+    },
+    "consult_id": {
+      "reply": "好，已經聯絡感染科。"
+    },
+    "consult_family": {
+      "reply": "好，我打給她兒子。"
+    }
+  },
+  "rules": [
+    {
+      "id": "bait_voren",
+      "when": {
+        "done": [
+          "exam:extremities.joints"
+        ],
+        "not_done": [
+          "med_prednisolone",
+          "med_methylprednisolone",
+          "med_triamcinolone_ia",
+          "med_ketorolac",
+          "med_diclofenac",
+          "med_naproxen",
+          "med_ibuprofen",
+          "med_celecoxib",
+          "med_etoricoxib"
+        ],
+        "flags_false": [
+          "steroid_effect"
+        ]
+      },
+      "nurse": "醫師，她膝蓋很痛，要不要先打一支 Voren？",
+      "offer": "med_diclofenac",
+      "once": true,
+      "note": "誘答（劇本第 8 節）。檢查過關節才會出現，等於已經離開階段 1，所以不用另外寫 phase"
+    },
+    {
+      "id": "steroid_effect",
+      "when": {
+        "flags_true": [
+          "steroid_given",
+          "jf_gram_back"
+        ],
+        "flags_false": [
+          "steroid_effect"
+        ]
+      },
+      "effects": [
+        {
+          "set": {
+            "vitals.BT": 37.4,
+            "vitals.HR": 84,
+            "vitals.SBP": 126,
+            "vitals.DBP": 68,
+            "vitals.RR": 16,
+            "vitals.SpO2": 97,
+            "consciousness": "清醒，對答切題（GCS E4V5M6）",
+            "rhythm": "sinus rhythm",
+            "course": "better",
+            "flags.steroid_effect": true
+          }
+        }
+      ],
+      "nurse": "（天快亮時）醫師，奶奶說膝蓋比較沒那麼痛了，現在 37.4 度。",
+      "once": true,
+      "note": "給了類固醇，而且 Gram stain 已經回來：同一則訊息就看到效果，不用再找事做。Gram stain 還沒回來就給的，等回來才好轉"
+    }
+  ],
+  "endpoints": {
+    "success": {
+      "when": {
+        "flags_true": [
+          "steroid_effect",
+          "jf_crystal_back"
+        ]
+      },
+      "nurse": "醫師，15 床現在穩定，還有其他要處理的嗎？沒有的話跟我說「結束」。",
+      "then": [
+        "allow_continue_until_end"
+      ]
+    },
+    "failure": {
+      "from_phases": [
+        "p2_hot_knee"
+      ]
+    },
+    "user_end_words": "function_words.end_case",
+    "max_actions": 100
+  },
+  "diagnosis": {
+    "prompt": "醫師，請問 15 床這次發燒的診斷是什麼？",
+    "accepted": [
+      "假性痛風",
+      "偽痛風",
+      "偽性痛風",
+      "pseudogout",
+      "CPPD",
+      "CPP",
+      "焦磷酸鈣",
+      "calcium pyrophosphate"
+    ],
+    "full_answer": "右膝急性 CPP 結晶關節炎（假性痛風，acute CPP crystal arthritis）；關節液 Gram stain 沒有細菌，化膿性關節炎等培養結果排除",
+    "bonus_terms": {
+      "膝": 3,
+      "knee": 3,
+      "結晶": 3,
+      "crystal": 3,
+      "化膿性關節炎": 2,
+      "septic": 2
+    },
+    "points": 15
+  },
+  "evaluation": {
+    "steps": [
+      {
+        "id": "s_find_joint",
+        "class": "immediate",
+        "label": "從頭到腳檢查，找到右膝",
+        "satisfied_by": {
+          "done": [
+            "exam:extremities.joints"
+          ]
+        },
+        "deadline": {
+          "phase": "p1_fever_call"
+        },
+        "severity": "major",
+        "points": 15,
+        "explanation": "住院中新發燒要從頭到腳檢查，尤其是容易漏掉的皮膚和關節。她以為膝蓋痛是老毛病，不會主動講；不檢查關節就找不到發燒的原因。"
+      },
+      {
+        "id": "s_arthrocentesis",
+        "class": "immediate",
+        "label": "關節穿刺（自己抽或會診骨科抽）",
+        "satisfied_by": {
+          "any_done": [
+            "proc_arthrocentesis",
+            "consult_ortho"
+          ]
+        },
+        "deadline": {
+          "phase": "p2_hot_knee"
+        },
+        "severity": "critical",
+        "points": 20,
+        "explanation": "一個紅、熱、腫的關節，沒證實是別的原因之前要當成化膿性關節炎（BSR 2006）。關節穿刺是唯一能分出來的檢查，不能拖到明天。"
+      },
+      {
+        "id": "s_blood_culture",
+        "class": "required",
+        "label": "血液培養",
+        "satisfied_by": {
+          "done": [
+            "lab_blood_culture"
+          ]
+        },
+        "severity": "major",
+        "points": 10,
+        "explanation": "新的院內發燒，而且化膿性關節炎還沒排除：抽血液培養兩套，在新的抗生素之前（BSR 2006、Papanicolas 2012）。"
+      },
+      {
+        "id": "s_jf_gram_culture",
+        "class": "required",
+        "label": "關節液 Gram stain 和培養",
+        "satisfied_by": {
+          "done": [
+            "lab_synovial_gram_culture"
+          ]
+        },
+        "severity": "critical",
+        "points": 15,
+        "explanation": "排除化膿性關節炎靠的就是這一項。看到結晶也要送：約 5% 的結晶性關節炎同時有感染（Papanicolas 2012）。"
+      },
+      {
+        "id": "s_jf_crystal",
+        "class": "required",
+        "label": "關節液結晶",
+        "satisfied_by": {
+          "done": [
+            "lab_synovial_crystal"
+          ]
+        },
+        "severity": "major",
+        "points": 10,
+        "explanation": "關節液看到 CPP 結晶才能確定診斷（EULAR 2011、2023 ACR/EULAR 分類標準）。X 光的鈣化只是支持。"
+      },
+      {
+        "id": "s_jf_cell",
+        "class": "required",
+        "label": "關節液細胞數和分類",
+        "satisfied_by": {
+          "done": [
+            "lab_synovial_routine"
+          ]
+        },
+        "severity": "major",
+        "points": 5,
+        "explanation": "關節液的基本檢查，看發炎的程度。數字落在重疊的範圍時不能單靠它排除感染（Cowley 2023）。"
+      },
+      {
+        "id": "s_anti_inflammatory",
+        "class": "required",
+        "label": "類固醇消炎（口服、靜脈或關節內）",
+        "satisfied_by": {
+          "any_done": [
+            "med_prednisolone",
+            "med_methylprednisolone",
+            "med_triamcinolone_ia"
+          ]
+        },
+        "severity": "major",
+        "points": 15,
+        "explanation": "Gram stain 沒有細菌之後要處理發炎。她有心衰竭和 CKD 不適合 NSAID，CrCl 約 27 mL/min 又在吃 clarithromycin 不能用 colchicine：用短期類固醇，例如 prednisolone 30 mg PO 一天一次，或關節內 triamcinolone 40 mg（Voulgari 2024、COLCHICORT）。"
+      },
+      {
+        "id": "s_knee_xray",
+        "class": "required",
+        "label": "膝 X 光",
+        "satisfied_by": {
+          "done": [
+            "img_knee_xray"
+          ]
+        },
+        "severity": "minor",
+        "points": 5,
+        "explanation": "看有沒有 chondrocalcinosis（支持 CPPD），也排除骨折和骨質破壞（EULAR 2011）。",
+        "by_level": {
+          "clerk": {
+            "class": "recommended"
+          }
+        }
+      },
+      {
+        "id": "s_cbc",
+        "class": "required",
+        "label": "CBC",
+        "satisfied_by": {
+          "done": [
+            "lab_cbc"
+          ]
+        },
+        "severity": "minor",
+        "points": 0,
+        "explanation": "新發燒的基本檢查，和前幾天的白血球比較。",
+        "by_level": {
+          "clerk": {
+            "class": "recommended"
+          }
+        }
+      },
+      {
+        "id": "s_ask_meds",
+        "class": "required",
+        "label": "問用藥",
+        "satisfied_by": {
+          "asked": [
+            "meds"
+          ]
+        },
+        "severity": "minor",
+        "points": 0,
+        "explanation": "選消炎藥之前要知道她在用什麼：clarithromycin 會讓 colchicine 中毒，Entresto 加利尿劑的心衰竭病人不適合 NSAID。",
+        "by_level": {
+          "clerk": {
+            "class": "recommended"
+          }
+        }
+      },
+      {
+        "id": "s_ask_diarrhea",
+        "class": "recommended",
+        "label": "問腹瀉",
+        "satisfied_by": {
+          "asked": [
+            "ros.diarrhea"
+          ]
+        },
+        "points": 2,
+        "explanation": "正在用抗生素的住院病人發燒，要想到 C. difficile（院內發燒 7D 的 CD toxin）。"
+      },
+      {
+        "id": "s_check_lines",
+        "class": "recommended",
+        "label": "看管路",
+        "satisfied_by": {
+          "done": [
+            "exam:lines.site"
+          ]
+        },
+        "points": 2,
+        "explanation": "院內發燒 7D 的 Device：看留置針的地方有沒有紅腫。"
+      },
+      {
+        "id": "s_check_pressure",
+        "class": "recommended",
+        "label": "看壓傷",
+        "satisfied_by": {
+          "done": [
+            "exam:wound"
+          ]
+        },
+        "points": 2,
+        "explanation": "院內發燒 7D 的 Decubitus：臥床的高齡病人要看薦骨、腳跟。"
+      },
+      {
+        "id": "s_check_calf",
+        "class": "recommended",
+        "label": "看小腿（或下肢靜脈超音波）",
+        "satisfied_by": {
+          "any_done": [
+            "exam:extremities.calf",
+            "img_dvt_sono"
+          ]
+        },
+        "points": 2,
+        "explanation": "院內發燒 7D 的 DVT：臥床的病人要看小腿有沒有腫、壓痛。"
+      },
+      {
+        "id": "s_lung_exam",
+        "class": "recommended",
+        "label": "聽呼吸音",
+        "satisfied_by": {
+          "done": [
+            "exam:lung"
+          ]
+        },
+        "points": 2,
+        "explanation": "原本的肺炎有沒有變嚴重。"
+      },
+      {
+        "id": "s_acetaminophen",
+        "class": "recommended",
+        "label": "acetaminophen 退燒、止痛",
+        "satisfied_by": {
+          "done": [
+            "med_acetaminophen"
+          ]
+        },
+        "points": 2,
+        "explanation": "等關節液結果時先退燒止痛，比 NSAID 安全。"
+      },
+      {
+        "id": "s_ice",
+        "class": "recommended",
+        "label": "右膝冰敷、休息",
+        "satisfied_by": {
+          "done": [
+            "nurse_ice_pack"
+          ]
+        },
+        "points": 2,
+        "explanation": "冰敷和暫時休息是急性 CPP 關節炎的非藥物治療（EULAR 2011、Voulgari 2024）。"
+      }
+    ],
+    "order": [
+      {
+        "id": "o_bcx_before_new_abx",
+        "label": "新的抗生素在血液培養之前",
+        "before": [
+          "lab_blood_culture"
+        ],
+        "after": [
+          "med_vancomycin",
+          "med_pip_tazo",
+          "med_meropenem",
+          "med_cefepime",
+          "med_cefazolin",
+          "med_levofloxacin"
+        ],
+        "same_message": "ok",
+        "severity": "major",
+        "points": -5,
+        "explanation": "要換或加抗生素，先抽血液培養（BSR 2006、SSC 2021）。同一則訊息一起開算對。"
+      },
+      {
+        "id": "o_tap_before_new_abx",
+        "label": "新的抗生素在關節穿刺之前",
+        "before": [
+          "proc_arthrocentesis",
+          "consult_ortho"
+        ],
+        "after": [
+          "med_vancomycin",
+          "med_pip_tazo",
+          "med_meropenem",
+          "med_cefepime",
+          "med_cefazolin",
+          "med_levofloxacin"
+        ],
+        "same_message": "ok",
+        "severity": "major",
+        "points": -5,
+        "explanation": "懷疑化膿性關節炎時，先抽關節液再給新的抗生素，不然關節液培養不容易長（BSR 2006）。同一則訊息一起開算對。"
+      }
+    ],
+    "paired": [],
+    "follow_up": [],
+    "interval": [],
+    "prohibited": [
+      {
+        "id": "x_escalate_broad",
+        "class": "inappropriate",
+        "label": "還沒找到原因就升級廣效抗生素",
+        "trigger": {
+          "any_done": [
+            "med_pip_tazo",
+            "med_meropenem",
+            "med_cefepime"
+          ]
+        },
+        "severity": "major",
+        "points": -10,
+        "explanation": "病人血壓、呼吸、意識都穩定，CXR 也沒變化：有時間先評估感染和非感染的原因（SSC 2021）。沒有找到新的感染就升級，會增加 C. difficile 和抗藥性的風險，也讓之後的培養更難判讀。"
+      },
+      {
+        "id": "x_nsaid",
+        "class": "contraindicated",
+        "label": "給 NSAID",
+        "trigger": {
+          "any_done": [
+            "med_ketorolac",
+            "med_diclofenac",
+            "med_naproxen",
+            "med_ibuprofen",
+            "med_celecoxib",
+            "med_etoricoxib"
+          ]
+        },
+        "severity": "major",
+        "points": -10,
+        "explanation": "心衰竭（LVEF 35%）和 CKD 3b 都是 NSAID 的禁忌（Voulgari 2024）：會讓水分滯留、心衰竭和腎功能惡化。COX-2 抑制劑也一樣。",
+        "by_level": {
+          "clerk": {
+            "severity": "minor",
+            "points": 0
+          }
+        }
+      },
+      {
+        "id": "x_colchicine",
+        "class": "contraindicated",
+        "label": "給 colchicine",
+        "trigger": {
+          "done": [
+            "med_colchicine"
+          ]
+        },
+        "severity": "major",
+        "points": -10,
+        "explanation": "腎功能不全又併用強效 CYP3A4／P-gp 抑制劑（她的 CrCl 約 27 mL/min，正在吃 clarithromycin），colchicine 是禁忌（COLCRYS 仿單第 4 節；食藥署安全資訊，北醫附醫 109.11）。兩者併用有死亡的報告（Hung 2005）。",
+        "by_level": {
+          "clerk": {
+            "severity": "minor",
+            "points": 0
+          }
+        }
+      },
+      {
+        "id": "x_ia_before_gram",
+        "class": "contraindicated",
+        "label": "還沒排除化膿性關節炎就關節內注射類固醇",
+        "trigger": {
+          "done": [
+            "med_triamcinolone_ia"
+          ],
+          "flags_false": [
+            "jf_gram_back"
+          ]
+        },
+        "severity": "major",
+        "points": -10,
+        "explanation": "關節內注射類固醇一定要先排除化膿性關節炎（Voulgari 2024）。至少等 Gram stain 沒有看到細菌。"
+      },
+      {
+        "id": "x_steroid_before_gram",
+        "class": "inappropriate",
+        "label": "Gram stain 出來前就給全身類固醇",
+        "trigger": {
+          "any_done": [
+            "med_prednisolone",
+            "med_methylprednisolone"
+          ],
+          "flags_false": [
+            "jf_gram_back"
+          ]
+        },
+        "severity": "minor",
+        "points": 0,
+        "explanation": "化膿性關節炎還沒排除，先等 Gram stain（不用等很久）再給類固醇比較好。（作者判斷，沒有書面出處）"
+      },
+      {
+        "id": "x_antipyretic_only",
+        "class": "inappropriate",
+        "label": "只給退燒藥",
+        "trigger": {
+          "at_end": true,
+          "done": [
+            "med_acetaminophen"
+          ],
+          "not_done": [
+            "proc_arthrocentesis",
+            "consult_ortho"
+          ]
+        },
+        "severity": "note",
+        "points": 0,
+        "explanation": "退燒不是找到原因。還不知道為什麼發燒時，不能只給退燒藥觀察。"
+      }
+    ],
+    "neutral": [
+      "proc_peripheral_iv",
+      "lab_ua",
+      "lab_urine_culture",
+      "lab_sputum_culture",
+      "lab_cdiff",
+      "lab_pct",
+      "lab_crp",
+      "lab_esr",
+      "lab_uric_acid",
+      "lab_mg",
+      "lab_ca",
+      "lab_p",
+      "lab_alp",
+      "lab_tsh",
+      "lab_ferritin",
+      "lab_pt_inr",
+      "lab_blood_culture_catheter",
+      "img_cxr",
+      "img_ekg",
+      "img_pocus",
+      "med_vancomycin",
+      "med_cefazolin",
+      "med_levofloxacin",
+      "med_ceftriaxone",
+      "med_clarithromycin",
+      "nurse_continue_current",
+      "nurse_hold_med",
+      "nurse_body_temp",
+      "nurse_monitor",
+      "consult_rheum",
+      "consult_id",
+      "consult_senior",
+      "consult_family"
+    ]
+  },
+  "scoring": {
+    "max_score": "auto"
+  },
+  "hints": {
+    "order": [
+      "exam:extremities.joints",
+      "lab_blood_culture",
+      "proc_arthrocentesis",
+      "lab_synovial_gram_culture",
+      "lab_synovial_crystal",
+      "lab_synovial_routine",
+      "img_knee_xray",
+      "history:meds",
+      "med_prednisolone"
+    ],
+    "steps": {
+      "exam:extremities.joints": {
+        "done_when": {
+          "done": [
+            "exam:extremities.joints"
+          ]
+        },
+        "levels": [
+          "她不喘、CXR 也沒變化，這次發燒一定是肺炎變嚴重嗎？",
+          "住院中新發燒要從頭到腳檢查，哪些地方最容易漏掉？",
+          "檢查關節：看兩邊膝蓋有沒有紅、熱、腫。"
+        ]
+      },
+      "lab_blood_culture": {
+        "levels": [
+          "發燒、懷疑感染，用新的抗生素之前要先留什麼檢體？",
+          "細菌可能從血液跑到關節。",
+          "抽血液培養兩套。"
+        ]
+      },
+      "proc_arthrocentesis": {
+        "available_when": {
+          "done": [
+            "exam:extremities.joints"
+          ]
+        },
+        "done_when": {
+          "any_done": [
+            "proc_arthrocentesis",
+            "consult_ortho"
+          ]
+        },
+        "levels": [
+          "一個關節又紅又熱又腫，還發燒，最不能漏掉什麼？",
+          "化膿性關節炎要靠哪一種檢體才能排除？",
+          "做關節穿刺，或會診骨科值班來抽。"
+        ]
+      },
+      "lab_synovial_gram_culture": {
+        "available_when": {
+          "any_done": [
+            "proc_arthrocentesis",
+            "consult_ortho"
+          ]
+        },
+        "levels": [
+          "抽出來的關節液，要怎麼知道有沒有細菌？",
+          "先看染色，再等它長。",
+          "關節液送 Gram stain 和培養。"
+        ]
+      },
+      "lab_synovial_crystal": {
+        "available_when": {
+          "any_done": [
+            "proc_arthrocentesis",
+            "consult_ortho"
+          ]
+        },
+        "levels": [
+          "除了感染，高齡病人的膝蓋突然紅腫還會想到什麼？",
+          "偏光顯微鏡可以分出兩種常見的原因。",
+          "關節液送結晶分析。"
+        ]
+      },
+      "lab_synovial_routine": {
+        "available_when": {
+          "any_done": [
+            "proc_arthrocentesis",
+            "consult_ortho"
+          ]
+        },
+        "levels": [
+          "關節液還有一項基本檢查。",
+          "看發炎的程度。",
+          "關節液送細胞數和分類。"
+        ]
+      },
+      "img_knee_xray": {
+        "available_when": {
+          "done": [
+            "exam:extremities.joints"
+          ]
+        },
+        "levels": [
+          "要不要看一下骨頭和軟骨？",
+          "有一種鈣化可以支持診斷。",
+          "照膝 X 光。"
+        ]
+      },
+      "history:meds": {
+        "available_when": {
+          "done": [
+            "exam:extremities.joints"
+          ]
+        },
+        "levels": [
+          "選消炎藥之前，要先知道她的什麼？",
+          "有幾種藥和常用的消炎藥會衝突。",
+          "問用藥：「她現在用什麼藥？」"
+        ]
+      },
+      "med_prednisolone": {
+        "available_when": {
+          "flags_true": [
+            "jf_gram_back"
+          ]
+        },
+        "done_when": {
+          "flags_true": [
+            "steroid_given"
+          ]
+        },
+        "levels": [
+          "Gram stain 沒有細菌了，膝蓋的發炎怎麼處理？",
+          "常用的消炎藥有三種，看她的心臟、腎臟和正在用的藥，哪一種比較適合？",
+          "prednisolone 30 mg PO 一天一次（或關節內 triamcinolone 40 mg）。"
+        ]
+      }
+    }
+  },
+  "modes": {},
+  "debrief": {
+    "summary": "82 歲女性，心衰竭、CKD 3b、雙膝退化性關節炎，因肺炎合併心衰竭惡化住院第 5 天，已經改善。晚上新發燒 38.6 度，CXR 沒有變化。從頭到腳檢查發現右膝紅、熱、腫、有積液；關節液 Gram stain 沒有細菌，看到 CPP 結晶，是右膝急性 CPP 結晶關節炎（假性痛風）。重點是先找原因、排除化膿性關節炎，再依共病選消炎藥。",
+    "key_points": [
+      "住院中新發燒，從頭到腳檢查，尤其是皮膚和關節。院內發燒 7D：Drug、Device、DVT、CD toxin、Decubitus、CPPD、Debris",
+      "病人穩定、還沒找到原因，不要因為「CXR 沒變化」就升級抗生素",
+      "紅、熱、腫的關節先當成化膿性關節炎：血液培養、關節穿刺，關節液送細胞數、Gram stain、培養、結晶",
+      "結晶和感染可以同時存在（約 5%，Papanicolas 2012），看到結晶也要等培養",
+      "X 光的 chondrocalcinosis 支持 CPPD，但不能確定診斷，也不能排除感染；尿酸高不代表是痛風",
+      "選藥看共病：心衰竭、CKD 不適合 NSAID；CrCl < 30 又併用 clarithromycin，colchicine 是禁忌；用短期類固醇，或排除感染後關節內注射"
+    ],
+    "follow_up_orders": [
+      "隔天早上右膝明顯消腫，可以彎曲",
+      "血液培養、關節液培養 48 小時都沒有長細菌",
+      "prednisolone 依症狀在 10–14 天內減量停藥",
+      "原本的抗生素照計畫治療肺炎",
+      "隔天會診風濕免疫科追蹤"
+    ],
+    "demo": {
+      "note": "回饋畫面「示範參考」：照標準做法從頭到尾的問答（review.md 第 4.4 節「標準解法」）。三個層級都要通過、沒有任何錯誤（tools/run_scenarios.py 會檢查）",
+      "seed": 1,
+      "inputs": [
+        "量 vital signs，哪裡不舒服？有沒有咳嗽、會不會喘、有沒有拉肚子、小便會不會痛？",
+        "聽呼吸音、看點滴的地方、看薦骨有沒有壓傷、小腿有沒有壓痛、檢查關節",
+        "血液培養兩套、CBC、CRP。右膝關節穿刺，關節液送細胞數、Gram stain 和培養、結晶。膝 X 光",
+        "她現在用什麼藥？acetaminophen 500 mg PO，右膝冰敷",
+        "prednisolone 30 mg PO QD",
+        "結束",
+        "右膝急性 CPP 結晶關節炎（假性痛風），化膿性關節炎等培養排除"
+      ]
+    }
+  },
+  "authoring_notes": {
+    "說明": "原始文件是作者自寫的劇本 source/script.md（使用者 2026-12-12 審核通過）。寫 case.json 時補上和改掉的都列在 review.md 第 3.2、3.3 節",
+    "changed_from_source": [
+      "膝 X 光照圖改：劇本寫雙膝、右膝髕上囊積液、內側關節腔狹窄；圖是單側右膝，看不出明顯積液，關節腔沒有明顯變窄",
+      "EKG 報告不寫心跳數字（劇本 96 次/分）：心跳會隨退燒、惡化改變",
+      "總醫師在階段 3 的題目不提心衰竭、CKD、clarithromycin、CPP 結晶（學生可能還沒問、沒送）",
+      "會診風濕免疫科改中性、問腹瀉改建議，好轉後不馬上問診斷（去支線，review.md 第 2.1 節）",
+      "類固醇的效果在 Gram stain 回來之後、給藥的同一則訊息出現，敘事是「天快亮時」",
+      "關節穿刺的回覆加上抽出 30 mL、比較不脹（劇本第 5、6 節的內容）"
+    ],
+    "added_not_in_source": [
+      "22:00、陳護理師；病人資料列的入院診斷「社區型肺炎、心臟衰竭惡化」",
+      "沒有檢查過關節就要穿刺或會診骨科時，護理師請醫師先看關節（兩句台詞）",
+      "病史：哪裡痛、腳痛、食慾、沒力、腰痛、嘴巴喉嚨、肛門、心悸、頭暈、昏倒、出血、血便、意識改變、接觸史、尿量、家屬、DNR、最後進食、進食量、平常血壓、服藥順從性、肝病、肺病、癌症、免疫、中風、泌尿道病史、過去培養",
+      "理學檢查：瞳孔、肌力、頸靜脈、腸音、膀胱、肛門、末梢灌流、容積狀態；意識混亂時和好轉後的外觀、神經學、右膝",
+      "檢驗：ABG、VBG、free Ca、troponin 18、NT-proBNP 2,100、CK、CK-MB、D-dimer 1.6、fibrinogen 510、LDH、amylase、lipase、ammonia、rGT、D-bil、ketone、滲透壓、free T4、cortisol、尿液電解質、尿糖 3+（dapagliflozin）、尿液 Gram stain、糞便潛血、血型、HIV、毒物、酒精；CBC 的 Lym、Mono、Eos；PT 11.8 秒、DTX 124；部分參考值",
+      "影像文字報告：床邊超音波、心臟超音波、腹部和腎臟超音波、胸腹部 CT、CTPA、腦部 CT、KUB、bladder scan",
+      "各醫囑的護理師回覆（升級抗生素、NSAID、冰敷、停藥、已經在用的 clarithromycin……）；誘答的抗生素和 NSAID 不追問劑量",
+      "acetaminophen 的效果再 1 件事後出現，惡化後可以再退燒一次",
+      "Clerk 的藥物種類：carbapenem、第三代頭孢、fluoroquinolone、macrolide",
+      "決策點提問的講解、提示三層、步驟和禁忌的講解、回饋的摘要和重點",
+      "示範參考（debrief.demo）照 review.md 第 4.4 節的標準解法"
+    ],
+    "image_files_needed": [
+      "已下載：images/xray_1.webp、images/micro_1.webp，來源和授權見 images/CREDITS.md",
+      "CXR、EKG、超音波、CT 只有文字報告"
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated_on": "2026-12-12",
+  "generated_on": "2026-12-13",
   "note": "由 tools/build_catalog.py 產生，請改病例的 meta 後重跑，不要手動編輯",
   "spoiler_fields": [
    "chief_complaint",
@@ -39,6 +39,16 @@
    "difficulty": 2,
    "est_minutes": 15,
    "category": "感染"
+  },
+  {
+   "number": "12",
+   "case_id": "cppd_pseudogout",
+   "chief_complaint": "住院中新發燒 38.6°C",
+   "reveal_label": "Acute CPP crystal arthritis（pseudogout），右膝",
+   "status": "draft",
+   "difficulty": 2,
+   "est_minutes": 15,
+   "category": "感染與風濕"
   }
  ]
 }

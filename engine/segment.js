@@ -56,6 +56,8 @@ export function segment(text, lex) {
     } else {
       cur += text[i];
       i++;
+      // 「現在用什麼藥？acetaminophen 500 mg PO」：問號後面還有別的話就切開，問號留在前一段（判斷問句要用）
+      if (text[i - 1] === "?" && text.slice(i).trim()) { out.push({ text: cur.trim(), sep }); cur = ""; sep = "comma"; }
     }
   }
   if (cur.trim()) out.push({ text: cur.trim(), sep });
