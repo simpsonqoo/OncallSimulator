@@ -95,8 +95,8 @@ a { color: var(--accent); }
 /* ── 開始畫面 ── */
 .start, .debrief { padding: 2.2rem 1.2rem 3.5rem; }
 .hero {
-  position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 200px; align-items: center; gap: 1rem;
-  padding: 1.8rem 2rem 1.2rem; margin-bottom: 1.2rem; border-radius: 20px; border: 1px solid var(--line);
+  position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 120px; align-items: center; gap: 1rem;
+  padding: 1.2rem 1.8rem .9rem; margin-bottom: 1.2rem; border-radius: 20px; border: 1px solid var(--line);
   background:
     radial-gradient(2px 2px at 12% 22%, rgba(255, 255, 255, .7), transparent 60%),
     radial-gradient(1.5px 1.5px at 30% 70%, rgba(255, 255, 255, .45), transparent 60%),
@@ -108,17 +108,17 @@ a { color: var(--accent); }
   box-shadow: var(--shadow);
 }
 .hero::after { /* 月亮 */
-  content: ""; position: absolute; top: 22px; right: 34px; width: 34px; height: 34px; border-radius: 50%;
-  box-shadow: -9px 4px 0 0 #ffe9aa; transform: rotate(-10deg); opacity: .85; pointer-events: none;
+  content: ""; position: absolute; top: 18px; right: 30px; width: 28px; height: 28px; border-radius: 50%;
+  box-shadow: -7px 3px 0 0 #ffe9aa; transform: rotate(-10deg); opacity: .85; pointer-events: none;
 }
 .hero-text { position: relative; z-index: 1; }
-.hero-kicker { font-size: .74rem; font-weight: 700; letter-spacing: .22em; color: var(--accent); margin-bottom: .3rem; }
+.hero-kicker { font-size: 1.05rem; font-weight: 700; letter-spacing: .22em; color: var(--accent); margin-bottom: .3rem; }
 .hero-kicker::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); margin-right: .5rem; box-shadow: 0 0 0 4px rgba(76, 195, 138, .18); vertical-align: 1px; animation: pulse 2.4s ease-in-out infinite; }
-.hero h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 .5rem; letter-spacing: .06em; background: linear-gradient(180deg, #fff, #c7d4ea); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.hero-sub { color: var(--text-2); max-width: 26em; text-wrap: pretty; margin: 0 0 .9rem; }
+.hero h1 { font-size: 2.5rem; line-height: 1.15; margin: 0 0 .25rem; letter-spacing: .06em; background: linear-gradient(180deg, #fff, #c7d4ea); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-sub { color: var(--text-2); font-size: 1.18rem; text-wrap: pretty; margin: 0 0 .6rem; }
 .hero-tags { list-style: none; display: flex; gap: .45rem; flex-wrap: wrap; margin: 0; padding: 0; }
-.hero-tags li { font-size: .78rem; padding: .12rem .65rem; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--text-2); background: rgba(255, 255, 255, .03); }
-.doc-fig-wrap { position: relative; z-index: 1; align-self: end; justify-self: center; width: 150px; margin-bottom: -1rem; }
+.hero-tags li { font-size: 1.02rem; padding: .05rem .75rem; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--text-2); background: rgba(255, 255, 255, .03); }
+.doc-fig-wrap { position: relative; z-index: 1; align-self: end; justify-self: center; width: 110px; margin-bottom: -.7rem; }
 .doc-fig { display: block; width: 100%; height: auto; }
 .doc-fig .fig-body { animation: bob 3.6s ease-in-out infinite; }
 .doc-fig .fig-eyes { animation: blink 5s infinite; transform-box: fill-box; transform-origin: center; }
@@ -479,16 +479,16 @@ details[open] > summary.check-line .label::after { content: " ▾"; }
   .dialog-body { padding: .9rem 1rem; }
   .bubble { max-width: 92%; }
   .start, .debrief { padding: 1.2rem .8rem 2rem; }
-  .hero { grid-template-columns: 1fr 110px; padding: 1.3rem 1.2rem .8rem; }
+  .hero { grid-template-columns: 1fr 84px; padding: 1.1rem 1.1rem .8rem; }
   .hero h1 { font-size: 1.9rem; }
   .hero::after { right: 18px; top: 16px; }
-  .doc-fig-wrap { width: 100px; }
+  .doc-fig-wrap { width: 80px; }
   .panel { padding: 1rem; }
 }
 @media (max-width: 420px) {
-  .hero { grid-template-columns: 1fr 90px; }
-  .doc-fig-wrap { width: 84px; }
-  .hero-sub { font-size: .92rem; }
+  .hero { grid-template-columns: 1fr 68px; }
+  .doc-fig-wrap { width: 66px; }
+  .hero-sub { font-size: 1.08rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
