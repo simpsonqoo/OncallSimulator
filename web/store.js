@@ -9,7 +9,7 @@ const PREFIX = "sim.";
 export const HISTORY_MAX = 50;
 
 export const DEFAULT_PREFS = {
-  level: "clerk", pick: "self", mode: "teaching",
+  level: "clerk", pick: "random", mode: "teaching",
   show_cc: false, show_difficulty: false, show_est: false,
 };
 
